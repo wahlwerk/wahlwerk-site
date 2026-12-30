@@ -233,7 +233,12 @@ def build_election(shown: Shown, texts: dict[str, dict[str, Any]]) -> dict[str, 
         },
         "source": {key: bundle.source[key] for key in ("publisher", "url", "licence")},
         "parties": [
-            {"id": party, "name": names[party], "colors": list(PARTY_COLORS[party])}
+            {
+                "id": party,
+                "name": names[party],
+                "colors": list(PARTY_COLORS[party]),
+                "seats": seats[party],
+            }
             for party in parties
         ],
         "steps": steps,

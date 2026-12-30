@@ -18,7 +18,8 @@
    "colors": [
     "#2a2c31",
     "#c9c7c0"
-   ]
+   ],
+   "seats": 40
   },
   {
    "id": "afd",
@@ -26,7 +27,8 @@
    "colors": [
     "#0a8fcf",
     "#3aa9e0"
-   ]
+   ],
+   "seats": 23
   },
   {
    "id": "linke",
@@ -34,7 +36,8 @@
    "colors": [
     "#b3276d",
     "#dc5a98"
-   ]
+   ],
+   "seats": 12
   },
   {
    "id": "spd",
@@ -42,7 +45,8 @@
    "colors": [
     "#d0141e",
     "#ec4a4f"
-   ]
+   ],
+   "seats": 9
   },
   {
    "id": "fdp",
@@ -50,7 +54,8 @@
    "colors": [
     "#d9a800",
     "#f0c93a"
-   ]
+   ],
+   "seats": 7
   },
   {
    "id": "gruene",
@@ -58,7 +63,8 @@
    "colors": [
     "#3e8a25",
     "#62b046"
-   ]
+   ],
+   "seats": 6
   }
  ],
  "steps": [

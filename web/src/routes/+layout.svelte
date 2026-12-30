@@ -56,7 +56,7 @@
 </svelte:head>
 
 <header>
-  <div class="frame">
+  <div class="bar">
     <a class="name" href={home}>wahlwerk</a>
     <nav aria-label={texts.site.pages}>
       <a href={home} aria-current="page">{texts.site.elections}</a>
@@ -74,11 +74,12 @@
     border-bottom: 1px solid var(--line);
     font-size: var(--size-list);
   }
-  .frame {
+  .bar {
     display: flex;
     align-items: center;
     gap: 24px;
     height: 52px;
+    padding: 0 24px;
   }
   .name {
     font-weight: 600;
@@ -126,8 +127,9 @@
     }
   }
   @media (max-width: 820px) {
-    .frame {
+    .bar {
       gap: 16px;
+      padding: 0 16px;
     }
   }
 </style>

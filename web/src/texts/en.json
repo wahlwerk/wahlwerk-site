@@ -30,7 +30,11 @@
     "docs": "The law, provision by provision",
     "source": "Source",
     "own": "own calculation. The seats equal the official result.",
-    "built": "Built on"
+    "built": "Built on",
+    "views": "View",
+    "chamber": "Chamber",
+    "numbers": "Table",
+    "details": "More"
   },
   "phases": {
     "frame": "Frame",
@@ -42,7 +46,7 @@
   "columns": {
     "party": "party",
     "votes": "second votes",
-    "share": "share / %",
+    "share": "share / %",
     "won": "Wahlkreise won",
     "entitlement": "seats by votes",
     "seats_list": "from the list",

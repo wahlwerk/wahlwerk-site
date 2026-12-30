@@ -5,6 +5,8 @@ export interface Party {
   name: string;
   /** The colour on light and on dark paper. */
   colors: [string, string];
+  /** Its seats in the chamber that is formed. */
+  seats: number;
 }
 
 /** What is known of a party after a step. A column that is missing is not known yet. */

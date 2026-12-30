@@ -10,7 +10,7 @@ are replaced ([`PLAN.md`](PLAN.md)).
 ## 1. The idea
 
 **A technical drawing that can be read step by step.** The law is a list of steps, the
-chamber is a drawing, and a table fills with numbers as the steps go by. The page around them
+chamber is a drawing, and behind it a table fills with numbers as the steps go by. The page around them
 is quiet: paper, ink, thin lines.
 
 - The chamber is seen first. Its parties are the only strong colours on a page.
@@ -66,8 +66,8 @@ Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre
 | Size and weight | For |
 | --- | --- |
 | 40 px, 600 | The one number of a page, such as the size of the chamber |
-| 28 px, 600 (24 on a phone) | The title of the page |
-| 22 px, 600 | A section |
+| 28 px, 600 (24 on a phone) | The title of a page of text |
+| 22 px, 600 | A section, and the title in the left panel |
 | 17 px | Text |
 | 16 px | The steps of a law, tables, the panels, the navigation |
 | 15 px | Provisions |
@@ -96,27 +96,36 @@ the size at which its labels are 14 px; on a phone it gets a drawing of its own 
 
 ## 3. The page
 
+**One picture fills the page, and everything else serves it.** It works like a map: what can be
+chosen is left, the picture is in the middle, and right is only what the chosen thing is.
+
 ```
-+------------------------------------------------------------------+
-| wahlwerk  Elections  Laws  Concepts  ...           Dark  Deutsch |   52 px
-+------------------------------------------------------------------+
-| Title                                                            |
-| One or two sentences.                                            |
-|                                                                  |
-| steps            97 seats                        [Back] [Next]   |
-|  1 ...           (the chamber)                   18. Name        |
-|  2 ...                                           What happened   |
-|  3 ...           party  votes  share  seats      Provision       |
-|  ...             ...                             In full         |
-+------------------------------------------------------------------+
-   400 px           the rest                          260 px           at most 1360 px
++--------------------------------------------------------------------+
+| wahlwerk  Elections  Laws  Concepts  ...             Dark  Deutsch |  52 px
++-----------------+------------------------------+-------------------+
+| Title           | 97 seats   [Chamber | Table] | [Back] [Next]     |
+| One sentence.   |                              | 18. Name          |
+|                 |                              | What happened     |
+| steps           |        (the picture)         | Provision         |
+|  1 ...          |                              |                   |
+|  2 ...          |                              | More (folded)     |
+|  ...            |    party 40   party 23       |                   |
+|                 | Source                       |                   |
++-----------------+------------------------------+-------------------+
+   372 px           the rest                       300 px
 ```
 
-- **Left is what can be chosen, the middle is the state, right is what the chosen thing is.**
-  This holds for an election, a law and a formula.
-- Under 1240 px the right column moves under the middle. Under 820 px all stands in one
-  column: number, chamber, what the step did, table, and the list of steps last. Back and
-  Next then lie at the bottom of the screen.
+- **Two views of the same thing lie in the same place**, and a switch above them changes between
+  them, like a map and its model. An election has the chamber and the table. The chosen step
+  stays, and so do the switch and the number beside it.
+- **Only what is needed now is on the screen.** What is needed now and then (what a step writes,
+  the way to the docs) is folded under "More".
+- The picture is as large as the window allows, up to 860 px. The page does not scroll. A panel
+  that is longer than the window scrolls by itself and keeps the chosen step in sight.
+- Under 1160 px, or in a window lower than 640 px, the right panel moves under the picture and
+  the page scrolls. Under 820 px all stands in one column: number and switch, picture, what the
+  step did, and the list of steps last. Back and Next then lie at the bottom of the screen.
+- A concept page has the same frame: its settings left, its drawing in the middle.
 - A page of text only is one column of 680 px.
 - The first screen shows the result. The steps lead back to how it came about.
 
@@ -124,8 +133,8 @@ the size at which its labels are 14 px; on a phone it gets a drawing of its own 
 
 - **Nothing moves.** A step changes what is in the places, never the places. The drawing, the
   text and the table keep room for their largest content. This is measured: the first page was
-  stepped through in both languages at 1440, 1300, 1100 and 390 px, and no element changed its
-  position.
+  stepped through in both languages and both views at 1920, 1440, 1300, 1100 and 390 px, and no
+  element changed its position.
 - **A step is chosen** by a click, with the arrow keys in the list, or with Back and Next. The
   address follows (`#step-8`), so a step can be sent to someone.
 - **What the chosen step has set is marked** in the list and in the table with the same

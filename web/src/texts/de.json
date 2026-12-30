@@ -30,7 +30,11 @@
     "docs": "Das Gesetz, Vorschrift für Vorschrift (englisch)",
     "source": "Quelle",
     "own": "eigene Berechnung. Die Sitze entsprechen dem amtlichen Ergebnis.",
-    "built": "Erstellt am"
+    "built": "Erstellt am",
+    "views": "Ansicht",
+    "chamber": "Landtag",
+    "numbers": "Tabelle",
+    "details": "Mehr"
   },
   "phases": {
     "frame": "Rahmen",
@@ -42,7 +46,7 @@
   "columns": {
     "party": "Partei",
     "votes": "Zweit­stimmen",
-    "share": "Anteil / %",
+    "share": "Anteil / %",
     "won": "Wahlkreise gewonnen",
     "entitlement": "Sitze nach Stimmen",
     "seats_list": "von der Liste",
