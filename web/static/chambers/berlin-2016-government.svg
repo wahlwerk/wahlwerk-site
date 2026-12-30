@@ -193,7 +193,7 @@
     </g>
   </g>
   <g id="layer-dimension" inkscape:groupmode="layer" inkscape:label="dimension">
-    <polyline class="dimension" points="231.61,139.2 231.14,84.31 209.24,75.3 208.92,70.83 220,52.5 220,9.48" />
+    <polyline class="dimension" points="229.77,139.11 232.36,100.3 230.11,97.32 231.52,79.4 209.53,79.4 208.53,65.37 220,58.27 220,9.48" />
   </g>
   <g id="layer-labels" inkscape:groupmode="layer" inkscape:label="labels">
     <text class="label strong name total" x="220" y="211.35" text-anchor="middle" style="font-size:51.92px">160</text>

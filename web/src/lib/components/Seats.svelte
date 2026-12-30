@@ -20,7 +20,7 @@
 
 <ul>
   {#each result.parties as party (party.id)}
-    <li>
+    <li data-party={party.id}>
       <span class="dot" style={`background:light-dark(${party.colors[0]},${party.colors[1]})`}
       ></span>{party.name} <span class="seats" style:min-width={`${digits}ch`}>{party.seats}</span>
     </li>

@@ -75,14 +75,15 @@
     new Intl.NumberFormat(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   );
 
-  function getParts(outcome: Outcome): { name: string; share: number; color: string }[] {
+  function getParts(outcome: Outcome): { id: string; name: string; share: number; color: string }[] {
     const parts = outcome.parties.map(({ id, name, colors }) => ({
+      id,
       name,
       share: outcome.shares[id] ?? 0,
       color: `light-dark(${colors[0]},${colors[1]})`
     }));
     const rest = 100 - parts.reduce((sum, part) => sum + part.share, 0);
-    return [...parts, { name: texts.others, share: Math.max(0, rest), color: 'var(--line)' }];
+    return [...parts, { id: '', name: texts.others, share: Math.max(0, rest), color: 'var(--line)' }];
   }
 </script>
 
@@ -114,6 +115,7 @@
           <div class="bar" role="img" aria-label={texts.votes}>
             {#each getParts(card.outcome) as part (part.name)}
               <span
+                data-party={part.id}
                 style={`width:${part.share}%;background:${part.color}`}
                 title={`${part.name} ${tenth.format(part.share)} %`}
               ></span>
@@ -122,7 +124,7 @@
           {#if votes.length === 1}
             <div class="names">
               {#each getParts(card.outcome) as part (part.name)}
-                <span class={{ narrow: part.share < 13 }} style={`width:${part.share}%`}>
+                <span class={{ narrow: part.share < 13 }} data-party={part.id} style={`width:${part.share}%`}>
                   {#if part.share >= NAMED}{part.name}<br />{tenth.format(part.share)} %{/if}
                 </span>
               {/each}

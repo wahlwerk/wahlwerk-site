@@ -120,6 +120,16 @@
     "berlin": "Berlin",
     "united-kingdom": "Vereinigtes Königreich"
   },
+  "countries": {
+    "de": "Deutschland",
+    "uk": "Vereinigtes Königreich"
+  },
+  "regions": {
+    "de.be": "Berlin",
+    "de.mv": "Mecklenburg-Vorpommern",
+    "de.st": "Sachsen-Anhalt",
+    "uk.union": "Gesamtstaat"
+  },
   "index": {
     "title": "Wahlen",
     "lead": "{count} Wahlen, jede aus ihren Stimmen nach dem Gesetz ihres Tages berechnet. Die Sitze entsprechen dem amtlichen Ergebnis."
@@ -370,6 +380,13 @@
         "size": "Sitze"
       }
     },
+    "RaiseToSeatsOutside": {
+      "title": "Platz für die gewonnenen Sitze schaffen",
+      "text": "Parteien unter der Sperrklausel und Einzelbewerber haben mehr Sitze gewonnen, als das Parlament hat. Es beginnt mit so vielen, wie sie gewonnen haben.",
+      "numbers": {
+        "size": "Sitze jetzt"
+      }
+    },
     "AdmitEveryParty": {
       "title": "Alle Parteien zulassen",
       "text": "Die Sperrklausel ist ausgeschaltet, also nimmt jede Partei mit einer Stimme teil."
@@ -502,6 +519,7 @@
     "title": "Ein Gesetz ausprobieren",
     "lead": "Nimm die Stimmen einer echten Wahl und ein Gesetz, ändere eines davon und sieh, wie sich die Sitze ändern.",
     "both": "Wahl mit ihrem Gesetz",
+    "own_law": "Dein eigenes",
     "own_choice": "Stimmen und Gesetz einzeln gewählt",
     "votes": "Stimmen",
     "law": "Gesetz",
@@ -564,8 +582,7 @@
     "always": "Das geltende Gesetz steht immer da.",
     "form": "Gezeichnet als",
     "seats": "Sitze",
-    "shape": "Fläche",
-    "too_small": "zu wenige Sitze"
+    "shape": "Fläche"
   },
   "compare": {
     "table": "Sitze nebeneinander",
@@ -718,6 +735,7 @@
     "vote": "Die {used} zählt als {asked}.",
     "unit": "{used} und {asked} gelten als dasselbe.",
     "whole": "Das ganze Gebiet zählt als {asked}, also hat jede Partei dort eine Liste.",
+    "size": "Das Gesetz gibt dem Parlament {asked} Sitze. Parteien unter der Sperrklausel und Einzelbewerber haben {used} gewonnen, also beginnt es mit diesen.",
     "invalid": "Ungültige Stimmen sind nicht überliefert, also werden keine gezählt.",
     "names": {
       "erststimme": "Erststimme",

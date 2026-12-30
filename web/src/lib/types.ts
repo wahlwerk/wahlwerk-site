@@ -107,7 +107,7 @@ export interface StepEntry {
 
 /** Something a law asks for that the votes do not have, and what stands in for it. */
 export interface Assumption {
-  kind: 'vote' | 'unit' | 'whole' | 'invalid';
+  kind: 'vote' | 'unit' | 'whole' | 'invalid' | 'size';
   asked: string;
   used: string | null;
 }

@@ -43,6 +43,9 @@ web/
   src/lib/study.svelte.ts   what is chosen on the page to try laws: runs, drawings, undo, address
   src/lib/walk.svelte.ts    what is chosen on the page of an election: law, step, and the drawing after it
   src/lib/seats.ts          how a seat was won, by what seats are told apart, how many a majority needs
+  src/lib/regions.ts        elections and laws by country, then the whole country and its parts
+  src/lib/point.ts          pointing at a party leaves only that party strong, on the whole page;
+                            a part takes part by data-party (one) or data-names (several)
   src/lib/motion.ts         seats that go to their new places
   src/lib/outcome.ts        what several runs are compared by, and the columns picture and table share
   src/lib/engine.ts         asks the worker, and stops a run that does not end

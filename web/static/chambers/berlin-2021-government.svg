@@ -180,7 +180,7 @@
     </g>
   </g>
   <g id="layer-dimension" inkscape:groupmode="layer" inkscape:label="dimension">
-    <polyline class="dimension" points="220,138.56 220,106.29 231.98,88.88 232.47,67.34 207.89,56.52 207.64,52.94 220,34.57 220,9.48" />
+    <polyline class="dimension" points="220,138.56 220,101.85 231.52,94.1 232.93,61.47 208.25,61.47 207.3,48.31 220,39.62 220,9.48" />
   </g>
   <g id="layer-labels" inkscape:groupmode="layer" inkscape:label="labels">
     <text class="label strong name total" x="220" y="211.35" text-anchor="middle" style="font-size:51.92px">147</text>

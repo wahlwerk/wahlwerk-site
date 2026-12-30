@@ -5,6 +5,7 @@
   import type { First } from '#lib/types.ts';
   import { getDay, getTitle } from '#lib/words.ts';
   import Comparison from './Comparison.svelte';
+  import { pointAtParty } from '#lib/point.ts';
   import Flow from './Flow.svelte';
 
   let {
@@ -79,7 +80,7 @@
   <meta property="og:description" content={texts.lead} />
 </svelte:head>
 
-<main class="frame">
+<main class="frame" {@attach pointAtParty}>
   <h1>{texts.title}</h1>
   <p class="lead">{texts.lead}</p>
   <Flow {votes} {laws} {chambers} {language}>

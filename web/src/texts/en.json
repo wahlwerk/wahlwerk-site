@@ -120,6 +120,16 @@
     "berlin": "Berlin",
     "united-kingdom": "United Kingdom"
   },
+  "countries": {
+    "de": "Germany",
+    "uk": "United Kingdom"
+  },
+  "regions": {
+    "de.be": "Berlin",
+    "de.mv": "Mecklenburg-Vorpommern",
+    "de.st": "Sachsen-Anhalt",
+    "uk.union": "Whole country"
+  },
   "index": {
     "title": "Elections",
     "lead": "{count} elections, each worked out from its votes under the law of its day. The seats equal the official result."
@@ -370,6 +380,13 @@
         "size": "Seats"
       }
     },
+    "RaiseToSeatsOutside": {
+      "title": "Make room for the seats won",
+      "text": "Parties below the threshold and independents won more seats than the chamber has. It begins with as many as they won.",
+      "numbers": {
+        "size": "Seats now"
+      }
+    },
     "AdmitEveryParty": {
       "title": "Let every party in",
       "text": "The threshold is switched off, so every party with a vote takes part."
@@ -502,6 +519,7 @@
     "title": "Try a law",
     "lead": "Take the votes of a real election and a law, change one of them, and see how the seats change.",
     "both": "Election with its law",
+    "own_law": "Your own",
     "own_choice": "Votes and law chosen apart",
     "votes": "Votes",
     "law": "Law",
@@ -564,8 +582,7 @@
     "always": "The law in force is always shown.",
     "form": "Drawn as",
     "seats": "Seats",
-    "shape": "Shape",
-    "too_small": "too few seats"
+    "shape": "Shape"
   },
   "compare": {
     "table": "Seats side by side",
@@ -718,6 +735,7 @@
     "vote": "The {used} counts as the {asked}.",
     "unit": "A {used} counts as a {asked}.",
     "whole": "The whole area counts as one {asked}, so every party has one list for it.",
+    "size": "The law gives the chamber {asked} seats. Parties below the threshold and independents won {used}, so it begins with these.",
     "invalid": "Invalid votes are not on record, so none are counted.",
     "names": {
       "erststimme": "first vote",

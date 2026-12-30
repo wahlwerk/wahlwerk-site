@@ -88,9 +88,16 @@ def test_every_law_runs_on_every_election_or_the_votes_do_not_allow_it(path: Pat
     given = election["winners"] == "given"
     for law in set(LAWS["laws"]) - set(LAWS["offered"][election["slug"]]):
         reply = ask(election["slug"], workbench.get_draft(law, has_winners=given))
-        # the two reasons the page gives
-        reason = "adds up no votes" if given else "more than the 71 seats of the chamber"
-        assert reason in reply["error"]["message"]
+        # the reason the page gives
+        assert given and "adds up no votes" in reply["error"]["message"]
+
+
+@pytest.mark.parametrize(("year", "won"), [(2015, "79"), (2019, "72")])
+def test_a_chamber_too_small_for_the_seats_won_begins_with_them(year: int, won: str) -> None:
+    slug = f"united-kingdom-{year}"
+    result = ask(slug, workbench.get_draft("de.mv.lkwg.2011"))["result"]
+    assert result["assumed"][-1] == {"kind": "size", "asked": "71", "used": won}
+    assert result["size"] % 2 == 1  # as this law has it for a raised chamber
 
 
 def test_a_law_of_another_place_says_what_it_assumes() -> None:

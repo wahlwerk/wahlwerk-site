@@ -130,7 +130,8 @@ export function getPeriod(
 export function getAssumed(assumed: readonly Assumption[], language: Language): string {
   const texts = TEXTS[language].assumed;
   const name = (its: string | null): string =>
-    its === null ? '' : look(texts.names as Record<string, string>, its);
+    // a number stands as it is
+    its === null || /^\d+$/.test(its) ? (its ?? '') : look(texts.names as Record<string, string>, its);
   return assumed
     .map(({ kind, asked, used }) => fill(texts[kind], { asked: name(asked), used: name(used) }))
     .join(' ');

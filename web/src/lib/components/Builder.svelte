@@ -111,7 +111,7 @@
 
   <div class="parties" role="group" aria-label={texts.parties}>
     {#each parties as party (party.id)}
-      <button aria-pressed={together.includes(party.id)} onclick={() => toggle(party.id)}>
+      <button data-names={party.id} aria-pressed={together.includes(party.id)} onclick={() => toggle(party.id)}>
         <span class="dot" style={`background:light-dark(${party.colors[0]},${party.colors[1]})`}
         ></span>{party.name}
       </button>

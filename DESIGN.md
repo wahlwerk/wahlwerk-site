@@ -167,6 +167,11 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 - **What the chosen step has set is marked** in the list and in the table with the same
   ground, and is bold in the list. It can be read without seeing the colour, because the text
   on the right says it as well.
+- **Pointing at a party anywhere shows it everywhere.** Over its votes, a seat, its row, its name or a
+  button of a coalition, all that belongs to other parties turns faint in every picture and table of the
+  page. Nothing moves, and it ends when the pointer leaves. On a touch screen a tap does it.
+- **Elections and laws are ordered by country, then by the level in it**: the whole country first, then
+  its parts by name. This holds for the lists of pages and for every selector.
 - **A value that is not known yet is a dash**, never a 0.
 - **The chamber fills with the steps.** A seat is filled in the colour of its party once it is won
   or given from a list. A ring in that colour is owed to the party by its votes and not filled

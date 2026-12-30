@@ -192,7 +192,7 @@
 {/snippet}
 
 {#snippet line(row: Row)}
-  <tr class={{ all: row.isAll }}>
+  <tr class={{ all: row.isAll }} data-party={row.colors && row.key}>
     {#if isMirrored}
       {const [left, right] = $derived(chambers)}
       {@render numbers(row, left)}

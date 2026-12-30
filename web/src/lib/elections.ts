@@ -67,9 +67,10 @@ export function getStudy(): { cases: Case[]; laws: Laws } {
 const FAMILIES = data.families as unknown as Record<string, Family>;
 
 /** The laws that have a page, each with its versions. */
-export function getFamilies(): { slug: string; versions: LawEntry[] }[] {
+export function getFamilies(): { slug: string; id: string; versions: LawEntry[] }[] {
   return Object.entries(FAMILIES).map(([slug, { versions }]) => ({
     slug,
+    id: versions[0],
     versions: versions.map((id) => LAWS.laws[id])
   }));
 }

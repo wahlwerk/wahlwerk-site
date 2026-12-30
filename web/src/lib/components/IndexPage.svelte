@@ -1,6 +1,7 @@
-<!-- Every election of the site, by Land, each as its chamber. -->
+<!-- Every election of the site, by country and Land, each as its chamber. -->
 <script lang="ts">
   import { fill, TEXTS, type Language } from '#lib/language.ts';
+  import { groupByRegion } from '#lib/regions.ts';
   import type { Listed } from '#lib/types.ts';
   import { getDay } from '#lib/words.ts';
 
@@ -12,7 +13,7 @@
 
   const texts = $derived(TEXTS[language]);
   const lead = $derived(fill(texts.index.lead, { count: String(elections.length) }));
-  const lands = $derived([...new Set(elections.map((election) => election.land))]);
+  const countries = $derived(groupByRegion(elections, ({ body }) => body, language));
 </script>
 
 <svelte:head>
@@ -25,21 +26,24 @@
 <main class="frame">
   <h1>{texts.index.title}</h1>
   <p>{lead}</p>
-  {#each lands as land (land)}
+  {#each countries as country (country.key)}
     <section>
-      <h2>{texts.lands[land as keyof typeof texts.lands]}</h2>
-      <ul>
-        {#each elections.filter((election) => election.land === land) as election (election.slug)}
-          <li>
-            <a href={address(election.slug)}>
-              <!-- eslint-disable-next-line svelte/no-at-html-tags -- drawn by the engine -->
-              <span class="drawing" aria-hidden="true">{@html election.drawing}</span>
-              <span class="day">{getDay(election.day, language)}</span>
-              <span class="size">{election.size} {texts.page.seats}</span>
-            </a>
-          </li>
-        {/each}
-      </ul>
+      <h2>{country.name}</h2>
+      {#each country.regions as region (region.key)}
+        <h3>{region.name}</h3>
+        <ul>
+          {#each region.items as election (election.slug)}
+            <li>
+              <a href={address(election.slug)}>
+                <!-- eslint-disable-next-line svelte/no-at-html-tags -- drawn by the engine -->
+                <span class="drawing" aria-hidden="true">{@html election.drawing}</span>
+                <span class="day">{getDay(election.day, language)}</span>
+                <span class="size">{election.size} {texts.page.seats}</span>
+              </a>
+            </li>
+          {/each}
+        </ul>
+      {/each}
     </section>
   {/each}
 </main>
@@ -49,10 +53,16 @@
     padding-bottom: 48px;
   }
   section {
-    margin-top: 32px;
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
   }
   h2 {
     font-size: var(--size-section);
+  }
+  h3 {
+    margin: 24px 0 16px;
+    font-size: var(--size-text);
   }
   ul {
     list-style: none;

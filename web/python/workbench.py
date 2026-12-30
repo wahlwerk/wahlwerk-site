@@ -21,7 +21,7 @@ from wahlwerk import calc
 from wahlwerk.draw import draw_chamber
 from wahlwerk.draw.style import FALLBACK_COLORS
 from wahlwerk.engine import Loop, Phase, Step, run_protocol
-from wahlwerk.errors import UnresolvedTieError, WahlwerkError
+from wahlwerk.errors import SeatsOutsideError, UnresolvedTieError, WahlwerkError
 from wahlwerk.facts import Fact
 from wahlwerk.law import Law
 from wahlwerk.model import (
@@ -51,6 +51,7 @@ from wahlwerk.rules.election import (
     ElectOnePerUnit,
     SumVotes,
     fit_inputs,
+    fit_protocol,
 )
 from wahlwerk.systems import de, uk
 from wahlwerk.systems.de import (
@@ -1160,7 +1161,11 @@ def answer(slug: str, packed: str, draft: str) -> str:
         if not reply["problems"]:
             protocol = build_protocol(parts, given)
             fitted, assumed = fit_inputs(inputs, ballot, protocol)
-            result = get_result(protocol, fitted, names)
+            try:
+                result = get_result(protocol, fitted, names)
+            except SeatsOutsideError as error:
+                widened, begun = fit_protocol(protocol, error)
+                result, assumed = get_result(widened, fitted, names), (*assumed, begun)
             reply["result"] = {**result, "assumed": [asdict(its) for its in assumed]}
     except UnresolvedTieError as error:
         reply["error"] = {"kind": "tie", "message": str(error)}

@@ -30,6 +30,8 @@
   } from '#lib/words.ts';
   import Builder from './Builder.svelte';
   import Comparison from './Comparison.svelte';
+  import { pointAtParty } from '#lib/point.ts';
+  import { groupByRegion } from '#lib/regions.ts';
   import Flow from './Flow.svelte';
   import Rules from './Rules.svelte';
   import SeatFacts from './SeatFacts.svelte';
@@ -66,7 +68,12 @@
   let picked = $state<{ key: string; pick: Pick } | null>(null);
   let isMounted = $state(false);
 
-  const lands = $derived([...new Set(cases.map((its) => its.land))]);
+  const regions = $derived(
+    groupByRegion(cases, ({ body }) => body, language).flatMap((country) => country.regions)
+  );
+  const lawRegions = $derived(
+    groupByRegion(Object.keys(laws.laws), (id) => id, language).flatMap((country) => country.regions)
+  );
   const { columns } = $derived(study);
   // a law beside the published result: one left, one right, and between them what differs
   const isMirrored = $derived(study.mode !== 'votes' && columns.length === 2);
@@ -81,13 +88,6 @@
     )
   );
 
-  const refused = $derived(Object.keys(laws.laws).filter((id) => !study.case.offered.includes(id)));
-
-  /** Why a law cannot run on an election: its votes for persons are not on record, or parties
-      below the threshold won more seats than the law gives the chamber. */
-  function getReason(its: (typeof cases)[number]): string {
-    return its.winners === 'given' ? texts.not_published : texts.too_small;
-  }
   function getLand(land: string): string {
     return words.lands[land as keyof typeof words.lands];
   }
@@ -289,10 +289,10 @@
     }}
   >
     {#if isBoth}<option value="" disabled>{texts.own_choice}</option>{/if}
-    {#each lands as land (land)}
-      <optgroup label={getLand(land)}>
-        {#each cases.filter((its) => its.land === land) as its (its.slug)}
-          <option value={its.slug}>{getLand(land)}, {getDay(its.day, language)}</option>
+    {#each regions as region (region.key)}
+      <optgroup label={region.label}>
+        {#each region.items as its (its.slug)}
+          <option value={its.slug}>{getLand(its.land)}, {getDay(its.day, language)}</option>
         {/each}
       </optgroup>
     {/each}
@@ -310,7 +310,7 @@
   >
 {/snippet}
 
-<main class="screen try">
+<main class="screen try" {@attach pointAtParty}>
   <section class="list">
     <div class="choose">
       <h1>{texts.title}</h1>
@@ -328,10 +328,19 @@
         <label
           >{texts.law}
           <select value={study.law} onchange={(event) => study.setLaw(event.currentTarget.value)}>
-            {#each study.offered as id (id)}
-              <option value={id}
-                >{laws.laws[id].short}{id === study.case.law.id ? ` (${texts.in_force})` : ''}</option
-              >
+            {#each lawRegions as region (region.key)}
+              {const offered = $derived(region.items.filter((id) => study.offered.includes(id)))}
+              {#if offered.length}
+                <optgroup label={region.label}>
+                  {#each offered as id (id)}
+                    <option value={id}
+                      >{laws.laws[id].short}{id === study.case.law.id
+                        ? ` (${texts.in_force})`
+                        : ''}</option
+                    >
+                  {/each}
+                </optgroup>
+              {/if}
             {/each}
           </select></label
         >
@@ -341,17 +350,21 @@
     <div class="rules">
       {#if study.mode === 'laws'}
         <h2>{texts.laws_shown} <small>({texts.most})</small></h2>
-        {#each [...study.offered, ...refused] as id (id)}
-          {const isOwn = $derived(id === study.case.law.id)}
-          {const isOffered = $derived(study.case.offered.includes(id))}
-          {@render choice(
-            laws.laws[id].short,
-            isOwn ? texts.in_force : isOffered ? '' : getReason(study.case),
-            isOwn || (isOffered && study.lawsShown.includes(id)),
-            isOwn ? texts.always : isOffered ? '' : getReason(study.case),
-            () => study.toggleLaw(id)
-          )}
+        {#each lawRegions as region (region.key)}
+          <h3>{region.label}</h3>
+          {#each region.items as id (id)}
+            {const isOwn = $derived(id === study.case.law.id)}
+            {const isOffered = $derived(study.case.offered.includes(id))}
+            {@render choice(
+              laws.laws[id].short,
+              isOwn ? texts.in_force : isOffered ? '' : texts.not_published,
+              isOwn || (isOffered && study.lawsShown.includes(id)),
+              isOwn ? texts.always : isOffered ? '' : texts.not_published,
+              () => study.toggleLaw(id)
+            )}
+          {/each}
         {/each}
+        <h3>{texts.own_law}</h3>
         {@render choice(
           texts.changed,
           study.isChanged ? '' : texts.none_changed,
@@ -362,15 +375,18 @@
       {:else}
         {#if study.mode === 'votes'}
           <h2>{texts.votes_shown} <small>({texts.most})</small></h2>
-          {#each cases.toSorted((a, b) => Number(b.offered.includes(study.law)) - Number(a.offered.includes(study.law))) as its (its.slug)}
-            {const isFitting = $derived(its.offered.includes(study.law))}
-            {@render choice(
-              `${getLand(its.land)}, ${its.day.slice(0, 4)}`,
-              its.law.id === study.law ? texts.in_force : isFitting ? '' : getReason(its),
-              isFitting && study.votesShown.includes(its.slug),
-              isFitting ? '' : getReason(its),
-              () => study.toggleVotes(its.slug)
-            )}
+          {#each regions as region (region.key)}
+            <h3>{region.label}</h3>
+            {#each region.items as its (its.slug)}
+              {const isFitting = $derived(its.offered.includes(study.law))}
+              {@render choice(
+                getDay(its.day, language),
+                its.law.id === study.law ? texts.in_force : isFitting ? '' : texts.not_published,
+                isFitting && study.votesShown.includes(its.slug),
+                isFitting ? '' : texts.not_published,
+                () => study.toggleVotes(its.slug)
+              )}
+            {/each}
           {/each}
         {/if}
         <h2>{texts.quick}</h2>
@@ -542,6 +558,12 @@
     border-bottom: 1px solid var(--line);
     padding-bottom: 16px;
     margin-bottom: 16px;
+  }
+  .rules h3 {
+    margin: 16px 0 4px;
+    font-size: var(--size-small);
+    font-weight: 400;
+    color: var(--muted);
   }
   .rules h2:not(:first-child) {
     margin-top: 20px;

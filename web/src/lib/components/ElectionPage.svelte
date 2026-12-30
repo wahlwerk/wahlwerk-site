@@ -29,6 +29,8 @@
   } from '#lib/seats.ts';
   import { Walk } from '#lib/walk.svelte.ts';
   import Builder from './Builder.svelte';
+  import { pointAtParty } from '#lib/point.ts';
+  import { groupByRegion } from '#lib/regions.ts';
   import Chamber from './Chamber.svelte';
   import SeatFacts from './SeatFacts.svelte';
   import SeatLook from './SeatLook.svelte';
@@ -96,7 +98,12 @@
   const law = $derived(laws.find(({ id }) => id === walk.lawShown) ?? laws[0]);
   const title = $derived(getTitle(election, language));
   const lead = $derived(texts.page.lead);
-  const lands = $derived([...new Set(elections.map((its) => its.land))]);
+  const regions = $derived(
+    groupByRegion(elections, ({ body }) => body, language).flatMap(({ regions }) => regions)
+  );
+  const lawRegions = $derived(
+    groupByRegion(laws, ({ id }) => id, language).flatMap(({ regions }) => regions)
+  );
 
   // a column no step of this law ever sets is left out; without seats by votes, the seats given
   // are those won
@@ -285,7 +292,7 @@
   <meta property="og:description" content={lead} />
 </svelte:head>
 
-<main class="screen walk">
+<main class="screen walk" {@attach pointAtParty}>
   <section class="list" bind:this={panel}>
     <h1>{title}</h1>
     <p class="lead">{lead}</p>
@@ -293,11 +300,11 @@
       <label
         >{texts.try.votes}
         <select value={election.slug} onchange={(event) => setElection(event.currentTarget.value)}>
-          {#each lands as land (land)}
-            {const name = $derived(texts.lands[land as keyof typeof texts.lands])}
-            <optgroup label={name}>
-              {#each elections.filter((its) => its.land === land) as its (its.slug)}
-                <option value={its.slug}>{name}, {getDay(its.day, language)}</option>
+          {#each regions as region (region.key)}
+            <optgroup label={region.label}>
+              {#each region.items as its (its.slug)}
+                <option value={its.slug}
+                  >{texts.lands[its.land as keyof typeof texts.lands]}, {getDay(its.day, language)}</option>
               {/each}
             </optgroup>
           {/each}
@@ -306,10 +313,14 @@
       <label
         >{texts.try.law}
         <select bind:value={() => walk.law, setLaw}>
-          {#each laws as { id, short } (id)}
-            <option value={id}
-              >{short}{id === election.law.id ? ` (${texts.try.in_force})` : ''}</option
-            >
+          {#each lawRegions as region (region.key)}
+            <optgroup label={region.label}>
+              {#each region.items as { id, short } (id)}
+                <option value={id}
+                  >{short}{id === election.law.id ? ` (${texts.try.in_force})` : ''}</option
+                >
+              {/each}
+            </optgroup>
           {/each}
         </select></label
       >
@@ -420,7 +431,7 @@
           <tbody>
             {#each [...result.parties, null] as party (party?.id)}
               {const row = $derived(step.rows[party?.id ?? 'other'])}
-              <tr class={{ out: !party && result.threshold !== null && at >= result.threshold }}>
+              <tr class={{ out: !party && result.threshold !== null && at >= result.threshold }} data-party={party?.id ?? ''}>
                 <th scope="row">
                   <span
                     class="dot"
@@ -458,7 +469,7 @@
             <thead>
               <tr>
                 <th scope="col">{texts.page.list_unit}</th>
-                {#each result.parties as party (party.id)}<th scope="col">{party.name}</th>{/each}
+                {#each result.parties as party (party.id)}<th scope="col" data-party={party.id}>{party.name}</th>{/each}
               </tr>
             </thead>
             <tbody>
