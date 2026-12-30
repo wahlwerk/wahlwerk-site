@@ -3,9 +3,27 @@
 The website of [wahlwerk](https://github.com/wahlwerk/wahlwerk): the engine's components
 explained step by step, with real elections the engine reproduces exactly.
 
-## Build
+## The new site
 
-With `wahlwerk` and `wahlwerk-data` cloned beside this repository:
+It is built in `web/`, stage by stage, as [`PLAN.md`](PLAN.md) says and by the rules of
+[`DESIGN.md`](DESIGN.md). It is not online yet. With `wahlwerk` and `wahlwerk-data` cloned
+beside this repository:
+
+```sh
+uv run --project ../wahlwerk python web/build.py   # run the engine, write web/src/data/
+cd web
+npm install
+npm run dev                                        # local server
+npm run check                                      # types, must report no error and no warning
+npm run build                                      # every page as finished HTML in web/build/
+```
+
+`BASE_FOLDER=wahlwerk-site npm run build` builds it for a folder of a host. The typeface is
+Source Sans 3, whose licence (OFL) stands beside the font files in `web/src/lib/fonts/`.
+
+## The first site
+
+It is online and its engine is no longer developed, so it cannot be built any more. With `wahlwerk` and `wahlwerk-data` cloned beside this repository:
 
 ```sh
 uv sync                        # Python environment, the engine installed from ../wahlwerk

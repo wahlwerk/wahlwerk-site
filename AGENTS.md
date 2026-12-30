@@ -5,12 +5,33 @@ the full reference is in `../wahlwerk/docs`.
 
 - A page shows what a trace of the engine holds. It computes nothing of its own.
 - `PLAN.md` says what the new site is, and `DESIGN.md` how it looks and behaves. For a new
-  page they win over the notes on the current build below. No new page is built before the
-  maintainer has agreed to `PLAN.md`.
+  page they win over the notes on the current build below. `PLAN.md` was agreed
+  to on 2026-12-30; its stages are built in order, in `web/`.
 - Every visible text exists in English and in German.
 - Generic concepts are set in the normal font, the kinds of one system are marked.
 - Commits carry the project identity (`wahlwerk`), no personal name, no co-author
   trailer, no session link and no "generated with" line.
+
+## The new site, `web/`
+
+```
+web/
+  build.py                  runs the engine, writes src/data/, checks the texts
+  src/data/elections/       one file per election; written by build.py only, committed
+  src/texts/en.json, de.json  every visible text, same keys and same {places} in both
+  src/lib/tokens.ts         every colour, size and face
+  src/lib/language.ts       languages, {places} of a text, the form of a provision
+  src/lib/elections.ts      reads the data while the pages are written
+  src/lib/types.ts          the shape of the data
+  src/lib/components/       ElectionPage.svelte: one election, step by step
+  src/routes/               the addresses; English at the root, German under de/
+```
+
+- An election is added in `SHOWN` in `build.py` with its title in both text files. A new kind
+  of step needs its text in both; the build names what is missing.
+- Commands are in the README. Before a commit: `build.py`, `npm run check`, `npm run build`,
+  and for a changed page the list at the end of `DESIGN.md`.
+- SvelteKit is configured in `vite.config.ts`. A visible text is never written in a component.
 
 ## The site as it stands
 

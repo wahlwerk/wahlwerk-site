@@ -1,8 +1,8 @@
 # Design and UI guide
 
-Written on 2026-12-30. It replaces the design file of the first site. [`design/example.html`](design/example.html)
-is one page built by these rules, with the numbers of a real run: open it in a browser, step
-through it, switch the language, make the window narrow. `design/example.py` writes it.
+Written on 2026-12-30. It replaces the design file of the first site. The first page
+built by these rules is in [`web/`](web/), with the numbers of a real run: start it as the
+[README](README.md) says, step through it, switch the language, make the window narrow.
 
 The pages online are still those of the first site. They are not changed to this guide; they
 are replaced ([`PLAN.md`](PLAN.md)).
@@ -22,11 +22,12 @@ is quiet: paper, ink, thin lines.
 | From the first site | Now | Why |
 | --- | --- | --- |
 | Warm paper, near-black ink, thin lines, light and dark | Stays | It is the look of the drawings and suits them. |
-| Drawings made in code, in IBM Plex Mono at 11 px | Stays | One hand draws the site, the docs and the notebooks. |
+| Drawings made in code | Stays, with labels at 14 px instead of 11 | One hand draws the site, the docs and the notebooks. The old labels were too small to read. |
 | One gold accent `#b8860b` | Darker, `#7d5806` on light paper | As text the old one had a contrast of 3.0 to 1 on the paper. 4.5 is needed. |
 | Faint labels `#a7a49b` | Darker, `#6e6b64` | They had 2.3 to 1 on the paper. The engine draws with the new ink already. |
+| Laws and lists at 11 to 14 px | Steps of a law at 16 px, provisions at 15, nothing under 14 | The laws are what the site explains. They were too small to read. |
 | Gold for eyebrows, badges, focus and links as well | Ochre for the law only | A colour that means five things means nothing. |
-| Headings in Literata, text in Plex Sans, labels in Plex Mono | Plex Sans and Plex Mono | A serif heading was seen before the drawing. Two faces of one family are enough. |
+| Headings in Literata, text in Plex Sans, labels in Plex Mono | Source Sans 3 for every word (decided by the maintainer on 2026-12-30) | One face. What is more important is larger or heavier, never in another family. |
 | A centred opening with statistics, then a row of cards with an icon | A real election on the first screen | The cards could stand on any site. The election could not. |
 | Cards that lift with a shadow under the pointer | No card, no shadow | Nothing moves that was not asked to. |
 | Small upper-case lines over headings, in four variants | None | The heading says it. |
@@ -35,9 +36,7 @@ is quiet: paper, ink, thin lines.
 
 ## 2. Tokens
 
-They live in one file, `frontend/src/lib/tokens.ts`, and get these values with the first page
-of the new site. No component writes a colour, a font or a size of its own. The page with all
-tokens (`#/style` today) is drawn from that file.
+They live in one file, `web/src/lib/tokens.ts`. No component writes a colour, a font or a size of its own.
 
 ### Colours
 
@@ -64,19 +63,25 @@ Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre
 
 ### Type
 
-| Size | Face | For |
-| --- | --- | --- |
-| 40 px, 600 | Plex Sans | The one number of a page, such as the size of the chamber |
-| 28 px, 600 (24 on a phone) | Plex Sans | The title of the page |
-| 20 px, 600 | Plex Sans | A section |
-| 16 px | Plex Sans | Text |
-| 14 px | Plex Sans | Lists, tables, the panels |
-| 13 px | Plex Sans | Captions, column heads, the foot of the page |
-| 11 px | Plex Mono | Step numbers, provisions, phases, labels in a drawing |
+| Size and weight | For |
+| --- | --- |
+| 40 px, 600 | The one number of a page, such as the size of the chamber |
+| 28 px, 600 (24 on a phone) | The title of the page |
+| 22 px, 600 | A section |
+| 17 px | Text |
+| 16 px | The steps of a law, tables, the panels, the navigation |
+| 15 px | Provisions |
+| 14 px | Captions, column heads, step numbers, names of facts, labels in a drawing, the foot of the page |
 
-- Weight is 400 or 600. Nothing under 16 px is lighter than 400.
+**Nothing is smaller than 14 px, also not in a drawing.** A drawing is never scaled down below
+the size at which its labels are 14 px; on a phone it gets a drawing of its own width.
+
+- The face is Source Sans 3 (OFL). Weight is 400 or 600. No text is lighter than 400.
 - Text is at most 680 px wide and left-aligned.
-- Code, the names of facts and provisions are set in Plex Mono, where a zero has a mark.
+- Only code and the names of facts are set in the monospaced face of the reader's system,
+  where a zero has a mark.
+- The engine draws its labels in the same face. Where the page shows the same number beside the
+  drawing it hides them.
 - The font files are served from the site itself, never from another host.
 
 ### Space and lines
@@ -93,7 +98,7 @@ Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre
 
 ```
 +------------------------------------------------------------------+
-| wahlwerk  Elections  Laws  Formulas  Use it              Deutsch |   48 px
+| wahlwerk  Elections  Laws  Concepts  ...           Dark  Deutsch |   52 px
 +------------------------------------------------------------------+
 | Title                                                            |
 | One or two sentences.                                            |
@@ -104,12 +109,12 @@ Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre
 |  3 ...           party  votes  share  seats      Provision       |
 |  ...             ...                             In full         |
 +------------------------------------------------------------------+
-   340 px           the rest                          232 px           at most 1264 px
+   400 px           the rest                          260 px           at most 1360 px
 ```
 
 - **Left is what can be chosen, the middle is the state, right is what the chosen thing is.**
   This holds for an election, a law and a formula.
-- Under 1140 px the right column moves under the middle. Under 760 px all stands in one
+- Under 1240 px the right column moves under the middle. Under 820 px all stands in one
   column: number, chamber, what the step did, table, and the list of steps last. Back and
   Next then lie at the bottom of the screen.
 - A page of text only is one column of 680 px.
@@ -118,8 +123,8 @@ Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre
 ## 4. How it behaves
 
 - **Nothing moves.** A step changes what is in the places, never the places. The drawing, the
-  text and the table keep room for their largest content. This is measured: the example was
-  stepped through in both languages at 1284, 984 and 390 px, and no element changed its
+  text and the table keep room for their largest content. This is measured: the first page was
+  stepped through in both languages at 1440, 1300, 1100 and 390 px, and no element changed its
   position.
 - **A step is chosen** by a click, with the arrow keys in the list, or with Back and Next. The
   address follows (`#step-8`), so a step can be sent to someone.
@@ -130,6 +135,9 @@ Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre
   gives them to a party.
 - **A change is at once.** No movement is planned. If one is added, it takes 0.2 s at most and
   is off with `prefers-reduced-motion`.
+- **Light or dark** follows the system until the reader chooses with the switch at the top right,
+  which names the theme it leads to. The choice is remembered in the browser.
+- **A page that is not built yet has no entry** in the navigation.
 - **The focus ring** is 2 px of ink around every control and is never taken away.
 - **A finger gets 44 px.**
 - **The page never scrolls sideways.** A wide table scrolls in its own box, which shows a

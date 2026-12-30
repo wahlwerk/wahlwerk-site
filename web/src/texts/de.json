@@ -1,0 +1,103 @@
+{
+  "site": {
+    "pages": "Seiten",
+    "elections": "Wahlen",
+    "other": "English",
+    "dark": "Dunkel",
+    "light": "Hell"
+  },
+  "error": {
+    "title": "Unter dieser Adresse gibt es keine Seite",
+    "text": "Diese Wahlen gibt es hier:",
+    "failed": "Die Seite konnte nicht geladen werden",
+    "retry": "Versuche es noch einmal, oder öffne eine dieser Wahlen:",
+    "again": "Noch einmal"
+  },
+  "page": {
+    "steps": "Schritte des Gesetzes",
+    "round": "Runde",
+    "seats": "Sitze",
+    "open": "Die Sitze sind noch keiner Partei zugeteilt.",
+    "formed": "Jeder Punkt ist ein Sitz in der Farbe seiner Partei.",
+    "table": "Stimmen und Sitze jeder Partei",
+    "caption": "Die Tabelle zeigt, was nach dem gewählten Schritt feststeht. Markiert sind die Zahlen, die dieser Schritt gesetzt hat.",
+    "others": "alle übrigen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "provision": "Vorschrift",
+    "writes": "Dieser Schritt schreibt",
+    "more": "Ausführlich",
+    "docs": "Das Gesetz, Vorschrift für Vorschrift (englisch)",
+    "source": "Quelle",
+    "own": "eigene Berechnung. Die Sitze entsprechen dem amtlichen Ergebnis.",
+    "built": "Erstellt am"
+  },
+  "phases": {
+    "frame": "Rahmen",
+    "count": "Zählen",
+    "qualify": "Zulassen",
+    "allocate": "Verteilen",
+    "form": "Bilden"
+  },
+  "columns": {
+    "party": "Partei",
+    "votes": "Zweit­stimmen",
+    "share": "Anteil / %",
+    "won": "Wahlkreise gewonnen",
+    "entitlement": "Sitze nach Stimmen",
+    "seats_list": "von der Liste",
+    "overhang": "Überhang"
+  },
+  "elections": {
+    "sachsen-anhalt-2021": {
+      "title": "Landtag von Sachsen-Anhalt, 6. Juni 2021",
+      "lead": "Das Gesetz führt in {steps} Schritten von den Stimmen zu den Sitzen. Jeder folgt einer Vorschrift. Wähle einen Schritt, um zu sehen, was danach feststand."
+    }
+  },
+  "steps": {
+    "SetChamberSize": {
+      "title": "Größe festlegen",
+      "text": "Das Gesetz geht von {size} Sitzen aus."
+    },
+    "SumVotes.option": {
+      "title": "Erststimmen zählen",
+      "text": "Die Erststimmen werden in jedem der {units} Wahlkreise zusammengezählt."
+    },
+    "SumVotes.party": {
+      "title": "Zweitstimmen zählen",
+      "text": "Die Zweitstimmen werden im ganzen Land zusammengezählt."
+    },
+    "ElectOnePerUnit": {
+      "title": "Wahlkreise vergeben",
+      "text": "In jedem Wahlkreis gewinnt, wer die meisten Erststimmen hat. Die {party} gewinnt {won} von {units}."
+    },
+    "ApplyThreshold": {
+      "title": "Sperrklausel anwenden",
+      "text": "Parteien unter 5&nbsp;% der gültigen Zweitstimmen erhalten keine Sitze. {passed} von {number} Parteien liegen darüber."
+    },
+    "SetSeatsToApportion": {
+      "title": "Zu verteilende Sitze",
+      "text": "{seats} Sitze werden nach den Zweitstimmen verteilt."
+    },
+    "ApportionSeats": {
+      "title": "Sitze verteilen",
+      "text": "Jede Partei erhält die Sitze, die ihren Stimmen entsprechen, nach Hare/Niemeyer."
+    },
+    "DeductUnitSeats": {
+      "title": "Wahlkreise abziehen",
+      "text": "Der {party} stehen {owed} Sitze zu, und sie hat {won} Wahlkreise gewonnen. Ihr Überhang ist {overhang}."
+    },
+    "SetCaucusSizeFromAllVotes": {
+      "title": "Fraktionsstärke",
+      "text": "Eine Fraktion braucht {caucus} Mitglieder."
+    },
+    "RaiseChamberSize": {
+      "title": "Landtag vergrößern",
+      "text": "Für jeden Sitz Überhang kommen zwei Sitze hinzu. Der Landtag hat jetzt {size} Sitze."
+    },
+    "FormChamber": {
+      "title": "Landtag bilden",
+      "text": "Der Landtag hat {size} Mitglieder."
+    }
+  }
+}

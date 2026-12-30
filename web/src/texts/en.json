@@ -1,0 +1,103 @@
+{
+  "site": {
+    "pages": "Pages",
+    "elections": "Elections",
+    "other": "Deutsch",
+    "dark": "Dark",
+    "light": "Light"
+  },
+  "error": {
+    "title": "There is no page at this address",
+    "text": "These elections are on the site:",
+    "failed": "The page could not be loaded",
+    "retry": "Try again, or open one of these elections:",
+    "again": "Try again"
+  },
+  "page": {
+    "steps": "Steps of the law",
+    "round": "round",
+    "seats": "seats",
+    "open": "The seats are not given to parties yet.",
+    "formed": "Each dot is one seat, in the colour of its party.",
+    "table": "Votes and seats of each party",
+    "caption": "The table shows what is known after the chosen step. Marked are the numbers this step has set.",
+    "others": "all others",
+    "back": "Back",
+    "next": "Next",
+    "provision": "Provision",
+    "writes": "Written by this step",
+    "more": "In full",
+    "docs": "The law, provision by provision",
+    "source": "Source",
+    "own": "own calculation. The seats equal the official result.",
+    "built": "Built on"
+  },
+  "phases": {
+    "frame": "Frame",
+    "count": "Count",
+    "qualify": "Qualify",
+    "allocate": "Allocate",
+    "form": "Form"
+  },
+  "columns": {
+    "party": "party",
+    "votes": "second votes",
+    "share": "share / %",
+    "won": "Wahlkreise won",
+    "entitlement": "seats by votes",
+    "seats_list": "from the list",
+    "overhang": "overhang"
+  },
+  "elections": {
+    "sachsen-anhalt-2021": {
+      "title": "Landtag of Sachsen-Anhalt, 6 June 2021",
+      "lead": "The law leads from the votes to the seats in {steps} steps. Each one follows a provision. Choose a step to see what was known after it."
+    }
+  },
+  "steps": {
+    "SetChamberSize": {
+      "title": "Set the size",
+      "text": "The law starts from {size} seats."
+    },
+    "SumVotes.option": {
+      "title": "Count the first votes",
+      "text": "The <i lang=\"de\">Erststimmen</i> are added up in each of the {units} <i lang=\"de\">Wahlkreise</i>."
+    },
+    "SumVotes.party": {
+      "title": "Count the second votes",
+      "text": "The <i lang=\"de\">Zweitstimmen</i> are added up for the whole <i lang=\"de\">Land</i>."
+    },
+    "ElectOnePerUnit": {
+      "title": "Elect one per Wahlkreis",
+      "text": "In each <i lang=\"de\">Wahlkreis</i> the candidate with the most <i lang=\"de\">Erststimmen</i> wins. The {party} wins {won} of {units}."
+    },
+    "ApplyThreshold": {
+      "title": "Apply the threshold",
+      "text": "Parties below 5&nbsp;% of the valid <i lang=\"de\">Zweitstimmen</i> get no seats. {passed} of {number} parties are over it."
+    },
+    "SetSeatsToApportion": {
+      "title": "Seats to share out",
+      "text": "{seats} seats are shared out by the second votes."
+    },
+    "ApportionSeats": {
+      "title": "Share out the seats",
+      "text": "Each party gets the seats its votes are worth, by <i lang=\"de\">Hare/Niemeyer</i>."
+    },
+    "DeductUnitSeats": {
+      "title": "Deduct the seats won",
+      "text": "The {party} is owed {owed} seats and has won {won} <i lang=\"de\">Wahlkreise</i>. Its overhang is {overhang}."
+    },
+    "SetCaucusSizeFromAllVotes": {
+      "title": "Size of a caucus",
+      "text": "A <i lang=\"de\">Fraktion</i> needs {caucus} members."
+    },
+    "RaiseChamberSize": {
+      "title": "Raise the chamber",
+      "text": "Two seats are added for each seat of overhang. The chamber now has {size} seats."
+    },
+    "FormChamber": {
+      "title": "Form the chamber",
+      "text": "The Landtag has {size} members."
+    }
+  }
+}
