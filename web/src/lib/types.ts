@@ -44,6 +44,8 @@ export interface Origin {
   levelling: number | null;
 }
 
+export type Plan = 'semicircle' | 'horseshoe' | 'circle' | 'opposing_benches' | 'classroom';
+
 export type MajorityKind = 'half' | 'three_fifths' | 'two_thirds';
 
 export interface Majority {
@@ -90,8 +92,6 @@ export interface Result {
   steps: StepEntry[];
   /** Party, then the unit of its list, then seats. The unit of a list for the whole is ''. */
   lists: Record<string, Record<string, number>>[];
-  /** One drawing per size of the chamber, and the one with the parties. */
-  drawings: Record<string, string>;
   seats: Record<string, Origin>;
   majorities: Record<MajorityKind, Majority>;
 }
@@ -101,8 +101,6 @@ export interface Outcome
   extends Pick<Result, 'size' | 'parties' | 'independent' | 'seats' | 'majorities'> {
   /** The share of the votes of each party, in per cent. */
   shares: Record<string, number>;
-  /** The half circle; null where it lies in a file of its own. */
-  drawing: string | null;
 }
 
 /** An election with its published result, as the page to try laws needs it. */
@@ -113,6 +111,8 @@ export interface Case extends Vote {
   places: Record<string, string>;
   source: { publisher: string; url: string };
   government: Government | null;
+  /** How the seats stand when the page opens. */
+  plan: Plan;
   /** The laws that can be run on it, its own first. */
   offered: string[];
   outcome: Outcome;
@@ -138,6 +138,9 @@ export interface Election extends Vote, Result {
   source: { publisher: string; url: string; licence: string };
   /** The seats as they were published. */
   official: Record<string, number>;
+  plan: Plan;
+  /** One drawing per size of the chamber, and the one with the parties. */
+  drawings: Record<string, string>;
   government: Government | null;
   /** Whether the winners of the units are worked out or given. */
   winners: 'counted' | 'given';
@@ -249,6 +252,7 @@ export interface First {
     draft: Draft;
     size: number;
     parties: Party[];
+    independent: number;
     drawing: string;
   }[];
 }

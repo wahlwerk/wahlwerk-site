@@ -6,12 +6,12 @@ const PATIENCE = 20_000;
 /** How many answers are kept, so that going back is at once. */
 const KEPT = 80;
 
-type Message = { kind: 'run'; slug: string; votes: string; draft: string } | {
-  kind: 'draw';
-  seats: string;
-  plan: string;
-  left: string;
-};
+type Message =
+  | { kind: 'run'; slug: string; votes: string; draft: string }
+  /** A function of the workbench, and what it is asked in JSON. */
+  | { kind: 'draw' | 'list_groups'; question: string };
+
+export type SeatCount = [party: string | null, seats: number];
 
 interface Question {
   key: string;
@@ -59,19 +59,26 @@ class Engine {
     return text === null ? null : (JSON.parse(text) as Answer);
   }
 
-  /** Draw a chamber in a seating plan. Null if a newer question took its place. */
+  /** Draw a chamber. Null if a newer question took its place. */
   draw(
     place: string,
-    seats: [party: string | null, seats: number][],
-    plan: string,
-    left: string[]
+    question: {
+      seats: SeatCount[];
+      plan: string;
+      left: string[];
+      majority: number | null;
+      has_seats: boolean;
+      width: number;
+    }
   ): Promise<string | null> {
-    return this.#ask(place, {
-      kind: 'draw',
-      seats: JSON.stringify(seats),
-      plan,
-      left: JSON.stringify(left)
-    });
+    return this.#ask(place, { kind: 'draw', question: JSON.stringify(question) });
+  }
+
+  /** The groups of parties that hold so many seats and need each of their members. */
+  async listGroups(seats: SeatCount[], needed: number): Promise<string[][] | null> {
+    const question = JSON.stringify({ seats, needed });
+    const text = await this.#ask('groups', { kind: 'list_groups', question });
+    return text === null ? null : (JSON.parse(text) as string[][]);
   }
 
   #ask(place: string, message: Message): Promise<string | null> {

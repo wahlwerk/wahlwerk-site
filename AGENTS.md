@@ -26,7 +26,8 @@ web/
   test_data.py              the data against the published seats, and changed laws
   scripts/copy-python.mjs   copies Pyodide from node_modules to static/python/ (ignored by git)
   static/python/            worker.js by hand; wahlwerk.zip (engine and workbench) by build.py
-  static/chambers/          the published chamber of each election; written by build.py only
+  static/chambers/          the published chamber of each election, as it is and with its government on
+                            the left; written by build.py only
   static/votes/             one small file of votes per election; written by build.py only
   static/districts/         the first votes of every Wahlkreis, read when a seat is chosen; by build.py only
   src/data/elections/       one file per election; written by build.py only, committed
@@ -40,8 +41,9 @@ web/
   src/lib/words.ts          titles, dates, and the texts of steps and settings
   src/lib/draft.ts          changes to a law, and the law in the address
   src/lib/study.svelte.ts   what is chosen on the page to try laws: runs, drawings, undo, address
-  src/lib/seats.ts          how a seat was won, and by what seats are told apart
-  src/lib/outcome.ts        what several runs are compared by
+  src/lib/seats.ts          how a seat was won, by what seats are told apart, how many a majority needs
+  src/lib/motion.ts         seats that go to their new places
+  src/lib/outcome.ts        what several runs are compared by, and the columns picture and table share
   src/lib/engine.ts         asks the worker, and stops a run that does not end
   src/lib/components/       pages: HomePage, IndexPage (all elections), ElectionPage (one, step by step),
                             TryPage, LawsPage, LawPage. Parts: Flow (votes, laws, chambers in one
@@ -53,6 +55,9 @@ web/
 - An election is added in `SHOWN` in `build.py` with its title in both text files, and its
   government in `governments.toml` once there is one. A new kind
   of step needs its text in both; the build names what is missing.
+- The text of a step has no number in it. Its numbers are named under `numbers` in the text files, by
+  the name of the value in the trace, and stand in rows. `PLANS` in `build.py` names the seating plan
+  of a parliament that is not a semicircle.
 - A text that names the kind of unit in which one person is elected (Wahlkreis, constituency)
   stands in `units` of the text files, once per kind. The build writes the kind of each election.
   A column or a fact of a seat that a law does not have (list, overhang, levelling) is left out.

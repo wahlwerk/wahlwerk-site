@@ -1,11 +1,14 @@
 <!-- A chamber drawn by the engine, whose seats can be chosen with the pointer or the arrow keys.
-     The page changes how a seat looks, never where it stands. -->
+     The page changes how a seat looks, never where it stands. When a new drawing puts the same
+     seats elsewhere, they go there in one movement. -->
 <script lang="ts">
+  import { glide, type Place } from '#lib/motion.ts';
   import type { Group, Pick } from '#lib/seats.ts';
 
   let {
     drawing,
     label,
+    election = '',
     group = () => 'first',
     isTwoTone = false,
     isFaint = false,
@@ -14,6 +17,8 @@
   }: {
     drawing: string;
     label: string;
+    /** Seats of two elections are not the same ones, so between them nothing moves. */
+    election?: string;
     /** The group of a seat; it says how the seat looks. */
     group?: (pick: Pick, all: number) => Group;
     /** Whether the groups have colours of their own in place of those of the parties. */
@@ -40,6 +45,19 @@
     });
   }
 
+  const seen = new Map<string, Place>();
+  let before = '';
+  // only another drawing starts a movement: news of the chamber beside it would cut this one off
+  const now = $derived(drawing);
+  const its = $derived(election);
+  $effect(() => {
+    void now;
+    const svg = box?.querySelector('svg');
+    if (!svg) return;
+    const from = new Map(its === before ? seen : []);
+    before = its;
+    return glide(svg, from, seen);
+  });
   $effect(() => {
     void drawing; // a new drawing has new seats
     for (const { circle, party, number, all } of getSeats()) {
@@ -121,8 +139,18 @@
     height: auto;
   }
   /* words are on the page, in its language; the number of seats stays */
-  .chamber :global(.label:not(.total)) {
+  .chamber :global(.label:not(.total, .count)) {
     display: none;
+  }
+  .chamber :global(.dimension) {
+    stroke: var(--ink) !important;
+    stroke-width: 4px !important;
+    /* seen on the seats of every party, the black ones too */
+    filter: drop-shadow(0 0 1px var(--paper)) drop-shadow(0 0 1px var(--paper));
+  }
+  /* the number of a shape stays readable where the line runs behind it */
+  .chamber :global(svg:has(.count) .dimension) {
+    stroke-width: 2px !important;
   }
   .chamber :global(title) {
     pointer-events: none;

@@ -1,6 +1,8 @@
-<!-- The rules of a law with everything that can be changed on them: a box to switch a step or a
-     phase off, its numbers in the same row, and under its name what it does and where it stands. -->
+<!-- The rules of a law with everything that can be changed on them. A click on a step or a phase
+     switches it off or on, the six dots beside it move it up and down, its numbers stand under it,
+     and the arrow at its end opens what it does and where it stands. -->
 <script lang="ts">
+  import { tick } from 'svelte';
   import { cite, fill, TEXTS, type Language } from '#lib/language.ts';
   import { find, getEntries, getFitting, insert, isGiven, setValue } from '#lib/draft.ts';
   import type {
@@ -73,7 +75,7 @@
   /** One word for the state of a rule, in the place of its provision. */
   function getMark(its: Entry, isOff: boolean): { word: string; kind: string } | null {
     if (isGiven(laws.nodes[its.id], winners)) return { word: texts.is_given, kind: 'off' };
-    if (isOff) return { word: texts.is_off, kind: 'off' };
+    if (isOff) return null; // grey and crossed out says it
     if (problems.has(its.key)) return { word: texts.is_blocked, kind: 'blocked' };
     if (/\+\d+$/.test(its.key)) return { word: texts.is_new, kind: 'new' };
     if (changed.has(its.key)) return { word: texts.is_changed, kind: 'new' };
@@ -108,13 +110,86 @@
     // wait until the number is typed
     timer = setTimeout(() => set(key, setting.name, isEmpty ? null : number), 300);
   }
-  function move(key: string, by: -1 | 1): void {
+  function move(key: string, to: number): void {
     change('', (its) => {
       const at = find(its, key);
       if (!at) return;
       const [entry] = at.list.splice(at.at, 1);
-      at.list.splice(at.at + by, 0, entry);
+      at.list.splice(to, 0, entry);
     });
+  }
+
+  // ------------------------------------------------------------------
+  // Moving a step with the pointer or the arrow keys, inside its phase or loop
+  // ------------------------------------------------------------------
+  /** The step in the hand: where it was, where it would go, and how far it is from its place. */
+  let held = $state<{ key: string; at: number; to: number; by: number; room: number } | null>(null);
+  /** The steps of the same list with the middle of each, as they stood when it was taken. */
+  let around: { key: string; top: number; height: number }[] = [];
+  let grabbed = 0;
+
+  function getBoxes(grip: HTMLElement): HTMLElement[] {
+    const own = grip.closest('.step');
+    return [...(own?.parentElement?.children ?? [])].filter(
+      (its): its is HTMLElement => its instanceof HTMLElement && its.classList.contains('step')
+    );
+  }
+  function grab(event: PointerEvent, key: string): void {
+    if (event.button !== 0) return;
+    const grip = event.currentTarget as HTMLElement;
+    const boxes = getBoxes(grip);
+    around = boxes.map((its) => {
+      const { top, height } = its.getBoundingClientRect();
+      return { key: its.dataset.key ?? '', top, height };
+    });
+    const at = around.findIndex((its) => its.key === key);
+    if (at < 0) return;
+    grip.setPointerCapture(event.pointerId);
+    grabbed = event.clientY;
+    held = { key, at, to: at, by: 0, room: around[at].height };
+  }
+  function drag(event: PointerEvent): void {
+    if (!held) return;
+    const { at } = held;
+    const [first, last] = [around[0], around[around.length - 1]];
+    const own = around[at];
+    // it stays inside its phase
+    const least = first.top - own.top;
+    const most = last.top + last.height - own.top - own.height;
+    held.by = Math.max(least, Math.min(most, event.clientY - grabbed));
+    const [top, bottom] = [own.top + held.by, own.top + held.by + own.height];
+    // it goes past another step once it covers the middle of it
+    held.to = around.filter((its, place) => {
+      const middle = its.top + its.height / 2;
+      return place < at ? middle < top : place > at && middle < bottom;
+    }).length;
+  }
+  function drop(): void {
+    if (held && held.to !== held.at) move(held.key, held.to);
+    held = null;
+  }
+  /** How far a step stands from its place while another one is moved past it. */
+  function getShift(key: string): number {
+    if (!held) return 0;
+    if (key === held.key) return held.by;
+    const place = around.findIndex((its) => its.key === key);
+    if (place < 0) return 0;
+    if (place > held.at && place <= held.to) return -held.room;
+    return place < held.at && place >= held.to ? held.room : 0;
+  }
+  async function press(event: KeyboardEvent, key: string, at: number, number: number): Promise<void> {
+    if (event.key === 'Escape' && held) {
+      held = null;
+      return;
+    }
+    const by = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+    if (!by) return;
+    event.preventDefault();
+    if (at + by < 0 || at + by >= number) return;
+    const grip = event.currentTarget as HTMLElement;
+    move(key, at + by);
+    await tick();
+    grip.focus();
   }
   function remove(key: string): void {
     change('', (its) => {
@@ -148,13 +223,14 @@
   <div class={['setting', setting.kind]}>
     <label for={id}>{getSetting(setting.name, language)}</label>
     {#if setting.kind === 'yes'}
-      <input
+      <button
         {id}
-        type="checkbox"
-        checked={now === true}
+        class="toggle"
+        aria-pressed={now === true}
         disabled={isOff}
-        onchange={(event) => set(entry.key, setting.name, event.currentTarget.checked)}
-      />
+        onclick={() => set(entry.key, setting.name, now !== true)}
+        >{now === true ? texts.yes : texts.no}</button
+      >
     {:else if setting.kind === 'method'}
       <select
         {id}
@@ -190,32 +266,50 @@
   </div>
 {/snippet}
 
-{#snippet rule(entry: Entry, list: Entry[], at: number, isInside: boolean, isParentOff: boolean)}
+{#snippet rule(entry: Entry, list: Entry[], at: number, isParentOff: boolean)}
   {const node = $derived(laws.nodes[entry.id])}
   {const name = $derived(getStepTitle(node.text, language))}
   {const isFixed = $derived(isGiven(node, winners))}
   {const isOff = $derived(entry.off || isParentOff || isFixed)}
   {const mark = $derived(getMark(entry, isOff))}
-  <div class={{ rule: true, inside: isInside, off: isOff }}>
-    <input
-      type="checkbox"
-      checked={!entry.off && !isFixed}
-      disabled={isParentOff || isFixed}
-      aria-label={`${entry.off ? texts.on : texts.off}: ${name}`}
-      title={entry.off ? texts.on : texts.off}
-      onchange={() => switchStep(entry.key)}
-    />
+  <div class={{ rule: true, off: isOff }}>
+    <button
+      class="grip"
+      aria-label={fill(texts.move, { step: name })}
+      title={fill(texts.move, { step: name })}
+      disabled={list.length < 2}
+      onpointerdown={(event) => grab(event, entry.key)}
+      onpointermove={drag}
+      onpointerup={drop}
+      onpointercancel={() => (held = null)}
+      onkeydown={(event) => press(event, entry.key, at, list.length)}
+    >
+      <svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true">
+        {#each [3, 8, 13] as y (y)}<circle cx="2.5" cy={y} r="1.4" /><circle cx="7.5" cy={y} r="1.4" />{/each}
+      </svg>
+    </button>
     <button
       class="head"
+      aria-pressed={!isOff}
+      disabled={isParentOff || isFixed}
+      title={entry.off ? texts.on : texts.off}
+      onclick={() => switchStep(entry.key)}
+    >
+      <span class="title">{name}</span>
+      <!-- both lie in one place, so that a word for its state moves nothing -->
+      <span class="end">
+        <span class={{ provision: true, unseen: mark }}>{cite(node.provision ?? '', language)}</span>
+        {#if mark}<span class={['mark', mark.kind]}>{mark.word}</span>{/if}
+      </span>
+    </button>
+    <button
+      class="open"
+      aria-label={fill(texts.about, { step: name })}
+      title={fill(texts.about, { step: name })}
       aria-expanded={opened === entry.key}
       onclick={() => (opened = opened === entry.key ? null : entry.key)}
     >
-      <span class="title">{name}</span>
-      {#if mark}
-        <span class={['mark', mark.kind]}>{mark.word}</span>
-      {:else}
-        <span class="provision">{cite(node.provision ?? '', language)}</span>
-      {/if}
+      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
     </button>
     {#if first.has(entry.key) && node.settings.length}
       <div class="settings">
@@ -235,15 +329,9 @@
             <p class="bad">{getReason(missing)}</p>
           {/each}
         {/if}
-        <div class="acts">
-          <button onclick={() => move(entry.key, -1)} disabled={at === 0}>{texts.up}</button>
-          <button onclick={() => move(entry.key, 1)} disabled={at === list.length - 1}
-            >{texts.down}</button
-          >
-          {#if /\+\d+$/.test(entry.key)}
-            <button onclick={() => remove(entry.key)}>{texts.remove}</button>
-          {/if}
-        </div>
+        {#if /\+\d+$/.test(entry.key)}
+          <button class="remove" onclick={() => remove(entry.key)}>{texts.remove}</button>
+        {/if}
         <select
           aria-label={texts.add}
           value=""
@@ -262,29 +350,39 @@
   </div>
 {/snippet}
 
+{#snippet step(entry: Entry, list: Entry[], at: number, isParentOff: boolean)}
+  {const shift = $derived(getShift(entry.key))}
+  <div
+    class={{ step: true, held: held?.key === entry.key, moving: held }}
+    data-key={entry.key}
+    style:transform={shift ? `translateY(${shift}px)` : undefined}
+  >
+    {@render rule(entry, list, at, isParentOff)}
+    {#if entry.block}
+      <div class="block">
+        {#each entry.block as inner, inside (inner.key)}
+          {@render step(inner, entry.block, inside, entry.off)}
+        {/each}
+      </div>
+    {/if}
+  </div>
+{/snippet}
+
 {#snippet phase(part: Part)}
   {const name = $derived(getPhase(part.phase, language))}
   {const number = $derived(part.steps.filter((its) => !its.off).length)}
   <div class={{ part: true, off: !number }} role="group" aria-label={name}>
-    <label class="phase">
-      <input
-        type="checkbox"
-        checked={number > 0}
-        indeterminate={number > 0 && number < part.steps.length}
-        title={fill(number ? texts.phase_off : texts.phase_on, { phase: name })}
-        onchange={(event) => {
-          event.currentTarget.checked = !number;
-          switchPhase(part.phase);
-        }}
-      />
-      {name}
-    </label>
-    {#each part.steps as entry, at (entry.key)}
-      {@render rule(entry, part.steps, at, false, false)}
-      {#each entry.block ?? [] as inner, inside (inner.key)}
-        {@render rule(inner, entry.block ?? [], inside, true, entry.off)}
+    <button
+      class="phase"
+      aria-pressed={number > 0}
+      title={fill(number ? texts.phase_off : texts.phase_on, { phase: name })}
+      onclick={() => switchPhase(part.phase)}>{name}</button
+    >
+    <div>
+      {#each part.steps as entry, at (entry.key)}
+        {@render step(entry, part.steps, at, false)}
       {/each}
-    {/each}
+    </div>
   </div>
 {/snippet}
 
@@ -301,52 +399,104 @@
     padding-bottom: 8px;
   }
   .phase {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display: block;
+    width: 100%;
+    padding-left: 22px;
     font-size: var(--size-small);
     font-weight: 600;
     line-height: 28px;
+    border-radius: 4px;
   }
-  input[type='checkbox'] {
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    accent-color: var(--ink);
-    flex: none;
+  .step {
+    position: relative;
+  }
+  /* the others make room while one is moved, and only then */
+  .moving:not(.held) {
+    transition: transform 0.2s;
+  }
+  .held {
+    z-index: 1;
+    background: var(--surface);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+    border-radius: 4px;
+  }
+  .block {
+    padding-left: 22px;
   }
   .rule {
     display: grid;
-    grid-template-columns: 16px minmax(0, 1fr);
-    column-gap: 10px;
+    grid-template-columns: 22px minmax(0, 1fr) 28px;
     align-items: center;
+    border-radius: 4px;
   }
-  .rule.inside {
-    padding-left: 26px;
+  /* an outline takes no room, so nothing moves under the pointer */
+  .rule:hover,
+  .phase:hover,
+  .rule:has(:focus-visible) {
+    outline: 1px solid var(--control);
+    outline-offset: -1px;
+  }
+  .grip,
+  .open {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    color: var(--muted);
+  }
+  .grip {
+    cursor: grab;
+    touch-action: none;
+    opacity: 0;
+  }
+  .grip:focus-visible {
+    outline-offset: -3px;
+  }
+  .held .grip {
+    cursor: grabbing;
+  }
+  .rule:hover .grip,
+  .grip:focus-visible,
+  .held > .rule .grip {
+    opacity: 1;
+  }
+  .grip:disabled {
+    visibility: hidden;
+  }
+  .grip circle {
+    fill: currentColor;
+  }
+  .open path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5px;
+  }
+  .open[aria-expanded='true'] svg {
+    transform: rotate(180deg);
   }
   .head {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
     align-items: baseline;
-    padding: 4px 0;
+    padding: 5px 0;
     line-height: 1.3;
   }
-  .head .provision,
-  .mark {
-    font-size: var(--size-law);
+  .head:disabled {
+    cursor: default;
+  }
+  .end {
+    display: grid;
+    min-width: 76px;
     max-width: 120px;
+  }
+  .end > * {
+    grid-area: 1 / 1;
+    font-size: var(--size-law);
     text-align: right;
     white-space: normal;
   }
-  .head:hover .title {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-  }
-  .head[aria-expanded='true'] {
-    background: var(--law-soft);
-    box-shadow: 0 0 0 4px var(--law-soft);
+  .unseen {
+    visibility: hidden;
   }
   /* what is off stays in its place and steps back */
   .off > .head,
@@ -354,7 +504,8 @@
   .part.off .phase {
     color: var(--faint);
   }
-  .off > .head .title {
+  .off > .head .title,
+  .part.off .phase {
     text-decoration: line-through;
   }
   .off .provision,
@@ -371,7 +522,7 @@
   }
   .settings,
   .more {
-    grid-column: 2;
+    grid-column: 2 / -1;
   }
   .setting {
     display: grid;
@@ -386,8 +537,15 @@
     grid-template-columns: auto minmax(0, 1fr) 24px;
     gap: 0 10px;
   }
-  .setting input[type='checkbox'] {
-    justify-self: end;
+  .toggle {
+    height: 32px;
+    text-align: center;
+    border: 1px solid var(--control);
+    border-radius: 4px;
+  }
+  .toggle[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
   }
   .setting .bad {
     grid-column: 1 / -1;
@@ -411,6 +569,7 @@
     font-variant-numeric: tabular-nums;
   }
   select:disabled,
+  .toggle:disabled,
   input:disabled {
     color: var(--faint);
     border-color: var(--line);
@@ -436,22 +595,23 @@
   .more .law {
     color: var(--law);
   }
-  .acts {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .acts button {
-    flex: 1;
+  .remove {
     height: 32px;
-    text-align: center;
+    padding: 0 12px;
+    margin-bottom: 8px;
     border: 1px solid var(--control);
     border-radius: 4px;
   }
-  .acts button:disabled {
-    color: var(--faint);
-    border-color: var(--line);
-    cursor: default;
+  /* a finger cannot hover */
+  @media (hover: none) {
+    .grip {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .moving:not(.held) {
+      transition: none;
+    }
   }
   @media (max-width: 820px) {
     .head,
@@ -463,15 +623,12 @@
     select,
     input[type='number'],
     .restore,
-    .acts button {
+    .toggle,
+    .remove {
       min-height: 44px;
     }
-    input[type='checkbox'] {
-      width: 20px;
-      height: 20px;
-    }
     .rule {
-      grid-template-columns: 20px minmax(0, 1fr);
+      grid-template-columns: 36px minmax(0, 1fr) 44px;
     }
   }
 </style>

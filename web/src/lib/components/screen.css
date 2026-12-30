@@ -137,7 +137,7 @@
     min-width: 0;
     align-self: center;
   }
-  .off {
+  .view.off {
     visibility: hidden;
   }
   .drawing {
@@ -146,7 +146,7 @@
   }
   /* as large as the window allows, in the shape of the drawing */
   .drawing .chamber {
-    width: min(100%, 860px, (100svh - 330px) * 1.88);
+    width: min(100%, 860px, (100svh - 400px) * 1.88);
   }
   .drawing svg {
     /* chambers of two sizes differ by a hair in height; all take the room of the tallest */
@@ -353,7 +353,7 @@
       align-self: stretch;
       margin-top: 16px;
     }
-    .off {
+    .view.off {
       display: none;
     }
     aside .stack {

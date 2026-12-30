@@ -3,11 +3,12 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { goto } from '$app/navigation';
-  import { cite, fill, TEXTS, type Language } from '#lib/language.ts';
+  import { cite, TEXTS, type Language } from '#lib/language.ts';
   import type { Column, Election } from '#lib/types.ts';
   import {
     getPhase,
     getProvision,
+    getStepNumbers,
     getStepText,
     getStepTitle,
     getTitle,
@@ -45,7 +46,7 @@
   const title = $derived(getTitle(election, language));
   const steps = $derived(election.steps);
   const last = $derived(steps.length - 1);
-  const lead = $derived(fill(texts.page.lead, { steps: String(steps.length) }));
+  const lead = $derived(texts.page.lead);
 
   // null until a step is chosen: the page opens with the result
   let chosen = $state<number | null>(null);
@@ -330,7 +331,17 @@
         <div class={{ hidden: place !== at }} aria-hidden={place !== at}>
           <h2>{place + 1}. {getStepTitle(entry.text, language)}</h2>
           <!-- eslint-disable-next-line svelte/no-at-html-tags -- our own texts -->
-          <p>{@html getStepText(entry, language)}</p>
+          <p>{@html getStepText(entry.text, language)}</p>
+          {const numbers = $derived(getStepNumbers(entry, language))}
+          {#if numbers.length}
+            <table class="numbers">
+              <tbody>
+                {#each numbers as { name, value } (name)}
+                  <tr><th scope="row">{name}</th><td>{value}</td></tr>
+                {/each}
+              </tbody>
+            </table>
+          {/if}
           <p class="law">{getProvision(entry.provision, election.law.short, language)}</p>
         </div>
       {/each}
@@ -363,9 +374,23 @@
     margin-top: 16px;
     text-align: center;
   }
-  .tell :global(.toggles),
   .tell :global(.groups) {
     justify-content: center;
+  }
+  .tell :global(.fields),
+  .tell :global(.signs) {
+    justify-content: center;
+  }
+  .numbers {
+    margin-top: 12px;
+  }
+  .numbers th {
+    white-space: normal;
+    line-height: 1.3;
+    padding-block: 4px;
+  }
+  .numbers td {
+    padding: 4px 0 4px 8px;
   }
   .fact {
     margin-top: 16px;

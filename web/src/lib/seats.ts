@@ -1,5 +1,5 @@
 /** What can be said of a single seat, and by what the seats of a drawing can be told apart. */
-import type { Districts, Origin, Outcome, Won } from './types.ts';
+import type { Districts, MajorityKind, Origin, Outcome, Plan, Won } from './types.ts';
 
 export interface Pick {
   party: string | null;
@@ -24,8 +24,29 @@ export const GROUPS: Record<Exclude<Shown, 'party'>, readonly Group[]> = {
 /** A lead of fewer points than this is a close one. */
 const CLOSE = 5;
 
-export const PLANS = ['semicircle', 'horseshoe', 'circle', 'opposing_benches', 'classroom'] as const;
-export type Plan = (typeof PLANS)[number];
+export const PLANS: readonly Plan[] = [
+  'semicircle',
+  'horseshoe',
+  'circle',
+  'opposing_benches',
+  'classroom'
+];
+
+/** How a chamber is drawn. */
+export interface Look {
+  plan: Plan;
+  /** The parties that sit together on the left, in front of the line of their majority. */
+  left: readonly string[];
+  /** The kind of majority, or a number of seats. */
+  majority: MajorityKind | number;
+  /** One dot per seat, or one plain shape per party. */
+  hasSeats: boolean;
+}
+
+/** The seats a majority needs in a chamber. */
+export function getNeeded(outcome: Outcome, majority: MajorityKind | number): number {
+  return typeof majority === 'number' ? majority : outcome.majorities[majority].needed;
+}
 
 export type Source = { won: Won } | { list: string; number: number; all: number };
 

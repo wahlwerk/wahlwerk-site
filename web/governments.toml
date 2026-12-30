@@ -78,3 +78,28 @@ publisher = "Wikipedia"
 parties = ["afd"]
 url = "https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident"
 publisher = "Landtag von Sachsen-Anhalt"
+
+[united-kingdom-2010]
+parties = ["conservative", "liberal-democrat"]
+url = "https://www.gov.uk/government/history/past-prime-ministers/david-cameron"
+publisher = "GOV.UK"
+
+[united-kingdom-2015]
+parties = ["conservative"]
+url = "https://www.gov.uk/government/history/past-prime-ministers/david-cameron"
+publisher = "GOV.UK"
+
+[united-kingdom-2017]
+parties = ["conservative"]
+url = "https://en.wikipedia.org/wiki/Second_May_ministry"
+publisher = "Wikipedia"
+
+[united-kingdom-2019]
+parties = ["conservative"]
+url = "https://en.wikipedia.org/wiki/Second_Johnson_ministry"
+publisher = "Wikipedia"
+
+[united-kingdom-2024]
+parties = ["labour"]
+url = "https://en.wikipedia.org/wiki/Starmer_ministry"
+publisher = "Wikipedia"

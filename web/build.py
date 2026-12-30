@@ -124,7 +124,7 @@ def read_texts() -> dict[str, dict[str, Any]]:
 
 
 def check_steps(slug: str, steps: list[dict[str, Any]], texts: dict[str, dict[str, Any]]) -> None:
-    """Every step has its text, and every place in it a value.
+    """Every step has its text, and every number named under it a value.
 
     Raises
     ------
@@ -138,8 +138,9 @@ def check_steps(slug: str, steps: list[dict[str, Any]], texts: dict[str, dict[st
                 raise ValueError(f"{where}: no name for the phase {step['phase']!r}")
             if step["text"] not in words["steps"]:
                 raise ValueError(f"{where}: no text for {step['text']!r}")
-            places = set(re.findall(r"\{(\w+)\}", words["steps"][step["text"]]["text"]))
-            missing = sorted(places - step["values"].keys())
+            missing = sorted(
+                words["steps"][step["text"]].get("numbers", {}).keys() - step["values"].keys()
+            )
             if missing:
                 raise ValueError(f"{where} ({step['text']}): no value for {missing}")
 
@@ -169,6 +170,12 @@ def check_nodes(nodes: dict[str, dict[str, Any]], texts: dict[str, dict[str, Any
 # ------------------------------------------------------------------
 # Elections
 # ------------------------------------------------------------------
+WIDTH_DRAWING = 440
+"""The width of a drawing in pixels; the page sets how large it is shown."""
+
+PLANS = {"united-kingdom": "opposing_benches"}
+"""How the seats stand when a page opens, where it is not the semicircle."""
+
 PARTY_FILES = ("de/de.bund.json", "uk/uk.union.json")
 
 
@@ -226,6 +233,51 @@ def get_places(body: str, day: date) -> dict[str, str]:
     return units
 
 
+def draw(
+    result: dict[str, Any], plan: str, *, left: list[str] | None = None, has_line: bool = False
+) -> str:
+    """The chamber of a result, with some parties on the left and the line of one half."""
+    seats: list[list[Any]] = [[party["id"], party["seats"]] for party in result["parties"]]
+    if result["independent"]:
+        seats.append([None, result["independent"]])
+    return workbench.draw(
+        json.dumps(
+            {
+                "seats": seats,
+                "plan": plan,
+                "left": left or [],
+                "majority": result["majorities"]["half"]["needed"] if has_line else None,
+                "has_seats": True,
+                "width": WIDTH_DRAWING,
+            }
+        )
+    )
+
+
+def draw_rounds(result: dict[str, Any], plan: str, government: list[str]) -> dict[str, str]:
+    """A chamber of the size of each round, without parties until the last step."""
+    sizes = sorted({step["size"] for step in result["steps"] if step["size"]})
+    empty: dict[str, Any] = {"parties": [], "majorities": {}}
+    drawings = {str(size): draw({**empty, "independent": size}, plan) for size in sizes}
+    # where two sides face each other, the government has one of them
+    left = government if plan == "opposing_benches" else []
+    return {**drawings, "formed": draw(result, plan, left=left)}
+
+
+def write_chambers(election: dict[str, Any]) -> None:
+    """The published chamber as the page to try laws opens with it, so that it needs no engine."""
+    folder = WEB / "static" / "chambers"
+    folder.mkdir(parents=True, exist_ok=True)
+    slug, plan, government = election["slug"], election["plan"], election["government"]
+    files = {slug: draw(election, plan)}
+    if government:
+        files[f"{slug}-government"] = draw(
+            election, plan, left=government["parties"], has_line=True
+        )
+    for name, drawing in files.items():
+        (folder / f"{name}.svg").write_text(drawing, encoding="utf-8", newline="\n")
+
+
 def build_election(
     shown: Shown, names: dict[str, str]
 ) -> tuple[dict[str, Any], dict[Fact, object]]:
@@ -241,6 +293,8 @@ def build_election(
         inputs[MANDATES_UNIT] = read_winners(folder, bundle.hierarchies["electoral"], level=level)
         protocol = leave_out_section(protocol, FIRST_VOTES)
     result = workbench.get_result(protocol, inputs, names)
+    government = get_government(shown.slug, official := get_official(shown.body, shown.day))
+    plan = PLANS.get(shown.land, "semicircle")
     country, land, *rest = law.id.split(".")
     has_lists = any(len(its) > 1 for table in result["lists"] for its in table.values())
     return {
@@ -259,9 +313,12 @@ def build_election(
         "unit": level,
         "places": get_places(shown.body, shown.day) if has_lists else {},
         # as published, beside our own calculation
-        "official": (official := get_official(shown.body, shown.day)),
-        "government": get_government(shown.slug, official),
+        "official": official,
+        "government": government,
         **result,
+        # how the seats stand when a page opens
+        "plan": plan,
+        "drawings": draw_rounds(result, plan, government["parties"] if government else []),
         # the step from which parties are out; a law without a threshold has none
         "threshold": next(
             (
@@ -396,10 +453,8 @@ def build_first() -> dict[str, Any]:
         runs.append(
             {
                 "law": law_id,
-                "size": result["size"],
-                "parties": result["parties"],
-                "seats": result["seats"],
-                "drawing": result["drawings"]["formed"],
+                **{key: result[key] for key in ("size", "parties", "independent")},
+                "drawing": draw(result, "semicircle"),
             }
         )
     return {"slug": FIRST_SLUG, "runs": runs}
@@ -449,9 +504,7 @@ def main() -> None:
         )
         offered[shown.slug] = get_offered(shown, election, packed, texts)
         write_json(WEB / "src" / "data" / "elections" / f"{shown.slug}.json", election)
-        chamber = WEB / "static" / "chambers" / f"{shown.slug}.svg"
-        chamber.parent.mkdir(parents=True, exist_ok=True)
-        chamber.write_text(election["drawings"]["formed"], encoding="utf-8", newline="\n")
+        write_chambers(election)
         if not shown.has_winners:
             law = REGISTRY.get_in_force(shown.body, shown.day, matter=ELECTION)
             write_json(

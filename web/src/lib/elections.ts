@@ -35,14 +35,13 @@ export function getList(): Listed[] {
 export function getStudy(): { cases: Case[]; laws: Laws } {
   const cases = getSlugs().map((slug) => {
     const election = getElection(slug);
-    const { land, body, day, law, winners, unit, places, source, government } = election;
+    const { land, body, day, law, winners, unit, places, source, government, plan } = election;
     return {
-      ...{ slug, land, body, day, winners, unit, places, government },
+      ...{ slug, land, body, day, winners, unit, places, government, plan },
       law: { id: law.id, short: law.short },
       source: { publisher: source.publisher, url: source.url },
       offered: OFFERED[slug],
-      // the drawing lies in static/chambers/
-      outcome: { ...toOutcome(election), drawing: null }
+      outcome: toOutcome(election)
     };
   });
   return { cases, laws: LAWS };
@@ -65,11 +64,10 @@ export function getHome(): { first: First; counts: { elections: number; laws: nu
   return {
     first: {
       vote: { slug, land, body, day },
-      outcome: { ...toOutcome(election), drawing: null },
+      outcome: toOutcome(election),
       runs: first.runs.map((run) => {
         const { short, draft } = LAWS.laws[run.law];
-        const { law, size, drawing } = run;
-        return { law, short, draft, size, parties: run.parties as unknown as Party[], drawing };
+        return { ...run, short, draft, parties: run.parties as unknown as Party[] };
       })
     },
     counts: { elections: getSlugs().length, laws: Object.keys(LAWS.laws).length }

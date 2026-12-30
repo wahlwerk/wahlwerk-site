@@ -1,5 +1,6 @@
 <!-- The way from votes to seats as one picture: the votes on top, the laws they go through, and the
-     chambers they lead to. One of a row is joined to all of the next. -->
+     chambers they lead to. One of a row is joined to all of the next. The chambers are the head of
+     the table under them: both have the same columns. -->
 <script lang="ts" module>
   import type { Group, Pick } from '#lib/seats.ts';
   import type { Outcome } from '#lib/types.ts';
@@ -24,17 +25,18 @@
     isOld: boolean;
     svg: string | null;
     label: string;
+    /** The election it belongs to; between two of them no seat moves. */
+    slug?: string;
     group?: (pick: Pick, all: number) => Group;
-    /** The seats of each group; empty while the seats show their party. */
-    counts?: [Group, number][];
     picked?: Pick | null;
   }
 </script>
 
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import { TEXTS, type Language } from '#lib/language.ts';
+  import { getLayout } from '#lib/outcome.ts';
   import Chamber from './Chamber.svelte';
-  import Swatch from './Swatch.svelte';
 
   let {
     votes,
@@ -43,7 +45,10 @@
     language,
     isTwoTone = false,
     isFaint = false,
-    pick
+    isMirrored = false,
+    pick,
+    controls,
+    children
   }: {
     votes: VotesCard[];
     laws: LawCard[];
@@ -51,7 +56,13 @@
     language: Language;
     isTwoTone?: boolean;
     isFaint?: boolean;
+    /** Whether two chambers stand left and right of what tells them apart. */
+    isMirrored?: boolean;
     pick?: (key: string, pick: Pick) => void;
+    /** What says how the chambers are drawn, above the box that scrolls. */
+    controls?: Snippet;
+    /** The table under the chambers. */
+    children?: Snippet;
   } = $props();
 
   /** From this share of the votes on a name fits under its part of the bar. */
@@ -59,6 +70,7 @@
 
   const texts = $derived(TEXTS[language].flow);
   const number = $derived(chambers.length);
+  const layout = $derived(getLayout(number, isMirrored));
   const tenth = $derived(
     new Intl.NumberFormat(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   );
@@ -75,21 +87,29 @@
 </script>
 
 {#snippet links(from: number, to: number)}
-  <svg class="links" viewBox={`0 0 ${number} 1`} preserveAspectRatio="none" aria-hidden="true">
+  <svg class="links" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
     {#each { length: number }, at (at)}
-      {const above = $derived(from === 1 ? number / 2 : at + 0.5)}
-      {const below = $derived(to === 1 ? number / 2 : at + 0.5)}
+      {const above = $derived(from === 1 ? layout.middle : layout.middles[at])}
+      {const below = $derived(to === 1 ? layout.middle : layout.middles[at])}
       <path d={`M${above} 0C${above} 0.6 ${below} 0.4 ${below} 1`} />
     {/each}
   </svg>
 {/snippet}
 
+{@render controls?.()}
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -- a box that scrolls needs the keyboard -->
-<div class="flow" style:--number={number} role="group" aria-label={texts.label} tabindex="0">
-  <div class="inner">
+<div
+  class="flow"
+  style:--template={layout.template}
+  style:--least={`${layout.least}px`}
+  role="group"
+  aria-label={texts.label}
+  tabindex="0"
+>
+  <div class={{ inner: true, mirrored: isMirrored }}>
     <div class={{ row: true, one: votes.length === 1 }}>
-      {#each votes as card (card.key)}
-        <div class="votes">
+      {#each votes as card, at (card.key)}
+        <div class="votes" style:grid-column={votes.length > 1 ? layout.places[at] : layout.all}>
           <p class="name">{card.name}</p>
           <div class="bar" role="img" aria-label={texts.votes}>
             {#each getParts(card.outcome) as part (part.name)}
@@ -113,8 +133,8 @@
     </div>
     {@render links(votes.length, laws.length)}
     <div class={{ row: true, one: laws.length === 1 }}>
-      {#each laws as card (card.key)}
-        <div class="law">
+      {#each laws as card, at (card.key)}
+        <div class="law" style:grid-column={laws.length > 1 ? layout.places[at] : layout.all}>
           <p class="name">{card.name}</p>
           <div class="marks" aria-hidden="true">
             {#each card.marks as mark, at (at)}<i class={mark}></i>{/each}
@@ -125,12 +145,13 @@
     </div>
     {@render links(laws.length, number)}
     <div class="row">
-      {#each chambers as card (card.key)}
-        <div class={{ result: true, old: card.isOld }}>
+      {#each chambers as card, at (card.key)}
+        <div class={{ result: true, old: card.isOld }} style:grid-column={layout.places[at]}>
           <div class="room">
             {#if card.svg}
               <Chamber
                 drawing={card.svg}
+                election={card.slug}
                 label={card.label}
                 group={card.group}
                 {isTwoTone}
@@ -142,16 +163,10 @@
           </div>
           <p class="name">{card.name}</p>
           <p class={{ note: true, trouble: card.isTrouble }}>{card.note}</p>
-          {#if card.counts}
-            <p class="counts">
-              {#each card.counts as [its, number] (its)}
-                <span><Swatch group={its} {isTwoTone} {isFaint} />{number}</span>
-              {/each}
-            </p>
-          {/if}
         </div>
       {/each}
     </div>
+    {@render children?.()}
   </div>
 </div>
 
@@ -164,16 +179,18 @@
     margin: -3px -8px;
   }
   .inner {
-    min-width: calc(var(--number) * 168px + (var(--number) - 1) * 16px);
+    min-width: var(--least);
   }
   .row {
     display: grid;
-    grid-template-columns: repeat(var(--number), minmax(0, 1fr));
-    column-gap: 16px;
+    grid-template-columns: var(--template);
   }
   .row.one {
-    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
+  }
+  /* half a gap on each side of a card */
+  .row > * {
+    padding-inline: 8px;
   }
   p {
     margin: 0;
@@ -190,20 +207,6 @@
     color: var(--muted);
     text-align: center;
     min-height: 1.3em;
-  }
-  .counts {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    height: 24px;
-    margin: 0;
-    font-size: var(--size-small);
-    font-variant-numeric: tabular-nums;
-  }
-  .counts span {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
   }
   .note.trouble {
     color: var(--stop);
@@ -243,8 +246,7 @@
   }
   .links {
     display: block;
-    width: calc(100% + 16px);
-    margin-inline: -8px;
+    width: 100%;
     height: 30px;
   }
   .links path {
@@ -253,14 +255,15 @@
     stroke-width: 1.5px;
     vector-effect: non-scaling-stroke;
   }
-  .law {
-    width: 100%;
+  .row > .law {
+    margin-inline: 8px;
     padding: 8px;
     border: 1px solid var(--law);
     border-radius: 4px;
     background: var(--surface);
   }
-  .one .law {
+  .one > .law {
+    width: 100%;
     max-width: 348px;
   }
   .marks {
@@ -295,7 +298,8 @@
   /* every plan and every size takes the same room, so nothing below moves */
   .room {
     aspect-ratio: 1.75;
-    margin-bottom: 8px;
+    max-width: 440px;
+    margin: 0 auto 8px;
   }
   .room :global(.chamber),
   .room :global(svg) {

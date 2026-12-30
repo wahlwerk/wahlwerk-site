@@ -129,10 +129,16 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   step did, and the list of steps last. Back and Next then lie at the bottom of the screen.
 - **The page to try laws** shows the way from votes to seats as one picture: votes on top, laws in
   the middle, chambers below, joined by lines. One of a row is joined to all of the next. Above it
-  a switch says what is compared, below it stands one table with seats, shares and what changed,
-  absolute and in per cent. Left are votes and law, with a selector on top that sets both, then
-  changes in one click, then every rule with its numbers in the same row. Right are the chosen
-  seat and, under it, who has a majority.
+  a switch says what is compared.
+- **The numbers of a chamber stand under that chamber**, in one table whose columns are those of the
+  picture: seats, share and what changed, absolute and in per cent. Two chambers stand left and
+  right, and between them are the parties, their votes and the change. With three or four the
+  parties come first.
+- **At most four stand beside each other.** The more there are, the fewer columns each one has:
+  with four the change in per cent is left out, and for other elections the share as well.
+- On this page the left has votes and law, with a selector on top that sets both, then
+  changes in one click, then every rule with its numbers. The right has who has a majority, or the
+  chosen seat.
 - **The published result is what everything is compared with**, and it is called that.
 - On a phone the order is: votes and law, the picture with its table, the rules, the chosen seat
   and the majority. The picture scrolls in its own box.
@@ -143,7 +149,7 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 
 ## 4. How it behaves
 
-- **Nothing moves.** A step changes what is in the places, never the places. The drawing, the
+- **Nothing jumps.** A step changes what is in the places, never the places. The drawing, the
   text and the table keep room for their largest content. This is measured: the first page was
   stepped through in both languages and both views at 1920, 1440, 1300, 1100 and 390 px, and no
   element changed its position.
@@ -154,8 +160,11 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   on the right says it as well.
 - **A value that is not known yet is a dash**, never a 0. The seats are grey until the law
   gives them to a party.
-- **A change is at once.** No movement is planned. If one is added, it takes 0.2 s at most and
-  is off with `prefers-reduced-motion`.
+- **Only seats move.** When the same seats get another place (another majority, seating plan or
+  law), they go there in one movement of 0.42 s, by the clock. A pointer that is pressed ends it,
+  and so does a page that draws fewer than 24 pictures in a second. With `prefers-reduced-motion`
+  the change is at once. Seats of two different elections are not the same seats and do not move
+  into each other. Everything else changes at once.
 - **Light or dark** follows the system until the reader chooses with the switch at the top right,
   which names the theme it leads to. The choice is remembered in the browser.
 - **A page that is not built yet has no entry** in the navigation.
@@ -169,8 +178,12 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   change replaces the waiting one. A run is stopped after 20 seconds, and the page says so.
 - **A law that cannot be run is a result, not an error.** Each step that lacks something says
   "cannot run" in the list, and under its name which fact is missing and which step would give it.
-- **What is switched off stays in its place**, grey and struck through, so that it can be switched on
-  again where it was.
+- **A rule is its own switch.** One click on it switches it off, another one on. What is off stays
+  in its place, grey and struck through. There are no tick boxes, here or in the lists of laws and
+  elections.
+- **A rule is dragged by its six dots**, which show with a thin box when the pointer or the keyboard
+  is on it, and always on a touch screen. The arrow keys move it too. It stays inside its phase
+  or its loop, because a rule of another phase has not the numbers it needs.
 - **A seat can be chosen** with a click or the arrow keys. Only a seat shows the hand of a link and
   only a seat takes the click of a mouse; a finger takes the nearest one. A seat won in a Wahlkreis
   shows its votes, share and lead there, and below them everyone else who stood.
@@ -178,6 +191,12 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   relative win, by close wins (a lead under 5 points) and by overhang. The groups are filled, hollow
   and pale in the colours of the parties, or have three colours of their own (`seat-first`,
   `seat-second`, `seat-third`). The key names each group, and its seats are counted.
+- **A majority is half, 3/5, 2/3 or a number that is typed in.** The parties put together sit on the
+  left in every plan, and a line crosses the chamber behind the last seat that is needed. With no
+  party chosen, the parties sit as they are and there is no line.
+- **A chamber is drawn as seats or as shapes**, one shape per party with its number. A shape has no
+  seats, so none can be chosen or told apart there. A number that has no room is left out; it
+  stands in the table.
 - A law gives numbers of overhang and levelling seats, not single seats, and the page says so where
   it shows them.
 - The seats of the chair are not drawn: nobody is elected to them by the law shown.
@@ -186,6 +205,8 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 
 ## 5. Numbers
 
+- **A number stands in a table, not in a sentence.** The text says what happens, the rows beside or
+  under it give the numbers, each with its name.
 - Numbers of one column are right-aligned, have the same decimals and digits of one width.
 - The unit stands in the head of the column (`share / %`), never in the cell.
 - The language of the page sets the marks: 394,810 and 37.1 in English, 394.810 and 37,1 in
@@ -212,8 +233,8 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 
 ## 7. Writing
 
-- A sentence says what happens, with the number: "The CDU is owed 34 seats and has won 40
-  Wahlkreise. Its overhang is 6."
+- A sentence says what happens, and the numbers follow in rows: "A party that won more Wahlkreise
+  than it is owed seats keeps them." Below it: seats owed 34, Wahlkreise won 40, overhang 6.
 - The lead of a page has at most 40 words, the text of a step at most 35.
 - A caption is made of full sentences.
 - The site states facts. It does not judge a law or a result, and gives no advice.
@@ -226,10 +247,11 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 
 - They come from `wahlwerk.draw` and are written into the page by `build.py`. The page sets
   their width. It may hide their labels, except the number of seats in the middle of the chamber,
-  and it may change how a seat looks: filled, hollow, pale or chosen. It never moves a seat.
+  and it may change how a seat looks: filled, hollow, pale or chosen. Where a seat stands is
+  decided by the drawing; the page only shows the way there.
 - **A chamber has five seating plans**: semicircle, horseshoe, circle, opposing benches and
-  classroom. They come from the engine. On opposing benches the parties that are put together for a
-  majority sit on the left. Every plan takes the same room on the page.
+  classroom. They come from the engine. A chamber opens in the plan of its
+  parliament: the House of Commons on opposing benches, the others in a semicircle. Every plan takes the same room on the page.
 - The steps of a law are a list of the page, not a picture, because a list can be tapped, read
   aloud and folded on a phone. Its steps and their order are those of `draw_protocol`. The
   drawing itself is what a reader can take along as a file.

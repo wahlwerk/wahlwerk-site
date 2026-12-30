@@ -243,6 +243,38 @@ def test_a_majority_can_be_formed_from_the_seats() -> None:
     "plan", ["semicircle", "horseshoe", "circle", "opposing_benches", "classroom"]
 )
 def test_a_chamber_is_drawn_in_every_plan(plan: str) -> None:
-    seats = [["cdu", 40], ["spd", 30], [None, 1]]
-    drawing = workbench.draw(json.dumps(seats), plan, '["cdu"]')
+    question = {
+        "seats": [["cdu", 40], ["spd", 30], [None, 1]],
+        "plan": plan,
+        "left": ["spd"],
+        "majority": 36,
+        "has_seats": True,
+        "width": 440,
+    }
+    drawing = workbench.draw(json.dumps(question))
     assert drawing.count("<circle") == 71
+    # the chosen party sits first, and the line of the majority is there
+    assert drawing.index('id="party-spd"') < drawing.index('id="party-cdu"')
+    assert 'class="dimension"' in drawing
+    shape = workbench.draw(json.dumps({**question, "has_seats": False, "majority": None}))
+    assert "<circle" not in shape and 'class="dimension"' not in shape
+
+
+def test_a_number_of_seats_has_its_possible_majorities() -> None:
+    election = read(WEB / "src" / "data" / "elections" / "berlin-2023.json")
+    seats = [[party["id"], party["seats"]] for party in election["parties"]]
+    for kind in ("half", "two_thirds"):
+        its = election["majorities"][kind]
+        question = {"seats": seats, "needed": its["needed"]}
+        assert json.loads(workbench.list_groups(json.dumps(question))) == its["groups"]
+    assert json.loads(workbench.list_groups(json.dumps({"seats": seats, "needed": 160}))) == []
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
+def test_the_first_drawing_of_an_election_lies_in_a_file(path: Path) -> None:
+    election = read(path)
+    names = [path.stem] + [f"{path.stem}-government"] * bool(election["government"])
+    for name in names:
+        drawing = (WEB / "static" / "chambers" / f"{name}.svg").read_text(encoding="utf-8")
+        assert drawing.count("<circle") == election["size"]
+        assert ('class="dimension"' in drawing) == name.endswith("-government")

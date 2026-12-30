@@ -4,6 +4,7 @@
   import { fill, TEXTS, type Language } from '#lib/language.ts';
   import type { First } from '#lib/types.ts';
   import { getDay, getTitle } from '#lib/words.ts';
+  import Comparison from './Comparison.svelte';
   import Flow from './Flow.svelte';
 
   let {
@@ -53,11 +54,20 @@
     first.runs.map((run, at) => ({
       key: run.law,
       name: at ? run.short : words.try.official,
-      note: run.parties.map((party) => `${party.name} ${party.seats}`).join(', '),
+      note: '',
       isTrouble: false,
       isOld: false,
       svg: run.drawing,
       label: `${run.size} ${words.page.seats}`
+    }))
+  );
+  const compared = $derived(
+    first.runs.map((run, at) => ({
+      key: run.law,
+      name: chambers[at].name,
+      outcome: run,
+      official: at ? first.outcome : null,
+      isOld: false
     }))
   );
 </script>
@@ -72,7 +82,9 @@
 <main class="frame">
   <h1>{texts.title}</h1>
   <p class="lead">{texts.lead}</p>
-  <Flow {votes} {laws} {chambers} {language} />
+  <Flow {votes} {laws} {chambers} {language}>
+    <Comparison chambers={compared} {language} />
+  </Flow>
   <p class="caption">
     {fill(texts.picture, { day: getDay(first.vote.day, language) })}
     <a href={`${links.try}#laws/${first.vote.slug}`}>{texts.own}</a>

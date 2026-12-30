@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="ww-31d37001" class="ww" width="440" height="251" viewBox="0 0 440 251" role="img" aria-label="159 seats">
+  <style>#ww-31d37001{--ww-construction:#cdcac1;--ww-dimension:#a7a49b;--ww-structure:#8a8d96;--ww-content:#5d606a;--ww-faint:#6e6b64;--ww-plain:#5d606a;--ww-strong:#1d1f24;--ww-surface:#ffffff;--ww-line:#dcd9d0;--ww-party-spd:#d0141e;--ww-party-cdu:#2a2c31;--ww-party-linke:#b3276d;--ww-party-gruene:#3e8a25;--ww-party-afd:#0a8fcf;}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #ww-31d37001{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-spd:#ec4a4f;--ww-party-cdu:#c9c7c0;--ww-party-linke:#dc5a98;--ww-party-gruene:#62b046;--ww-party-afd:#3aa9e0;}}[data-jp-theme-light="false"] #ww-31d37001{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-spd:#ec4a4f;--ww-party-cdu:#c9c7c0;--ww-party-linke:#dc5a98;--ww-party-gruene:#62b046;--ww-party-afd:#3aa9e0;}[data-theme="dark"] #ww-31d37001{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-spd:#ec4a4f;--ww-party-cdu:#c9c7c0;--ww-party-linke:#dc5a98;--ww-party-gruene:#62b046;--ww-party-afd:#3aa9e0;}#ww-31d37001 .construction{fill:none;stroke:var(--ww-construction);stroke-width:1.0;stroke-dasharray:2 2}#ww-31d37001 .dimension{fill:none;stroke:var(--ww-dimension);stroke-width:1.0}#ww-31d37001 .structure{fill:none;stroke:var(--ww-structure);stroke-width:1.0}#ww-31d37001 .chair{fill:var(--ww-structure)}#ww-31d37001 .rule{stroke:var(--ww-line);stroke-width:1.0}#ww-31d37001 .node{fill:var(--ww-surface);stroke:var(--ww-strong);stroke-width:1.0}#ww-31d37001 .edged{stroke:var(--ww-content);stroke-width:0.6}#ww-31d37001 .label{font-family:"Source Sans 3", "Segoe UI", Arial, sans-serif;font-size:14px}#ww-31d37001 .faint{fill:var(--ww-faint);color:var(--ww-faint)}#ww-31d37001 .plain{fill:var(--ww-plain);color:var(--ww-plain)}#ww-31d37001 .strong{fill:var(--ww-strong);color:var(--ww-strong)}#ww-31d37001 .name{font-weight:600}#ww-31d37001.card{display:inline-block;font-family:"Source Sans 3", "Segoe UI", Arial, sans-serif;font-size:14px;color:var(--ww-plain);background:var(--ww-surface);border:1px solid var(--ww-line);border-radius:6px;padding:8px 12px;line-height:1.35}#ww-31d37001 .card-title{margin-bottom:6px}#ww-31d37001 .card-body{display:flex;align-items:flex-end;gap:14px}#ww-31d37001 .legend{border-collapse:collapse;font:inherit;color:inherit}#ww-31d37001 .legend td{padding:1px 8px 1px 0;vertical-align:middle}#ww-31d37001 .legend td.num{padding-right:0;text-align:right}#ww-31d37001 .swatch{display:inline-block;width:8px;height:8px;border-radius:50%;box-sizing:border-box;border:0.6px solid var(--ww-content)}#ww-31d37001 .party-spd{fill:var(--ww-party-spd);background:var(--ww-party-spd)}#ww-31d37001 .party-cdu{fill:var(--ww-party-cdu);background:var(--ww-party-cdu)}#ww-31d37001 .party-linke{fill:var(--ww-party-linke);background:var(--ww-party-linke)}#ww-31d37001 .party-gruene{fill:var(--ww-party-gruene);background:var(--ww-party-gruene)}#ww-31d37001 .party-afd{fill:var(--ww-party-afd);background:var(--ww-party-afd)}</style>
+  <g id="layer-construction" inkscape:groupmode="layer" inkscape:label="construction">
+    <path class="construction" d="M117.62 239.69 A102.38 102.38 0 0 1 322.38 239.69" />
+    <path class="construction" d="M99.56 239.69 A120.44 120.44 0 0 1 340.44 239.69" />
+    <path class="construction" d="M81.49 239.69 A138.51 138.51 0 0 1 358.51 239.69" />
+    <path class="construction" d="M63.43 239.69 A156.57 156.57 0 0 1 376.57 239.69" />
+    <path class="construction" d="M45.36 239.69 A174.64 174.64 0 0 1 394.64 239.69" />
+    <path class="construction" d="M27.29 239.69 A192.71 192.71 0 0 1 412.71 239.69" />
+    <path class="construction" d="M9.23 239.69 A210.77 210.77 0 0 1 430.77 239.69" />
+  </g>
+  <g id="layer-structure" inkscape:groupmode="layer" inkscape:label="structure">
+    <line class="structure" x1="2" y1="248.92" x2="438" y2="248.92" />
+  </g>
+  <g id="layer-subject" inkscape:groupmode="layer" inkscape:label="subject">
+    <g id="party-spd" class="party-spd">
+      <title>spd: 34</title>
+      <circle id="seat-spd-001" cx="117.62" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-spd-002" cx="99.56" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-spd-003" cx="81.49" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-spd-004" cx="63.43" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-spd-005" cx="45.36" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-spd-006" cx="27.29" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-spd-007" cx="9.23" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-spd-008" cx="10.46" cy="216.9" r="7.23" class="edged" />
+      <circle id="seat-spd-009" cx="28.6" cy="217.32" r="7.23" class="edged" />
+      <circle id="seat-spd-010" cx="46.85" cy="216.9" r="7.23" class="edged" />
+      <circle id="seat-spd-011" cx="65.02" cy="217.41" r="7.23" class="edged" />
+      <circle id="seat-spd-012" cx="83.2" cy="218.02" r="7.23" class="edged" />
+      <circle id="seat-spd-013" cx="101.87" cy="216.19" r="7.23" class="edged" />
+      <circle id="seat-spd-014" cx="14.15" cy="194.38" r="7.23" class="edged" />
+      <circle id="seat-spd-015" cx="120.19" cy="216.91" r="7.23" class="edged" />
+      <circle id="seat-spd-016" cx="32.49" cy="195.25" r="7.23" class="edged" />
+      <circle id="seat-spd-017" cx="51.31" cy="194.49" r="7.23" class="edged" />
+      <circle id="seat-spd-018" cx="69.77" cy="195.58" r="7.23" class="edged" />
+      <circle id="seat-spd-019" cx="88.27" cy="196.89" r="7.23" class="edged" />
+      <circle id="seat-spd-020" cx="20.26" cy="172.39" r="7.23" class="edged" />
+      <circle id="seat-spd-021" cx="38.91" cy="173.78" r="7.23" class="edged" />
+      <circle id="seat-spd-022" cx="108.73" cy="193.6" r="7.23" class="edged" />
+      <circle id="seat-spd-023" cx="58.65" cy="172.86" r="7.23" class="edged" />
+      <circle id="seat-spd-024" cx="77.57" cy="174.65" r="7.23" class="edged" />
+      <circle id="seat-spd-025" cx="28.71" cy="151.19" r="7.23" class="edged" />
+      <circle id="seat-spd-026" cx="127.76" cy="195.27" r="7.23" class="edged" />
+      <circle id="seat-spd-027" cx="47.79" cy="153.2" r="7.23" class="edged" />
+      <circle id="seat-spd-028" cx="96.59" cy="176.81" r="7.23" class="edged" />
+      <circle id="seat-spd-029" cx="68.76" cy="152.37" r="7.23" class="edged" />
+      <circle id="seat-spd-030" cx="39.4" cy="131.03" r="7.23" class="edged" />
+      <circle id="seat-spd-031" cx="88.28" cy="155.04" r="7.23" class="edged" />
+      <circle id="seat-spd-032" cx="59" cy="133.8" r="7.23" class="edged" />
+      <circle id="seat-spd-033" cx="119.86" cy="172.78" r="7.23" class="edged" />
+      <circle id="seat-spd-034" cx="107.94" cy="158.28" r="7.23" class="edged" />
+    </g>
+    <g id="party-cdu" class="party-cdu">
+      <title>cdu: 52</title>
+      <circle id="seat-cdu-001" cx="52.2" cy="112.14" r="7.23" class="edged" />
+      <circle id="seat-cdu-002" cx="81.45" cy="133.38" r="7.23" class="edged" />
+      <circle id="seat-cdu-003" cx="139.96" cy="175.86" r="7.23" class="edged" />
+      <circle id="seat-cdu-004" cx="72.38" cy="115.82" r="7.23" class="edged" />
+      <circle id="seat-cdu-005" cx="101.67" cy="137.16" r="7.23" class="edged" />
+      <circle id="seat-cdu-006" cx="66.98" cy="94.74" r="7.23" class="edged" />
+      <circle id="seat-cdu-007" cx="134.83" cy="154.53" r="7.23" class="edged" />
+      <circle id="seat-cdu-008" cx="122.06" cy="141.75" r="7.23" class="edged" />
+      <circle id="seat-cdu-009" cx="96.51" cy="116.2" r="7.23" class="edged" />
+      <circle id="seat-cdu-010" cx="87.76" cy="99.52" r="7.23" class="edged" />
+      <circle id="seat-cdu-011" cx="117.47" cy="121.36" r="7.23" class="edged" />
+      <circle id="seat-cdu-012" cx="83.55" cy="79.05" r="7.23" class="edged" />
+      <circle id="seat-cdu-013" cx="156.17" cy="159.65" r="7.23" class="edged" />
+      <circle id="seat-cdu-014" cx="113.69" cy="101.14" r="7.23" class="edged" />
+      <circle id="seat-cdu-015" cx="104.92" cy="85.12" r="7.23" class="edged" />
+      <circle id="seat-cdu-016" cx="138.59" cy="127.64" r="7.23" class="edged" />
+      <circle id="seat-cdu-017" cx="101.72" cy="65.24" r="7.23" class="edged" />
+      <circle id="seat-cdu-018" cx="153.09" cy="139.55" r="7.23" class="edged" />
+      <circle id="seat-cdu-019" cx="135.35" cy="107.97" r="7.23" class="edged" />
+      <circle id="seat-cdu-020" cx="132.68" cy="88.45" r="7.23" class="edged" />
+      <circle id="seat-cdu-021" cx="123.65" cy="72.8" r="7.23" class="edged" />
+      <circle id="seat-cdu-022" cx="121.27" cy="53.47" r="7.23" class="edged" />
+      <circle id="seat-cdu-023" cx="157.12" cy="116.28" r="7.23" class="edged" />
+      <circle id="seat-cdu-024" cx="175.58" cy="147.45" r="7.23" class="edged" />
+      <circle id="seat-cdu-025" cx="154.96" cy="97.27" r="7.23" class="edged" />
+      <circle id="seat-cdu-026" cx="143.67" cy="62.74" r="7.23" class="edged" />
+      <circle id="seat-cdu-027" cx="173.91" cy="128.42" r="7.23" class="edged" />
+      <circle id="seat-cdu-028" cx="153.17" cy="78.34" r="7.23" class="edged" />
+      <circle id="seat-cdu-029" cx="141.98" cy="43.89" r="7.23" class="edged" />
+      <circle id="seat-cdu-030" cx="177.2" cy="107.96" r="7.23" class="edged" />
+      <circle id="seat-cdu-031" cx="164.73" cy="55.08" r="7.23" class="edged" />
+      <circle id="seat-cdu-032" cx="175.89" cy="89.46" r="7.23" class="edged" />
+      <circle id="seat-cdu-033" cx="163.61" cy="36.6" r="7.23" class="edged" />
+      <circle id="seat-cdu-034" cx="174.8" cy="71" r="7.23" class="edged" />
+      <circle id="seat-cdu-035" cx="197.22" cy="139.88" r="7.23" class="edged" />
+      <circle id="seat-cdu-036" cx="196.5" cy="121.56" r="7.23" class="edged" />
+      <circle id="seat-cdu-037" cx="186.54" cy="49.91" r="7.23" class="edged" />
+      <circle id="seat-cdu-038" cx="185.9" cy="31.69" r="7.23" class="edged" />
+      <circle id="seat-cdu-039" cx="198.33" cy="102.89" r="7.23" class="edged" />
+      <circle id="seat-cdu-040" cx="197.72" cy="84.71" r="7.23" class="edged" />
+      <circle id="seat-cdu-041" cx="197.2" cy="66.54" r="7.23" class="edged" />
+      <circle id="seat-cdu-042" cx="208.8" cy="47.31" r="7.23" class="edged" />
+      <circle id="seat-cdu-043" cx="208.59" cy="29.23" r="7.23" class="edged" />
+      <circle id="seat-cdu-044" cx="220" cy="137.32" r="7.23" class="edged" />
+      <circle id="seat-cdu-045" cx="220" cy="119.25" r="7.23" class="edged" />
+      <circle id="seat-cdu-046" cx="220" cy="101.18" r="7.23" class="edged" />
+      <circle id="seat-cdu-047" cx="220" cy="83.12" r="7.23" class="edged" />
+      <circle id="seat-cdu-048" cx="220" cy="65.05" r="7.23" class="edged" />
+      <circle id="seat-cdu-049" cx="231.41" cy="29.23" r="7.23" class="edged" />
+      <circle id="seat-cdu-050" cx="231.2" cy="47.31" r="7.23" class="edged" />
+      <circle id="seat-cdu-051" cx="242.8" cy="66.54" r="7.23" class="edged" />
+      <circle id="seat-cdu-052" cx="242.28" cy="84.71" r="7.23" class="edged" />
+    </g>
+    <g id="party-linke" class="party-linke">
+      <title>linke: 22</title>
+      <circle id="seat-linke-001" cx="241.67" cy="102.89" r="7.23" class="edged" />
+      <circle id="seat-linke-002" cx="254.1" cy="31.69" r="7.23" class="edged" />
+      <circle id="seat-linke-003" cx="253.46" cy="49.91" r="7.23" class="edged" />
+      <circle id="seat-linke-004" cx="243.5" cy="121.56" r="7.23" class="edged" />
+      <circle id="seat-linke-005" cx="242.78" cy="139.88" r="7.23" class="edged" />
+      <circle id="seat-linke-006" cx="265.2" cy="71" r="7.23" class="edged" />
+      <circle id="seat-linke-007" cx="276.39" cy="36.6" r="7.23" class="edged" />
+      <circle id="seat-linke-008" cx="264.11" cy="89.46" r="7.23" class="edged" />
+      <circle id="seat-linke-009" cx="275.27" cy="55.08" r="7.23" class="edged" />
+      <circle id="seat-linke-010" cx="262.8" cy="107.96" r="7.23" class="edged" />
+      <circle id="seat-linke-011" cx="298.02" cy="43.89" r="7.23" class="edged" />
+      <circle id="seat-linke-012" cx="266.09" cy="128.42" r="7.23" class="edged" />
+      <circle id="seat-linke-013" cx="286.83" cy="78.34" r="7.23" class="edged" />
+      <circle id="seat-linke-014" cx="296.33" cy="62.74" r="7.23" class="edged" />
+      <circle id="seat-linke-015" cx="285.04" cy="97.27" r="7.23" class="edged" />
+      <circle id="seat-linke-016" cx="264.42" cy="147.45" r="7.23" class="edged" />
+      <circle id="seat-linke-017" cx="282.88" cy="116.28" r="7.23" class="edged" />
+      <circle id="seat-linke-018" cx="318.73" cy="53.47" r="7.23" class="edged" />
+      <circle id="seat-linke-019" cx="307.32" cy="88.45" r="7.23" class="edged" />
+      <circle id="seat-linke-020" cx="316.35" cy="72.8" r="7.23" class="edged" />
+      <circle id="seat-linke-021" cx="304.65" cy="107.97" r="7.23" class="edged" />
+      <circle id="seat-linke-022" cx="286.91" cy="139.55" r="7.23" class="edged" />
+    </g>
+    <g id="party-gruene" class="party-gruene">
+      <title>gruene: 34</title>
+      <circle id="seat-gruene-001" cx="338.28" cy="65.24" r="7.23" class="edged" />
+      <circle id="seat-gruene-002" cx="301.41" cy="127.64" r="7.23" class="edged" />
+      <circle id="seat-gruene-003" cx="335.08" cy="85.12" r="7.23" class="edged" />
+      <circle id="seat-gruene-004" cx="326.31" cy="101.14" r="7.23" class="edged" />
+      <circle id="seat-gruene-005" cx="283.83" cy="159.65" r="7.23" class="edged" />
+      <circle id="seat-gruene-006" cx="356.45" cy="79.05" r="7.23" class="edged" />
+      <circle id="seat-gruene-007" cx="322.53" cy="121.36" r="7.23" class="edged" />
+      <circle id="seat-gruene-008" cx="352.24" cy="99.52" r="7.23" class="edged" />
+      <circle id="seat-gruene-009" cx="305.17" cy="154.53" r="7.23" class="edged" />
+      <circle id="seat-gruene-010" cx="317.94" cy="141.75" r="7.23" class="edged" />
+      <circle id="seat-gruene-011" cx="343.49" cy="116.2" r="7.23" class="edged" />
+      <circle id="seat-gruene-012" cx="373.02" cy="94.74" r="7.23" class="edged" />
+      <circle id="seat-gruene-013" cx="338.33" cy="137.16" r="7.23" class="edged" />
+      <circle id="seat-gruene-014" cx="367.62" cy="115.82" r="7.23" class="edged" />
+      <circle id="seat-gruene-015" cx="300.04" cy="175.86" r="7.23" class="edged" />
+      <circle id="seat-gruene-016" cx="358.55" cy="133.38" r="7.23" class="edged" />
+      <circle id="seat-gruene-017" cx="387.8" cy="112.14" r="7.23" class="edged" />
+      <circle id="seat-gruene-018" cx="332.06" cy="158.28" r="7.23" class="edged" />
+      <circle id="seat-gruene-019" cx="320.14" cy="172.78" r="7.23" class="edged" />
+      <circle id="seat-gruene-020" cx="381" cy="133.8" r="7.23" class="edged" />
+      <circle id="seat-gruene-021" cx="351.72" cy="155.04" r="7.23" class="edged" />
+      <circle id="seat-gruene-022" cx="400.6" cy="131.03" r="7.23" class="edged" />
+      <circle id="seat-gruene-023" cx="371.24" cy="152.37" r="7.23" class="edged" />
+      <circle id="seat-gruene-024" cx="343.41" cy="176.81" r="7.23" class="edged" />
+      <circle id="seat-gruene-025" cx="392.21" cy="153.2" r="7.23" class="edged" />
+      <circle id="seat-gruene-026" cx="312.24" cy="195.27" r="7.23" class="edged" />
+      <circle id="seat-gruene-027" cx="411.29" cy="151.19" r="7.23" class="edged" />
+      <circle id="seat-gruene-028" cx="362.43" cy="174.65" r="7.23" class="edged" />
+      <circle id="seat-gruene-029" cx="331.27" cy="193.6" r="7.23" class="edged" />
+      <circle id="seat-gruene-030" cx="381.35" cy="172.86" r="7.23" class="edged" />
+      <circle id="seat-gruene-031" cx="401.09" cy="173.78" r="7.23" class="edged" />
+      <circle id="seat-gruene-032" cx="419.74" cy="172.39" r="7.23" class="edged" />
+      <circle id="seat-gruene-033" cx="351.73" cy="196.89" r="7.23" class="edged" />
+      <circle id="seat-gruene-034" cx="370.23" cy="195.58" r="7.23" class="edged" />
+    </g>
+    <g id="party-afd" class="party-afd">
+      <title>afd: 17</title>
+      <circle id="seat-afd-001" cx="388.69" cy="194.49" r="7.23" class="edged" />
+      <circle id="seat-afd-002" cx="407.51" cy="195.25" r="7.23" class="edged" />
+      <circle id="seat-afd-003" cx="319.81" cy="216.91" r="7.23" class="edged" />
+      <circle id="seat-afd-004" cx="425.85" cy="194.38" r="7.23" class="edged" />
+      <circle id="seat-afd-005" cx="338.13" cy="216.19" r="7.23" class="edged" />
+      <circle id="seat-afd-006" cx="356.8" cy="218.02" r="7.23" class="edged" />
+      <circle id="seat-afd-007" cx="374.98" cy="217.41" r="7.23" class="edged" />
+      <circle id="seat-afd-008" cx="393.15" cy="216.9" r="7.23" class="edged" />
+      <circle id="seat-afd-009" cx="411.4" cy="217.32" r="7.23" class="edged" />
+      <circle id="seat-afd-010" cx="429.54" cy="216.9" r="7.23" class="edged" />
+      <circle id="seat-afd-011" cx="322.38" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-afd-012" cx="340.44" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-afd-013" cx="358.51" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-afd-014" cx="376.57" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-afd-015" cx="394.64" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-afd-016" cx="412.71" cy="239.69" r="7.23" class="edged" />
+      <circle id="seat-afd-017" cx="430.77" cy="239.69" r="7.23" class="edged" />
+    </g>
+  </g>
+  <g id="layer-dimension" inkscape:groupmode="layer" inkscape:label="dimension">
+    <polyline class="dimension" points="220,151.77 220,21.69" />
+  </g>
+  <g id="layer-labels" inkscape:groupmode="layer" inkscape:label="labels">
+    <text class="label faint" x="220" y="15.69" text-anchor="middle">majority 80</text>
+    <text class="label strong name total" x="220" y="225.69" text-anchor="middle" style="font-size:57px">159</text>
+    <text class="label faint" x="220" y="237.69" text-anchor="middle">seats</text>
+  </g>
+</svg>

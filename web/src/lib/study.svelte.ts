@@ -1,10 +1,10 @@
 /** What stands on the page to try laws: votes and laws that are chosen, and what they lead to. */
 import { untrack } from 'svelte';
 import { copy, getChanges, prepare, read, write, type Change } from './draft.ts';
-import { getEngine } from './engine.ts';
+import { getEngine, type SeatCount } from './engine.ts';
 import { toOutcome } from './outcome.ts';
-import type { Plan } from './seats.ts';
-import type { Answer, Case, Draft, Laws, Outcome } from './types.ts';
+import { getNeeded, type Look } from './seats.ts';
+import type { Answer, Case, Draft, Laws, MajorityKind, Outcome, Plan } from './types.ts';
 
 export const MODES = ['change', 'laws', 'votes'] as const;
 /** Change a law; one election under several laws; one law on several elections. */
@@ -14,8 +14,8 @@ export type Mode = (typeof MODES)[number];
 export const MINE = 'mine';
 /** The election the page opens with. */
 export const START = 'berlin-2021';
-/** So many are chosen at first where several stand beside each other. */
-const FIRST = 4;
+/** So many stand beside each other at most; with more, no number fits under its chamber. */
+export const MOST = 4;
 
 /** One way from votes to a chamber. */
 export interface Column {
@@ -43,6 +43,21 @@ interface Run {
   outcome: Outcome | null;
 }
 
+/** How much of the width of its room a chamber fills. The numbers on the shapes have one size, so
+ *  a chamber that is shown small is drawn small, and leaves out what does not fit. */
+const WIDTHS: Record<Plan, number> = {
+  semicircle: 1,
+  horseshoe: 0.8,
+  circle: 0.6,
+  opposing_benches: 0.6,
+  classroom: 0.9
+};
+
+function getCounts(outcome: Outcome): SeatCount[] {
+  const seats = outcome.parties.map((its): SeatCount => [its.id, its.seats]);
+  return outcome.independent ? [...seats, [null, outcome.independent]] : seats;
+}
+
 export class Study {
   readonly laws: Laws;
   readonly cases: Case[];
@@ -62,6 +77,9 @@ export class Study {
 
   #runs = $state.raw<Record<string, Run>>({});
   #drawings = $state.raw<Record<string, { svg: string; outcome: Outcome }>>({});
+  /** The possible majorities for a number of seats. */
+  #groups = $state.raw<{ outcome: Outcome; needed: number; groups: string[][] } | null>(null);
+  #look: Look | null = null;
   #pending = $state(0);
   hasFailed = $state(false);
   isReady = $state(false);
@@ -100,8 +118,9 @@ export class Study {
         .filter((its) => this.votesShown.includes(its.slug) && its.offered.includes(law))
         .map((its) => ({ ...mine, key: its.slug, slug: its.slug, isOfficial: this.#isOwn(its) }));
     }
+    // everything is compared with the published result, so its law always stands there
     const others = this.offered
-      .filter((id) => this.lawsShown.includes(id))
+      .filter((id) => id === own || this.lawsShown.includes(id))
       .map((id) => ({
         ...{ key: id, slug, law: id, draft: this.laws.laws[id].draft },
         isOfficial: id === own
@@ -118,6 +137,9 @@ export class Study {
       id === law.id ? 0 : getLand(id) === getLand(law.id) ? 1 : 2;
     return offered.toSorted((a, b) => getRank(a) - getRank(b) || a.localeCompare(b));
   });
+
+  /** Whether no more can stand beside each other. */
+  readonly isFull = $derived(this.columns.length >= MOST);
 
   getCase(slug: string): Case {
     const found = this.cases.find((its) => its.slug === slug);
@@ -181,14 +203,14 @@ export class Study {
   }
   toggleLaw(law: string): void {
     const isIn = this.lawsShown.includes(law);
-    if (isIn && this.columns.length === 1) return; // one always stays
+    if (law === this.case.law.id || (!isIn && this.isFull)) return;
     this.#change('', () => {
       this.lawsShown = isIn ? this.lawsShown.filter((id) => id !== law) : [...this.lawsShown, law];
     });
   }
   toggleVotes(slug: string): void {
     const isIn = this.votesShown.includes(slug);
-    if (isIn && this.columns.length === 1) return;
+    if (isIn ? this.columns.length === 1 : this.isFull) return; // one always stays
     this.#change('', () => {
       this.votesShown = isIn
         ? this.votesShown.filter((other) => other !== slug)
@@ -223,15 +245,15 @@ export class Study {
     const mine = this.isChanged ? [MINE] : [];
     // the law on the page is what the reader had in view
     const its = this.isChanged ? [] : [this.law];
-    return [...new Set([law.id, ...its, ...firsts])].slice(0, FIRST - mine.length).concat(mine);
+    return [...new Set([law.id, ...its, ...firsts])].slice(0, MOST - mine.length).concat(mine);
   }
   /** The election on the page and those of its Land next to it. */
   #getFirstVotes(): string[] {
     const { land } = this.case;
     const fitting = this.cases.filter((its) => its.land === land && its.offered.includes(this.law));
     const at = fitting.findIndex((its) => its.slug === this.slug);
-    const from = Math.max(0, Math.min(at, fitting.length - FIRST));
-    return fitting.slice(from, from + FIRST).map((its) => its.slug);
+    const from = Math.max(0, Math.min(at, fitting.length - MOST));
+    return fitting.slice(from, from + MOST).map((its) => its.slug);
   }
 
   // ------------------------------------------------------------------
@@ -261,9 +283,12 @@ export class Study {
     this.law = isFitting ? found.law : own;
     this.draft = copy(isFitting ? found.draft : this.laws.laws[own].draft);
     const list = others.split(',').filter(Boolean);
-    this.lawsShown = list.filter((id) => id === MINE || this.case.offered.includes(id));
-    this.votesShown = list.filter((name) => this.cases.some((other) => other.slug === name));
-    if (this.mode === 'laws' && !this.columns.length) this.lawsShown = this.#getFirstLaws();
+    const laws = list.filter((id) => id === MINE || this.case.offered.includes(id));
+    this.lawsShown = [...new Set([own, ...laws])].slice(0, MOST);
+    this.votesShown = list
+      .filter((name) => this.cases.some((other) => other.slug === name))
+      .slice(0, MOST);
+    if (this.mode === 'laws' && !laws.length) this.lawsShown = this.#getFirstLaws();
     if (this.mode === 'votes' && !this.columns.length) this.votesShown = this.#getFirstVotes();
     if (this.mode === 'votes' && !this.votesShown.includes(this.slug)) {
       this.slug = this.columns[0].slug;
@@ -348,36 +373,78 @@ export class Study {
     }
   }
 
-  /** Draw every column in a seating plan. */
-  draw(plan: Plan, together: readonly string[]): void {
-    const left = plan === 'opposing_benches' ? [...together] : [];
+  /** Draw every column. */
+  draw(look: Look): void {
     const shown = this.columns.map((column) => ({ column, outcome: this.show(column).outcome }));
     untrack(() => {
+      this.#look = look;
       for (const { column, outcome } of shown) {
-        if (outcome) void this.#drawOne(column, outcome, plan, left);
+        if (outcome) void this.#drawOne(column, outcome, look);
       }
     });
   }
   #wanted: Record<string, string> = {};
-  async #drawOne(column: Column, outcome: Outcome, plan: Plan, left: string[]): Promise<void> {
-    const seats = outcome.parties.map((its): [string | null, number] => [its.id, its.seats]);
-    if (outcome.independent) seats.push([null, outcome.independent]);
-    const sides = left.filter((party) => seats.some(([id]) => id === party));
-    const wanted = JSON.stringify([column.slug, seats, plan, sides]);
+  async #drawOne(column: Column, outcome: Outcome, look: Look): Promise<void> {
+    const { plan, hasSeats } = look;
+    const left = look.left.filter((id) => outcome.parties.some((party) => party.id === id));
+    const needed = getNeeded(outcome, look.majority);
+    const question = {
+      seats: getCounts(outcome),
+      plan,
+      left,
+      // no line where nobody was chosen, or where all seats together are not enough
+      majority: look.left.length && needed < outcome.size ? needed : null,
+      has_seats: hasSeats,
+      width: hasSeats ? 440 : Math.round((this.columns.length > 2 ? 150 : 230) * WIDTHS[plan])
+    };
+    const wanted = JSON.stringify([column.slug, question]);
+    if (this.#wanted[column.key] === wanted && this.#drawings[column.key]?.outcome === outcome) return;
     this.#wanted[column.key] = wanted;
+    const file = this.#findFile(column.slug, outcome, look);
+    this.#pending += 1;
     try {
-      const svg =
-        plan === 'semicircle'
-          ? (outcome.drawing ?? (await this.#getFile(column.slug)))
-          : await getEngine(this.#folder).draw(`draw ${column.key}`, seats, plan, sides);
+      const svg = file
+        ? await this.#getFile(file)
+        : await getEngine(this.#folder).draw(`draw ${column.key}`, question);
       // a newer drawing may have been asked for meanwhile
       if (svg === null || this.#wanted[column.key] !== wanted) return;
       this.#drawings = { ...this.#drawings, [column.key]: { svg, outcome } };
     } catch {
+      delete this.#wanted[column.key]; // so that it can be asked for again
+      this.hasFailed = true;
+    } finally {
+      this.#pending -= 1;
+      this.isReady = getEngine(this.#folder).isReady;
+    }
+  }
+  /** The file of a drawing the build has made: a published result as the page opens with it. */
+  #findFile(slug: string, outcome: Outcome, look: Look): string | null {
+    const its = this.getCase(slug);
+    if (outcome !== its.outcome || look.plan !== its.plan || !look.hasSeats) return null;
+    if (!look.left.length) return slug;
+    const government = its.government?.parties ?? [];
+    const isGovernment =
+      look.left.length === government.length && look.left.every((id) => government.includes(id));
+    return isGovernment && look.majority === 'half' ? `${slug}-government` : null;
+  }
+
+  /** Ask for the possible majorities of a fixed number of seats. */
+  async askGroups(outcome: Outcome, needed: number): Promise<void> {
+    try {
+      const seats = getCounts(outcome).filter(([party]) => party !== null);
+      const groups = await getEngine(this.#folder).listGroups(seats, needed);
+      if (groups) this.#groups = { outcome, needed, groups };
+    } catch {
       this.hasFailed = true;
     }
   }
-  /** The drawing of a published result; it lies in a file of its own. */
+  /** The possible majorities of a kind or a number; null while they are on their way. */
+  getGroups(outcome: Outcome, majority: MajorityKind | number): string[][] | null {
+    if (typeof majority !== 'number') return outcome.majorities[majority].groups;
+    const its = this.#groups;
+    return its?.outcome === outcome && its.needed === majority ? its.groups : null;
+  }
+
   #getFile(slug: string): Promise<string> {
     const known = this.#files.get(slug);
     if (known) return known;
@@ -393,5 +460,6 @@ export class Study {
   retry(): void {
     this.hasFailed = false;
     this.run();
+    if (this.#look) this.draw(this.#look);
   }
 }

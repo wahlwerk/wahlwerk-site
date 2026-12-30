@@ -28,9 +28,8 @@ started.then(
 onmessage = async ({ data }) => {
   try {
     const workbench = await started;
-    if (data.kind === 'draw') {
-      const text = workbench.draw(data.seats, data.plan, data.left);
-      postMessage({ kind: 'answer', text });
+    if (data.kind !== 'run') {
+      postMessage({ kind: 'answer', text: workbench[data.kind](data.question) });
       return;
     }
     if (!votes.has(data.slug)) {

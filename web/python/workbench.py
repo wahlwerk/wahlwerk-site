@@ -125,8 +125,6 @@ SETTINGS: dict[str, str] = {
 LARGEST_CHAMBER = 5000
 """A chamber with more seats is not drawn; the run stops and says so."""
 
-WIDTH_DRAWING = 440
-
 MAJORITIES: dict[str, tuple[Fraction, bool]] = {
     "half": (Fraction(1, 2), False),
     "three_fifths": (Fraction(3, 5), True),
@@ -402,7 +400,7 @@ def _match(protocol: Sequence[Step | Phase], trace: Trace) -> Iterator[tuple[Ent
 def get_result(
     protocol: Sequence[Step | Phase], inputs: Mapping[Fact, object], names: Mapping[str, str]
 ) -> dict[str, Any]:
-    """Run a protocol and gather what a page shows: the steps, the parties and the drawings."""
+    """Run a protocol and gather what a page shows: the steps, the parties and their seats."""
     trace = run_protocol(protocol, inputs)
     chamber = cast(Chamber, trace.get_fact("chamber"))
     seats = chamber.get_seats_by_party()
@@ -417,12 +415,6 @@ def get_result(
     )
     colors = _get_colors(parties)
     steps, lists = _get_steps(protocol, trace, parties, names, options)
-    # a chamber of the size of each round, without parties until the last step
-    drawings = {
-        str(size): str(draw_chamber({None: size}, width=WIDTH_DRAWING))
-        for size in sorted({step["size"] for step in steps if step["size"]})
-    }
-    drawings["formed"] = str(draw_chamber(chamber, colors=colors, width=WIDTH_DRAWING))
     return {
         "size": sum(seats.values()),
         "parties": [
@@ -441,7 +433,6 @@ def get_result(
         "majorities": get_majorities({party: seats[party] for party in parties}, chamber.size),
         "steps": steps,
         "lists": lists,
-        "drawings": drawings,
     }
 
 
@@ -590,7 +581,6 @@ def get_districts(
 
 def get_majorities(seats: Mapping[str, int], size: int) -> dict[str, dict[str, Any]]:
     """For each kind of majority the seats it needs, and the parties that could reach it."""
-    largest = dict(sorted(seats.items(), key=lambda its: -its[1])[:LARGEST_GROUPS])
     found = {}
     for name, (share, is_enough) in MAJORITIES.items():
         needed = (calc.compute_share_needed if is_enough else calc.compute_majority_needed)(
@@ -598,26 +588,45 @@ def get_majorities(seats: Mapping[str, int], size: int) -> dict[str, dict[str, A
         )
         found[name] = {
             "needed": needed,
-            "groups": [list(its) for its in calc.compute_minimal_majorities(largest, needed)],
+            "groups": _get_groups(seats, needed),
         }
     return found
 
 
-def draw(seats: str, plan: str, left: str) -> str:
-    """Draw a chamber in a seating plan. Texts in are JSON.
+def _get_groups(seats: Mapping[str, int], needed: int) -> list[list[str]]:
+    """The groups of the largest parties that hold so many seats and need each member."""
+    largest = dict(sorted(seats.items(), key=lambda its: -its[1])[:LARGEST_GROUPS])
+    return [list(its) for its in calc.compute_minimal_majorities(largest, needed)]
 
-    ``seats`` lists ``[party, seats]`` as a result does, with ``null`` for members without a
-    party. ``left`` lists the parties on the left of the chair, which counts for opposing
-    benches only.
+
+def list_groups(question: str) -> str:
+    """The possible majorities for a number of seats. Texts in and out are JSON.
+
+    The question holds ``seats``, a list of ``[party, seats]``, and the seats ``needed``.
     """
-    given: dict[str | None, int] = dict(json.loads(seats))
+    asked = json.loads(question)
+    return json.dumps(_get_groups(dict(asked["seats"]), asked["needed"]))
+
+
+def draw(question: str) -> str:
+    """Draw a chamber as the question, a text in JSON, asks for it.
+
+    It holds ``seats``, a list of ``[party, seats]`` with ``null`` for members without a party;
+    the seating ``plan``; ``left``, the parties that sit together on the left of the chair;
+    ``majority``, the seat after which a line is drawn, or ``null``; and ``has_seats``, false for
+    one plain shape per party; and the ``width`` in pixels, at which its numbers can be read.
+    """
+    asked = json.loads(question)
+    given: dict[str | None, int] = dict(asked["seats"])
     return str(
         draw_chamber(
             given,
             colors=_get_colors([party for party in given if party is not None]),
-            width=WIDTH_DRAWING,
-            plan=plan,
-            side_left=json.loads(left) if plan == "opposing_benches" else (),
+            width=asked["width"],
+            plan=asked["plan"],
+            side_left=asked["left"],
+            majority=asked["majority"],
+            has_seats=asked["has_seats"],
         )
     )
 

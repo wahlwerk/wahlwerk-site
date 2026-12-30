@@ -14,13 +14,13 @@
     SHOWN,
     type Group,
     type Pick,
-    type Plan,
     type Shown
   } from '#lib/seats.ts';
   import { MINE, MODES, Study, type Column } from '#lib/study.svelte.ts';
-  import type { Case, Laws, MajorityKind } from '#lib/types.ts';
+  import type { Case, Laws, MajorityKind, Plan } from '#lib/types.ts';
   import {
     getDay,
+    getGroupName,
     getProvision,
     getSetting,
     getStepTitle,
@@ -57,8 +57,10 @@
   let shown = $state<Shown>('party');
   let isTwoTone = $state(false);
   let side = $state<'seat' | 'majority'>('majority');
-  let plan = $state<Plan>('semicircle');
-  let kind = $state<MajorityKind>('half');
+  // the plan the election opens with, until the reader takes another
+  let plan = $derived<Plan>(study.case.plan);
+  let hasSeats = $state(true);
+  let majority = $state<MajorityKind | number>('half');
   // the government of the election, until the reader chooses parties
   let together = $derived(study.case.government?.parties ?? []);
   let picked = $state<{ key: string; pick: Pick } | null>(null);
@@ -66,6 +68,9 @@
 
   const lands = $derived([...new Set(cases.map((its) => its.land))]);
   const { columns } = $derived(study);
+  // a law beside the published result: one left, one right, and between them what differs
+  const isMirrored = $derived(study.mode !== 'votes' && columns.length === 2);
+  const told = $derived(hasSeats ? shown : 'party');
   const mine = $derived(columns.find((column) => column.key === MINE) ?? null);
   const pickedColumn = $derived(columns.find((column) => column.key === picked?.key) ?? null);
 
@@ -82,9 +87,7 @@
     return words.lands[land as keyof typeof words.lands];
   }
   function getLawName(column: Column): string {
-    const { short } = laws.laws[column.law];
-    const isMine = column.draft === study.draft && study.isChanged;
-    return isMine ? fill(texts.changed_law, { law: short }) : short;
+    return laws.laws[column.law].short;
   }
   function getName(column: Column): string {
     if (column.key === 'official') return texts.official;
@@ -99,13 +102,21 @@
     if (study.mode === 'votes') return getLand(study.getCase(column.slug).land);
     return study.mode === 'laws' && column.isOfficial ? texts.in_force : '';
   }
-  /** How many seats each group has, in the order of the key. */
-  function getCounts(column: Column): [Group, number][] {
-    const { outcome } = study.show(column);
-    if (shown === 'party' || !outcome) return [];
-    const counts = countGroups(shown, outcome, together);
-    return GROUPS[shown].map((group) => [group, counts[group]]);
-  }
+  /** The groups the seats are told apart by, each with its number of seats in every chamber. */
+  const groups = $derived.by(() => {
+    if (told === 'party') return [];
+    const counts = new Map(
+      columns.map((column) => {
+        const { outcome } = study.show(column);
+        return [column.key, outcome && countGroups(told, outcome, together)];
+      })
+    );
+    return GROUPS[told].map((group: Group) => ({
+      group,
+      name: getGroupName(told, group, study.case.unit, language),
+      count: (key: string) => counts.get(key)?.[group] ?? null
+    }));
+  });
 
   // ------------------------------------------------------------------
   // The picture
@@ -150,7 +161,7 @@
         key: column.key,
         name: getName(column),
         note: getNote(column),
-        counts: getCounts(column),
+        slug: column.slug,
         isTrouble: study.getTrouble(column) !== null,
         isOld,
         svg: drawing?.svg ?? null,
@@ -159,8 +170,8 @@
           seats: outcome?.parties.map((its) => `${its.name} ${its.seats}`).join(', ') ?? ''
         }),
         group: (pick: Pick, all: number) =>
-          drawing ? getGroup(shown, drawing.outcome, together, pick, all) : ('first' as const),
-        picked: picked?.key === column.key ? picked.pick : null
+          drawing ? getGroup(told, drawing.outcome, together, pick, all) : ('first' as const),
+        picked: hasSeats && picked?.key === column.key ? picked.pick : null
       };
     })
   );
@@ -168,17 +179,15 @@
   // ------------------------------------------------------------------
   // The table and the right side
   // ------------------------------------------------------------------
-  const compared = $derived.by(() => {
-    const rows = columns.map((column) => {
+  const compared = $derived(
+    columns.map((column) => {
       const { outcome, isOld } = study.show(column);
       const isBase = column.isOfficial && study.mode !== 'votes';
       const official = isBase ? null : study.getCase(column.slug).outcome;
       return { key: column.key, name: getName(column), outcome, isOld, official };
-    });
-    if (rows.some((row) => row.official === null) || study.mode === 'votes') return rows;
-    const { outcome } = study.case;
-    return [{ key: 'official', name: texts.official, outcome, isOld: false, official: null }, ...rows];
-  });
+    })
+  );
+  const last = $derived(compared.findLast(({ outcome }) => outcome)?.outcome ?? null);
   const provisions = $derived.by(() => {
     const entries = pickedColumn ? getEntries(pickedColumn.draft) : [];
     const get = (start: string): string => {
@@ -189,16 +198,21 @@
     return { won: get('ElectOnePerUnit'), list: get('DeductUnitSeats') };
   });
 
-  function getWords(change: Change): string {
-    const entry = getEntries(study.draft).find((its) => its.key === change.key);
+  /** A change as a row: the rule, what of it, what the law says, and what holds now. */
+  function getWords(change: Change): [rule: string, what: string, before: string, now: string] {
+    const { change: its } = words;
+    const entry = getEntries(study.draft).find(({ key }) => key === change.key);
     const step = entry ? getStepTitle(laws.nodes[entry.id].text, language) : '';
-    if (change.kind !== 'set') return fill(words.change[`did_${change.kind}`], { step });
-    return fill(words.change.did_set, {
-      step,
-      setting: getSetting(change.name, language),
-      value: getValue(change.name, change.value, language),
-      before: getValue(change.name, change.before, language)
-    });
+    if (change.kind === 'set') {
+      const [before, now] = [change.before, change.value].map((value) =>
+        getValue(change.name, value, language)
+      );
+      return [step, getSetting(change.name, language), before, now];
+    }
+    if (change.kind === 'add') return [step, its.on_off, '–', its.is_new];
+    if (change.kind === 'move') return [step, its.place, '–', its.moved];
+    const isOff = change.kind === 'off';
+    return [step, its.on_off, isOff ? its.state_on : its.state_off, isOff ? its.state_off : its.state_on];
   }
   const caption = $derived.by(() => {
     if (study.isChanged) return texts.caption_changed;
@@ -220,7 +234,10 @@
     if (isMounted) study.run();
   });
   $effect(() => {
-    if (isMounted) study.draw(plan, together);
+    if (isMounted) study.draw({ plan, left: together, majority, hasSeats });
+  });
+  $effect(() => {
+    if (isMounted && last && typeof majority === 'number') void study.askGroups(last, majority);
   });
   $effect(() => {
     const { address } = study;
@@ -264,6 +281,17 @@
   </select>
 {/snippet}
 
+{#snippet choice(name: string, note: string, isShown: boolean, fixed: string, toggle: () => void)}
+  {const isBlocked = $derived(!isShown && study.isFull)}
+  <button
+    class="choice"
+    aria-pressed={isShown}
+    disabled={fixed !== '' || isBlocked}
+    title={fixed || (isBlocked ? texts.full : fill(isShown ? texts.hide : texts.show, { name }))}
+    onclick={toggle}><span>{name}</span><small>{note}</small></button
+  >
+{/snippet}
+
 <main class="screen try">
   <section class="list">
     <div class="choose">
@@ -294,58 +322,37 @@
 
     <div class="rules">
       {#if study.mode === 'laws'}
-        <h2>{texts.laws_shown}</h2>
+        <h2>{texts.laws_shown} <small>({texts.most})</small></h2>
         {#each [...study.offered, ...refused] as id (id)}
+          {const isOwn = $derived(id === study.case.law.id)}
           {const isOffered = $derived(study.case.offered.includes(id))}
-          <label class={{ check: true, never: !isOffered }}>
-            <input
-              type="checkbox"
-              checked={isOffered && study.lawsShown.includes(id)}
-              disabled={!isOffered}
-              onclick={(event) => {
-                study.toggleLaw(id);
-                event.currentTarget.checked = study.lawsShown.includes(id);
-              }}
-            />
-            <span>{laws.laws[id].short}</span>
-            <small>
-              {id === study.case.law.id ? texts.in_force : isOffered ? '' : texts.not_fitting}
-            </small>
-          </label>
+          {@render choice(
+            laws.laws[id].short,
+            isOwn ? texts.in_force : isOffered ? '' : texts.not_fitting,
+            isOwn || (isOffered && study.lawsShown.includes(id)),
+            isOwn ? texts.always : isOffered ? '' : texts.not_fitting,
+            () => study.toggleLaw(id)
+          )}
         {/each}
-        <label class={{ check: true, never: !study.isChanged }}>
-          <input
-            type="checkbox"
-            checked={study.isChanged && study.lawsShown.includes(MINE)}
-            disabled={!study.isChanged}
-            onclick={(event) => {
-              study.toggleLaw(MINE);
-              event.currentTarget.checked = study.lawsShown.includes(MINE);
-            }}
-          />
-          <span>{texts.changed}</span>
-          <small>{study.isChanged ? '' : texts.none_changed}</small>
-        </label>
+        {@render choice(
+          texts.changed,
+          study.isChanged ? '' : texts.none_changed,
+          study.isChanged && study.lawsShown.includes(MINE),
+          study.isChanged ? '' : texts.none_changed,
+          () => study.toggleLaw(MINE)
+        )}
       {:else}
         {#if study.mode === 'votes'}
-          <h2>{texts.votes_shown}</h2>
-          {#each cases as its (its.slug)}
+          <h2>{texts.votes_shown} <small>({texts.most})</small></h2>
+          {#each cases.toSorted((a, b) => Number(b.offered.includes(study.law)) - Number(a.offered.includes(study.law))) as its (its.slug)}
             {const isFitting = $derived(its.offered.includes(study.law))}
-            <label class={{ check: true, never: !isFitting }}>
-              <input
-                type="checkbox"
-                checked={isFitting && study.votesShown.includes(its.slug)}
-                disabled={!isFitting}
-                onclick={(event) => {
-                  study.toggleVotes(its.slug);
-                  event.currentTarget.checked = study.votesShown.includes(its.slug);
-                }}
-              />
-              <span>{getLand(its.land)}, {its.day.slice(0, 4)}</span>
-              <small>
-                {its.law.id === study.law ? texts.in_force : isFitting ? '' : texts.not_fitting}
-              </small>
-            </label>
+            {@render choice(
+              `${getLand(its.land)}, ${its.day.slice(0, 4)}`,
+              its.law.id === study.law ? texts.in_force : isFitting ? '' : texts.not_fitting,
+              isFitting && study.votesShown.includes(its.slug),
+              isFitting ? '' : texts.not_fitting,
+              () => study.toggleVotes(its.slug)
+            )}
           {/each}
         {/if}
         <h2>{texts.quick}</h2>
@@ -404,38 +411,82 @@
       laws={lawCards}
       {chambers}
       {language}
-      isTwoTone={isTwoTone && shown !== 'party'}
-      isFaint={shown === 'together'}
-      pick={(at, pick) => {
-        picked = { key: at, pick };
-        side = 'seat';
-      }}
-    />
-
-    <div class="look">
-      <SeatLook bind:shown bind:isTwoTone options={looks} unit={study.case.unit} {language} />
-      <label class="plan"
-        >{texts.plan}
-        <select bind:value={plan}>
-          {#each PLANS as name (name)}<option value={name}>{texts.plans[name]}</option>{/each}
-        </select>
-        <span>{plan === 'opposing_benches' ? texts.key_benches : ''}</span></label
-      >
-    </div>
-
-    <Comparison chambers={compared} form={study.mode} {language} />
+      {isMirrored}
+      isTwoTone={isTwoTone && told !== 'party'}
+      isFaint={told === 'together'}
+      pick={hasSeats
+        ? (at, pick) => {
+            picked = { key: at, pick };
+            side = 'seat';
+          }
+        : undefined}
+    >
+      {#snippet controls()}
+        <div class="look">
+          <SeatLook
+            bind:shown
+            bind:isTwoTone
+            options={looks}
+            {hasSeats}
+            unit={study.case.unit}
+            {language}
+          >
+            <label
+              >{texts.plan}
+              <select bind:value={plan}>
+                {#each PLANS as name (name)}<option value={name}>{texts.plans[name]}</option>{/each}
+              </select></label
+            >
+            <div class="field">
+              <span id="form">{texts.form}</span>
+              <div class="switch" role="group" aria-labelledby="form">
+                <button aria-pressed={hasSeats} onclick={() => (hasSeats = true)}>{texts.seats}</button>
+                <button aria-pressed={!hasSeats} onclick={() => (hasSeats = false)}
+                  >{texts.shape}</button
+                >
+              </div>
+            </div>
+          </SeatLook>
+        </div>
+      {/snippet}
+      <Comparison
+        chambers={compared}
+        {isMirrored}
+        hasOwn={study.mode === 'votes'}
+        {groups}
+        {isTwoTone}
+        isFaint={told === 'together'}
+        {language}
+      />
+    </Flow>
     <p class="caption">{caption}</p>
     {#if study.isChanged && study.mode !== 'laws'}
       <h2>{words.change.changes}</h2>
-      <ul>
-        {#each study.changes as change, at (at)}<li>{getWords(change)}</li>{/each}
-      </ul>
+      <div class="box">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{words.change.step}</th>
+              <th scope="col">{words.change.setting}</th>
+              <th scope="col">{words.change.before}</th>
+              <th scope="col">{words.change.after}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {#each study.changes as change, at (at)}
+              {const [rule, what, before, now] = $derived(getWords(change))}
+              <tr><th scope="row">{rule}</th><td>{what}</td><td>{before}</td><td>{now}</td></tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
     {/if}
     <p class="caption">
       {texts.source}:
-      {#each study.mode === 'votes' ? columns.map((column) => study.getCase(column.slug)) : [study.case] as its, at (its.slug)}
-        {at ? ', ' : ''}<a href={its.source.url}>{its.source.publisher}, {its.day.slice(0, 4)}</a>
-      {/each}. {texts.address}
+      {#each study.mode === 'votes' ? columns.map((column) => study.getCase(column.slug)) : [study.case] as its (its.slug)}
+        <span class="source"><a href={its.source.url}>{its.source.publisher}, {its.day.slice(0, 4)}</a></span
+        >
+      {/each} {texts.address}
     </p>
   </section>
 
@@ -462,8 +513,9 @@
       <Builder
         chambers={compared}
         bind:together
-        bind:kind
+        bind:majority
         government={study.case.government}
+        groups={last && study.getGroups(last, majority)}
         {language}
       />
     {/if}
@@ -490,7 +542,7 @@
     font-size: var(--size-small);
     color: var(--muted);
   }
-  select {
+  .choose select {
     display: block;
     width: 100%;
     height: 38px;
@@ -505,27 +557,42 @@
   .rules h2:not(:first-child) {
     margin-top: 20px;
   }
-  .check {
-    display: grid;
-    grid-template-columns: 16px 1fr auto;
-    gap: 10px;
-    align-items: center;
-    min-height: 32px;
-    font-size: var(--size-list);
-  }
-  .check input {
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    accent-color: var(--ink);
-  }
-  .check small {
+  h2 small {
     font-size: var(--size-small);
+    font-weight: 400;
     color: var(--muted);
   }
-  .never,
-  .never small {
+  .choice {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: calc(100% + 16px);
+    min-height: 32px;
+    padding: 0 8px;
+    margin-inline: -8px;
+    border-radius: 4px;
+    font-size: var(--size-list);
     color: var(--faint);
+  }
+  .choice small {
+    white-space: nowrap;
+    font-size: var(--size-small);
+  }
+  .choice[aria-pressed='true'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .choice[aria-pressed='true'] small {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .choice:not(:disabled):hover {
+    outline: 1px solid var(--control);
+    outline-offset: -1px;
+  }
+  .choice:disabled {
+    cursor: default;
   }
   .quick {
     display: flex;
@@ -600,34 +667,30 @@
     cursor: default;
   }
   .look {
-    margin-top: 16px;
+    margin-bottom: 12px;
   }
-  .plan {
-    margin: 4px 0 20px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: var(--size-small);
-    color: var(--muted);
+  .stage .box {
+    max-width: none;
   }
-  .plan select {
-    width: auto;
-    font-size: var(--size-small);
+  .stage .box td,
+  .stage .box th:nth-child(n) {
+    text-align: left;
+    padding: 4px 24px 4px 0;
   }
   .caption {
     font-size: var(--size-small);
     color: var(--muted);
     margin: 12px 0 0;
   }
+  .source:not(.source:last-of-type)::after {
+    content: ',';
+  }
+  .source:last-of-type::after {
+    content: '.';
+  }
   .stage h2 {
     margin-top: 20px;
   }
-  ul {
-    margin: 0;
-    padding-left: 20px;
-    font-size: var(--size-list);
-  }
-
   @media (max-width: 1160px), (max-height: 640px) {
     .try {
       grid-template-columns: 340px minmax(0, 1fr);
@@ -655,17 +718,14 @@
       flex-direction: row !important;
       margin-top: 32px;
     }
-    .plan {
-      flex-wrap: wrap;
-    }
     .modes {
       flex-direction: column;
     }
     .modes button,
     .quick button,
     .acts button,
-    select,
-    .check {
+    .choose select,
+    .choice {
       min-height: 44px;
     }
     .line {

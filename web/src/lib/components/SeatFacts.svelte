@@ -43,26 +43,46 @@
   const source = $derived(origin && pick ? getSource(origin, pick.number) : null);
   const won = $derived(source && 'won' in source ? source.won : null);
 
-  const where = $derived.by(() => {
-    if (!source) return '';
+  /** What is said of the seat itself, each with its name. The name of a unit may still load. */
+  const its = $derived.by(() => {
+    if (!source || !pick) return [];
+    const rows: { name: string; value: string; kind?: 'law' | 'place' }[] = [
+      { name: texts.chamber, value: name },
+      { name: texts.number, value: String(pick.number) }
+    ];
     if ('list' in source) {
-      const values = { number: String(source.number), all: String(source.all) };
-      const place = places[source.list];
-      return place
-        ? fill(texts.from_list_of, { ...values, place })
-        : fill(texts.from_list, values);
+      rows.push(
+        { name: texts.from_list, value: places[source.list] ?? texts.of_party_list },
+        { name: texts.list_number, value: String(source.number) },
+        { name: texts.list_seats, value: String(source.all) },
+        { name: texts.provision, value: provisions.list, kind: 'law' }
+      );
+      return rows;
     }
+    const { votes, share, lead, margin, has_majority } = source.won;
     const [region, number] = source.won.unit.split('.wk.');
     // a unit without a number is known by its name, which lies with its votes
-    if (number === undefined) return null;
-    const values = { number: String(Number(number)), place: places[region] ?? '' };
-    return fill(values.place ? texts.won_of : texts.won, values);
+    if (number === undefined) rows.push({ name: texts.won_in, value: '', kind: 'place' });
+    else {
+      const parts = [fill(texts.wahlkreis, { number: String(Number(number)) }), places[region]].filter(Boolean);
+      rows.push({ name: texts.won_in, value: parts.join(', ') });
+    }
+    rows.push({ name: texts.provision, value: provisions.won, kind: 'law' });
+    if (votes === null || share === null || lead === null || margin === null) return rows;
+    return [
+      ...rows,
+      { name: texts.votes, value: whole.format(votes) },
+      { name: texts.share, value: tenth.format(share) },
+      { name: texts.lead, value: whole.format(lead) },
+      { name: texts.margin, value: tenth.format(margin) },
+      { name: texts.win, value: has_majority ? texts.absolute : texts.relative }
+    ];
   });
   const facts = $derived.by(() => {
     if (!party || !origin || !outcome) return [];
     const share = outcome.shares[party.id];
     const rows = [
-      { name: units.share, value: share === undefined ? '–' : `${tenth.format(share)} %` }
+      { name: units.share, value: share === undefined ? '–' : tenth.format(share) }
     ];
     // a law that owes no seats by votes knows neither overhang nor lists
     if (origin.owed !== null) {
@@ -88,35 +108,31 @@
   {#if party && origin && pick}
     <p class="who">
       <span class="dot" style={`background:light-dark(${party.colors[0]},${party.colors[1]})`}
-      ></span><b>{party.name}</b>, {fill(texts.number, {
-        number: String(pick.number),
-        all: String(party.seats)
-      })}
+      ></span><b>{party.name}</b>
     </p>
-    <p class="quiet">{name}</p>
-    <p>
-      {#if where !== null}
-        {where}
-      {:else if won}
-        {#await getDistricts(folder, slug)}
-          {texts.loading}
-        {:then districts}
-          {fill(texts.won_in, { place: districts.places[won.unit] ?? won.unit })}
-        {:catch}
-          {units.failed}
-        {/await}
-      {/if}
-    </p>
-    {#if won && won.votes !== null && won.lead !== null && won.share !== null && won.margin !== null}
-      <p>
-        {fill(texts.votes, { votes: whole.format(won.votes), share: tenth.format(won.share) })}
-        {fill(texts.lead, { lead: whole.format(won.lead), margin: tenth.format(won.margin) })}
-        {won.has_majority ? texts.absolute : texts.relative}
-      </p>
-    {:else if won}
-      <p>{texts.no_votes}</p>
-    {/if}
-    <p class="law">{won ? provisions.won : provisions.list}</p>
+    <table class="its">
+      <tbody>
+        {#each its as fact (fact.name)}
+          <tr>
+            <th scope="row">{fact.name}</th>
+            <td class={fact.kind}>
+              {#if fact.kind === 'place' && won}
+                {#await getDistricts(folder, slug)}
+                  {texts.loading}
+                {:then districts}
+                  {districts.places[won.unit] ?? won.unit}
+                {:catch}
+                  {units.failed}
+                {/await}
+              {:else}
+                {fact.value}
+              {/if}
+            </td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+    {#if won && won.votes === null}<p class="quiet">{texts.no_votes}</p>{/if}
 
     {#if won && won.votes !== null}
       <h3>{units.district}</h3>
@@ -193,6 +209,9 @@
   }
   .law {
     color: var(--law);
+  }
+  .its td {
+    overflow-wrap: anywhere;
   }
   .bad {
     color: var(--stop);
