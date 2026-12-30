@@ -787,6 +787,7 @@
   "matters": {
     "election-of-head-of-government": "Wahl der Regierungsspitze",
     "amendment-of-constitution": "Änderung der Verfassung",
-    "motion": "Antrag"
+    "motion": "Antrag",
+    "constructive-vote-of-no-confidence": "Konstruktives Misstrauensvotum"
   }
 }

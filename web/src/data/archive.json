@@ -417,6 +417,11 @@
      "day": "1980-11-05",
      "matter": "election-of-head-of-government",
      "subject": "Wahl des Bundeskanzlers: Helmut Schmidt"
+    },
+    {
+     "day": "1982-10-01",
+     "matter": "constructive-vote-of-no-confidence",
+     "subject": "Konstruktives Misstrauensvotum, Wahl eines Nachfolgers: Dr. Helmut Kohl"
     }
    ]
   },
@@ -455,6 +460,11 @@
      "day": "1972-12-14",
      "matter": "election-of-head-of-government",
      "subject": "Wahl des Bundeskanzlers: Willy Brandt"
+    },
+    {
+     "day": "1974-05-16",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Helmut Schmidt"
     }
    ]
   },
@@ -474,6 +484,11 @@
      "day": "1969-10-21",
      "matter": "election-of-head-of-government",
      "subject": "Wahl des Bundeskanzlers: Willy Brandt"
+    },
+    {
+     "day": "1972-04-27",
+     "matter": "constructive-vote-of-no-confidence",
+     "subject": "Konstruktives Misstrauensvotum, Wahl eines Nachfolgers: Dr. Rainer Barzel"
     }
    ]
   },
@@ -493,6 +508,11 @@
      "day": "1965-10-20",
      "matter": "election-of-head-of-government",
      "subject": "Wahl des Bundeskanzlers: Prof. Dr. Ludwig Erhard"
+    },
+    {
+     "day": "1966-12-01",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Dr. h. c. Kurt Georg Kiesinger"
     }
    ]
   },
@@ -512,6 +532,11 @@
      "day": "1961-11-07",
      "matter": "election-of-head-of-government",
      "subject": "Wahl des Bundeskanzlers: Dr. Konrad Adenauer"
+    },
+    {
+     "day": "1963-10-16",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Prof. Dr. Ludwig Erhard"
     }
    ]
   },
