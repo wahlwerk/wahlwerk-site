@@ -44,7 +44,8 @@
     chambers,
     language,
     isTwoTone = false,
-    isFaint = false,
+    isSecondSmall = false,
+    raised = [],
     isMirrored = false,
     pick,
     controls,
@@ -55,7 +56,9 @@
     chambers: ChamberCard[];
     language: Language;
     isTwoTone?: boolean;
-    isFaint?: boolean;
+    isSecondSmall?: boolean;
+    /** The parties that are put together, in every chamber. */
+    raised?: readonly string[];
     /** Whether two chambers stand left and right of what tells them apart. */
     isMirrored?: boolean;
     pick?: (key: string, pick: Pick | null) => void;
@@ -157,7 +160,8 @@
                 label={card.label}
                 group={card.group}
                 {isTwoTone}
-                {isFaint}
+                {isSecondSmall}
+                {raised}
                 picked={card.picked}
                 pick={pick && ((its) => pick(card.key, its))}
               />

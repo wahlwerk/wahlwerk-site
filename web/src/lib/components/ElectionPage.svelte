@@ -429,7 +429,8 @@
             election={election.slug}
             group={getLook}
             isTwoTone={isTwoTone && shown !== 'party' && picture.isLast}
-            isFaint={shown === 'together' && picture.isLast}
+            isSecondSmall={shown === 'together' && picture.isLast}
+            raised={together}
             picked={chosen}
             pick={hasSeats
               ? (seat) => {

@@ -448,7 +448,8 @@
       {language}
       {isMirrored}
       isTwoTone={isTwoTone && told !== 'party'}
-      isFaint={told === 'together'}
+      isSecondSmall={told === 'together'}
+      raised={together}
       pick={hasSeats
         ? (at, pick) => {
             picked = pick && { key: at, pick };
@@ -475,7 +476,7 @@
         hasOwn={study.mode === 'votes'}
         {groups}
         {isTwoTone}
-        isFaint={told === 'together'}
+        isSecondSmall={told === 'together'}
         {language}
       />
     </Flow>

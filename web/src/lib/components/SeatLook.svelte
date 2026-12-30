@@ -103,7 +103,7 @@
                   ><span class={{ unseen: !hasSeats }}><Swatch
                     group={key === 'given' ? 'first' : 'second'}
                     isTwoTone={false}
-                    isFaint={false}
+                    isSecondSmall={false}
                     isOpen={key === 'open'}
                   /></span>{name}</span
                 ></th
@@ -134,7 +134,7 @@
               <tr>
                 <th scope="row"
                   ><span class="group"
-                    ><Swatch {group} {isTwoTone} isFaint={name === 'together'} />{getGroupName(
+                    ><Swatch {group} {isTwoTone} isSecondSmall={name === 'together'} />{getGroupName(
                       name,
                       group,
                       unit,
@@ -151,7 +151,7 @@
       {:else}
         {#each GROUPS[name] as group (group)}
           <span class="group"
-            ><Swatch {group} {isTwoTone} isFaint={name === 'together'} />{getGroupName(
+            ><Swatch {group} {isTwoTone} isSecondSmall={name === 'together'} />{getGroupName(
               name,
               group,
               unit,

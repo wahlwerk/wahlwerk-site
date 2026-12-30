@@ -25,7 +25,7 @@
     hasOwn = false,
     groups = [],
     isTwoTone = false,
-    isFaint = false,
+    isSecondSmall = false,
     language
   }: {
     chambers: Chamber[];
@@ -35,7 +35,7 @@
     /** The groups the seats are told apart by, with their number in a chamber. */
     groups?: { group: Group; name: string; count: (key: string) => number | null }[];
     isTwoTone?: boolean;
-    isFaint?: boolean;
+    isSecondSmall?: boolean;
     language: Language;
   } = $props();
 
@@ -181,7 +181,7 @@
 {#snippet name(row: Row)}
   <th scope="row"><span class="called">
     {#if row.group}
-      <Swatch group={row.group} {isTwoTone} {isFaint} />
+      <Swatch group={row.group} {isTwoTone} {isSecondSmall} />
     {:else if !row.isAll}
       <span
         class="dot"

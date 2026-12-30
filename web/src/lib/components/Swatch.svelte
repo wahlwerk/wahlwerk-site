@@ -5,12 +5,12 @@
   let {
     group,
     isTwoTone,
-    isFaint,
+    isSecondSmall,
     isOpen = false
   }: {
     group: Group;
     isTwoTone: boolean;
-    isFaint: boolean;
+    isSecondSmall: boolean;
     /** The sign of a seat that is nobody's yet. */
     isOpen?: boolean;
   } = $props();
@@ -19,9 +19,9 @@
 <i
   class={{
     open: isOpen,
-    hollow: !isTwoTone && group === 'second' && !isFaint,
+    hollow: !isTwoTone && group === 'second' && !isSecondSmall,
     pale: !isTwoTone && group === 'third',
-    back: group === 'second' && isFaint
+    back: group === 'second' && isSecondSmall
   }}
   style={isTwoTone ? `background:var(--seat-${group})` : ''}
 ></i>
@@ -45,11 +45,8 @@
   .pale {
     opacity: 0.25;
   }
-  /* as a seat that steps back: smaller and greyer */
+  /* as a seat that steps back: smaller */
   .back {
-    transform: scale(0.7);
-  }
-  .back:not([style]) {
-    background: color-mix(in srgb, var(--ink) 45%, var(--control));
+    scale: 0.7;
   }
 </style>

@@ -11,7 +11,8 @@
     election = '',
     group = () => 'first',
     isTwoTone = false,
-    isFaint = false,
+    isSecondSmall = false,
+    raised = [],
     picked = null,
     can = () => true,
     pick
@@ -24,9 +25,11 @@
     group?: (pick: Pick, all: number) => Group;
     /** Whether the groups have colours of their own in place of those of the parties. */
     isTwoTone?: boolean;
-    /** Whether the second group only steps back: its seats are smaller and greyer, and the first
-     *  group stands on a ground of its own. */
-    isFaint?: boolean;
+    /** Whether the seats of the second group are only smaller, in the colour they have. */
+    isSecondSmall?: boolean;
+    /** The parties that are put together. Their seats stand on one ground; where each party is
+     *  one shape, theirs are lifted and stand a little apart from the others. */
+    raised?: readonly string[];
     picked?: Pick | null;
     /** Whether something is known of a seat, so that it can be chosen. */
     can?: (pick: Pick) => boolean;
@@ -38,10 +41,10 @@
 
   /** How far the ground of a group reaches around a seat, in radii of the seat. Two seats stand
    *  2.5 radii apart, so the grounds of neighbours overlap. */
-  const REACH = 1.85;
+  const REACH = 1.5;
   /** How far the edge of the ground is smoothed, in radii of a seat: the dents between two
    *  neighbours fill up, and a gap as wide as a seat stays open. */
-  const SMOOTH = 1.1;
+  const SMOOTH = 0.85;
   const SVG = 'http://www.w3.org/2000/svg';
   let count = 0;
 
@@ -83,6 +86,44 @@
     first.before(ground);
   }
 
+  /** How far the shapes of the parties put together move away from the others, as a part of
+   *  the width of the drawing. */
+  const LIFT = 0.02;
+
+  /** The middle of what some shapes cover together. */
+  function getMiddle(shapes: SVGGraphicsElement[]): [number, number] {
+    const boxes = shapes.map((shape) => shape.getBBox());
+    const left = Math.min(...boxes.map((its) => its.x));
+    const right = Math.max(...boxes.map((its) => its.x + its.width));
+    const top = Math.min(...boxes.map((its) => its.y));
+    const bottom = Math.max(...boxes.map((its) => its.y + its.height));
+    return [(left + right) / 2, (top + bottom) / 2];
+  }
+
+  /** Where each party is one shape: lift those of some parties, as one block, away from the
+   *  middle of the chamber. The number on a shape goes with it. */
+  function liftShapes(parties: readonly string[]): void {
+    const svg = box?.querySelector('svg');
+    const shapes = [...(svg?.querySelectorAll<SVGGElement>('g[id^="party-"]') ?? [])].filter(
+      (shape) => !shape.querySelector('circle')
+    );
+    if (!svg || !shapes.length) return;
+    const lifted = shapes.filter((shape) => parties.includes(shape.id.slice('party-'.length)));
+    let move = '';
+    if (lifted.length && lifted.length < shapes.length) {
+      const [all, its] = [getMiddle(shapes), getMiddle(lifted)];
+      const away = Math.hypot(its[0] - all[0], its[1] - all[1]);
+      const far = (LIFT * svg.viewBox.baseVal.width) / (away || 1);
+      move = `${(its[0] - all[0]) * far}px ${(its[1] - all[1]) * far}px`;
+    }
+    for (const shape of shapes) {
+      const isLifted = move !== '' && lifted.includes(shape);
+      shape.classList.toggle('lifted', isLifted);
+      const number = svg.querySelector<SVGElement>(`text.party-on-${shape.id.slice('party-'.length)}`);
+      for (const part of [shape, number]) part?.style.setProperty('translate', isLifted ? move : '');
+    }
+  }
+
   /** Every seat of the drawing in its order, with its party and its number in it. */
   function getSeats(): { circle: SVGCircleElement; party: string | null; number: number; all: number }[] {
     return [...(box?.querySelectorAll('g[id^="party-"]') ?? [])].flatMap((group) => {
@@ -119,10 +160,10 @@
     const seats = getSeats();
     for (const { circle, party, number, all } of seats) {
       const its = group({ party, number }, all);
-      if (its === 'first') front.push(circle);
-      circle.classList.toggle('hollow', !isTwoTone && its === 'second' && !isFaint);
+      if (party && raised.includes(party)) front.push(circle);
+      circle.classList.toggle('hollow', !isTwoTone && its === 'second' && !isSecondSmall);
       circle.classList.toggle('pale', !isTwoTone && its === 'third');
-      circle.classList.toggle('back', its === 'second' && isFaint);
+      circle.classList.toggle('back', its === 'second' && isSecondSmall);
       circle.classList.toggle('toned', isTwoTone);
       circle.classList.toggle('open', can({ party, number }));
       circle.style.setProperty(
@@ -134,7 +175,8 @@
       if (isPicked) circle.parentElement?.append(circle); // over its neighbours
     }
     // a ground only tells apart where some seats stand on it and others do not
-    layGround(isFaint && front.length < seats.length ? front : []);
+    layGround(front.length < seats.length ? front : []);
+    liftShapes(raised);
   });
 
   /** The seat under the mouse, or the next one where a finger is wider than a seat. Beside the
@@ -214,6 +256,8 @@
   }
   .chamber :global(svg) {
     display: block;
+    /* a ground or a lifted shape may reach a little over the edge */
+    overflow: visible;
     width: 100%;
     height: auto;
   }
@@ -246,12 +290,15 @@
   .chamber :global(circle.pale) {
     opacity: 0.2;
   }
-  /* a seat that steps back keeps the colour of its party, greyer, and is smaller */
+  /* a seat that steps back keeps its colour and is smaller */
   .chamber :global(circle.back) {
-    fill: color-mix(in srgb, var(--own) 45%, var(--control)) !important;
     transform-box: fill-box;
     transform-origin: center;
-    transform: scale(0.7);
+    scale: 0.7;
+  }
+  /* the shapes of the parties put together, lifted off the page like the ground of seats */
+  .chamber :global(g.lifted) {
+    filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--ink) 40%, transparent));
   }
   /* what the others stand on: one shape, lifted off the page by its shadow */
   .chamber :global(g.ground) {

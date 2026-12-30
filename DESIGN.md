@@ -221,10 +221,13 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   relative win, by close wins (a lead under 5 points) and by overhang. The groups are filled, hollow
   and pale in the colours of the parties, or have three colours of their own (`seat-first`,
   `seat-second`, `seat-third`). The key names each group, and its seats are counted.
-- **By majority, the parties keep their colours.** The seats of the minority are smaller (0.7) and
-  greyer, and those of the majority stand on one ground with a shadow, a little off the paper in
-  both themes. The ground is one shape with a smooth outline that follows the seats, also around
-  the bend of a semicircle. Size and ground say it without the colour.
+- **The parties put together stand on one ground**, as soon as one is chosen for a majority and
+  whatever the seats are told apart by. The ground is a little off the paper in both themes, has a
+  shadow and one smooth outline that follows the seats closely, also around the bend of a
+  semicircle. Where each party is one shape, the shapes of these parties are lifted by a shadow
+  and stand a little apart from the others, as one block, with their numbers.
+- **By majority or minority, the parties keep their colours** and the seats of the minority are
+  only smaller (0.7). The two colours of their own for majority and minority stay a choice.
 - **A majority is half, 3/5, 2/3 or a number that is typed in.** The parties put together sit on the
   left in every plan, and a line crosses the chamber behind the last seat that is needed. It runs through the gaps and is thinner
   than they are, so of every seat it is plain on which side it is. With no
@@ -283,7 +286,8 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 - They come from `wahlwerk.draw` and are written into the page by `build.py`. The page sets
   their width. It may hide their labels, except the number of seats in the middle of the chamber,
   and it may change how a seat looks: filled, hollow, pale or chosen. Where a seat stands is
-  decided by the drawing; the page only shows the way there.
+  decided by the drawing; the page only shows the way there, and sets the shapes of the parties
+  put together a little apart.
 - **A chamber has five seating plans**: semicircle, horseshoe, circle, opposing benches and
   classroom. They come from the engine. A chamber opens in the plan of its
   parliament: the House of Commons on opposing benches, the others in a semicircle.
