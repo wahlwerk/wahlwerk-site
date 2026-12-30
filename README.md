@@ -46,7 +46,9 @@ npm run dev                    # local server, serves docs/ as the public direct
 npm run build                  # writes docs/index.html and docs/assets/
 ```
 
-`docs/` is committed and served by GitHub Pages (branch `main`, folder `/docs`).
+`docs/` is committed and served by GitHub Pages (branch `main`, folder `/docs`). The new site in
+`web/` goes online through `.github/workflows/pages.yml`, once the source of GitHub Pages in the
+settings of the repository is GitHub Actions; the old site then stands under `old/`.
 
 ## Licence
 

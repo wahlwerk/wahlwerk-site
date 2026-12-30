@@ -52,10 +52,11 @@ web/
   src/lib/motion.ts         seats that go to their new places
   src/lib/outcome.ts        what several runs are compared by, and the columns picture and table share
   src/lib/engine.ts         asks the worker, and stops a run that does not end
+  src/lib/operator.ts       who runs the site, for the Impressum; an empty value is not shown
   src/lib/components/       pages: HomePage, IndexPage (all elections), ElectionPage (one, step by step, under
                             any law that runs on its votes),
                             TryPage, LawsPage, LawPage, ArchivePage (what is on record, as a timeline and a
-                            table). Parts: Timeline (elections, laws and votes in the chamber on a line of years), Flow (votes, laws, chambers in one
+                            table), ImpressumPage. Parts: Timeline (elections, laws and votes in the chamber on a line of years), Flow (votes, laws, chambers in one
                             picture), Chamber (seats to choose), Rules, Comparison, Builder (majorities),
                             SeatFacts, StepData (what the engine holds after a step), SeatLook (by what seats are told apart), Swatch, Seats (a legend). screen.css: the frame of one screen
   src/routes/               the addresses; English at the root, German under de/
@@ -78,6 +79,8 @@ web/
 - Commands are in the README. Before a commit: `build.py`, `test_data.py`, ruff, mypy, `npm run check`, `npm run build`,
   and for a changed page the list at the end of `DESIGN.md`.
 - SvelteKit is configured in `vite.config.ts`. A visible text is never written in a component.
+- `.github/workflows/pages.yml` builds `web/` on a push to `main` and puts it online, with the old
+  site of `docs/` under `old/`. It works once GitHub Pages of the repository is set to GitHub Actions.
 
 ## The site as it stands
 

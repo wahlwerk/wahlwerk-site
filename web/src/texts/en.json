@@ -7,7 +7,8 @@
     "light": "Light",
     "laws": "Laws",
     "try": "Try it",
-    "archive": "Archive"
+    "archive": "Archive",
+    "impressum": "Impressum"
   },
   "error": {
     "title": "There is no page at this address",
@@ -792,5 +793,22 @@
     "amendment-of-constitution": "Amendment of the constitution",
     "motion": "Motion",
     "constructive-vote-of-no-confidence": "Constructive vote of no confidence"
+  },
+  "impressum": {
+    "title": "Impressum",
+    "lead": "Who is responsible for this site, where its numbers come from, and what it does in your browser.",
+    "responsible": "Responsible under § 5 DDG",
+    "name": "Name",
+    "address": "Address",
+    "contact": "Contact",
+    "code": "Code",
+    "about_title": "About this site",
+    "about": "wahlwerk is an independent project. It belongs to no election authority, parliament or party. The seats on this site are worked out by the wahlwerk engine from published results, and its tests check that they equal the published ones. The official result of an election is the one its election authority publishes.",
+    "data_title": "Data and licences",
+    "data": "The engine and this site are under GPL-3.0. The results come from the archive of wahlwerk and stay under the licence of their source. They were published by:",
+    "privacy_title": "Privacy",
+    "privacy": "The site sets no cookies and counts no visits. Your choice of theme and language is kept in the storage of your own browser and never leaves it. The typeface and the Python that runs a changed law are served by the site itself. The site is hosted on GitHub Pages, which logs requests as the privacy statement of GitHub describes.",
+    "disclaimer_title": "Disclaimer",
+    "disclaimer": "The content is given for information, without warranty of any kind. Despite the tests, errors in the data or the engine are possible. Check a number against the official publication before you rely on it."
   }
 }

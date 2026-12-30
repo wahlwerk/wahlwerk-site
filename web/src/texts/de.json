@@ -7,7 +7,8 @@
     "light": "Hell",
     "laws": "Gesetze",
     "try": "Ausprobieren",
-    "archive": "Archiv"
+    "archive": "Archiv",
+    "impressum": "Impressum"
   },
   "error": {
     "title": "Unter dieser Adresse gibt es keine Seite",
@@ -792,5 +793,22 @@
     "amendment-of-constitution": "Änderung der Verfassung",
     "motion": "Antrag",
     "constructive-vote-of-no-confidence": "Konstruktives Misstrauensvotum"
+  },
+  "impressum": {
+    "title": "Impressum",
+    "lead": "Wer für diese Seite verantwortlich ist, woher ihre Zahlen kommen und was sie in deinem Browser tut.",
+    "responsible": "Verantwortlich nach § 5 DDG",
+    "name": "Name",
+    "address": "Anschrift",
+    "contact": "Kontakt",
+    "code": "Code",
+    "about_title": "Über diese Seite",
+    "about": "wahlwerk ist ein unabhängiges Projekt. Es gehört zu keiner Wahlleitung, keinem Parlament und keiner Partei. Die Sitze auf dieser Seite berechnet die Engine von wahlwerk aus veröffentlichten Ergebnissen, und ihre Tests prüfen, dass sie den veröffentlichten gleichen. Das amtliche Ergebnis einer Wahl ist das, das ihre Wahlleitung veröffentlicht.",
+    "data_title": "Daten und Lizenzen",
+    "data": "Die Engine und diese Seite stehen unter GPL-3.0. Die Ergebnisse kommen aus dem Archiv von wahlwerk und bleiben unter der Lizenz ihrer Quelle. Veröffentlicht haben sie:",
+    "privacy_title": "Datenschutz",
+    "privacy": "Die Seite setzt keine Cookies und zählt keine Besuche. Deine Wahl von Farbschema und Sprache bleibt im Speicher deines eigenen Browsers und verlässt ihn nie. Die Schrift und das Python, das ein geändertes Gesetz ausführt, liefert die Seite selbst aus. Die Seite liegt bei GitHub Pages, das Anfragen so protokolliert, wie es die Datenschutzerklärung von GitHub beschreibt.",
+    "disclaimer_title": "Haftung",
+    "disclaimer": "Die Inhalte dienen der Information, ohne jede Gewähr. Trotz der Tests sind Fehler in den Daten oder in der Engine möglich. Prüfe eine Zahl an der amtlichen Veröffentlichung, bevor du dich auf sie verlässt."
   }
 }

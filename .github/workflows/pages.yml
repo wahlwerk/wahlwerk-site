@@ -1,0 +1,54 @@
+# Builds the site in web/ and puts it online with GitHub Pages. The data of the pages is
+# committed, so nothing but the pages is built here. The site of before 2026-12-30, the folder
+# docs/, stays reachable under old/ until its pages are rebuilt.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: [web/**, docs/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build the pages
+        working-directory: web
+        env:
+          # the folder of the host the site stands in
+          BASE_FOLDER: ${{ github.event.repository.name }}
+        run: |
+          npm ci
+          npm run check
+          npm run build
+      - name: Keep the old site under old/
+        run: cp -r docs web/build/old
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

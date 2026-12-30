@@ -69,6 +69,7 @@
         <a href={to} aria-current={part === name ? 'page' : undefined}>{texts.site[name]}</a>
       {/each}
     </nav>
+    <a class="legal" href={language === 'de' ? resolve('/de/impressum') : resolve('/impressum')} aria-current={part === 'impressum' ? 'page' : undefined}>{texts.site.impressum}</a>
     <button class="theme" onclick={switchTheme}>
       <span class="to-dark">{texts.site.dark}</span><span class="to-light">{texts.site.light}</span>
     </button>
@@ -108,8 +109,12 @@
     text-underline-offset: 6px;
     text-decoration-thickness: 2px;
   }
-  .theme {
+  .legal {
     margin-left: auto;
+    line-height: 44px;
+    white-space: nowrap;
+  }
+  .theme {
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;
