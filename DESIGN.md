@@ -1,24 +1,199 @@
-# Design: wahlwerk-site
+# Design and UI guide
 
-The locked system. This site already has a design system; every Hallmark run reads this file first and works inside it. Change it on purpose; the file is the rule.
+Written on 2026-12-30. It replaces the design file of the first site. [`design/example.html`](design/example.html)
+is one page built by these rules, with the numbers of a real run: open it in a browser, step
+through it, switch the language, make the window narrow. `design/example.py` writes it.
 
-## System
-- Genre: custom, the house system of wahlwerk. An explanatory reference site (laws, protocols, chambers), not a landing page.
-- Theme: none. Do not deal a theme, pick fonts or propose a direction.
-- Shape: one column at `--page-width`, as `AGENTS.md` describes. A new page follows the existing pages.
+The pages online are still those of the first site. They are not changed to this guide; they
+are replaced ([`PLAN.md`](PLAN.md)).
 
-## Tokens
-`frontend/src/lib/tokens.ts` is the single source of truth for every colour (light and dark), party colour, font and radius. `installTokens()` writes them into one stylesheet; `StyleGuide.svelte` renders them.
-- No component hard-codes a colour, font or radius. A new value is a token in `tokens.ts` with a `usage` note.
-- Both themes: every colour token has a light and a dark value; check both.
-- Party colours encode parties in data and nothing else. They are copied from wahlwerk-ui's `parties.py`; change them there first.
-- Drawings (chambers, protocols, sketches) come from wahlwerk-ui and follow its `STYLE.md`. They are not restyled on the page.
+## 1. The idea
 
-## Writing
-- Formulas and laws are read from the engine, never typed. Full rules: `AGENTS.md`.
+**A technical drawing that can be read step by step.** The law is a list of steps, the
+chamber is a drawing, and a table fills with numbers as the steps go by. The page around them
+is quiet: paper, ink, thin lines.
 
-## Hallmark in this repo
-- Tokens stay in `tokens.ts`. No `tokens.css`, no second `:root` block, no parallel token file.
-- No Hallmark stamp or critique line in any CSS, no `.hallmark/` folder in the repository.
-- Existing pages change only as asked, in this system. `redesign` and `audit` only when the maintainer names them; an audit reports and changes nothing.
-- Where a Hallmark gate and this system disagree, this system wins; waive the gate on the record as "house system".
+- The chamber is seen first. Its parties are the only strong colours on a page.
+- Ochre means the law, and nothing else: a provision, and what the chosen step has just set.
+- Everything else is ink on paper, stronger or fainter.
+
+### What stays and what goes
+
+| From the first site | Now | Why |
+| --- | --- | --- |
+| Warm paper, near-black ink, thin lines, light and dark | Stays | It is the look of the drawings and suits them. |
+| Drawings made in code, in IBM Plex Mono at 11 px | Stays | One hand draws the site, the docs and the notebooks. |
+| One gold accent `#b8860b` | Darker, `#7d5806` on light paper | As text the old one had a contrast of 3.0 to 1 on the paper. 4.5 is needed. |
+| Faint labels `#a7a49b` | Darker, `#6e6b64` | They had 2.3 to 1 on the paper. The engine draws with the new ink already. |
+| Gold for eyebrows, badges, focus and links as well | Ochre for the law only | A colour that means five things means nothing. |
+| Headings in Literata, text in Plex Sans, labels in Plex Mono | Plex Sans and Plex Mono | A serif heading was seen before the drawing. Two faces of one family are enough. |
+| A centred opening with statistics, then a row of cards with an icon | A real election on the first screen | The cards could stand on any site. The election could not. |
+| Cards that lift with a shadow under the pointer | No card, no shadow | Nothing moves that was not asked to. |
+| Small upper-case lines over headings, in four variants | None | The heading says it. |
+| Justified text | Left-aligned | Narrow columns of justified text have holes. |
+| A middle dot between items | A comma, a colon or space | The dot is the multiplication sign. |
+
+## 2. Tokens
+
+They live in one file, `frontend/src/lib/tokens.ts`, and get these values with the first page
+of the new site. No component writes a colour, a font or a size of its own. The page with all
+tokens (`#/style` today) is drawn from that file.
+
+### Colours
+
+Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre ground.
+
+| Token | Light | Dark | For | Contrast light | Contrast dark |
+| --- | --- | --- | --- | --- | --- |
+| `paper` | `#f6f5f1` | `#15161a` | The page | | |
+| `surface` | `#ffffff` | `#1d1f24` | What floats over the page: a menu, a dialog, a tooltip | | |
+| `ink` | `#1d1f24` | `#e9e7e1` | Text, headings, numbers, the focus ring | 15.1, 16.5, 13.4 | 14.6, 13.3, 10.2 |
+| `muted` | `#5d606a` | `#a3a5ad` | Second level: captions, column heads, navigation | 5.8, 6.3, 5.1 | 7.4, 6.7, 5.1 |
+| `faint` | `#6e6b64` | `#90929a` | A value that does not count or is not known yet | 4.9, 5.3, never | 5.8, 5.3, never |
+| `law` | `#7d5806` | `#e0b54a` | A provision | 5.9, 6.4, 5.2 | 9.4, 8.5, 6.6 |
+| `law-soft` | `#f3e7c4` | `#3a3222` | The ground of the chosen step and of what it has set | | |
+| `line` | `#dcd9d0` | `#34363d` | A hairline that only separates | not needed | not needed |
+| `control` | `#85888f` | `#7e818a` | The border of a button or a field | 3.3, 3.5, never | 4.6, 4.2, 3.3 |
+
+- 4.5 to 1 is needed for text, and 3 to 1 for the border of a control. "Never" means that the
+  colour is not used on that ground.
+- Party colours come from the engine (`PARTY_COLORS`) through `build.py` and are not copied
+  by hand. They stand for a party in data and for nothing else. The name of the party always
+  stands beside its colour.
+- A drawing gets its inks from `wahlwerk.draw`. The two lists hold the same values.
+
+### Type
+
+| Size | Face | For |
+| --- | --- | --- |
+| 40 px, 600 | Plex Sans | The one number of a page, such as the size of the chamber |
+| 28 px, 600 (24 on a phone) | Plex Sans | The title of the page |
+| 20 px, 600 | Plex Sans | A section |
+| 16 px | Plex Sans | Text |
+| 14 px | Plex Sans | Lists, tables, the panels |
+| 13 px | Plex Sans | Captions, column heads, the foot of the page |
+| 11 px | Plex Mono | Step numbers, provisions, phases, labels in a drawing |
+
+- Weight is 400 or 600. Nothing under 16 px is lighter than 400.
+- Text is at most 680 px wide and left-aligned.
+- Code, the names of facts and provisions are set in Plex Mono, where a zero has a mark.
+- The font files are served from the site itself, never from another host.
+
+### Space and lines
+
+- Steps of space: 4, 8, 16, 24, 40 and 48 px. 8 inside a group, 16 to 24 between groups, 40
+  between columns, 48 between sections.
+- What separates two things is, in this order: space, a hairline, a different ground. Only one
+  of them at an edge.
+- A hairline is 1 px in `line`. It stands between things, never around them, and not after
+  the last.
+- A corner is round by 4 px, and only on buttons, fields and what floats.
+
+## 3. The page
+
+```
++------------------------------------------------------------------+
+| wahlwerk  Elections  Laws  Formulas  Use it              Deutsch |   48 px
++------------------------------------------------------------------+
+| Title                                                            |
+| One or two sentences.                                            |
+|                                                                  |
+| steps            97 seats                        [Back] [Next]   |
+|  1 ...           (the chamber)                   18. Name        |
+|  2 ...                                           What happened   |
+|  3 ...           party  votes  share  seats      Provision       |
+|  ...             ...                             In full         |
++------------------------------------------------------------------+
+   340 px           the rest                          232 px           at most 1264 px
+```
+
+- **Left is what can be chosen, the middle is the state, right is what the chosen thing is.**
+  This holds for an election, a law and a formula.
+- Under 1140 px the right column moves under the middle. Under 760 px all stands in one
+  column: number, chamber, what the step did, table, and the list of steps last. Back and
+  Next then lie at the bottom of the screen.
+- A page of text only is one column of 680 px.
+- The first screen shows the result. The steps lead back to how it came about.
+
+## 4. How it behaves
+
+- **Nothing moves.** A step changes what is in the places, never the places. The drawing, the
+  text and the table keep room for their largest content. This is measured: the example was
+  stepped through in both languages at 1284, 984 and 390 px, and no element changed its
+  position.
+- **A step is chosen** by a click, with the arrow keys in the list, or with Back and Next. The
+  address follows (`#step-8`), so a step can be sent to someone.
+- **What the chosen step has set is marked** in the list and in the table with the same
+  ground, and is bold in the list. It can be read without seeing the colour, because the text
+  on the right says it as well.
+- **A value that is not known yet is a dash**, never a 0. The seats are grey until the law
+  gives them to a party.
+- **A change is at once.** No movement is planned. If one is added, it takes 0.2 s at most and
+  is off with `prefers-reduced-motion`.
+- **The focus ring** is 2 px of ink around every control and is never taken away.
+- **A finger gets 44 px.**
+- **The page never scrolls sideways.** A wide table scrolls in its own box, which shows a
+  shadow only at the edge where more follows.
+- **All text can be marked and copied.** Numbers and provisions are text, also in a drawing.
+- **A long calculation** (stage 10) runs in a worker. The page says in words what is running,
+  and the last result stays visible, marked as outdated.
+
+## 5. Numbers
+
+- Numbers of one column are right-aligned, have the same decimals and digits of one width.
+- The unit stands in the head of the column (`share / %`), never in the cell.
+- The language of the page sets the marks: 394,810 and 37.1 in English, 394.810 and 37,1 in
+  German. A copied number is what is seen; a table to take along is a file with plain numbers.
+- Every number is read from the engine through `build.py`. The page adds up nothing.
+
+## 6. Languages
+
+- English is the first language, German the second, and others can follow.
+- The switch stands at the top right and names the language it leads to (`Deutsch`, `English`).
+  It keeps the page and the step. The choice is remembered in the browser.
+- The language of the browser is not asked. A link to a German page opens it in German.
+- **All visible text exists in every language**, also errors, captions, tooltips and what a
+  screen reader says. The build stops when one is missing.
+- Drawings carry numbers, party names and names of the code, and no words that would need a
+  translation. What a drawing means is said on the page.
+- The terms of a law stay in its language. In English text they are italic and marked as
+  German (`<i lang="de">Zweitstimme</i>`), and are explained where they first appear. In
+  German text they are set like any other word.
+- A provision has the form of the language: `Sec. 35 (7) LWG LSA` and `§ 35 (7) LWG LSA`.
+- The docs of the engine are in English. A German page says so at the link.
+- German speaks to the reader with "du".
+
+## 7. Writing
+
+- A sentence says what happens, with the number: "The CDU is owed 34 seats and has won 40
+  Wahlkreise. Its overhang is 6."
+- The lead of a page has at most 40 words, the text of a step at most 35.
+- A caption is made of full sentences.
+- The site states facts. It does not judge a law or a result, and gives no advice.
+- A changed law is named as one, wherever its result is shown.
+- No dash between parts of a sentence, no middle dot as a separator, no exclamation.
+- A statement about a law links to its provision, a formula to its source, a result to its
+  publisher and licence.
+
+## 8. Drawings
+
+- They come from `wahlwerk.draw` and are written into the page by `build.py`. The page sets
+  their width and changes nothing in them, except that it may hide their labels where the same
+  number stands beside them.
+- The steps of a law are a list of the page, not a picture, because a list can be tapped, read
+  aloud and folded on a phone. Its steps and their order are those of `draw_protocol`. The
+  drawing itself is what a reader can take along as a file.
+- A chart with axes follows the same inks. Its limits stay when a setting changes.
+- There is no picture that only decorates.
+
+## 9. Before a page goes online
+
+1. Open it at 1300 and 390 px, light and dark, in both languages.
+2. Go through every step or setting and compare the positions of the controls: equal, not
+   similar. Check that the page is not wider than the window.
+3. Go through it with the Tab key and see the ring on each control.
+4. Copy a number, a provision and a table.
+5. Follow each path to its end, and once through a failure: a wrong address, data that does
+   not load.
+6. Look at it for five seconds. If the chamber was not seen first, change it.
+7. Read the date of the build at the foot of the page.

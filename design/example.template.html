@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landtag of Sachsen-Anhalt 2021, step by step</title>
+<style>
+:root{color-scheme:light;
+  --paper:#f6f5f1;--surface:#ffffff;--ink:#1d1f24;--muted:#5d606a;--faint:#6e6b64;
+  --line:#dcd9d0;--control:#85888f;--law:#7d5806;--law-soft:#f3e7c4;
+  --sans:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+  --paper:#15161a;--surface:#1d1f24;--ink:#e9e7e1;--muted:#a3a5ad;--faint:#90929a;
+  --line:#34363d;--control:#7e818a;--law:#e0b54a;--law-soft:#3a3222}}
+[data-theme=dark]{color-scheme:dark;
+  --paper:#15161a;--surface:#1d1f24;--ink:#e9e7e1;--muted:#a3a5ad;--faint:#90929a;
+  --line:#34363d;--control:#7e818a;--law:#e0b54a;--law-soft:#3a3222}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.frame{max-width:1264px;margin:0 auto;padding:0 24px}
+.bar{border-bottom:1px solid var(--line)}
+.bar .frame{display:flex;align-items:center;gap:24px;height:48px;font-size:14px}
+.bar b{font-weight:600}
+.bar a{text-decoration:none;color:var(--muted)}
+.bar a[aria-current]{color:var(--ink)}
+.bar .end{margin-left:auto;display:flex;gap:16px}
+.bar button{min-width:64px;height:44px;text-align:right;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+h1{font-size:28px;line-height:1.2;font-weight:600;margin:24px 0 4px}
+.lede{margin:0 0 24px;color:var(--muted);max-width:680px}
+.work{display:grid;grid-template-columns:340px minmax(0,1fr) 232px;gap:40px;align-items:start}
+h2{font-size:14px;font-weight:600;margin:0 0 8px}
+/* the steps */
+.steps{list-style:none;margin:0;padding:0;font-size:14px}
+.steps li.phase:not(:first-child){border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.steps .name{font:600 11px/20px var(--mono);display:block}
+.steps .name.round{font-weight:400;color:var(--faint);padding-left:44px}
+.steps button{display:grid;grid-template-columns:20px 1fr auto;gap:8px;width:100%;padding:2px 8px 2px 0;align-items:baseline}
+.steps .in button{padding-left:16px}
+.steps .n{font:11px var(--mono);color:var(--muted);text-align:right}
+.steps .p{font:11px var(--mono);color:var(--law);white-space:nowrap}
+.steps button:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.steps button[aria-current]{background:var(--law-soft)}
+.steps button[aria-current] .t{font-weight:600}
+/* the state */
+.size{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}
+.size output{font-size:40px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.drawing{height:236px;display:flex;justify-content:center;align-items:end}
+.drawing svg{max-width:100%;height:auto}
+.drawing .label{display:none} /* the number above says it, in the language of the page */
+.key{font-size:13px;line-height:20px;color:var(--muted);margin:8px 0 24px;min-height:20px}
+.box{overflow-x:auto;background:
+  linear-gradient(90deg,var(--paper) 30%,transparent) 0 0/32px 100% no-repeat local,
+  linear-gradient(270deg,var(--paper) 30%,transparent) 100% 0/32px 100% no-repeat local,
+  linear-gradient(90deg,var(--line),transparent) 0 0/12px 100% no-repeat scroll,
+  linear-gradient(270deg,var(--line),transparent) 100% 0/12px 100% no-repeat scroll}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+th{font-weight:400;font-size:13px;color:var(--muted);text-align:right;vertical-align:bottom;padding:0 8px 8px;line-height:1.3}
+td{text-align:right;padding:7px 8px}
+th:nth-child(2){min-width:76px}
+th:first-child,td:first-child{text-align:left;padding-left:0;white-space:nowrap}
+tbody tr{border-top:1px solid var(--line)}
+td.new{background:var(--law-soft)}
+td.none{color:var(--faint)}
+tr.out td{color:var(--faint)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;border:1px solid var(--muted)}
+/* the information */
+.info{font-size:14px}
+.info h2{font-size:16px;margin:0}
+.info p{margin:8px 0 16px;min-height:105px}
+.info dl{margin:0;border-top:1px solid var(--line)}
+.info dt{font-size:13px;color:var(--muted);padding-top:8px}
+.info dd{margin:0;font:12px/1.6 var(--mono);overflow-wrap:anywhere;min-height:20px}
+.info dd.law{color:var(--law)}
+.info dd.facts{min-height:58px}
+.info dd a{display:block;font-family:var(--sans);font-size:14px;line-height:24px}
+.move{display:flex;gap:8px;margin:0 0 24px}
+.move button{flex:1;height:44px;border:1px solid var(--control);border-radius:4px;text-align:center;font-size:14px;white-space:nowrap}
+.move button:disabled{color:var(--faint);border-color:var(--line);cursor:default}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:16px 0 32px;font-size:13px;color:var(--muted)}
+footer p{margin:0 0 4px;max-width:900px}
+@media (max-width:1140px){
+  .work{grid-template-columns:320px minmax(0,1fr)}
+  .info{grid-column:2}
+  .info p{min-height:63px}
+}
+@media (max-width:760px){
+  .frame{padding:0 16px}
+  .bar .frame{flex-wrap:wrap;height:auto;gap:0 16px}
+  .bar nav{order:1;width:100%;line-height:44px}
+  h1{font-size:24px;margin-top:24px}
+  .lede{margin-bottom:16px}
+  .work{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-bottom:72px}
+  .state,.info{display:contents}
+  .key{margin-bottom:16px}.box,.info dl{order:1;margin-top:16px}.list{order:2;margin-top:32px}
+  .steps button{min-height:44px;align-items:center}
+  .drawing{height:190px}
+  .move{position:fixed;left:0;right:0;bottom:0;margin:0;padding:8px 16px;background:var(--paper);border-top:1px solid var(--line)}
+  .info p{margin-bottom:0;min-height:84px}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="frame"><b>wahlwerk</b>
+  <nav><a href="#" aria-current="page" data-t="nav1"></a>&emsp;<a href="#" data-t="nav2"></a>&emsp;<a href="#" data-t="nav3"></a>&emsp;<a href="#" data-t="nav4"></a></nav>
+  <div class="end"><button id="lang"></button></div></div></header>
+<main class="frame">
+  <h1 data-t="title"></h1>
+  <p class="lede" data-t="lede"></p>
+  <div class="work">
+    <section class="list"><h2 data-t="steps"></h2><ol class="steps" id="steps"></ol></section>
+    <section class="state" aria-live="polite">
+      <p class="size"><output id="size"></output><span data-t="seats"></span></p>
+      <div class="drawing" id="drawing"></div>
+      <p class="key" id="key"></p>
+      <div class="box"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody><caption id="caption"></caption></table></div>
+    </section>
+    <aside class="info">
+      <div class="move"><button id="back"></button><button id="next"></button></div>
+      <h2 id="what"></h2><p id="text"></p>
+      <dl><dt data-t="provision"></dt><dd class="law" id="provision"></dd>
+      <dt data-t="writes"></dt><dd class="facts" id="writes"></dd>
+      <dt data-t="more"></dt><dd><a id="docs" href="https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/st/lwg.2021.md" data-t="docs"></a></dd></dl>
+    </aside>
+  </div>
+  <footer><p data-t="source"></p><p data-t="sample"></p></footer>
+</main>
+<script>
+const D = /*DATA*/null;
+const T = {
+  en: {other:"Deutsch", nav1:"Elections", nav2:"Laws", nav3:"Formulas", nav4:"Use it",
+    title:"Landtag of Sachsen-Anhalt, 6 June 2021",
+    lede:"Twenty steps lead from the votes to the seats. Each one follows a provision of the law. Choose a step to see what was known after it.",
+    steps:"Steps of the law", seats:"seats", provision:"Provision", writes:"Written by this step", more:"In full",
+    docs:"The law, provision by provision", back:"Back", next:"Next", round:"round ",
+    frame:"frame", count:"count", qualify:"qualify", allocate:"allocate", form:"form",
+    cols:{party:"party", votes:"second votes", share:"share / %", won:"Wahlkreise won", entitlement:"seats by votes", seats_list:"from the list", overhang:"overhang"},
+    others:"all others", open:"The seats are not given to parties yet.", formed:"Each dot is one seat, in the colour of its party.",
+    caption:"The table shows what is known after the chosen step. Marked are the numbers this step has set.",
+    source:"Source: Statistisches Landesamt Sachsen-Anhalt, final result, dl-de/by-2-0, own calculation. The seats equal the official result.",
+    sample:"This page is a sample of the design. Its numbers are those of the engine."},
+  de: {other:"English", nav1:"Wahlen", nav2:"Gesetze", nav3:"Formeln", nav4:"Benutzen",
+    title:"Landtag von Sachsen-Anhalt, 6. Juni 2021",
+    lede:"Zwanzig Schritte führen von den Stimmen zu den Sitzen. Jeder folgt einer Vorschrift des Gesetzes. Wähle einen Schritt, um zu sehen, was danach feststand.",
+    steps:"Schritte des Gesetzes", seats:"Sitze", provision:"Vorschrift", writes:"Dieser Schritt schreibt", more:"Ausführlich",
+    docs:"Das Gesetz, Vorschrift für Vorschrift (englisch)", back:"Zurück", next:"Weiter", round:"Runde ",
+    frame:"Rahmen", count:"Zählen", qualify:"Zulassen", allocate:"Verteilen", form:"Bilden",
+    cols:{party:"Partei", votes:"Zweit­stimmen", share:"Anteil / %", won:"Wahlkreise gewonnen", entitlement:"Sitze nach Stimmen", seats_list:"von der Liste", overhang:"Überhang"},
+    others:"alle übrigen", open:"Die Sitze sind noch keiner Partei zugeteilt.", formed:"Jeder Punkt ist ein Sitz in der Farbe seiner Partei.",
+    caption:"Die Tabelle zeigt, was nach dem gewählten Schritt feststeht. Markiert sind die Zahlen, die dieser Schritt gesetzt hat.",
+    source:"Quelle: Statistisches Landesamt Sachsen-Anhalt, endgültiges Ergebnis, dl-de/by-2-0, eigene Berechnung. Die Sitze entsprechen dem amtlichen Ergebnis.",
+    sample:"Diese Seite ist ein Muster für die Gestaltung. Ihre Zahlen kommen aus dem Rechenwerk."}
+};
+const $ = id => document.getElementById(id);
+// a provision in the form of the page's language: Sec. 31, 32 and §§ 31, 32
+const cite = text => lang === "en" ? text : text.replace(/Sec\. (?=\d+\w*(, | to )\d)/g, "§§ ").replaceAll("Sec. ", "§ ").replaceAll(" to ", " bis ");
+const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+let lang = read("lang") === "de" ? "de" : "en";
+const asked = parseInt(location.hash.slice(6), 10);
+let at = asked >= 1 && asked <= D.steps.length ? asked - 1 : D.steps.length - 1;
+
+function setLanguage() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t[e.dataset.t]; });
+  $("lang").textContent = t.other; $("lang").lang = lang === "en" ? "de" : "en";
+  $("back").textContent = t.back; $("next").textContent = t.next;
+  $("caption").textContent = t.caption;
+  $("head").innerHTML = Object.values(t.cols).map(c => `<th scope="col">${c}</th>`).join("");
+  let phase = null, round = null, html = "";
+  D.steps.forEach((s, i) => {
+    let head = "";
+    if (s.phase !== phase) head += `<span class="name">${t[s.phase]}</span>`;
+    if (s.round !== round && s.round) head += `<span class="name round">${t.round}${s.round}</span>`;
+    html += `<li class="${s.phase !== phase ? "phase" : ""} ${s.round ? "in" : ""}">${head}<button data-i="${i}"><span class="n">${i + 1}</span><span class="t">${s.title[lang === "en" ? 0 : 1]}</span><span class="p">${cite(s.provision)}</span></button></li>`;
+    phase = s.phase; round = s.round;
+  });
+  $("steps").innerHTML = html;
+}
+function show() {
+  const s = D.steps[at], t = T[lang], k = lang === "en" ? 0 : 1, last = at === D.steps.length - 1;
+  const whole = new Intl.NumberFormat(lang), tenth = new Intl.NumberFormat(lang, {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  document.querySelectorAll("#steps button").forEach((b, i) => i === at ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
+  $("size").textContent = s.size;
+  $("drawing").innerHTML = D.drawings[last ? "formed" : s.size];
+  $("key").textContent = last ? t.formed : t.open;
+  const passed = D.steps.findIndex(x => x.kind === "ApplyThreshold") <= at;
+  $("rows").innerHTML = Object.entries(s.table).map(([party, row]) => {
+    const c = D.colors[party];
+    const name = party === "other" ? `<span class="dot"></span>${t.others}` : `<span class="dot" style="background:light-dark(${c[0]},${c[1]})"></span>${D.names[party]}`;
+    return `<tr class="${party === "other" && passed ? "out" : ""}"><td>${name}</td>` + Object.keys(t.cols).slice(1).map(col => {
+      const v = row[col];
+      if (v === undefined) return `<td class="none">–</td>`;
+      return `<td class="${s.changed.includes(col) ? "new" : ""}">${(col === "share" ? tenth : whole).format(v)}</td>`;
+    }).join("") + "</tr>";
+  }).join("");
+  $("what").textContent = `${at + 1}. ${s.title[k]}`;
+  $("text").innerHTML = s.text[k];
+  $("provision").textContent = `${cite(s.provision)} LWG LSA`;
+  $("writes").textContent = s.writes.join(", ");
+  $("back").disabled = at === 0; $("next").disabled = last;
+}
+function go(i) { at = Math.max(0, Math.min(D.steps.length - 1, i)); history.replaceState(null, "", `#step-${at + 1}`); show(); }
+$("steps").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); };
+$("back").onclick = () => go(at - 1);
+$("next").onclick = () => go(at + 1);
+$("lang").onclick = () => { lang = lang === "en" ? "de" : "en"; try { localStorage.setItem("lang", lang); } catch {} setLanguage(); show(); };
+$("steps").onkeydown = e => {
+  const by = {ArrowDown: 1, ArrowUp: -1}[e.key];
+  if (!by) return;
+  e.preventDefault(); go(at + by); document.querySelectorAll("#steps button")[at].focus();
+};
+setLanguage(); show();
+</script>
+</body>
+</html>

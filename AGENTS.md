@@ -4,8 +4,10 @@ This repository is the website of wahlwerk. It explains concepts and shows examp
 the full reference is in `../wahlwerk/docs`.
 
 - A page shows what a trace of the engine holds. It computes nothing of its own.
-- The style is the one of the old site and drawings (`../old/wahlwerk-ui/STYLE.md`,
-  `../old/wahlwerk-site/DESIGN.md`) until a new style file replaces them here.
+- `PLAN.md` says what the new site is, and `DESIGN.md` how it looks and behaves. For a new
+  page they win over the notes on the current build below. No new page is built before the
+  maintainer has agreed to `PLAN.md`.
+- Every visible text exists in English and in German.
 - Generic concepts are set in the normal font, the kinds of one system are marked.
 - Commits carry the project identity (`wahlwerk`), no personal name, no co-author
   trailer, no session link and no "generated with" line.
@@ -14,7 +16,7 @@ the full reference is in `../wahlwerk/docs`.
 
 The pages still show the engine as it was on 2026-10-26 (`../old/wahlwerk`). They are
 rebuilt on the trace in stage 6 of `../wahlwerk/docs/plan.md`. Until then the notes
-below describe the current build.
+below describe the current build and hold only for it.
 
 ## What this repo is
 
