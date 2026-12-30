@@ -199,12 +199,15 @@
    "body": "de.bund.bundestag",
    "day": "2021-09-26",
    "slug": null,
-   "law": null,
+   "law": {
+    "id": "de.bund.bwahlg.2020",
+    "short": "Bundeswahlgesetz"
+   },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
     "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
    },
-   "published": false,
+   "published": true,
    "members": false,
    "divisions": [
     {
@@ -218,7 +221,10 @@
    "body": "de.bund.bundestag",
    "day": "2017-09-24",
    "slug": null,
-   "law": null,
+   "law": {
+    "id": "de.bund.bwahlg.2013",
+    "short": "Bundeswahlgesetz"
+   },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
     "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
@@ -237,7 +243,10 @@
    "body": "de.bund.bundestag",
    "day": "2013-09-22",
    "slug": null,
-   "law": null,
+   "law": {
+    "id": "de.bund.bwahlg.2013",
+    "short": "Bundeswahlgesetz"
+   },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
     "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
@@ -633,7 +642,10 @@
    "body": "de.bund.bundestag",
    "day": "1949-08-14",
    "slug": null,
-   "law": null,
+   "law": {
+    "id": "de.bund.wahlg.1949",
+    "short": "Wahlgesetz zum ersten Bundestag und zur ersten Bundesversammlung der Bundesrepublik Deutschland"
+   },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
     "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
@@ -949,6 +961,13 @@
    "until": null
   },
   {
+   "id": "de.bund.wahlg.1949",
+   "short": "Wahlgesetz zum ersten Bundestag und zur ersten Bundesversammlung der Bundesrepublik Deutschland",
+   "body": "de.bund.bundestag",
+   "from": "1949-08-05",
+   "until": "1953-07-10"
+  },
+  {
    "id": "de.bund.wahlg.1953",
    "short": "Wahlgesetz zum zweiten Bundestag und zur Bundesversammlung",
    "body": "de.bund.bundestag",
@@ -1003,6 +1022,20 @@
    "body": "de.bund.bundestag",
    "from": "2008-03-21",
    "until": "2011-12-02"
+  },
+  {
+   "id": "de.bund.bwahlg.2013",
+   "short": "Bundeswahlgesetz",
+   "body": "de.bund.bundestag",
+   "from": "2013-05-09",
+   "until": "2020-11-18"
+  },
+  {
+   "id": "de.bund.bwahlg.2020",
+   "short": "Bundeswahlgesetz",
+   "body": "de.bund.bundestag",
+   "from": "2020-11-19",
+   "until": "2023-06-13"
   },
   {
    "id": "de.bund.bwahlg.2024",
