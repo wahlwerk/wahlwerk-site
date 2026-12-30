@@ -7,6 +7,7 @@
   import { cite, fill, TEXTS, type Language } from '#lib/language.ts';
   import type { Choice, Column, Election, MajorityKind, Outcome, Plan } from '#lib/types.ts';
   import {
+    getAssumed,
     getDay,
     getPhase,
     getProvision,
@@ -62,15 +63,16 @@
     'entitlement',
     'seats_list',
     'overhang',
-    'given'
+    'given',
+    'part'
   ];
   /** Width by height of the room a seating plan takes. */
   const RATIOS: Record<Plan, number> = {
-    semicircle: 1.75,
-    horseshoe: 1,
-    circle: 0.95,
-    opposing_benches: 1.15,
-    classroom: 1.1
+    semicircle: 1.85,
+    horseshoe: 0.93,
+    circle: 1,
+    opposing_benches: 1.85,
+    classroom: 1.05
   };
 
   // svelte-ignore state_referenced_locally -- the route makes a new page for every election
@@ -104,6 +106,23 @@
       (column) =>
         steps.some((entry) => Object.values(entry.rows).some((row) => column in row)) &&
         (column !== 'given' || hasLists)
+    )
+  );
+  function write(column: Column, value: number): string {
+    return (column === 'share' || column === 'part' ? tenth : whole).format(value);
+  }
+  /** The longest number of each column in any step. Its room is kept, so that no column moves. */
+  const rooms = $derived(
+    Object.fromEntries(
+      columns.map((column) => {
+        const values = steps.flatMap((entry) =>
+          Object.values(entry.rows).map((row) => row[column])
+        );
+        const lengths = values.map((its) =>
+          its === undefined ? 1 : write(column, its).length
+        );
+        return [column, Math.max(...lengths)];
+      })
     )
   );
   function getColumnName(column: Column): string {
@@ -160,6 +179,7 @@
       size: step.seats.reduce((sum, [, seats]) => sum + seats, 0),
       parties: result.parties.map((party) => ({ ...party, seats: given.get(party.id) ?? 0 })),
       independent: given.get(null) ?? 0,
+      assumed: [],
       seats: {},
       shares: {},
       majorities: {
@@ -302,7 +322,7 @@
         {:else if walk.state !== 'done'}
           {texts.try[walk.state]}
         {:else if !walk.isOwn}
-          {texts.page.law_other}
+          {texts.page.law_other} {getAssumed(result.assumed, language)}
         {/if}
       </p>
     </div>
@@ -313,6 +333,11 @@
         {const before = $derived(steps[place - 1])}
         <li class={{ phase: entry.phase !== before?.phase, in: entry.round !== null }}>
           {#if entry.phase !== before?.phase}<span class="name">{getPhase(entry.phase, language)}</span>{/if}
+          {#if entry.left_out}
+            <span class="round"
+              >{fill(texts.page.left_out, { number: whole.format(entry.left_out) })}</span
+            >
+          {/if}
           {#if entry.round !== null && entry.round !== before?.round && hasRounds}
             <span class="round">{texts.page.round} {entry.round}</span>
           {/if}
@@ -340,7 +365,7 @@
         count={(name) => countGroups(name, outcome, together)}
         {language}
       >
-        <div class="drawing" style:--ratio={RATIOS[plan]}>
+        <div class="drawing" style:--ratio={RATIOS[picture.plan]}>
           <Chamber
             drawing={picture.svg}
             label={fill(texts.page.after, { number: String(at + 1), all: String(steps.length) })}
@@ -382,7 +407,13 @@
           <thead>
             <tr>
               <th scope="col">{texts.columns.party}</th>
-              {#each columns as column (column)}<th scope="col">{getColumnName(column)}</th>{/each}
+              {#each columns as column (column)}
+                <th scope="col"
+                  ><span class="room" style:width={`${rooms[column]}ch`}></span>{getColumnName(
+                    column
+                  )}</th
+                >
+              {/each}
               <th scope="col">{texts.page.official}</th>
             </tr>
           </thead>
@@ -402,7 +433,7 @@
                     <td class="none">–</td>
                   {:else}
                     <td class={{ new: step.changed.includes(column) }}>
-                      {(column === 'share' ? tenth : whole).format(value)}
+                      {write(column, value)}
                     </td>
                   {/if}
                 {/each}
@@ -450,7 +481,7 @@
         </div>
       {/if}
 
-      <StepData {steps} {at} {language} />
+      <StepData {steps} {at} unit={election.unit} {language} />
     </div>
 
     <p class="source">
@@ -532,6 +563,12 @@
 </main>
 
 <style>
+  /* as wide as the longest number of its column, and not seen */
+  .room {
+    display: block;
+    height: 0;
+    font-size: var(--size-list);
+  }
   .choose {
     margin-bottom: 24px;
   }

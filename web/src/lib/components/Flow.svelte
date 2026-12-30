@@ -298,7 +298,7 @@
   }
   /* every plan and every size takes the same room, so nothing below moves */
   .room {
-    aspect-ratio: 1.75;
+    aspect-ratio: 1.85;
     max-width: 440px;
     margin: 0 auto 8px;
   }

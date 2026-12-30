@@ -1068,7 +1068,7 @@
    "text": "SetChamberSize",
    "provision": "Sec. 1 (1)",
    "law": "LWG LSA",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "frame"
    ],
@@ -1093,7 +1093,7 @@
    "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 31, 32",
    "law": "LWG LSA",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "count"
    ],
@@ -1114,7 +1114,7 @@
    "text": "SumVotes.party.land",
    "provision": "Sec. 35 (2)",
    "law": "LWG LSA",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -1135,7 +1135,7 @@
    "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 33",
    "law": "LWG LSA",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "qualify"
    ],
@@ -1156,7 +1156,7 @@
    "text": "ApplyThreshold.valid",
    "provision": "Sec. 35 (3)",
    "law": "LWG LSA",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "qualify"
    ],
@@ -1194,7 +1194,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 35 (4)",
    "law": "LWG LSA",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1215,7 +1215,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 35 (5), (6)",
    "law": "LWG LSA",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1244,7 +1244,7 @@
    "text": "DeductUnitSeats",
    "provision": "Sec. 35 (7)",
    "law": "LWG LSA",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1265,7 +1265,7 @@
    "text": "SetCaucusSizeFromAllVotes",
    "provision": "Sec. 35 (8a)",
    "law": "LWG LSA",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1293,7 +1293,7 @@
    "text": "RaiseByOverhang",
    "provision": "Sec. 35 (8), (8a)",
    "law": "LWG LSA",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1331,7 +1331,7 @@
    "text": "RaiseChamberSize",
    "provision": "Sec. 35 (8)",
    "law": "LWG LSA",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1358,7 +1358,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 35 (4)",
    "law": "LWG LSA",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1379,7 +1379,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 35 (5), (6)",
    "law": "LWG LSA",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1408,7 +1408,7 @@
    "text": "DeductUnitSeats",
    "provision": "Sec. 35 (7)",
    "law": "LWG LSA",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1429,7 +1429,7 @@
    "text": "SetCaucusSizeFromAllVotes",
    "provision": "Sec. 35 (8a)",
    "law": "LWG LSA",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1457,7 +1457,7 @@
    "text": "FormChamber",
    "provision": "Sec. 33, 35",
    "law": "LWG LSA",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "form"
    ],
@@ -1478,7 +1478,7 @@
    "text": "SetChamberSize",
    "provision": "Art. 20 (2) Verf. M-V",
    "law": "LKWG M-V",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "frame"
    ],
@@ -1503,7 +1503,7 @@
    "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 57",
    "law": "LKWG M-V",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "count"
    ],
@@ -1524,7 +1524,7 @@
    "text": "SumVotes.party.land",
    "provision": "Sec. 58 (2) S. 1",
    "law": "LKWG M-V",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -1545,7 +1545,7 @@
    "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 57",
    "law": "LKWG M-V",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "qualify"
    ],
@@ -1566,7 +1566,7 @@
    "text": "ApplyThreshold.valid",
    "provision": "Sec. 58 (1)",
    "law": "LKWG M-V",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "qualify"
    ],
@@ -1604,7 +1604,7 @@
    "text": "RaiseUntilBalanced",
    "provision": "Sec. 58 (6)",
    "law": "LKWG M-V",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1644,7 +1644,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 58 (2) S. 3",
    "law": "LKWG M-V",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1665,7 +1665,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 58 (3), (4)",
    "law": "LKWG M-V",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1694,7 +1694,7 @@
    "text": "DeductUnitSeats",
    "provision": "Sec. 58 (5)",
    "law": "LKWG M-V",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1715,7 +1715,7 @@
    "text": "FormChamber",
    "provision": "Sec. 57, 58",
    "law": "LKWG M-V",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "form"
    ],
@@ -1736,7 +1736,7 @@
    "text": "SetChamberSize",
    "provision": "Art. 25 (2) VvB",
    "law": "LWahlG Berlin 1990",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "frame"
    ],
@@ -1761,7 +1761,7 @@
    "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1990",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "count"
    ],
@@ -1782,7 +1782,7 @@
    "text": "SumVotes.party.bezirk",
    "provision": "Sec. 17 (1) S. 1",
    "law": "LWahlG Berlin 1990",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -1803,7 +1803,7 @@
    "text": "SumVotes.party.stadthaelfte",
    "provision": "Sec. 32a (3)",
    "law": "LWahlG Berlin 1990",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -1824,7 +1824,7 @@
    "text": "SumCastVotesPerUnit",
    "provision": "Sec. 32a (3)",
    "law": "LWahlG Berlin 1990",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -1844,7 +1844,7 @@
    "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1990",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "qualify"
    ],
@@ -1865,7 +1865,7 @@
    "text": "ApplyThresholdPerPart",
    "provision": "Sec. 32a (3)",
    "law": "LWahlG Berlin 1990",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "qualify"
    ],
@@ -1900,7 +1900,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 17 (1) S. 2",
    "law": "LWahlG Berlin 1990",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1921,7 +1921,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 17 (2)",
    "law": "LWahlG Berlin 1990",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1950,7 +1950,7 @@
    "text": "ApportionToLists",
    "provision": "Sec. 17 (3)",
    "law": "LWahlG Berlin 1990",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -1984,7 +1984,7 @@
    "text": "DeductUnitSeatsPerList",
    "provision": "Sec. 17 (4), 19 (1)",
    "law": "LWahlG Berlin 1990",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2008,7 +2008,7 @@
    "text": "RaiseInProportion",
    "provision": "Sec. 19 (2)",
    "law": "LWahlG Berlin 1990",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2043,7 +2043,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 17 (1) S. 2",
    "law": "LWahlG Berlin 1990",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2064,7 +2064,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 17 (2)",
    "law": "LWahlG Berlin 1990",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2093,7 +2093,7 @@
    "text": "RaiseListsFromUnitSeats",
    "provision": "Sec. 73 LWO",
    "law": "LWahlG Berlin 1990",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2116,7 +2116,7 @@
    "text": "DeductUnitSeatsPerList",
    "provision": "Sec. 17 (4), 19 (1)",
    "law": "LWahlG Berlin 1990",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2140,7 +2140,7 @@
    "text": "FormChamber",
    "provision": "Sec. 16 to 19",
    "law": "LWahlG Berlin 1990",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "form"
    ],
@@ -2161,7 +2161,7 @@
    "text": "SetChamberSize",
    "provision": "Art. 25 (2) VvB",
    "law": "LWahlG Berlin 1995",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "frame"
    ],
@@ -2186,7 +2186,7 @@
    "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1995",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "count"
    ],
@@ -2207,7 +2207,7 @@
    "text": "SumVotes.party.bezirk",
    "provision": "Sec. 17 (1) S. 1",
    "law": "LWahlG Berlin 1995",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -2228,7 +2228,7 @@
    "text": "SumCastVotes",
    "provision": "Sec. 18",
    "law": "LWahlG Berlin 1995",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -2247,7 +2247,7 @@
    "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1995",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "qualify"
    ],
@@ -2268,7 +2268,7 @@
    "text": "ApplyThreshold.cast.units",
    "provision": "Sec. 18",
    "law": "LWahlG Berlin 1995",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "qualify"
    ],
@@ -2308,7 +2308,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 17 (1) S. 2",
    "law": "LWahlG Berlin 1995",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2329,7 +2329,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 17 (2)",
    "law": "LWahlG Berlin 1995",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2358,7 +2358,7 @@
    "text": "ApportionToLists",
    "provision": "Sec. 17 (3)",
    "law": "LWahlG Berlin 1995",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2392,7 +2392,7 @@
    "text": "DeductUnitSeatsPerList",
    "provision": "Sec. 17 (4), 19 (1)",
    "law": "LWahlG Berlin 1995",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2416,7 +2416,7 @@
    "text": "RaiseInProportion",
    "provision": "Sec. 19 (2)",
    "law": "LWahlG Berlin 1995",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2451,7 +2451,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 17 (1) S. 2",
    "law": "LWahlG Berlin 1995",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2472,7 +2472,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 17 (2)",
    "law": "LWahlG Berlin 1995",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2501,7 +2501,7 @@
    "text": "RaiseListsByVotesLeft",
    "provision": "Sec. 73 (6) LWO",
    "law": "LWahlG Berlin 1995",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2524,7 +2524,7 @@
    "text": "DeductUnitSeatsPerList",
    "provision": "Sec. 17 (4), 19 (1)",
    "law": "LWahlG Berlin 1995",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2548,7 +2548,7 @@
    "text": "FormChamber",
    "provision": "Sec. 16 to 19",
    "law": "LWahlG Berlin 1995",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "form"
    ],
@@ -2569,7 +2569,7 @@
    "text": "SetChamberSize",
    "provision": "Sec. 7 (2)",
    "law": "LWahlG Berlin 1999",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "frame"
    ],
@@ -2594,7 +2594,7 @@
    "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1999",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "count"
    ],
@@ -2615,7 +2615,7 @@
    "text": "SumVotes.party.bezirk",
    "provision": "Sec. 17 (1) S. 1",
    "law": "LWahlG Berlin 1999",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -2636,7 +2636,7 @@
    "text": "SumCastVotes",
    "provision": "Sec. 18",
    "law": "LWahlG Berlin 1999",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -2655,7 +2655,7 @@
    "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1999",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "qualify"
    ],
@@ -2676,7 +2676,7 @@
    "text": "ApplyThreshold.cast.units",
    "provision": "Sec. 18",
    "law": "LWahlG Berlin 1999",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "qualify"
    ],
@@ -2716,7 +2716,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 17 (1) S. 2",
    "law": "LWahlG Berlin 1999",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2737,7 +2737,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 17 (2)",
    "law": "LWahlG Berlin 1999",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2766,7 +2766,7 @@
    "text": "ApportionToLists",
    "provision": "Sec. 17 (3)",
    "law": "LWahlG Berlin 1999",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2800,7 +2800,7 @@
    "text": "DeductUnitSeatsPerList",
    "provision": "Sec. 17 (4), 19 (1)",
    "law": "LWahlG Berlin 1999",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2824,7 +2824,7 @@
    "text": "RaiseInProportion",
    "provision": "Sec. 19 (2)",
    "law": "LWahlG Berlin 1999",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2859,7 +2859,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 17 (1) S. 2",
    "law": "LWahlG Berlin 1999",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2880,7 +2880,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 17 (2)",
    "law": "LWahlG Berlin 1999",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2909,7 +2909,7 @@
    "text": "RaiseListsByVotesLeft",
    "provision": "Sec. 73 (6) LWO",
    "law": "LWahlG Berlin 1999",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2932,7 +2932,7 @@
    "text": "DeductUnitSeatsPerList",
    "provision": "Sec. 17 (4), 19 (1)",
    "law": "LWahlG Berlin 1999",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -2956,7 +2956,7 @@
    "text": "FormChamber",
    "provision": "Sec. 16 to 19",
    "law": "LWahlG Berlin 1999",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "form"
    ],
@@ -2977,7 +2977,7 @@
    "text": "SetChamberSize",
    "provision": "Sec. 7 (2)",
    "law": "LWahlG Berlin 2006",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "frame"
    ],
@@ -3002,7 +3002,7 @@
    "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 2006",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "count"
    ],
@@ -3023,7 +3023,7 @@
    "text": "SumVotes.party.bezirk",
    "provision": "Sec. 17 (1) S. 1",
    "law": "LWahlG Berlin 2006",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -3044,7 +3044,7 @@
    "text": "SumCastVotes",
    "provision": "Sec. 18",
    "law": "LWahlG Berlin 2006",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -3063,7 +3063,7 @@
    "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 2006",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "qualify"
    ],
@@ -3084,7 +3084,7 @@
    "text": "ApplyThreshold.cast.units",
    "provision": "Sec. 18",
    "law": "LWahlG Berlin 2006",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "qualify"
    ],
@@ -3124,7 +3124,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 17 (1) S. 2",
    "law": "LWahlG Berlin 2006",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3145,7 +3145,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 17 (2)",
    "law": "LWahlG Berlin 2006",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3174,7 +3174,7 @@
    "text": "ApportionToLists",
    "provision": "Sec. 17 (3)",
    "law": "LWahlG Berlin 2006",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3208,7 +3208,7 @@
    "text": "DeductUnitSeatsPerList",
    "provision": "Sec. 17 (4), 19 (1)",
    "law": "LWahlG Berlin 2006",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3232,7 +3232,7 @@
    "text": "RaiseInProportion",
    "provision": "Sec. 19 (2)",
    "law": "LWahlG Berlin 2006",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3268,7 +3268,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 17 (1) S. 2",
    "law": "LWahlG Berlin 2006",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3289,7 +3289,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 17 (2)",
    "law": "LWahlG Berlin 2006",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3318,7 +3318,7 @@
    "text": "ApportionToLists.held",
    "provision": "Sec. 17 (3), 19 (1)",
    "law": "LWahlG Berlin 2006",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3353,7 +3353,7 @@
    "text": "DeductUnitSeatsPerList",
    "provision": "Sec. 17 (4), 19 (1)",
    "law": "LWahlG Berlin 2006",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3377,7 +3377,7 @@
    "text": "FormChamber",
    "provision": "Sec. 16 to 19",
    "law": "LWahlG Berlin 2006",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "form"
    ],
@@ -3398,7 +3398,7 @@
    "text": "SetChamberSize",
    "provision": "Sec. 7 (2)",
    "law": "LWahlG Berlin 2025",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "frame"
    ],
@@ -3423,7 +3423,7 @@
    "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 2025",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "count"
    ],
@@ -3444,7 +3444,7 @@
    "text": "SumVotes.party.bezirk",
    "provision": "Sec. 17 (1) S. 1",
    "law": "LWahlG Berlin 2025",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "count"
    ],
@@ -3465,7 +3465,7 @@
    "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 2025",
-   "section": "erststimme",
+   "is_for_persons": true,
    "phases": [
     "qualify"
    ],
@@ -3486,7 +3486,7 @@
    "text": "ApplyThreshold.valid.units",
    "provision": "Sec. 18",
    "law": "LWahlG Berlin 2025",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "qualify"
    ],
@@ -3525,7 +3525,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 17 (1) S. 2",
    "law": "LWahlG Berlin 2025",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3546,7 +3546,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 17 (2)",
    "law": "LWahlG Berlin 2025",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3575,7 +3575,7 @@
    "text": "ApportionToLists",
    "provision": "Sec. 17 (3)",
    "law": "LWahlG Berlin 2025",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3609,7 +3609,7 @@
    "text": "DeductUnitSeatsPerList",
    "provision": "Sec. 17 (4), 19 (1)",
    "law": "LWahlG Berlin 2025",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3633,7 +3633,7 @@
    "text": "RaiseInProportion",
    "provision": "Sec. 19 (2)",
    "law": "LWahlG Berlin 2025",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3669,7 +3669,7 @@
    "text": "SetSeatsToApportion",
    "provision": "Sec. 17 (1) S. 2",
    "law": "LWahlG Berlin 2025",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3690,7 +3690,7 @@
    "text": "ApportionSeats",
    "provision": "Sec. 17 (2)",
    "law": "LWahlG Berlin 2025",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3719,7 +3719,7 @@
    "text": "ApportionToLists.held",
    "provision": "Sec. 17 (3), 19 (1)",
    "law": "LWahlG Berlin 2025",
-   "section": "zweitstimme",
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3754,7 +3754,7 @@
    "text": "DeductUnitSeatsPerList",
    "provision": "Sec. 17 (4), 19 (1)",
    "law": "LWahlG Berlin 2025",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "allocate"
    ],
@@ -3778,7 +3778,7 @@
    "text": "FormChamber",
    "provision": "Sec. 16 to 19",
    "law": "LWahlG Berlin 2025",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "form"
    ],
@@ -3795,24 +3795,19 @@
   },
   "uk.union.rpa.2010/frame.0": {
    "id": "uk.union.rpa.2010/frame.0",
-   "kind": "SetChamberSize",
-   "text": "SetChamberSize",
+   "kind": "SetChamberSizeByUnits",
+   "text": "SetChamberSizeByUnits",
    "provision": "s. 1 (1) PCA 1986",
    "law": "RPA 1983",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "frame"
    ],
-   "settings": [
-    {
-     "name": "seats",
-     "kind": "whole",
-     "value": 650,
-     "optional": false
-    }
-   ],
+   "settings": [],
    "same": "uk.union.rpa.2010/frame.0",
-   "reads": [],
+   "reads": [
+    "hierarchies"
+   ],
    "writes": [
     "size_chamber",
     "size_minimum"
@@ -3824,7 +3819,7 @@
    "text": "SumVotes.option.constituency",
    "provision": "Sch. 1 r. 18",
    "law": "RPA 1983",
-   "section": "vote",
+   "is_for_persons": true,
    "phases": [
     "count"
    ],
@@ -3845,7 +3840,7 @@
    "text": "ElectOnePerUnit.constituency",
    "provision": "Sch. 1 r. 18, 49, 50 (1)",
    "law": "RPA 1983",
-   "section": "vote",
+   "is_for_persons": true,
    "phases": [
     "qualify"
    ],
@@ -3866,7 +3861,7 @@
    "text": "FormChamber",
    "provision": "s. 1 (1) PCA 1986",
    "law": "RPA 1983",
-   "section": null,
+   "is_for_persons": false,
    "phases": [
     "form"
    ],
@@ -3897,27 +3892,63 @@
  "offered": {
   "sachsen-anhalt-2026": [
    "de.st.lwg.2021",
-   "de.mv.lkwg.2011"
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "sachsen-anhalt-2021": [
    "de.st.lwg.2021",
-   "de.mv.lkwg.2011"
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "mecklenburg-vorpommern-2026": [
    "de.mv.lkwg.2011",
-   "de.st.lwg.2021"
+   "de.st.lwg.2021",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "mecklenburg-vorpommern-2021": [
    "de.mv.lkwg.2011",
-   "de.st.lwg.2021"
+   "de.st.lwg.2021",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "mecklenburg-vorpommern-2016": [
    "de.mv.lkwg.2011",
-   "de.st.lwg.2021"
+   "de.st.lwg.2021",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "mecklenburg-vorpommern-2011": [
    "de.mv.lkwg.2011",
-   "de.st.lwg.2021"
+   "de.st.lwg.2021",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "berlin-2026": [
    "de.be.lwahlg.2025",
@@ -3926,7 +3957,8 @@
    "de.be.lwahlg.1990",
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
-   "de.be.lwahlg.2006"
+   "de.be.lwahlg.2006",
+   "uk.union.rpa.2010"
   ],
   "berlin-2023": [
    "de.be.lwahlg.2006",
@@ -3935,7 +3967,8 @@
    "de.be.lwahlg.1990",
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "berlin-2021": [
    "de.be.lwahlg.2006",
@@ -3944,7 +3977,8 @@
    "de.be.lwahlg.1990",
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "berlin-2016": [
    "de.be.lwahlg.2006",
@@ -3953,7 +3987,8 @@
    "de.be.lwahlg.1990",
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "berlin-2011": [
    "de.be.lwahlg.2006",
@@ -3962,7 +3997,8 @@
    "de.be.lwahlg.1990",
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "berlin-2006": [
    "de.be.lwahlg.2006",
@@ -3971,7 +4007,8 @@
    "de.be.lwahlg.1990",
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "berlin-2001": [
    "de.be.lwahlg.1999",
@@ -3980,7 +4017,8 @@
    "de.be.lwahlg.1990",
    "de.be.lwahlg.1995",
    "de.be.lwahlg.2006",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "berlin-1999": [
    "de.be.lwahlg.1999",
@@ -3989,7 +4027,8 @@
    "de.be.lwahlg.1990",
    "de.be.lwahlg.1995",
    "de.be.lwahlg.2006",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "berlin-1995": [
    "de.be.lwahlg.1995",
@@ -3998,7 +4037,8 @@
    "de.be.lwahlg.1990",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010"
   ],
   "berlin-1990": [
    "de.be.lwahlg.1990",
@@ -4010,19 +4050,52 @@
    "de.be.lwahlg.2025"
   ],
   "united-kingdom-2024": [
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025"
   ],
   "united-kingdom-2019": [
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.st.lwg.2021",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025"
   ],
   "united-kingdom-2017": [
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025"
   ],
   "united-kingdom-2015": [
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.st.lwg.2021",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025"
   ],
   "united-kingdom-2010": [
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025"
   ]
  },
  "families": {

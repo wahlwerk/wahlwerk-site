@@ -4,11 +4,13 @@ import { untrack } from 'svelte';
 import { prepare } from './draft.ts';
 import { getEngine, type SeatCount } from './engine.ts';
 import type { Look } from './seats.ts';
-import type { Election, Laws, MajorityKind, Result, StepSeats } from './types.ts';
+import type { Election, Laws, MajorityKind, Plan, Result, StepSeats } from './types.ts';
 
 /** A chamber that is drawn, with the seats it was drawn from. */
 export interface Picture {
   svg: string;
+  /** The plan it is drawn in. Its room follows the drawing, not the choice, which comes earlier. */
+  plan: Plan;
   seats: StepSeats[];
   /** Whether it is the chamber after the last step. */
   isLast: boolean;
@@ -34,7 +36,7 @@ export class Walk {
   /** Null for the last step: the page opens with the result. */
   #chosen = $state<number | null>(null);
   #results = $state.raw<Record<string, Result>>({});
-  picture = $state.raw<Picture>({ svg: '', seats: [], isLast: true });
+  picture = $state.raw<Picture>({ svg: '', plan: 'semicircle', seats: [], isLast: true });
   #groups = $state.raw<{ result: Result; needed: number; groups: string[][] } | null>(null);
   /** Counts the questions the engine has not answered. */
   #pending = $state(0);
@@ -129,8 +131,9 @@ export class Walk {
   // ------------------------------------------------------------------
   /** The chamber the build has drawn: under its own law, as the page opens. */
   #getOwnPicture(at: number): Picture {
-    const { drawings, drawn, steps } = this.election;
-    return { svg: drawings[drawn[at]], seats: steps[at].seats, isLast: at === steps.length - 1 };
+    const { drawings, drawn, plan, steps } = this.election;
+    const isLast = at === steps.length - 1;
+    return { svg: drawings[drawn[at]], plan, seats: steps[at].seats, isLast };
   }
   #isAsOpened({ plan, left, majority, hasSeats }: Look): boolean {
     const government = this.election.government?.parties ?? [];
@@ -170,7 +173,9 @@ export class Walk {
       void this.#ask(() => this.draw(look), async () => {
         const svg = await getEngine(this.#folder).draw('draw walk', question);
         // a newer drawing may have been asked for meanwhile
-        if (svg !== null && this.#wanted === wanted) this.picture = { svg, seats, isLast };
+        if (svg !== null && this.#wanted === wanted) {
+          this.picture = { svg, plan: look.plan, seats, isLast };
+        }
       });
     });
   }

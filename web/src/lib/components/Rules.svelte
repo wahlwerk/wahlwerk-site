@@ -32,6 +32,7 @@
     answer,
     changed,
     winners,
+    unit,
     language,
     change
   }: {
@@ -41,6 +42,8 @@
     /** The keys of the steps that differ from the law. */
     changed: ReadonlySet<string>;
     winners: 'counted' | 'given';
+    /** The kind of unit in which one person each is elected. */
+    unit: string;
     language: Language;
     /** Change the law. Changes with the same tag that follow each other are one step of undo. */
     change: (tag: string, act: (draft: Draft) => void) => void;
@@ -69,7 +72,7 @@
     return at ? getStepTitle(laws.nodes[at.list[at.at].id].text, language) : '';
   }
   function getReason(missing: Missing): string {
-    const what = missing.fact ? fill(texts.missing, { fact: getFact(missing.fact, language) }) : '';
+    const what = missing.fact ? fill(texts.missing, { fact: getFact(missing.fact, unit, language) }) : '';
     return `${what} ${fill(texts[`why_${missing.why}`], { step: getName(missing.by) })}`.trim();
   }
   /** One word for the state of a rule, in the place of its provision. */

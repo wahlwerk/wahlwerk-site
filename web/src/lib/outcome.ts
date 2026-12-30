@@ -7,8 +7,8 @@ export function toOutcome(result: Result): Outcome {
   for (const [party, row] of Object.entries(rows)) {
     if (row.share !== undefined) shares[party] = row.share;
   }
-  const { size, parties, independent, seats, majorities } = result;
-  return { size, parties, independent, seats, majorities, shares };
+  const { size, parties, independent, assumed, seats, majorities } = result;
+  return { size, parties, independent, assumed, seats, majorities, shares };
 }
 
 /** Every party with a seat in one of the chambers, in the order of the first, then the others. */

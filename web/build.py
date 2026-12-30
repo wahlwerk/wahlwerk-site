@@ -24,7 +24,13 @@ from wahlwerk import LawRegistry
 from wahlwerk.facts import Fact
 from wahlwerk.io import get_folder, read_bundle, read_winners
 from wahlwerk.io.files import read_toml
-from wahlwerk.rules import ELECTION, MANDATES_UNIT, get_election_inputs, leave_out_section
+from wahlwerk.rules import (
+    ELECTION,
+    MANDATES_UNIT,
+    get_ballot,
+    get_election_inputs,
+    leave_out_section,
+)
 from wahlwerk.systems import de, uk
 
 WEB = Path(__file__).parent
@@ -308,7 +314,7 @@ def build_election(
     # every law is offered every input, so that a law of another body can be tried
     inputs: dict[Fact, object] = get_election_inputs(bundle, workbench.INPUTS)
     protocol = law.protocol
-    level = workbench.get_unit_level(law)
+    level = get_ballot(law.protocol).level_unit
     if shown.has_winners:
         inputs[MANDATES_UNIT] = read_winners(folder, bundle.hierarchies["electoral"], level=level)
         protocol = leave_out_section(protocol, FIRST_VOTES)
@@ -355,7 +361,7 @@ def get_offered(
     """
     offered = []
     for law_id in sorted(workbench.LAWS, key=lambda its: its != election["law"]["id"]):
-        draft = workbench.get_draft(law_id, FIRST_VOTES if shown.has_winners else None)
+        draft = workbench.get_draft(law_id, has_winners=shown.has_winners)
         reply = json.loads(workbench.answer(shown.slug, packed, json.dumps(draft)))
         if reply["result"] is None:
             continue
@@ -510,7 +516,9 @@ def main() -> None:
         check_steps(shown.slug, election["steps"], texts)
         packed = write_json(
             WEB / "static" / "votes" / f"{shown.slug}.json",
-            workbench.pack_votes(inputs, names, election["unit"]),
+            workbench.pack_votes(
+                inputs, names, get_ballot(workbench.LAWS[election["law"]["id"]][0].protocol)
+            ),
             indent=None,
         )
         offered[shown.slug] = get_offered(shown, election, packed, texts)

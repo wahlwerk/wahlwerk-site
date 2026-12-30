@@ -25,7 +25,7 @@ export function getEntries(draft: Draft): Entry[] {
 
 /** Whether a step works on votes that were not published for an election. */
 export function isGiven(node: Node, winners: 'counted' | 'given'): boolean {
-  return winners === 'given' && node.section === 'erststimme';
+  return winners === 'given' && node.is_for_persons;
 }
 
 /** A draft as it runs on an election: without the steps whose votes were not published. */

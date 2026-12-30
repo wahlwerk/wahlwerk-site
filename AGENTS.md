@@ -63,6 +63,10 @@ web/
 - A text that names the kind of unit in which one person is elected (Wahlkreis, constituency)
   stands in `units` of the text files, once per kind. The build writes the kind of each election.
   A column or a fact of a seat that a law does not have (list, overhang, levelling) is left out.
+- Every law is offered on the votes of every place. What the votes lack is filled by `fit_inputs` of the
+  engine and named on the page (`assumed`); a switched-off step that others need has a stand-in of the
+  engine (`get_stand_in`). An election on which a law cannot run says why, and `test_data.py` knows
+  these reasons.
 - After a change to the engine run `build.py`, or the browser keeps the old one; a test says so.
 - Commands are in the README. Before a commit: `build.py`, `test_data.py`, ruff, mypy, `npm run check`, `npm run build`,
   and for a changed page the list at the end of `DESIGN.md`.

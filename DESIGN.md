@@ -265,7 +265,10 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   decided by the drawing; the page only shows the way there.
 - **A chamber has five seating plans**: semicircle, horseshoe, circle, opposing benches and
   classroom. They come from the engine. A chamber opens in the plan of its
-  parliament: the House of Commons on opposing benches, the others in a semicircle. Every plan takes the same room on the page.
+  parliament: the House of Commons on opposing benches, the others in a semicircle.
+- **Every plan has one frame, whatever the number of seats**: the size of the drawing, its floor, and
+  the place and size of the number. Between two chambers in one plan, or in a semicircle and on
+  opposing benches, only the seats differ. The room on the page follows the drawing that is shown.
 - The steps of a law are a list of the page, not a picture, because a list can be tapped, read
   aloud and folded on a phone. Its steps and their order are those of `draw_protocol`. The
   drawing itself is what a reader can take along as a file.
@@ -276,7 +279,8 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 
 1. Open it at 1300 and 390 px, light and dark, in both languages.
 2. Go through every step or setting and compare the positions of the controls: equal, not
-   similar. Check that the page is not wider than the window.
+   similar. Measure the same inside the pictures and tables: the drawing, its floor, its number,
+   and the left edge and width of every column. Check that the page is not wider than the window.
 3. Go through it with the Tab key and see the ring on each control.
 4. Copy a number, a provision and a table.
 5. Follow each path to its end, and once through a failure: a wrong address, data that does

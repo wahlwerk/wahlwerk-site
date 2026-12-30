@@ -13,7 +13,7 @@ import json
 import re
 from collections import Counter
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
-from dataclasses import dataclass, fields, is_dataclass, replace
+from dataclasses import asdict, dataclass, fields, is_dataclass, replace
 from fractions import Fraction
 from typing import Any, cast
 
@@ -43,7 +43,15 @@ from wahlwerk.rules import (
     OPTIONS,
     TALLY,
 )
-from wahlwerk.rules.election import ApplyThreshold, ApportionToLists, ElectOnePerUnit, SumVotes
+from wahlwerk.rules.election import (
+    AdmitEveryParty,
+    ApplyThreshold,
+    ApportionToLists,
+    Ballot,
+    ElectOnePerUnit,
+    SumVotes,
+    fit_inputs,
+)
 from wahlwerk.systems import de, uk
 from wahlwerk.systems.de import (
     LKWG_2011,
@@ -134,6 +142,11 @@ MAJORITIES: dict[str, tuple[Fraction, bool]] = {
 }
 """The majorities a page asks for: the share, and whether exactly that share is enough."""
 
+LONGEST_LOOP = 60
+"""Of a loop with more rounds only the first and the last are listed, ``ROUNDS_KEPT`` of each."""
+
+ROUNDS_KEPT = 5
+
 LARGEST_GROUPS = 8
 """Possible majorities are listed for this many parties, the largest. With thirty of them, as
 without a threshold, there would be millions."""
@@ -163,11 +176,16 @@ def _collect_nodes() -> dict[str, Step]:
 NODES = _collect_nodes()
 
 
-def get_draft(law_id: str, section_missing: str | None = None) -> list[dict[str, Any]]:
+def _works_on_persons(step: Step) -> bool:
+    """Whether a step finds the winners of the units, which some records only name."""
+    return isinstance(step, ElectOnePerUnit) or (isinstance(step, SumVotes) and step.by == "option")
+
+
+def get_draft(law_id: str, *, has_winners: bool = False) -> list[dict[str, Any]]:
     """A law as a draft, unchanged.
 
-    Where the votes of one section were not published, the steps that work on them are off, as
-    :func:`wahlwerk.rules.leave_out_section` does it for a run.
+    Where only the winners of the units were published and not the votes for them, the steps that
+    work on these votes are off, as :func:`wahlwerk.rules.leave_out_section` does it for a run.
     """
     law, _ = LAWS[law_id]
     draft: list[dict[str, Any]] = []
@@ -181,9 +199,7 @@ def get_draft(law_id: str, section_missing: str | None = None) -> list[dict[str,
                 if isinstance(step, Loop)
                 else None
             )
-            is_off = (
-                section_missing is not None and getattr(step, "section", None) == section_missing
-            )
+            is_off = has_winners and _works_on_persons(step)
             steps.append({**_get_entry(name), "off": is_off, "block": block})
         draft.append({"phase": part.name, "steps": steps})
     return draft
@@ -221,7 +237,7 @@ def describe_node(name: str) -> dict[str, Any]:
         "text": _get_text(step),
         "provision": step.provision,
         "law": LAWS[law_id][1],
-        "section": getattr(step, "section", None),
+        "is_for_persons": _works_on_persons(step),
         "phases": sorted(step.phases or ()),
         "settings": settings,
         "same": same,
@@ -264,14 +280,44 @@ def _build_step(entry: Mapping[str, Any]) -> Step:
     return replace(step, **changes) if changes else step
 
 
-def build_protocol(draft: Sequence[Mapping[str, Any]]) -> tuple[Phase, ...]:
-    """The protocol a draft stands for: the steps that are on, in their order."""
-    phases = [
-        Phase(
-            part["phase"], tuple(_build_step(entry) for entry in part["steps"] if not entry["off"])
-        )
-        for part in draft
-    ]
+def _find_stand_ins(draft: Sequence[Mapping[str, Any]], inputs: Iterable[str]) -> dict[str, Step]:
+    """What runs in place of the steps that are off, by the key of each.
+
+    Nothing does where its facts are known all the same: from the votes, or from another step.
+    """
+    known = set(inputs)
+    for entry, is_on in _iterate(draft):
+        if is_on:
+            known |= {fact.name for fact in NODES[entry["id"]].get_writes()}
+    found = {}
+    for part in draft:
+        for entry in part["steps"]:
+            step = NODES[entry["id"]].get_stand_in() if entry["off"] else None
+            if step is None:
+                continue
+            writes = {fact.name for fact in step.get_writes()}
+            if not writes & known:
+                found[entry["key"]] = step
+                known |= writes
+    return found
+
+
+def build_protocol(draft: Sequence[Mapping[str, Any]], inputs: Iterable[str]) -> tuple[Phase, ...]:
+    """The protocol a draft stands for: the steps that are on, in their order.
+
+    In place of a rule that is off runs what the law amounts to without it, where the engine
+    knows that. ``inputs`` names the facts of the votes.
+    """
+    stand_ins = _find_stand_ins(draft, inputs)
+    phases = []
+    for part in draft:
+        steps = []
+        for entry in part["steps"]:
+            if not entry["off"]:
+                steps.append(_build_step(entry))
+            elif entry["key"] in stand_ins:
+                steps.append(stand_ins[entry["key"]])
+        phases.append(Phase(part["phase"], tuple(steps)))
     return tuple(phase for phase in phases if phase.steps)
 
 
@@ -309,6 +355,8 @@ def find_problems(
         if entry["block"] is None:
             for supplied in NODES[entry["id"]].get_writes():
                 writers.setdefault(supplied.name, []).append((entry["key"], is_on))
+    inputs = set(inputs)
+    stand_ins = _find_stand_ins(draft, inputs)
     known = _Known(set(inputs), {})
     problems: list[dict[str, Any]] = []
     why: str
@@ -318,6 +366,10 @@ def find_problems(
         step = NODES[entry["id"]]
         writes = [its.name for its in step.get_writes()]
         before[entry["key"]] = sorted(known.facts)
+        stand_in = stand_ins.get(entry["key"])
+        if stand_in and {fact.name for fact in stand_in.get_reads()} <= known.facts:
+            known.facts.update(fact.name for fact in stand_in.get_writes())
+            continue
         if not is_on:
             for fact in writes:
                 known.lost.setdefault(fact, ("off", entry["key"]))
@@ -406,6 +458,8 @@ def get_result(
     trace = run_protocol(protocol, inputs)
     chamber = cast(Chamber, trace.get_fact("chamber"))
     seats = chamber.get_seats_by_party()
+    if not seats:
+        raise ValueError("nobody is elected")
     if sum(seats.values()) > LARGEST_CHAMBER:
         raise ValueError("size")
     options = cast("dict[str, str | None]", inputs[OPTIONS])
@@ -431,6 +485,8 @@ def get_result(
             for party in parties
         ],
         "independent": seats[None] if None in seats else 0,
+        # what the votes lack that the law asks for; the law of the election finds it all
+        "assumed": [],
         "seats": _get_seats(trace, inputs, parties, seats),
         "majorities": get_majorities({party: seats[party] for party in parties}, chamber.size),
         "steps": steps,
@@ -441,6 +497,7 @@ def get_result(
                 place
                 for place, step in enumerate(steps)
                 if any(fact.endswith("eligible party") for fact in step["writes"])
+                and step["kind"] != AdmitEveryParty.__name__
             ),
             None,
         ),
@@ -642,6 +699,7 @@ def draw(question: str) -> str:
             side_left=asked["left"],
             majority=asked["majority"],
             has_seats=asked["has_seats"],
+            has_words=False,  # the page says them, in its language
         )
     )
 
@@ -780,6 +838,20 @@ class _Filling:
         return [*rows, [None, others, self.independent]]
 
 
+def _find_left_out(trace: Trace) -> set[int]:
+    """The entries of the rounds in the middle of a long loop, which a page does not list."""
+    entries = [entry for entry in trace.entries if entry.round is not None]
+    last: dict[str | None, int] = {}
+    for entry in entries:
+        last[entry.within] = max(last.get(entry.within, 0), entry.round or 0)
+    return {
+        entry.index
+        for entry in entries
+        if last[entry.within] >= LONGEST_LOOP
+        and ROUNDS_KEPT <= (entry.round or 0) <= last[entry.within] - ROUNDS_KEPT
+    }
+
+
 def _get_steps(
     protocol: Sequence[Step | Phase],
     trace: Trace,
@@ -800,10 +872,12 @@ def _get_steps(
     values: dict[str, int | float | str] = {}  # for the places in the texts
     size: int | None = None
     filling = _Filling(parties)
+    left_out = _find_left_out(trace)
     winners = trace.get_state(-1).get("mandates_unit")
     if winners is not None:  # known from the start, where the votes for them are not on record
         _fill(table, parties, "won", _count_won(winners))
         filling.set_winners(cast("tuple[UnitResult, ...]", winners))
+        table["other"]["won"] = filling.independent
     for entry, step, is_own in _match(protocol, trace):
         changed: list[str] = []
         text = _get_text(step)
@@ -838,6 +912,7 @@ def _get_steps(
                 _fill(table, parties, "won", won)
                 changed.append("won")
                 filling.set_winners(cast("tuple[UnitResult, ...]", value))
+                table["other"]["won"] = filling.independent
                 values["units"] = len(cast("tuple[UnitResult, ...]", value))
                 if won:
                     first = won.most_common(1)[0][0]
@@ -892,15 +967,23 @@ def _get_steps(
             before = {party: row.get("given") for party, row in table.items()}
             _fill(table, parties, "given", filling.given)
             table["other"]["given"] = filling.independent
+            for row in table.values():  # in per cent of all seats there are after this step
+                row["part"] = float(round(100 * Fraction(int(row["given"]), total), 1))
             if before != {party: row["given"] for party, row in table.items()}:
-                changed.append("given")
+                changed += ["given", "part"]
+        if entry.index in left_out:
+            continue
+        since = (steps[-1]["round"] or 0) if steps else 0
+        turn = 0 if entry.round is None else entry.round + 1
         steps.append(
             {
                 "text": text,
                 "kind": entry.step,
                 "phase": entry.phase,
                 "provision": entry.provision,
-                "round": None if entry.round is None else entry.round + 1,
+                "round": turn or None,
+                # the rounds of a long loop that are not listed before this one
+                "left_out": max(0, turn - since - 1) if since else 0,
                 "size": size,
                 "seats": seats,
                 "needed": _get_needed(total) if total else None,
@@ -946,30 +1029,17 @@ OTHER_WAYS = ("stadthaelfte",)
 """The other hierarchies a law asks for, beside the electoral one."""
 
 
-def get_unit_level(law: Law) -> str:
-    """The level of the units in which one person each is elected under a law.
-
-    Raises
-    ------
-    ValueError
-        If the law elects nobody in a unit.
-    """
-    for part in law.protocol:
-        for step in part.steps if isinstance(part, Phase) else (part,):
-            if isinstance(step, ElectOnePerUnit):
-                return step.level
-    raise ValueError(f"{law.id}: no step elects one person per unit")
-
-
 def pack_votes(
-    inputs: Mapping[Fact, object], names: Mapping[str, str], level: str
+    inputs: Mapping[Fact, object], names: Mapping[str, str], ballot: Ballot
 ) -> dict[str, Any]:
     """The inputs of an election, with the votes added up as far as no law can tell.
 
-    A row is a unit of ``level``, or the part of it that lies in one half of a city, where a law
+    A row is a unit in which one person is elected, or the part of it that lies in one half of a
+    city, where a law
     asks for these. So a file of some 100,000 rows becomes one of a few thousand numbers. Of a
     row only the votes that were cast stand in the file, each after the place of its column.
     """
+    level = ballot.level_unit
     ways = cast("dict[str, Hierarchy]", inputs[HIERARCHIES])
     kept = {name: ways[name] for name in ("electoral", *OTHER_WAYS) if name in ways}
     if inputs[LOTS]:
@@ -991,6 +1061,8 @@ def pack_votes(
     options = cast("dict[str, str | None]", inputs[OPTIONS])
     winners = cast("tuple[UnitResult, ...] | None", inputs.get(MANDATES_UNIT))
     return {
+        # what was voted on, so that a law with another ballot paper finds its votes
+        "ballot": asdict(ballot),
         "units": units,
         "ways": {
             name: [item for item in way.get_items() if _is_kept(way, item[0], {level, name})]
@@ -1066,7 +1138,7 @@ def unpack_votes(packed: Mapping[str, Any]) -> dict[Fact, object]:
 # ------------------------------------------------------------------
 # One question of the page
 # ------------------------------------------------------------------
-_unpacked: dict[str, tuple[dict[Fact, object], dict[str, str]]] = {}
+_unpacked: dict[str, tuple[dict[Fact, object], dict[str, str], Ballot]] = {}
 
 
 def answer(slug: str, packed: str, draft: str) -> str:
@@ -1078,14 +1150,18 @@ def answer(slug: str, packed: str, draft: str) -> str:
     """
     if slug not in _unpacked:
         votes = json.loads(packed)
-        _unpacked[slug] = unpack_votes(votes), votes["names"]
-    inputs, names = _unpacked[slug]
+        _unpacked[slug] = unpack_votes(votes), votes["names"], Ballot(**votes["ballot"])
+    inputs, names, ballot = _unpacked[slug]
+    given = [fact.name for fact in inputs]
     parts = json.loads(draft)
     reply: dict[str, Any] = {"problems": [], "before": {}, "result": None, "error": None}
     try:
-        reply["problems"], reply["before"] = find_problems(parts, [fact.name for fact in inputs])
+        reply["problems"], reply["before"] = find_problems(parts, given)
         if not reply["problems"]:
-            reply["result"] = get_result(build_protocol(parts), inputs, names)
+            protocol = build_protocol(parts, given)
+            fitted, assumed = fit_inputs(inputs, ballot, protocol)
+            result = get_result(protocol, fitted, names)
+            reply["result"] = {**result, "assumed": [asdict(its) for its in assumed]}
     except UnresolvedTieError as error:
         reply["error"] = {"kind": "tie", "message": str(error)}
     except (WahlwerkError, ValueError) as error:

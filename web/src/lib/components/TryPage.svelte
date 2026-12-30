@@ -18,6 +18,7 @@
   import { MINE, MODES, Study, type Column } from '#lib/study.svelte.ts';
   import type { Case, Laws, MajorityKind, Plan } from '#lib/types.ts';
   import {
+    getAssumed,
     getDay,
     getGroupName,
     getProvision,
@@ -82,6 +83,11 @@
 
   const refused = $derived(Object.keys(laws.laws).filter((id) => !study.case.offered.includes(id)));
 
+  /** Why a law cannot run on an election: its votes for persons are not on record, or parties
+      below the threshold won more seats than the law gives the chamber. */
+  function getReason(its: (typeof cases)[number]): string {
+    return its.winners === 'given' ? texts.not_published : texts.too_small;
+  }
   function getLand(land: string): string {
     return words.lands[land as keyof typeof words.lands];
   }
@@ -219,6 +225,19 @@
       ? texts.caption_same
       : texts.caption_other;
   });
+  /** What had to be assumed so that a law could run on these votes, once for each law. */
+  const assumed = $derived(
+    Object.entries(
+      Object.fromEntries(
+        columns
+          .map((column): [string, string] => [
+            getLawName(column),
+            getAssumed(study.show(column).outcome?.assumed ?? [], language)
+          ])
+          .filter(([, text]) => text)
+      )
+    )
+  );
   // ------------------------------------------------------------------
   // Running, drawing, and the address
   // ------------------------------------------------------------------
@@ -327,9 +346,9 @@
           {const isOffered = $derived(study.case.offered.includes(id))}
           {@render choice(
             laws.laws[id].short,
-            isOwn ? texts.in_force : isOffered ? '' : texts.not_fitting,
+            isOwn ? texts.in_force : isOffered ? '' : getReason(study.case),
             isOwn || (isOffered && study.lawsShown.includes(id)),
-            isOwn ? texts.always : isOffered ? '' : texts.not_fitting,
+            isOwn ? texts.always : isOffered ? '' : getReason(study.case),
             () => study.toggleLaw(id)
           )}
         {/each}
@@ -347,9 +366,9 @@
             {const isFitting = $derived(its.offered.includes(study.law))}
             {@render choice(
               `${getLand(its.land)}, ${its.day.slice(0, 4)}`,
-              its.law.id === study.law ? texts.in_force : isFitting ? '' : texts.not_fitting,
+              its.law.id === study.law ? texts.in_force : isFitting ? '' : getReason(its),
               isFitting && study.votesShown.includes(its.slug),
-              isFitting ? '' : texts.not_fitting,
+              isFitting ? '' : getReason(its),
               () => study.toggleVotes(its.slug)
             )}
           {/each}
@@ -374,6 +393,7 @@
           answer={study.getAnswer(mine ?? columns[0])}
           changed={study.changedKeys}
           winners={study.case.winners}
+          unit={study.case.unit}
           {language}
           change={(tag, act) => study.changeLaw(tag, act)}
         />
@@ -444,6 +464,9 @@
       />
     </Flow>
     <p class="caption">{caption}</p>
+    {#each assumed as [law, text] (law)}
+      <p class="caption">{law}: {text}</p>
+    {/each}
     {#if study.isChanged && study.mode !== 'laws'}
       <h2>{words.change.changes}</h2>
       <div class="box">

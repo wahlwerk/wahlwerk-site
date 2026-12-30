@@ -143,22 +143,37 @@
     return Math.max(...all.map((text) => [...text].reduce((sum, sign) => sum + width(sign), 0)));
   }
   const rooms = $derived<Record<Field, number>>({ seats: getRoom('seats'), part: getRoom('part') });
-  /** The published result has no change. Its share keeps the room, so that its two numbers stand
-      as close together as in the other chambers. */
   function hasRoom(field: Field, chamber: Chamber): boolean {
-    return rooms[field] > 0 && (chamber.official !== null || field === 'part');
+    return rooms[field] > 0 && chamber.official !== null;
   }
+  /** The digits of the largest number of seats, in any chamber. */
+  const digits = $derived(
+    Math.max(...chambers.map(({ outcome }) => String(outcome?.size ?? '').length), 2)
+  );
+  /** The seats end and the share begins at the middle of a chamber. So that both together stand
+      in the middle, they are moved by half of what the one side is longer than the other. */
+  function getShift(chamber: Chamber): string {
+    const left = `${digits}ch + ${hasRoom('seats', chamber) ? rooms.seats : 0}ch * var(--smaller)`;
+    const right = `4.6ch + ${hasRoom('part', chamber) ? rooms.part : 0}ch * var(--smaller)`;
+    return `calc((${left} - (${right})) / 2)`;
+  }
+  /** The room of the longest name, so that name and votes stand in the middle of theirs. */
+  const longest = $derived(
+    Math.min(24, Math.max(...rows.map((row) => row.name.length), 0) * 0.95)
+  );
 </script>
 
 {#snippet numbers(row: Row, chamber: Chamber)}
   {#each FIELDS as field, at (field)}
     {const change = $derived(getChange(field, row, chamber))}
     <td class={{ first: at === 0, last: at === 1, old: chamber.isOld }}
-      ><span class={{ quiet: field === 'part' }}>{getValue(field, row, chamber)}</span
+      ><span class="pair" style:left={getShift(chamber)}
+      ><span class={{ quiet: field === 'part', value: field === 'part' }}
+        >{getValue(field, row, chamber)}</span
       >{#if hasRoom(field, chamber)}<span
           class={{ change: true, gain: change.includes('+'), loss: change.includes('−') }}
           style:width={`${rooms[field]}ch`}>{change}</span
-        >{/if}</td
+        >{/if}</span></td
     >
   {/each}
 {/snippet}
@@ -182,7 +197,7 @@
       {const [left, right] = $derived(chambers)}
       {@render numbers(row, left)}
       {@render name(row)}
-      <td>{row.share === undefined ? '' : tenth.format(row.share)}</td>
+      <td class="votes">{row.share === undefined ? '' : tenth.format(row.share)}</td>
       {@render numbers(row, right)}
     {:else}
       {@render name(row)}
@@ -192,26 +207,30 @@
 {/snippet}
 
 {#snippet columns()}
-  <!-- the share takes what it needs and the seats the rest, so that the two stand close together -->
-  <col /><col style:width={`calc(${rooms.part}ch * var(--smaller) + 4.8ch + 14px)`} />
+  <!-- the two meet in the middle of the chamber -->
+  <col style:width={`${layout.each / 2}%`} /><col style:width={`${layout.each / 2}%`} />
 {/snippet}
 {#snippet head(chamber: Chamber)}
   {#each FIELDS as field, at (field)}
     <th scope="col" class={{ first: at === 0, last: at === 1 }}
-      ><span class="unseen">{chamber.name}: </span>{heads[field]}{#if hasRoom(field, chamber)}<span
+      ><span class="unseen">{chamber.name}: </span><span
+        class="pair"
+        style:left={getShift(chamber)}
+        ><span class={{ value: field === 'part' }}>{heads[field]}</span>{#if hasRoom(field, chamber)}<span
           class="change"
           style:width={`${rooms[field]}ch`}
-          >{chamber.official ? '(±)' : ''}</span
-        >{/if}</th
+          >(±)</span
+        >{/if}</span></th
     >
   {/each}
 {/snippet}
 
-<table class={{ under: true, mirrored: isMirrored, many: chambers.length > 3 }} aria-label={texts.table}>
+<table class={{ under: true, mirrored: isMirrored, many: chambers.length > 3 }} aria-label={texts.table}
+  style:--names={`${layout.names}cqi`} style:--longest={`${longest}ch`}>
   <colgroup>
     {#if isMirrored}
       {@render columns()}
-      <col style:width={`${layout.names * 0.66}%`} /><col style:width={`${layout.names * 0.34}%`} />
+      <col class="called-column" /><col />
       {@render columns()}
     {:else}
       <col style:width={`${layout.names}%`} />
@@ -223,7 +242,7 @@
       {#if isMirrored}
         {@render head(chambers[0])}
         <th scope="col" class="names">{words.columns.party}</th>
-        <th scope="col">{texts.votes}</th>
+        <th scope="col" class="votes">{texts.votes}</th>
         {@render head(chambers[1])}
       {:else}
         <th scope="col" class="names">{words.columns.party}</th>
@@ -266,7 +285,7 @@
     font-size: var(--size-small);
     line-height: 1.3;
     color: var(--muted);
-    vertical-align: bottom;
+    vertical-align: baseline;
     padding-bottom: 6px;
   }
   /* The line over a row is drawn by its cells. It stops between two chambers, and so does the
@@ -290,11 +309,31 @@
   .under.under tr > :is(.first, .last) {
     white-space: nowrap;
   }
-  .under.under tr > .first {
-    padding: 4px 0 4px 8px;
+  .under.under.under tr > .first {
+    padding: 4px 5px 4px 0;
   }
-  .under.under tr > .last {
-    padding: 4px 8px 4px 3px;
+  .under.under.under tr > .last {
+    padding: 4px 0 4px 5px;
+    text-align: left;
+  }
+  .pair {
+    position: relative;
+  }
+  .value {
+    display: inline-block;
+    width: 4.6ch;
+    text-align: right;
+  }
+  /* what is left beside the longest name, its dot and the votes is shared by both sides */
+  .mirrored {
+    --beside: max(8px, (var(--names) - var(--longest) - 18px - 24px - 7ch) / 2);
+  }
+  .called-column {
+    width: min(calc(var(--beside) + 26px + var(--longest)), calc(var(--names) * 0.66));
+  }
+  .under.under.mirrored .votes {
+    padding: 4px var(--beside) 4px 0;
+    white-space: nowrap;
   }
   .under.under.under :is(.names, tbody th) {
     text-align: left;
@@ -314,7 +353,7 @@
     flex: none;
   }
   .under.under.under.mirrored :is(.names, tbody th) {
-    padding-left: 8px;
+    padding-left: var(--beside);
   }
   .under.under.mirrored tbody th {
     --from: 8px;

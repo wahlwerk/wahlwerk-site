@@ -63,7 +63,8 @@
     "data_value": "Wert",
     "data_step": "gesetzt in Schritt",
     "data_entries": "{number} Einträge",
-    "data_open": "Das hat noch kein Schritt geschrieben."
+    "data_open": "Das hat noch kein Schritt geschrieben.",
+    "left_out": "{number} Runden sind nicht aufgeführt"
   },
   "phases": {
     "frame": "Rahmen",
@@ -74,11 +75,12 @@
   },
   "columns": {
     "party": "Partei",
-    "share": "Anteil / %",
+    "share": "Stimmen / %",
     "entitlement": "Sitze nach Stimmen",
     "seats_list": "von der Liste",
     "overhang": "Überhang",
-    "given": "Sitze vergeben"
+    "given": "Sitze vergeben",
+    "part": "Sitze / %"
   },
   "units": {
     "wahlkreis": {
@@ -90,7 +92,8 @@
       "failed": "Die Stimmen dieses Wahlkreises konnten nicht geladen werden.",
       "origin": "Wahlkreis oder Liste",
       "origin_first": "im Wahlkreis gewonnen",
-      "rest": "von einer Liste, oder Stimmen nicht veröffentlicht"
+      "rest": "von einer Liste, oder Stimmen nicht veröffentlicht",
+      "winners": "die Gewinner der Wahlkreise"
     },
     "constituency": {
       "votes": "Stimmen",
@@ -101,7 +104,8 @@
       "failed": "Die Stimmen dieser Constituency konnten nicht geladen werden.",
       "origin": "Constituency oder Liste",
       "origin_first": "in einer Constituency gewonnen",
-      "rest": "ohne Partei"
+      "rest": "über eine Liste oder ohne Partei",
+      "winners": "wer in den Constituencies gewählt ist"
     }
   },
   "bodies": {
@@ -358,6 +362,21 @@
       "numbers": {
         "members": "Mitglieder"
       }
+    },
+    "SetChamberSizeByUnits": {
+      "title": "Größe festlegen",
+      "text": "Für jede <i lang=\"en\">constituency</i> gibt es einen Sitz.",
+      "numbers": {
+        "size": "Sitze"
+      }
+    },
+    "AdmitEveryParty": {
+      "title": "Alle Parteien zulassen",
+      "text": "Die Sperrklausel ist ausgeschaltet, also nimmt jede Partei mit einer Stimme teil."
+    },
+    "ElectNobodyPerUnit": {
+      "title": "Niemanden direkt wählen",
+      "text": "Die Sitze der Gebiete sind ausgeschaltet, also kommt jeder Sitz aus einer Liste."
     }
   },
   "rules": {
@@ -365,9 +384,9 @@
     "SumVotes": "Zählt die Stimmen einer Art für die Gebiete zusammen, die das Gesetz nennt.",
     "SumCastVotes": "Zählt alle abgegebenen Zweitstimmen, auch die ungültigen.",
     "SumCastVotesPerUnit": "Zählt alle abgegebenen Zweitstimmen je Stadthälfte, auch die ungültigen.",
-    "ElectOnePerUnit": "Gibt in jedem Gebiet, das das Gesetz nennt, den Sitz an die Person mit den meisten Stimmen.",
-    "ApplyThreshold": "Entscheidet, welche Parteien teilnehmen. Für ein Gesetz ohne Sperrklausel setze den Anteil auf 0, statt den Schritt auszuschalten, denn die Schritte danach arbeiten mit seinem Ergebnis.",
-    "ApplyThresholdPerPart": "Entscheidet, welche Parteien teilnehmen. Der Anteil genügt in einer Hälfte Berlins.",
+    "ElectOnePerUnit": "Gibt in jedem Gebiet, das das Gesetz nennt, den Sitz an die Person mit den meisten Stimmen. Ausgeschaltet wird dort niemand gewählt, und alle Sitze kommen aus den Listen.",
+    "ApplyThreshold": "Entscheidet, welche Parteien teilnehmen. Ausgeschaltet nimmt jede Partei mit einer Stimme teil.",
+    "ApplyThresholdPerPart": "Entscheidet, welche Parteien teilnehmen. Der Anteil genügt in einer Hälfte Berlins. Ausgeschaltet nimmt jede Partei mit einer Stimme teil.",
     "SetSeatsToApportion": "Zieht die Sitze ab, die jemand außerhalb der Verteilung gewonnen hat. Der Rest wird verteilt.",
     "ApportionSeats": "Macht aus den Stimmen jeder Partei ganze Sitze.",
     "ApportionToLists": "Teilt die Sitze einer Partei auf ihre Listen in den Bezirken auf.",
@@ -380,7 +399,8 @@
     "RaiseInProportion": "Vergrößert das Parlament einmal, bis alle gewonnenen Sitze durch Stimmen gedeckt sind, und führt die Schritte darin aus.",
     "RaiseListsByVotesLeft": "Gibt die Sitze, die eine Partei gewinnt, an ihre Listen, nach den Stimmen, die nach ihren Wahlkreisen übrig sind.",
     "RaiseListsFromUnitSeats": "Verteilt die Sitze einer Partei neu auf ihre Listen, mit deren Wahlkreisen als Mindestzahl.",
-    "FormChamber": "Fügt die Gewinner der Gebiete zusammen und, wo das Gesetz Listen hat, die Sitze von den Listen."
+    "FormChamber": "Fügt die Gewinner der Gebiete zusammen und, wo das Gesetz Listen hat, die Sitze von den Listen.",
+    "SetChamberSizeByUnits": "Gibt dem Parlament einen Sitz für jedes Gebiet, das das Gesetz nennt."
   },
   "settings": {
     "seats": "Sitze",
@@ -494,7 +514,7 @@
     },
     "laws_shown": "Gesetze nebeneinander",
     "votes_shown": "Wahlen nebeneinander",
-    "not_fitting": "passt nicht",
+    "not_published": "Erststimmen nicht veröffentlicht",
     "none_changed": "nichts geändert",
     "quick": "Schnelle Änderungen",
     "quick_names": {
@@ -534,7 +554,7 @@
     "bad_link": "Ein Teil dieser Adresse ist hier nicht brauchbar. Gezeigt wird stattdessen das geltende Gesetz.",
     "caption_same": "Das sind die amtlichen Ergebnisse nach dem Gesetz der jeweiligen Wahl.",
     "caption_changed": "Dieses Gesetz hat niemand beschlossen, und die Stimmen wurden unter einem anderen abgegeben. Mit einem anderen Gesetz hätten manche vielleicht anders gewählt.",
-    "caption_other": "Hier wird ein Gesetz aus einem anderen Jahr oder einem anderen Land verwendet. Die Stimmen wurden unter dem geltenden abgegeben, und mit einem anderen hätten manche vielleicht anders gewählt.",
+    "caption_other": "Hier wird ein Gesetz aus einem anderen Jahr oder von einem anderen Ort verwendet. Die Stimmen wurden unter dem geltenden abgegeben, und mit einem anderen hätten manche vielleicht anders gewählt.",
     "source": "Quelle der Stimmen",
     "address": "Die Adresse dieser Seite enthält die Auswahl und lässt sich speichern oder verschicken.",
     "most": "höchstens vier",
@@ -544,7 +564,8 @@
     "always": "Das geltende Gesetz steht immer da.",
     "form": "Gezeichnet als",
     "seats": "Sitze",
-    "shape": "Fläche"
+    "shape": "Fläche",
+    "too_small": "zu wenige Sitze"
   },
   "compare": {
     "table": "Sitze nebeneinander",
@@ -692,5 +713,21 @@
     "seat": "Sitz",
     "majority": "Mehrheit",
     "step": "Schritt"
+  },
+  "assumed": {
+    "vote": "Die {used} zählt als {asked}.",
+    "unit": "{used} und {asked} gelten als dasselbe.",
+    "whole": "Das ganze Gebiet zählt als {asked}, also hat jede Partei dort eine Liste.",
+    "invalid": "Ungültige Stimmen sind nicht überliefert, also werden keine gezählt.",
+    "names": {
+      "erststimme": "Erststimme",
+      "zweitstimme": "Zweitstimme",
+      "vote": "einzige Stimme",
+      "wahlkreis": "Wahlkreis",
+      "constituency": "Constituency",
+      "bezirk": "ein Bezirk",
+      "stadthaelfte": "eine Stadthälfte",
+      "land": "ein Land"
+    }
   }
 }

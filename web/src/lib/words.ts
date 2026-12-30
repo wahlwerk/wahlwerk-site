@@ -1,7 +1,7 @@
 /** What a page says about elections and steps, in the language of the page. */
 import { cite, fill, TEXTS, type Language } from './language.ts';
 import type { Group, Shown } from './seats.ts';
-import type { Outcome, SettingValue, StepEntry, Vote } from './types.ts';
+import type { Assumption, Outcome, SettingValue, StepEntry, Vote } from './types.ts';
 
 /** A text by a key that comes from the data. The build has checked that it is there. */
 function look<Value>(part: Record<string, Value>, key: string): Value {
@@ -85,7 +85,9 @@ export function getRule(kind: string, language: Language): string {
   return look(TEXTS[language].rules, kind);
 }
 
-export function getFact(fact: string, language: Language): string {
+/** What a fact of the engine is. The units with one winner each have a name in every country. */
+export function getFact(fact: string, unit: string, language: Language): string {
+  if (fact === 'mandates_unit') return getUnitWords(unit, language).winners;
   return look(TEXTS[language].facts, fact);
 }
 
@@ -122,4 +124,14 @@ export function getPeriod(
     law.until && fill(texts.until, { day: getDay(law.until, language) })
   ].filter(Boolean);
   return parts.join(' ') || texts.no_dates;
+}
+
+/** What was assumed so that a law could run on the votes of another one, in sentences. */
+export function getAssumed(assumed: readonly Assumption[], language: Language): string {
+  const texts = TEXTS[language].assumed;
+  const name = (its: string | null): string =>
+    its === null ? '' : look(texts.names as Record<string, string>, its);
+  return assumed
+    .map(({ kind, asked, used }) => fill(texts[kind], { asked: name(asked), used: name(used) }))
+    .join(' ');
 }

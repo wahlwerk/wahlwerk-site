@@ -5,7 +5,12 @@
   import type { FactValue, StepEntry } from '#lib/types.ts';
   import { getFact } from '#lib/words.ts';
 
-  let { steps, at, language }: { steps: StepEntry[]; at: number; language: Language } = $props();
+  let {
+    steps,
+    at,
+    unit,
+    language
+  }: { steps: StepEntry[]; at: number; unit: string; language: Language } = $props();
 
   const texts = $derived(TEXTS[language].page);
   const names = $derived([...new Set(steps.flatMap((step) => step.writes))]);
@@ -34,6 +39,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -- a box that scrolls needs the keyboard -->
 <div class="box" role="region" aria-label={texts.data} tabindex="0">
   <table>
+    <colgroup><col /><col class="types" /><col class="values" /><col class="places" /></colgroup>
     <thead>
       <tr>
         <th scope="col">{texts.data_fact}</th>
@@ -57,7 +63,7 @@
         <tr class={{ chosen: now === name, open: !fact }}>
           <th scope="row">
             <button aria-pressed={now === name} onclick={() => (chosen = name)}>{name}</button>
-            <span>{getFact(name, language)}</span>
+            <span>{getFact(name, unit, language)}</span>
           </th>
           <td class="type">{fact?.type ?? '–'}</td>
           <td class={{ new: fact?.step === at }}>{fact ? getValue(fact) : '–'}</td>
@@ -72,6 +78,19 @@
 <p>{texts.data_note}</p>
 
 <style>
+  /* every column as wide in one step as in the next, whatever is known by then */
+  table {
+    table-layout: fixed;
+  }
+  .types {
+    width: 26%;
+  }
+  .values {
+    width: 15%;
+  }
+  .places {
+    width: 12%;
+  }
   h2 {
     margin: 40px 0 8px;
   }

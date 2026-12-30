@@ -80,13 +80,62 @@ def test_members_without_a_party_equal_the_published_number(day: date) -> None:
     assert election["size"] == 650 == sum(election["official"].values()) + election["independent"]
     # no party is owed a seat by its votes, so there is no threshold, overhang or list
     assert election["threshold"] is None and election["lists"] == []
-    assert LAWS["offered"][election["slug"]] == ["uk.union.rpa.2010"]
 
 
-def test_a_law_of_another_country_is_not_offered() -> None:
-    for slug, offered in LAWS["offered"].items():
-        countries = {law.split(".")[0] for law in offered}
-        assert len(countries) == 1, slug
+@pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
+def test_every_law_runs_on_every_election_or_the_votes_do_not_allow_it(path: Path) -> None:
+    election = read(path)
+    given = election["winners"] == "given"
+    for law in set(LAWS["laws"]) - set(LAWS["offered"][election["slug"]]):
+        reply = ask(election["slug"], workbench.get_draft(law, has_winners=given))
+        # the two reasons the page gives
+        reason = "adds up no votes" if given else "more than the 71 seats of the chamber"
+        assert reason in reply["error"]["message"]
+
+
+def test_a_law_of_another_place_says_what_it_assumes() -> None:
+    def get_assumed(slug: str, law: str) -> list[tuple[str, str]]:
+        result = ask(slug, workbench.get_draft(law))["result"]
+        return [(its["kind"], its["asked"]) for its in result["assumed"]]
+
+    assert get_assumed("berlin-2023", "de.be.lwahlg.2006") == []
+    assert get_assumed("berlin-2023", "de.st.lwg.2021") == []
+    assert get_assumed("sachsen-anhalt-2026", "de.be.lwahlg.2006") == [("whole", "bezirk")]
+    assert get_assumed("berlin-2023", "uk.union.rpa.2010") == [
+        ("vote", "vote"),
+        ("unit", "constituency"),
+    ]
+    # the invalid votes are on record there, so none of them is assumed
+    assert get_assumed("united-kingdom-2024", "de.be.lwahlg.2006") == [
+        ("vote", "erststimme"),
+        ("vote", "zweitstimme"),
+        ("unit", "wahlkreis"),
+        ("whole", "bezirk"),
+    ]
+
+
+def test_one_vote_in_every_wahlkreis_makes_a_chamber_of_the_wahlkreise() -> None:
+    result = ask("berlin-2023", workbench.get_draft("uk.union.rpa.2010"))["result"]
+    election = read(WEB / "src" / "data" / "elections" / "berlin-2023.json")
+    won = {party: len(its["won"]) for party, its in election["seats"].items() if its["won"]}
+    assert {party["id"]: party["seats"] for party in result["parties"]} == won
+    assert result["size"] == 78
+
+
+def test_a_long_loop_says_how_many_rounds_are_not_listed() -> None:
+    result = ask("united-kingdom-2024", workbench.get_draft("de.mv.lkwg.2011"))["result"]
+    rounds = sorted({step["round"] for step in result["steps"] if step["round"]})
+    left_out = sum(step["left_out"] for step in result["steps"])
+    assert left_out == rounds[-1] - len(rounds) > 0
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
+def test_the_seats_have_their_share_after_every_step(path: Path) -> None:
+    for step in read(path)["steps"]:
+        total = sum(count for _, count, _ in step["seats"])
+        for row in step["rows"].values():
+            if "given" in row:
+                assert row["part"] == pytest.approx(100 * row["given"] / total, abs=0.051)
 
 
 @pytest.mark.parametrize("day", BERLIN.PUBLISHED, ids=str)
@@ -101,14 +150,34 @@ def test_seats_per_bezirk_equal_the_published_result(day: date) -> None:
 
 def test_a_step_that_is_off_blocks_those_that_need_it() -> None:
     draft = workbench.get_draft("de.be.lwahlg.2006")
-    threshold = get_step(draft, "ApplyThreshold")
-    threshold["off"] = True
+    seats = get_step(draft, "SetSeatsToApportion")
+    seats["off"] = True
     reply = ask("berlin-2023", draft)
     assert reply["result"] is None
     first = reply["problems"][0]
-    assert workbench.NODES[first["key"]].name == "SetSeatsToApportion"
+    assert workbench.NODES[first["key"]].name == "ApportionSeats"
     assert first["missing"][0]["why"] == "off"
-    assert first["missing"][0]["by"] == threshold["key"]
+    assert first["missing"][0]["by"] == seats["key"]
+
+
+@pytest.mark.parametrize("law", [law for law in LAWS["laws"] if law.startswith("de.")])
+def test_a_threshold_that_is_off_lets_every_party_in(law: str) -> None:
+    draft = workbench.get_draft(law)
+    kind = "ApplyThresholdPerPart" if law.endswith("1990") else "ApplyThreshold"
+    get_step(draft, kind)["off"] = True
+    result = ask("berlin-2023", draft)["result"]
+    assert "AdmitEveryParty" in {step["kind"] for step in result["steps"]}
+    assert result["threshold"] is None
+    before = ask("berlin-2023", workbench.get_draft(law))["result"]
+    assert len(result["parties"]) > len(before["parties"])
+
+
+def test_without_seats_for_units_all_come_from_the_lists() -> None:
+    draft = workbench.get_draft("de.st.lwg.2021")
+    get_step(draft, "ElectOnePerUnit")["off"] = True
+    result = ask("berlin-2023", draft)["result"]
+    assert result["size"] == 83
+    assert all(not its["won"] and not its["overhang"] for its in result["seats"].values())
 
 
 def test_a_step_that_stands_too_late_is_named() -> None:
@@ -173,8 +242,8 @@ def test_the_quick_changes_run_on_every_election(path: Path) -> None:
     """The page offers them as one click, so none of them may lead to a law that cannot run."""
     election = read(path)
     for change in ("none", "low", "level", "d_hondt", "sainte_lague"):
-        missing = "erststimme" if election["winners"] == "given" else None
-        draft = workbench.get_draft(election["law"]["id"], missing)
+        given = election["winners"] == "given"
+        draft = workbench.get_draft(election["law"]["id"], has_winners=given)
         for entry in get_entries(draft):
             kind = workbench.NODES[entry["id"]].name
             if kind.startswith("ApplyThreshold") and change in ("none", "low"):

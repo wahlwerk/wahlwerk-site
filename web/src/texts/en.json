@@ -63,7 +63,8 @@
     "data_value": "value",
     "data_step": "set in step",
     "data_entries": "{number} entries",
-    "data_open": "Nothing has written this yet."
+    "data_open": "Nothing has written this yet.",
+    "left_out": "{number} rounds are not listed"
   },
   "phases": {
     "frame": "Frame",
@@ -74,11 +75,12 @@
   },
   "columns": {
     "party": "party",
-    "share": "share / %",
+    "share": "votes / %",
     "entitlement": "seats by votes",
     "seats_list": "from the list",
     "overhang": "overhang",
-    "given": "seats given"
+    "given": "seats given",
+    "part": "seats / %"
   },
   "units": {
     "wahlkreis": {
@@ -90,7 +92,8 @@
       "failed": "The votes of this Wahlkreis could not be loaded.",
       "origin": "Wahlkreis or list",
       "origin_first": "won in a Wahlkreis",
-      "rest": "from a list, or votes not published"
+      "rest": "from a list, or votes not published",
+      "winners": "the winners of the Wahlkreise"
     },
     "constituency": {
       "votes": "votes",
@@ -101,7 +104,8 @@
       "failed": "The votes of this constituency could not be loaded.",
       "origin": "Constituency or list",
       "origin_first": "won in a constituency",
-      "rest": "without a party"
+      "rest": "from a list, or without a party",
+      "winners": "the winners of the constituencies"
     }
   },
   "bodies": {
@@ -358,6 +362,21 @@
       "numbers": {
         "members": "Members"
       }
+    },
+    "SetChamberSizeByUnits": {
+      "title": "Set the size",
+      "text": "There is one seat for each constituency.",
+      "numbers": {
+        "size": "Seats"
+      }
+    },
+    "AdmitEveryParty": {
+      "title": "Let every party in",
+      "text": "The threshold is switched off, so every party with a vote takes part."
+    },
+    "ElectNobodyPerUnit": {
+      "title": "Elect nobody directly",
+      "text": "The seats of the units are switched off, so every seat comes from a list."
     }
   },
   "rules": {
@@ -365,9 +384,9 @@
     "SumVotes": "Adds up the votes of one kind for the units the law names.",
     "SumCastVotes": "Counts all second votes that were cast, invalid ones included.",
     "SumCastVotesPerUnit": "Counts all second votes that were cast in each half of Berlin, invalid ones included.",
-    "ElectOnePerUnit": "In each of the units the law names, gives the seat to the candidate with the most votes.",
-    "ApplyThreshold": "Decides which parties take part. For a law without a threshold, set the share to 0 instead of switching the step off, because the steps after it work on its result.",
-    "ApplyThresholdPerPart": "Decides which parties take part. The share is enough in one half of Berlin.",
+    "ElectOnePerUnit": "In each of the units the law names, gives the seat to the candidate with the most votes. Switched off, nobody is elected there, and all seats come from the lists.",
+    "ApplyThreshold": "Decides which parties take part. Switched off, every party with a vote takes part.",
+    "ApplyThresholdPerPart": "Decides which parties take part. The share is enough in one half of Berlin. Switched off, every party with a vote takes part.",
     "SetSeatsToApportion": "Takes off the seats won by those who take no part in the division. The rest is shared out.",
     "ApportionSeats": "Turns the votes of each party into whole seats.",
     "ApportionToLists": "Divides the seats of a party among its lists in the Bezirke.",
@@ -380,7 +399,8 @@
     "RaiseInProportion": "Raises the chamber once, to the size at which all seats won are covered by votes, and runs the steps inside it.",
     "RaiseListsByVotesLeft": "Gives the seats a party gains to its lists, by the votes left after its Wahlkreise.",
     "RaiseListsFromUnitSeats": "Divides the seats of a party among its lists again, with their Wahlkreise as the least number.",
-    "FormChamber": "Puts the winners of the units together and, where the law has lists, the seats from the lists."
+    "FormChamber": "Puts the winners of the units together and, where the law has lists, the seats from the lists.",
+    "SetChamberSizeByUnits": "Gives the chamber one seat for each unit the law names."
   },
   "settings": {
     "seats": "Seats",
@@ -494,7 +514,7 @@
     },
     "laws_shown": "Laws beside each other",
     "votes_shown": "Elections beside each other",
-    "not_fitting": "does not fit",
+    "not_published": "first votes not published",
     "none_changed": "nothing changed",
     "quick": "Quick changes",
     "quick_names": {
@@ -534,7 +554,7 @@
     "bad_link": "Part of this address cannot be used here. The law in force is shown in its place.",
     "caption_same": "These are the official results under the law of the day.",
     "caption_changed": "This is a law nobody passed, on votes that were cast under another one. With a different law people might have voted differently.",
-    "caption_other": "A law of another year or another Land is used here. The votes were cast under the law in force, and with a different one people might have voted differently.",
+    "caption_other": "A law of another year or another place is used here. The votes were cast under the law in force, and with a different one people might have voted differently.",
     "source": "Source of the votes",
     "address": "The address of this page holds what is chosen, so it can be saved or sent.",
     "most": "at most four",
@@ -544,7 +564,8 @@
     "always": "The law in force is always shown.",
     "form": "Drawn as",
     "seats": "Seats",
-    "shape": "Shape"
+    "shape": "Shape",
+    "too_small": "too few seats"
   },
   "compare": {
     "table": "Seats side by side",
@@ -692,5 +713,21 @@
     "seat": "Seat",
     "majority": "Majority",
     "step": "Step"
+  },
+  "assumed": {
+    "vote": "The {used} counts as the {asked}.",
+    "unit": "A {used} counts as a {asked}.",
+    "whole": "The whole area counts as one {asked}, so every party has one list for it.",
+    "invalid": "Invalid votes are not on record, so none are counted.",
+    "names": {
+      "erststimme": "first vote",
+      "zweitstimme": "second vote",
+      "vote": "only vote",
+      "wahlkreis": "Wahlkreis",
+      "constituency": "constituency",
+      "bezirk": "Bezirk",
+      "stadthaelfte": "half of the city",
+      "land": "Land"
+    }
   }
 }

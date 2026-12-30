@@ -66,7 +66,7 @@
     void drawing; // a new drawing has new seats
     // the gap between two seats is half as wide as a seat's radius, and the line lies in it
     const radius = box?.querySelector('circle')?.r.baseVal.value;
-    if (radius) box?.style.setProperty('--line-width', `${Math.min(4, 0.4 * radius)}px`);
+    if (radius) box?.style.setProperty('--line-width', `${Math.min(3, Math.max(1.2, 0.2 * radius))}px`);
     for (const { circle, party, number, all } of getSeats()) {
       const its = group({ party, number }, all);
       circle.classList.toggle('hollow', !isTwoTone && its === 'second' && !isFaint);

@@ -61,7 +61,8 @@ export type Column =
   | 'entitlement'
   | 'seats_list'
   | 'overhang'
-  | 'given';
+  | 'given'
+  | 'part';
 
 /** The seats of a party after a step, and how many of them are given: won, or filled from a list.
  *  Under null stand the members without a party, as given, and the seats still open. */
@@ -85,6 +86,8 @@ export interface StepEntry {
   phase: string;
   provision: string | null;
   round: number | null;
+  /** Rounds of a long loop before this one that are not listed. */
+  left_out: number;
   /** Not known before the step that sets it. */
   size: number | null;
   seats: StepSeats[];
@@ -102,12 +105,21 @@ export interface StepEntry {
   lists: number | null;
 }
 
+/** Something a law asks for that the votes do not have, and what stands in for it. */
+export interface Assumption {
+  kind: 'vote' | 'unit' | 'whole' | 'invalid';
+  asked: string;
+  used: string | null;
+}
+
 /** What a run shows: of the election as it was, or under a changed law. */
 export interface Result {
   size: number;
   parties: Party[];
   /** Members without a party. */
   independent: number;
+  /** What the law asks for and the votes do not have. */
+  assumed: Assumption[];
   steps: StepEntry[];
   /** Party, then the unit of its list, then seats. The unit of a list for the whole is ''. */
   lists: Record<string, Record<string, number>>[];
@@ -119,7 +131,7 @@ export interface Result {
 
 /** What is compared of a run: all of it but the way there. */
 export interface Outcome
-  extends Pick<Result, 'size' | 'parties' | 'independent' | 'seats' | 'majorities'> {
+  extends Pick<Result, 'size' | 'parties' | 'independent' | 'assumed' | 'seats' | 'majorities'> {
   /** The share of the votes of each party, in per cent. */
   shares: Record<string, number>;
 }
@@ -204,7 +216,8 @@ export interface Node {
   text: string;
   provision: string | null;
   law: string;
-  section: string | null;
+  /** Whether it finds the winners of the units, which some records only name. */
+  is_for_persons: boolean;
   phases: string[];
   settings: Setting[];
   /** The first equal step of its law; equal steps are set together. */
