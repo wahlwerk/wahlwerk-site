@@ -4,13 +4,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { cite, fill, TEXTS, type Language } from '#lib/language.ts';
+  import { fill, TEXTS, type Language } from '#lib/language.ts';
   import { getEntries, getQuickState, isGiven, QUICK, toggleQuick, type Change } from '#lib/draft.ts';
   import {
     countGroups,
     getGroup,
     GROUPS,
     PLANS,
+    SHOWN,
     type Group,
     type Pick,
     type Plan,
@@ -18,7 +19,15 @@
   } from '#lib/seats.ts';
   import { MINE, MODES, Study, type Column } from '#lib/study.svelte.ts';
   import type { Case, Laws, MajorityKind } from '#lib/types.ts';
-  import { getDay, getSetting, getStepTitle, getTitle, getValue } from '#lib/words.ts';
+  import {
+    getDay,
+    getProvision,
+    getSetting,
+    getStepTitle,
+    getTitle,
+    getValue,
+    hasSeatsByVotes
+  } from '#lib/words.ts';
   import Builder from './Builder.svelte';
   import Comparison from './Comparison.svelte';
   import Flow from './Flow.svelte';
@@ -59,6 +68,13 @@
   const { columns } = $derived(study);
   const mine = $derived(columns.find((column) => column.key === MINE) ?? null);
   const pickedColumn = $derived(columns.find((column) => column.key === picked?.key) ?? null);
+
+  // seats are told apart by list, overhang and levelling only where the law has them
+  const looks = $derived(
+    SHOWN.filter(
+      (name) => hasSeatsByVotes(study.case.outcome) || (name !== 'origin' && name !== 'extra')
+    )
+  );
 
   const refused = $derived(Object.keys(laws.laws).filter((id) => !study.case.offered.includes(id)));
 
@@ -167,7 +183,7 @@
     const entries = pickedColumn ? getEntries(pickedColumn.draft) : [];
     const get = (start: string): string => {
       const node = entries.map((its) => laws.nodes[its.id]).find((its) => its.kind.startsWith(start));
-      return node?.provision ? `${cite(node.provision, language)} ${node.law}` : '';
+      return node?.provision ? getProvision(node.provision, node.law, language) : '';
     };
     // the seats a party did not win in a Wahlkreis are filled from its list
     return { won: get('ElectOnePerUnit'), list: get('DeductUnitSeats') };
@@ -337,8 +353,8 @@
           {#each QUICK as name (name)}
             {const state = $derived(getQuickState(study.draft, laws.nodes, name))}
             <button
-              aria-pressed={state !== 'off'}
-              disabled={state === 'law'}
+              aria-pressed={state === 'on' || state === 'law'}
+              disabled={state === 'law' || state === 'none'}
               title={state === 'law' ? texts.is_law : undefined}
               onclick={() => study.changeLaw('', (draft) => toggleQuick(draft, laws.nodes, name))}
               >{texts.quick_names[name]}</button
@@ -397,7 +413,7 @@
     />
 
     <div class="look">
-      <SeatLook bind:shown bind:isTwoTone {language} />
+      <SeatLook bind:shown bind:isTwoTone options={looks} unit={study.case.unit} {language} />
       <label class="plan"
         >{texts.plan}
         <select bind:value={plan}>
@@ -437,6 +453,7 @@
         name={pickedColumn ? getName(pickedColumn) : ''}
         slug={pickedColumn?.slug ?? study.slug}
         {folder}
+        unit={(pickedColumn ? study.getCase(pickedColumn.slug) : study.case).unit}
         places={pickedColumn ? study.getCase(pickedColumn.slug).places : {}}
         {provisions}
         {language}

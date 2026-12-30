@@ -53,6 +53,9 @@ web/
 - An election is added in `SHOWN` in `build.py` with its title in both text files, and its
   government in `governments.toml` once there is one. A new kind
   of step needs its text in both; the build names what is missing.
+- A text that names the kind of unit in which one person is elected (Wahlkreis, constituency)
+  stands in `units` of the text files, once per kind. The build writes the kind of each election.
+  A column or a fact of a seat that a law does not have (list, overhang, levelling) is left out.
 - After a change to the engine run `build.py`, or the browser keeps the old one; a test says so.
 - Commands are in the README. Before a commit: `build.py`, `test_data.py`, ruff, mypy, `npm run check`, `npm run build`,
   and for a changed page the list at the end of `DESIGN.md`.

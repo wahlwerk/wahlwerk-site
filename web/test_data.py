@@ -21,7 +21,7 @@ sys.path[:0] = [str(WEB), str(WEB / "python")]
 
 import workbench  # noqa: E402
 
-from official import BERLIN, LANDTAG, get_official  # noqa: E402
+from official import BERLIN, COMMONS, LANDTAG, get_official  # noqa: E402
 
 FILES = sorted((WEB / "src" / "data" / "elections").glob("*.json"))
 LAWS = json.loads((WEB / "src" / "data" / "laws.json").read_text(encoding="utf-8"))
@@ -48,7 +48,11 @@ def get_step(draft: list[dict[str, Any]], kind: str) -> dict[str, Any]:
 
 def test_every_golden_election_is_shown() -> None:
     shown = {(its["body"], date.fromisoformat(its["day"])) for its in map(read, FILES)}
-    assert shown == {(BERLIN.BODY, day) for day in BERLIN.PUBLISHED} | set(LANDTAG.ELECTIONS)
+    assert shown == (
+        {(BERLIN.BODY, day) for day in BERLIN.PUBLISHED}
+        | set(LANDTAG.ELECTIONS)
+        | {(COMMONS.BODY, day) for day in COMMONS.ELECTIONS}
+    )
 
 
 def read(path: Path) -> dict[str, Any]:
@@ -65,7 +69,23 @@ def test_seats_equal_the_published_result(path: Path) -> None:
         == election["official"]
         == get_official(election["body"], date.fromisoformat(election["day"]))
     )
-    assert election["size"] == sum(seats.values())
+    assert election["size"] == sum(seats.values()) + election["independent"]
+
+
+@pytest.mark.parametrize("day", COMMONS.ELECTIONS, ids=str)
+def test_members_without_a_party_equal_the_published_number(day: date) -> None:
+    election = read(WEB / "src" / "data" / "elections" / f"united-kingdom-{day.year}.json")
+    assert election["independent"] == COMMONS.ELECTIONS[day]
+    assert election["size"] == 650 == sum(election["official"].values()) + election["independent"]
+    # no party is owed a seat by its votes, so there is no threshold, overhang or list
+    assert election["threshold"] is None and election["lists"] == []
+    assert LAWS["offered"][election["slug"]] == ["uk.union.rpa.2010"]
+
+
+def test_a_law_of_another_country_is_not_offered() -> None:
+    for slug, offered in LAWS["offered"].items():
+        countries = {law.split(".")[0] for law in offered}
+        assert len(countries) == 1, slug
 
 
 @pytest.mark.parametrize("day", BERLIN.PUBLISHED, ids=str)
@@ -175,7 +195,11 @@ def test_every_seat_is_accounted_for(path: Path) -> None:
         its = election["seats"][party["id"]]
         lists = sum(count for _, count in its["lists"])
         assert len(its["won"]) + lists == party["seats"]
-        assert its["owed"] + its["overhang"] + its["levelling"] == party["seats"]
+        by_votes = (its["owed"], its["overhang"], its["levelling"])
+        if election["unit"] == "constituency":
+            assert by_votes == (None, None, None)
+        else:
+            assert sum(by_votes) == party["seats"]
         assert all(winner["lead"] is None or winner["lead"] >= 0 for winner in its["won"])
 
 

@@ -19,7 +19,7 @@ export function getElection(slug: string): Election {
   return election;
 }
 
-/** Every election in the order of the build: by Land, the newest first. */
+/** Every election in the order of the build: by Land or country, the newest first. */
 export function getSlugs(): string[] {
   return Object.keys(OFFERED);
 }
@@ -35,9 +35,9 @@ export function getList(): Listed[] {
 export function getStudy(): { cases: Case[]; laws: Laws } {
   const cases = getSlugs().map((slug) => {
     const election = getElection(slug);
-    const { land, body, day, law, winners, places, source, government } = election;
+    const { land, body, day, law, winners, unit, places, source, government } = election;
     return {
-      ...{ slug, land, body, day, winners, places, government },
+      ...{ slug, land, body, day, winners, unit, places, government },
       law: { id: law.id, short: law.short },
       source: { publisher: source.publisher, url: source.url },
       offered: OFFERED[slug],

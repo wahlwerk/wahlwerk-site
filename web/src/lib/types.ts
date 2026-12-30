@@ -11,7 +11,7 @@ export interface Party {
   part: number;
 }
 
-/** A Wahlkreis that was won. All but the unit is null where only the winners are on record. */
+/** A unit that was won. All but the unit is null where only the winners are on record. */
 export interface Won {
   unit: string;
   votes: number | null;
@@ -23,9 +23,11 @@ export interface Won {
   has_majority: boolean | null;
 }
 
-/** The votes for persons in every Wahlkreis of an election. */
+/** The votes for persons in every unit of an election. */
 export interface Districts {
   names: Record<string, string>;
+  /** The names of the units that are known by a name and not by a number. */
+  places: Record<string, string>;
   colors: Record<string, [string, string]>;
   units: Record<string, { valid: number; rows: [option: string, votes: number, share: number][] }>;
 }
@@ -35,10 +37,11 @@ export interface Origin {
   won: Won[];
   /** The unit of a list, '' for one of the whole Land, and the seats from it. */
   lists: [unit: string, seats: number][];
-  /** Seats by votes before any overhang, the overhang, and what was added to level it. */
-  owed: number;
-  overhang: number;
-  levelling: number;
+  /** Seats by votes before any overhang, the overhang, and what was added to level it. All
+   *  three are null under a law that owes no seats by votes. */
+  owed: number | null;
+  overhang: number | null;
+  levelling: number | null;
 }
 
 export type MajorityKind = 'half' | 'three_fifths' | 'two_thirds';
@@ -106,6 +109,7 @@ export interface Outcome
 export interface Case extends Vote {
   law: { id: string; short: string };
   winners: 'counted' | 'given';
+  unit: string;
   places: Record<string, string>;
   source: { publisher: string; url: string };
   government: Government | null;
@@ -135,12 +139,14 @@ export interface Election extends Vote, Result {
   /** The seats as they were published. */
   official: Record<string, number>;
   government: Government | null;
-  /** Whether the winners of the Wahlkreise are worked out or given. */
+  /** Whether the winners of the units are worked out or given. */
   winners: 'counted' | 'given';
+  /** The kind of unit in which one person each is elected: a Wahlkreis, a constituency. */
+  unit: string;
   /** The names of the units that have lists, empty where there are none. */
   places: Record<string, string>;
-  /** From this step on the parties without seats are out. */
-  threshold: number;
+  /** From this step on the parties without seats are out. Null without a threshold. */
+  threshold: number | null;
   built: string;
 }
 

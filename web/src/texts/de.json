@@ -56,22 +56,46 @@
   },
   "columns": {
     "party": "Partei",
-    "votes": "Zweit­stimmen",
     "share": "Anteil / %",
-    "won": "Wahlkreise gewonnen",
     "entitlement": "Sitze nach Stimmen",
     "seats_list": "von der Liste",
     "overhang": "Überhang"
   },
+  "units": {
+    "wahlkreis": {
+      "votes": "Zweit­stimmen",
+      "won": "Wahlkreise gewonnen",
+      "share": "Anteil der Zweitstimmen",
+      "of_units": "davon in Wahlkreisen gewonnen",
+      "district": "Alle in diesem Wahlkreis",
+      "failed": "Die Stimmen dieses Wahlkreises konnten nicht geladen werden.",
+      "origin": "Wahlkreis oder Liste",
+      "origin_first": "im Wahlkreis gewonnen",
+      "rest": "von einer Liste, oder Stimmen nicht veröffentlicht"
+    },
+    "constituency": {
+      "votes": "Stimmen",
+      "won": "Constituencies gewonnen",
+      "share": "Anteil der Stimmen",
+      "of_units": "davon in Constituencies gewonnen",
+      "district": "Alle in dieser Constituency",
+      "failed": "Die Stimmen dieser Constituency konnten nicht geladen werden.",
+      "origin": "Constituency oder Liste",
+      "origin_first": "in einer Constituency gewonnen",
+      "rest": "ohne Partei"
+    }
+  },
   "bodies": {
     "de.st.landtag": "Landtag von Sachsen-Anhalt",
     "de.mv.landtag": "Landtag von Mecklenburg-Vorpommern",
-    "de.be.abgeordnetenhaus": "Abgeordnetenhaus von Berlin"
+    "de.be.abgeordnetenhaus": "Abgeordnetenhaus von Berlin",
+    "uk.union.commons": "House of Commons"
   },
   "lands": {
     "sachsen-anhalt": "Sachsen-Anhalt",
     "mecklenburg-vorpommern": "Mecklenburg-Vorpommern",
-    "berlin": "Berlin"
+    "berlin": "Berlin",
+    "united-kingdom": "Vereinigtes Königreich"
   },
   "index": {
     "title": "Wahlen",
@@ -82,9 +106,13 @@
       "title": "Größe festlegen",
       "text": "Das Gesetz geht von {size} Sitzen aus."
     },
-    "SumVotes.option": {
+    "SumVotes.option.wahlkreis": {
       "title": "Erststimmen zählen",
       "text": "Die Erststimmen werden in jedem der {units} Wahlkreise zusammengezählt."
+    },
+    "SumVotes.option.constituency": {
+      "title": "Stimmen zählen",
+      "text": "Die Stimmen werden in jeder der {units} <i lang=\"en\">constituencies</i> zusammengezählt."
     },
     "SumVotes.party.land": {
       "title": "Zweitstimmen zählen",
@@ -106,9 +134,13 @@
       "title": "Alle Stimmen je Hälfte",
       "text": "Die in jeder Hälfte Berlins abgegebenen Zweitstimmen werden gezählt, ungültige eingeschlossen. An ihnen wird die Sperrklausel gemessen."
     },
-    "ElectOnePerUnit": {
+    "ElectOnePerUnit.wahlkreis": {
       "title": "Wahlkreise vergeben",
       "text": "In jedem Wahlkreis gewinnt, wer die meisten Erststimmen hat. Die meisten der {units} Wahlkreise gehen an {party}: {won}."
+    },
+    "ElectOnePerUnit.constituency": {
+      "title": "Constituencies vergeben",
+      "text": "In jeder <i lang=\"en\">constituency</i> ist gewählt, wer die meisten Stimmen hat. Die meisten der {units} <i lang=\"en\">constituencies</i> gehen an {party}: {won}."
     },
     "ApplyThreshold.valid": {
       "title": "Sperrklausel anwenden",
@@ -212,7 +244,7 @@
     "SumVotes": "Zählt die Stimmen einer Art für die Gebiete zusammen, die das Gesetz nennt.",
     "SumCastVotes": "Zählt alle abgegebenen Zweitstimmen, auch die ungültigen.",
     "SumCastVotesPerUnit": "Zählt alle abgegebenen Zweitstimmen je Stadthälfte, auch die ungültigen.",
-    "ElectOnePerUnit": "Gibt den Sitz jedes Wahlkreises an die Person mit den meisten Erststimmen.",
+    "ElectOnePerUnit": "Gibt in jedem Gebiet, das das Gesetz nennt, den Sitz an die Person mit den meisten Stimmen.",
     "ApplyThreshold": "Entscheidet, welche Parteien teilnehmen. Für ein Gesetz ohne Sperrklausel setze den Anteil auf 0, statt den Schritt auszuschalten, denn die Schritte danach arbeiten mit seinem Ergebnis.",
     "ApplyThresholdPerPart": "Entscheidet, welche Parteien teilnehmen. Der Anteil genügt in einer Hälfte Berlins.",
     "SetSeatsToApportion": "Zieht die Sitze ab, die jemand außerhalb der Verteilung gewonnen hat. Der Rest wird verteilt.",
@@ -227,7 +259,7 @@
     "RaiseInProportion": "Vergrößert das Parlament einmal, bis alle gewonnenen Sitze durch Stimmen gedeckt sind, und führt die Schritte darin aus.",
     "RaiseListsByVotesLeft": "Gibt die Sitze, die eine Partei gewinnt, an ihre Listen, nach den Stimmen, die nach ihren Wahlkreisen übrig sind.",
     "RaiseListsFromUnitSeats": "Verteilt die Sitze einer Partei neu auf ihre Listen, mit deren Wahlkreisen als Mindestzahl.",
-    "FormChamber": "Fügt die Gewinner der Wahlkreise und die Sitze von den Listen zusammen."
+    "FormChamber": "Fügt die Gewinner der Gebiete zusammen und, wo das Gesetz Listen hat, die Sitze von den Listen."
   },
   "settings": {
     "seats": "Sitze",
@@ -263,6 +295,7 @@
     "size_chamber": "die Größe des Parlaments",
     "size_minimum": "die Mindestzahl der Sitze",
     "erststimme per wahlkreis and option": "die Erststimmen je Wahlkreis",
+    "vote per constituency and option": "die Stimmen je Constituency",
     "zweitstimme per bezirk and party": "die Zweitstimmen je Bezirk",
     "zweitstimme per stadthaelfte and party": "die Zweitstimmen je Stadthälfte",
     "zweitstimme per land and party": "die Zweitstimmen im Land",
@@ -419,25 +452,22 @@
     "from_list": "Von der Liste der Partei: Sitz {number} von {all} daraus.",
     "won_of": "Gewonnen im Wahlkreis {number} in {place}.",
     "won": "Gewonnen im Wahlkreis {number}.",
+    "won_in": "Gewonnen in {place}.",
     "no_votes": "Die Erststimmen wurden nicht veröffentlicht.",
     "votes": "{votes} Stimmen, {share} % der dort abgegebenen gültigen.",
     "lead": "Das sind {lead} Stimmen oder {margin} Punkte mehr als der nächste Platz.",
     "absolute": "Mehr als die Hälfte stimmte für den ersten Platz (absolute Mehrheit).",
     "relative": "Weniger als die Hälfte stimmte für den ersten Platz (relative Mehrheit).",
-    "district": "Alle in diesem Wahlkreis",
     "candidate": "Bewerbung für",
     "vote": "Stimmen",
     "alone": "ohne Partei",
     "valid": "alle gültigen Stimmen",
     "loading": "Die Stimmen werden geladen ...",
-    "failed": "Die Stimmen dieses Wahlkreises konnten nicht geladen werden.",
     "of_party": "Alle Sitze: {party}",
-    "share": "Anteil der Zweitstimmen",
     "owed": "Sitze nach Stimmen",
     "overhang": "Überhang",
     "levelling": "Ausgleich",
     "all": "Alle Sitze",
-    "of_wahlkreise": "davon in Wahlkreisen gewonnen",
     "of_lists": "davon von Listen",
     "independent": "Ein Mitglied ohne Partei.",
     "none": "Klicke einen Sitz an, um zu sehen, wem er gehört und wie er gewonnen wurde."
@@ -453,7 +483,7 @@
     "try": "Die Sperrklausel streichen, eine andere Formel nehmen, ein anderes Gesetz auf dieselben Stimmen legen und sehen, wie sich die Sitze verschieben.",
     "try_link": "Ausprobieren",
     "laws_title": "Ein Gesetz lesen",
-    "laws": "{count} Fassungen von drei Gesetzen, Regel neben Regel, und was sich von einer zur nächsten geändert hat.",
+    "laws": "{count} Fassungen von vier Gesetzen, Regel neben Regel, und was sich von einer zur nächsten geändert hat.",
     "laws_link": "Zu den Gesetzen",
     "own": "Dieses Bild in voller Größe"
   },
@@ -475,7 +505,8 @@
     "names": {
       "berlin": "Wahlgesetz von Berlin",
       "sachsen-anhalt": "Wahlgesetz von Sachsen-Anhalt",
-      "mecklenburg-vorpommern": "Wahlgesetz von Mecklenburg-Vorpommern"
+      "mecklenburg-vorpommern": "Wahlgesetz von Mecklenburg-Vorpommern",
+      "united-kingdom": "Wahlgesetz des Vereinigten Königreichs"
     }
   },
   "look": {
@@ -483,7 +514,6 @@
     "names": {
       "party": "Partei",
       "together": "Mehrheit oder Minderheit",
-      "origin": "Wahlkreis oder Liste",
       "win": "Absolut oder relativ gewonnen",
       "close": "Knappe Siege",
       "extra": "Überhang"
@@ -496,18 +526,15 @@
         "second": "alle anderen"
       },
       "origin": {
-        "first": "im Wahlkreis gewonnen",
         "second": "von einer Liste"
       },
       "win": {
         "first": "mit mehr als der Hälfte gewonnen",
-        "second": "mit weniger als der Hälfte gewonnen",
-        "third": "von einer Liste, oder Stimmen nicht veröffentlicht"
+        "second": "mit weniger als der Hälfte gewonnen"
       },
       "close": {
         "first": "mit weniger als 5 Punkten Vorsprung",
-        "second": "deutlicher gewonnen",
-        "third": "von einer Liste, oder Stimmen nicht veröffentlicht"
+        "second": "deutlicher gewonnen"
       },
       "extra": {
         "first": "Überhang",

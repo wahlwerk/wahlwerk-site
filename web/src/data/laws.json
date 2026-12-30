@@ -1000,6 +1000,65 @@
      ]
     }
    ]
+  },
+  "uk.union.rpa.2010": {
+   "short": "RPA 1983",
+   "title": "Representation of the People Act 1983",
+   "version": "Representation of the People Act 1983 (c. 2), Schedule 1, with section 1 of the Parliamentary Constituencies Act 1986 (c. 56), as in force on the days of the general elections from 6 May 2010 to 4 July 2024",
+   "source": "https://www.legislation.gov.uk/ukpga/1983/2/schedule/1",
+   "from": "2010-04-13",
+   "until": null,
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/uk/union/rpa.2010.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "uk.union.rpa.2010/frame.0",
+       "key": "uk.union.rpa.2010/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "uk.union.rpa.2010/count.0",
+       "key": "uk.union.rpa.2010/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "uk.union.rpa.2010/qualify.0",
+       "key": "uk.union.rpa.2010/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "uk.union.rpa.2010/form.0",
+       "key": "uk.union.rpa.2010/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
   }
  },
  "nodes": {
@@ -1031,7 +1090,7 @@
   "de.st.lwg.2021/count.0": {
    "id": "de.st.lwg.2021/count.0",
    "kind": "SumVotes",
-   "text": "SumVotes.option",
+   "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 31, 32",
    "law": "LWG LSA",
    "section": "erststimme",
@@ -1073,7 +1132,7 @@
   "de.st.lwg.2021/qualify.0": {
    "id": "de.st.lwg.2021/qualify.0",
    "kind": "ElectOnePerUnit",
-   "text": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 33",
    "law": "LWG LSA",
    "section": "erststimme",
@@ -1441,7 +1500,7 @@
   "de.mv.lkwg.2011/count.0": {
    "id": "de.mv.lkwg.2011/count.0",
    "kind": "SumVotes",
-   "text": "SumVotes.option",
+   "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 57",
    "law": "LKWG M-V",
    "section": "erststimme",
@@ -1483,7 +1542,7 @@
   "de.mv.lkwg.2011/qualify.0": {
    "id": "de.mv.lkwg.2011/qualify.0",
    "kind": "ElectOnePerUnit",
-   "text": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 57",
    "law": "LKWG M-V",
    "section": "erststimme",
@@ -1699,7 +1758,7 @@
   "de.be.lwahlg.1990/count.0": {
    "id": "de.be.lwahlg.1990/count.0",
    "kind": "SumVotes",
-   "text": "SumVotes.option",
+   "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1990",
    "section": "erststimme",
@@ -1782,7 +1841,7 @@
   "de.be.lwahlg.1990/qualify.0": {
    "id": "de.be.lwahlg.1990/qualify.0",
    "kind": "ElectOnePerUnit",
-   "text": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1990",
    "section": "erststimme",
@@ -2124,7 +2183,7 @@
   "de.be.lwahlg.1995/count.0": {
    "id": "de.be.lwahlg.1995/count.0",
    "kind": "SumVotes",
-   "text": "SumVotes.option",
+   "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1995",
    "section": "erststimme",
@@ -2185,7 +2244,7 @@
   "de.be.lwahlg.1995/qualify.0": {
    "id": "de.be.lwahlg.1995/qualify.0",
    "kind": "ElectOnePerUnit",
-   "text": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1995",
    "section": "erststimme",
@@ -2532,7 +2591,7 @@
   "de.be.lwahlg.1999/count.0": {
    "id": "de.be.lwahlg.1999/count.0",
    "kind": "SumVotes",
-   "text": "SumVotes.option",
+   "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1999",
    "section": "erststimme",
@@ -2593,7 +2652,7 @@
   "de.be.lwahlg.1999/qualify.0": {
    "id": "de.be.lwahlg.1999/qualify.0",
    "kind": "ElectOnePerUnit",
-   "text": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 1999",
    "section": "erststimme",
@@ -2940,7 +2999,7 @@
   "de.be.lwahlg.2006/count.0": {
    "id": "de.be.lwahlg.2006/count.0",
    "kind": "SumVotes",
-   "text": "SumVotes.option",
+   "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 2006",
    "section": "erststimme",
@@ -3001,7 +3060,7 @@
   "de.be.lwahlg.2006/qualify.0": {
    "id": "de.be.lwahlg.2006/qualify.0",
    "kind": "ElectOnePerUnit",
-   "text": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 2006",
    "section": "erststimme",
@@ -3361,7 +3420,7 @@
   "de.be.lwahlg.2025/count.0": {
    "id": "de.be.lwahlg.2025/count.0",
    "kind": "SumVotes",
-   "text": "SumVotes.option",
+   "text": "SumVotes.option.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 2025",
    "section": "erststimme",
@@ -3403,7 +3462,7 @@
   "de.be.lwahlg.2025/qualify.0": {
    "id": "de.be.lwahlg.2025/qualify.0",
    "kind": "ElectOnePerUnit",
-   "text": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
    "provision": "Sec. 16",
    "law": "LWahlG Berlin 2025",
    "section": "erststimme",
@@ -3733,6 +3792,93 @@
    "writes": [
     "chamber"
    ]
+  },
+  "uk.union.rpa.2010/frame.0": {
+   "id": "uk.union.rpa.2010/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "s. 1 (1) PCA 1986",
+   "law": "RPA 1983",
+   "section": null,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 650,
+     "optional": false
+    }
+   ],
+   "same": "uk.union.rpa.2010/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "uk.union.rpa.2010/count.0": {
+   "id": "uk.union.rpa.2010/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.constituency",
+   "provision": "Sch. 1 r. 18",
+   "law": "RPA 1983",
+   "section": "vote",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "uk.union.rpa.2010/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "vote per constituency and option"
+   ]
+  },
+  "uk.union.rpa.2010/qualify.0": {
+   "id": "uk.union.rpa.2010/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.constituency",
+   "provision": "Sch. 1 r. 18, 49, 50 (1)",
+   "law": "RPA 1983",
+   "section": "vote",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "uk.union.rpa.2010/qualify.0",
+   "reads": [
+    "vote per constituency and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "uk.union.rpa.2010/form.0": {
+   "id": "uk.union.rpa.2010/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "s. 1 (1) PCA 1986",
+   "law": "RPA 1983",
+   "section": null,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "uk.union.rpa.2010/form.0",
+   "reads": [
+    "mandates_unit",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
   }
  },
  "methods": [
@@ -3862,6 +4008,21 @@
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
    "de.be.lwahlg.2025"
+  ],
+  "united-kingdom-2024": [
+   "uk.union.rpa.2010"
+  ],
+  "united-kingdom-2019": [
+   "uk.union.rpa.2010"
+  ],
+  "united-kingdom-2017": [
+   "uk.union.rpa.2010"
+  ],
+  "united-kingdom-2015": [
+   "uk.union.rpa.2010"
+  ],
+  "united-kingdom-2010": [
+   "uk.union.rpa.2010"
   ]
  },
  "families": {
@@ -4297,6 +4458,45 @@
      "inside": false,
      "steps": [
       "de.mv.lkwg.2011/form.0"
+     ],
+     "differs": false
+    }
+   ]
+  },
+  "united-kingdom": {
+   "versions": [
+    "uk.union.rpa.2010"
+   ],
+   "rows": [
+    {
+     "phase": "frame",
+     "inside": false,
+     "steps": [
+      "uk.union.rpa.2010/frame.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      "uk.union.rpa.2010/count.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "qualify",
+     "inside": false,
+     "steps": [
+      "uk.union.rpa.2010/qualify.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "form",
+     "inside": false,
+     "steps": [
+      "uk.union.rpa.2010/form.0"
      ],
      "differs": false
     }

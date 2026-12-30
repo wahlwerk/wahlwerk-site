@@ -14,6 +14,7 @@
   "licence": "dl-de/by-2-0"
  },
  "winners": "counted",
+ "unit": "wahlkreis",
  "places": {},
  "official": {
   "cdu": 15,
@@ -649,7 +650,7 @@
    "lists": null
   },
   {
-   "text": "SumVotes.option",
+   "text": "SumVotes.option.wahlkreis",
    "kind": "SumVotes",
    "phase": "count",
    "provision": "Sec. 31, 32",
@@ -729,7 +730,7 @@
    "lists": null
   },
   {
-   "text": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
    "kind": "ElectOnePerUnit",
    "phase": "qualify",
    "provision": "Sec. 33",

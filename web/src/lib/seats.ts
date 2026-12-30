@@ -29,7 +29,7 @@ export type Plan = (typeof PLANS)[number];
 
 export type Source = { won: Won } | { list: string; number: number; all: number };
 
-/** Where a seat comes from: the Wahlkreis it was won in, or the list it was filled from. */
+/** Where a seat comes from: the unit it was won in, or the list it was filled from. */
 export function getSource(origin: Origin, number: number): Source | null {
   const won = origin.won[number - 1];
   if (won) return { won };
@@ -54,7 +54,8 @@ export function getGroup(
   const origin = party ? outcome.seats[party] : null;
   if (shown === 'extra') {
     // the last seats of a party stand for those beyond what its votes gave it at first
-    const { overhang, levelling } = origin ?? { overhang: 0, levelling: 0 };
+    const overhang = origin?.overhang ?? 0;
+    const levelling = origin?.levelling ?? 0;
     if (number > all - levelling) return 'second';
     return number > all - levelling - overhang ? 'first' : 'third';
   }
@@ -85,7 +86,7 @@ export function countGroups(
 
 const files = new Map<string, Promise<Districts>>();
 
-/** The votes in the Wahlkreise of an election. They are read once, when a seat is chosen. */
+/** The votes in the units of an election. They are read once, when a seat is chosen. */
 export function getDistricts(folder: string, slug: string): Promise<Districts> {
   const known = files.get(slug);
   if (known) return known;

@@ -42,7 +42,8 @@ from wahlwerk.rules import (
     OPTIONS,
     TALLY,
 )
-from wahlwerk.rules.election import ApplyThreshold, ApportionToLists, SumVotes
+from wahlwerk.rules.election import ApplyThreshold, ApportionToLists, ElectOnePerUnit, SumVotes
+from wahlwerk.systems import de, uk
 from wahlwerk.systems.de import (
     LKWG_2011,
     LWAHLG_1990,
@@ -51,8 +52,8 @@ from wahlwerk.systems.de import (
     LWAHLG_2006,
     LWAHLG_2025,
     LWG_2021,
-    PARTY_COLORS,
 )
+from wahlwerk.systems.uk import RPA_2010
 from wahlwerk.trace import Entry, Trace
 
 __all__ = [
@@ -84,9 +85,13 @@ LAWS: dict[str, tuple[Law, str]] = {
         (LWAHLG_1999, "LWahlG Berlin 1999"),
         (LWAHLG_2006, "LWahlG Berlin 2006"),
         (LWAHLG_2025, "LWahlG Berlin 2025"),
+        (RPA_2010, "RPA 1983"),
     )
 }
 """The electoral laws a page can start from, with the short name they are cited by."""
+
+PARTY_COLORS = {**de.PARTY_COLORS, **uk.PARTY_COLORS}
+"""The colours of the parties of every country. No party id stands in two of them."""
 
 METHODS: dict[str, Callable[..., Any]] = {
     "largest_remainder": calc.compute_largest_remainder,
@@ -358,7 +363,9 @@ def _get_text(step: Step) -> str:
     """The key of the text of a step. Where a setting changes what is said, it is part of it."""
     parts = [step.name]
     if isinstance(step, SumVotes):
-        parts += ["option"] if step.by == "option" else ["party", step.level]
+        parts += [step.by, step.level]
+    elif isinstance(step, ElectOnePerUnit):
+        parts.append(step.level)
     elif isinstance(step, ApplyThreshold):
         parts.append("cast" if step.counts_invalid else "valid")
         if step.number_unit_seats is not None:
@@ -401,19 +408,15 @@ def get_result(
     seats = chamber.get_seats_by_party()
     if sum(seats.values()) > LARGEST_CHAMBER:
         raise ValueError("size")
-    votes = next(
-        value.compute_column_totals()
-        for entry in trace.entries
-        for value in entry.writes.values()
-        if isinstance(value, Counts) and value.by == "party"
-    )
+    options = cast("dict[str, str | None]", inputs[OPTIONS])
+    votes = _get_votes(trace, options)
     # the most seats first, and of two with as many the one with more votes
     parties = sorted(
         (party for party in seats if party is not None),
         key=lambda party: (-seats[party], -votes[party], party),
     )
     colors = _get_colors(parties)
-    steps, lists = _get_steps(protocol, trace, parties, names)
+    steps, lists = _get_steps(protocol, trace, parties, names, options)
     # a chamber of the size of each round, without parties until the last step
     drawings = {
         str(size): str(draw_chamber({None: size}, width=WIDTH_DRAWING))
@@ -442,6 +445,43 @@ def get_result(
     }
 
 
+def _get_votes(trace: Trace, options: Mapping[str, str | None]) -> dict[str, int]:
+    """The votes of each party: those the law adds up by party, or else those for its persons.
+
+    Raises
+    ------
+    ValueError
+        If the law adds up no votes at all.
+    """
+    written = [value for entry in trace.entries for value in entry.writes.values()]
+    counts = [value for value in written if isinstance(value, Counts)]
+    by_party = next((value for value in counts if value.by == "party"), None)
+    if by_party is not None:
+        return dict(by_party.compute_column_totals())
+    by_option = next((value for value in counts if value.by == "option"), None)
+    if by_option is None:
+        raise ValueError("the law adds up no votes")
+    return _sum_by_party(by_option, options)
+
+
+def _sum_by_party(counts: Counts, options: Mapping[str, str | None]) -> dict[str, int]:
+    """The votes for persons, added up for the party of each. A person without one is left out."""
+    votes: Counter[str] = Counter()
+    for option, count in counts.compute_column_totals().items():
+        party = options[str(option)]
+        if party is not None:
+            votes[party] += count
+    return dict(votes)
+
+
+def _get_unit_votes(state: Mapping[str, object]) -> Counts | None:
+    """The votes for persons in each unit, where a step has added them up."""
+    return next(
+        (value for value in state.values() if isinstance(value, Counts) and value.by == "option"),
+        None,
+    )
+
+
 def _get_seats(
     trace: Trace,
     inputs: Mapping[Fact, object],
@@ -450,13 +490,14 @@ def _get_seats(
 ) -> dict[str, dict[str, Any]]:
     """How each seat of a party came about, in the order in which the seats are drawn.
 
-    First come the Wahlkreise it won, with the votes and the lead where the votes for persons are
+    First come the units it won, with the votes and the lead where the votes for persons are
     on record, then the seats from each of its lists. The law does not say which single seat is
-    one of overhang or levelling, only how many there are.
+    one of overhang or levelling, only how many there are. Under a law that owes no seats by
+    votes these three are not known, and stay empty.
     """
     state = trace.get_state(len(trace.entries) - 1)
     winners = cast("tuple[UnitResult, ...]", state["mandates_unit"])
-    table = next((state[name] for name in state if name.startswith("erststimme per")), None)
+    table = _get_unit_votes(state)
     won: dict[str, list[dict[str, Any]]] = {party: [] for party in parties}
     for winner in winners:
         if winner.party is None:
@@ -464,7 +505,7 @@ def _get_seats(
         its: dict[str, Any] = {"unit": winner.unit, "votes": None, "lead": None}
         its |= {"share": None, "margin": None, "has_majority": None}
         if table is not None and "mandates_unit" not in {fact.name for fact in inputs}:
-            row = cast(Counts, table).rows[winner.unit]
+            row = table.rows[winner.unit]
             votes = row[winner.option]
             others = [count for option, count in row.items() if option != winner.option]
             lead = votes - max(others, default=0)
@@ -473,7 +514,7 @@ def _get_seats(
             # of all valid votes for persons there, in per cent
             its |= {"share": _get_part(votes, whole), "margin": _get_part(lead, whole)}
         won[winner.party].append(its)
-    listed = cast("dict[str, int]", state["seats_list"])
+    listed = cast("dict[str, int]", state["seats_list"] if "seats_list" in state else {})
     per_list = cast(
         "dict[str, dict[str | None, int]]",
         state["seats_per_list"] if "seats_per_list" in state else {},
@@ -490,10 +531,12 @@ def _get_seats(
         found[party] = {
             "won": won[party],
             "lists": [[unit or "", count] for unit, count in lists.items() if count],
-            "owed": first,
-            "overhang": over.get(party, 0),
+            "owed": first if "entitlement" in state else None,
+            "overhang": over.get(party, 0) if "entitlement" in state else None,
             # what came on top when the chamber was raised
-            "levelling": seats[party] - first - over.get(party, 0),
+            "levelling": (
+                seats[party] - first - over.get(party, 0) if "entitlement" in state else None
+            ),
         }
     return found
 
@@ -504,16 +547,26 @@ def _get_part(count: int, whole: int) -> float:
 
 
 def get_districts(
-    protocol: Sequence[Step | Phase], inputs: Mapping[Fact, object], names: Mapping[str, str]
+    protocol: Sequence[Step | Phase],
+    inputs: Mapping[Fact, object],
+    names: Mapping[str, str],
+    places: Mapping[str, str],
 ) -> dict[str, Any]:
-    """The votes for persons in every Wahlkreis, the most first, with their share in per cent.
+    """The votes for persons in every unit, the most first, with their share in per cent.
 
     They do not depend on the law, so the page reads them once per election. A person without a
-    party has no name in ``names``.
+    party has no name in ``names``. ``places`` names the units that are known by a name and not
+    by a number.
+
+    Raises
+    ------
+    ValueError
+        If the law adds up no votes for persons, or invalid votes stand among them.
     """
     trace = run_protocol(protocol, inputs)
-    state = trace.get_state(len(trace.entries) - 1)
-    table = cast(Counts, next(state[name] for name in state if name.startswith("erststimme per")))
+    table = _get_unit_votes(trace.get_state(len(trace.entries) - 1))
+    if table is None:
+        raise ValueError("the law adds up no votes for persons")
     units: dict[str, Any] = {}
     for unit, row in table.rows.items():
         if INVALID in row:
@@ -530,6 +583,7 @@ def get_districts(
         "colors": {
             option: list(PARTY_COLORS[option]) for option in options if option in PARTY_COLORS
         },
+        "places": {unit: places[unit] for unit in units if unit in places},
         "units": units,
     }
 
@@ -582,8 +636,15 @@ def _get_steps(
     trace: Trace,
     parties: Sequence[str],
     names: Mapping[str, str],
+    options: Mapping[str, str | None],
 ) -> tuple[list[dict[str, Any]], list[dict[str, dict[str, int]]]]:
     """Every entry of the trace with what is known after it, and the tables of the lists."""
+    # a law that never adds up votes by party shows those for the persons of each party
+    has_party_votes = any(
+        isinstance(value, Counts) and value.by == "party"
+        for entry in trace.entries
+        for value in entry.writes.values()
+    )
     steps: list[dict[str, Any]] = []
     lists: list[dict[str, dict[str, int]]] = []
     table: Table = {party: {} for party in [*parties, "other"]}
@@ -607,19 +668,17 @@ def _get_steps(
         for fact, value in entry.writes.items():
             if isinstance(value, Counts) and value.by == "option":
                 values["units"] = len(value.rows)
+                if not has_party_votes:
+                    all_votes = sum(value.compute_column_totals().values())
+                    _fill_votes(table, parties, _sum_by_party(value, options), all_votes)
+                    changed += ["votes", "share"]
             elif isinstance(value, Counts) and value.by == "party":
                 votes = value.compute_column_totals()
                 values["number"] = len(votes)
                 values["parts"] = len(value.rows)
                 if "votes" in table["other"]:
                     continue  # the same votes, added up for other units
-                _fill(table, parties, "votes", votes)
-                table["other"]["votes"] = sum(
-                    count for party, count in votes.items() if party not in parties
-                )
-                total = sum(votes.values())
-                for row in table.values():
-                    row["share"] = float(round(100 * Fraction(row["votes"]) / total, 1))
+                _fill_votes(table, parties, votes, sum(votes.values()))
                 changed += ["votes", "share"]
             elif isinstance(value, Counts):
                 values["passed"] = len(value.compute_column_totals())
@@ -693,6 +752,14 @@ def _fill(table: Table, parties: Sequence[str], column: str, numbers: Mapping[st
         table[party][column] = numbers[party] if party in numbers else 0
 
 
+def _fill_votes(table: Table, parties: Sequence[str], votes: Mapping[str, int], total: int) -> None:
+    """Set the votes and the share of each party. ``other`` are all votes that are not theirs."""
+    _fill(table, parties, "votes", votes)
+    table["other"]["votes"] = total - sum(int(table[party]["votes"]) for party in parties)
+    for row in table.values():
+        row["share"] = float(round(100 * Fraction(row["votes"]) / total, 1))
+
+
 def _count_won(winners: object) -> Counter[str]:
     return Counter(
         winner.party
@@ -704,16 +771,33 @@ def _count_won(winners: object) -> Counter[str]:
 # ------------------------------------------------------------------
 # The votes of an election as a small file
 # ------------------------------------------------------------------
-UNIT = "wahlkreis"
 OTHER_WAYS = ("stadthaelfte",)
 """The other hierarchies a law asks for, beside the electoral one."""
 
 
-def pack_votes(inputs: Mapping[Fact, object], names: Mapping[str, str]) -> dict[str, Any]:
+def get_unit_level(law: Law) -> str:
+    """The level of the units in which one person each is elected under a law.
+
+    Raises
+    ------
+    ValueError
+        If the law elects nobody in a unit.
+    """
+    for part in law.protocol:
+        for step in part.steps if isinstance(part, Phase) else (part,):
+            if isinstance(step, ElectOnePerUnit):
+                return step.level
+    raise ValueError(f"{law.id}: no step elects one person per unit")
+
+
+def pack_votes(
+    inputs: Mapping[Fact, object], names: Mapping[str, str], level: str
+) -> dict[str, Any]:
     """The inputs of an election, with the votes added up as far as no law can tell.
 
-    A row is a Wahlkreis, or the part of it that lies in one half of a city, where a law asks
-    for these. So a file of some 100,000 rows becomes one of a few thousand numbers.
+    A row is a unit of ``level``, or the part of it that lies in one half of a city, where a law
+    asks for these. So a file of some 100,000 rows becomes one of a few thousand numbers. Of a
+    row only the votes that were cast stand in the file, each after the place of its column.
     """
     ways = cast("dict[str, Hierarchy]", inputs[HIERARCHIES])
     kept = {name: ways[name] for name in ("electoral", *OTHER_WAYS) if name in ways}
@@ -725,7 +809,7 @@ def pack_votes(inputs: Mapping[Fact, object], names: Mapping[str, str]) -> dict[
         if row.option is None and row.kind != INVALID:
             continue  # who was entitled and who voted decides no seat
         parents = {
-            name: way.get_ancestor(row.unit, UNIT if name == "electoral" else name)
+            name: way.get_ancestor(row.unit, level if name == "electoral" else name)
             for name, way in kept.items()
         }
         unit = "/".join(("votes", *parents.values()))
@@ -738,12 +822,17 @@ def pack_votes(inputs: Mapping[Fact, object], names: Mapping[str, str]) -> dict[
     return {
         "units": units,
         "ways": {
-            name: [item for item in way.get_items() if item[1] in ("land", "bezirk", UNIT, name)]
+            name: [item for item in way.get_items() if _is_kept(way, item[0], {level, name})]
             for name, way in kept.items()
         },
         "columns": columns,
         "votes": {
-            unit: [row[column] if column in row else None for column in columns]
+            unit: [
+                number
+                for place, column in enumerate(columns)
+                if column in row
+                for number in (place, row[column])
+            ]
             for unit, row in votes.items()
         },
         "options": options,
@@ -759,6 +848,20 @@ def pack_votes(inputs: Mapping[Fact, object], names: Mapping[str, str]) -> dict[
     }
 
 
+def _is_kept(way: Hierarchy, unit: str, lowest: set[str]) -> bool:
+    """Whether a unit is one of the lowest levels a file keeps, or lies above one of them."""
+    if way.get_level(unit) in lowest:
+        return True
+    return not any(level in lowest for level in _get_levels_above(way, unit))
+
+
+def _get_levels_above(way: Hierarchy, unit: str) -> Iterator[str]:
+    parent = way.get_parent(unit)
+    while parent is not None:
+        yield way.get_level(parent)
+        parent = way.get_parent(parent)
+
+
 def unpack_votes(packed: Mapping[str, Any]) -> dict[Fact, object]:
     """The inputs of an election from its small file."""
     ways = {}
@@ -768,10 +871,8 @@ def unpack_votes(packed: Mapping[str, Any]) -> dict[Fact, object]:
         ways[name] = Hierarchy(name, units)
     rows = []
     for unit, counts in packed["votes"].items():
-        for column, count in zip(packed["columns"], counts, strict=True):
-            if count is None:
-                continue
-            section, option = column.split(":", 1)
+        for place, count in zip(counts[::2], counts[1::2], strict=True):
+            section, option = packed["columns"][place].split(":", 1)
             kind = "votes" if option else INVALID
             rows.append(TallyRow(unit, kind, section, None, option or None, count))
     inputs: dict[Fact, object] = {

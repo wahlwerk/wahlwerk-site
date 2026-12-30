@@ -68,13 +68,15 @@ function getOwn(entry: Entry, nodes: Laws['nodes'], name: string): SettingValue 
   return nodes[entry.id].settings.find((setting) => setting.name === name)?.value ?? null;
 }
 
-/** Whether a quick change is made: 'law' where the law itself says so already. */
+/** Whether a quick change is made: 'law' where the law itself says so already, and 'none'
+ *  where the law has no rule that it could change. */
 export function getQuickState(
   draft: Draft,
   nodes: Laws['nodes'],
   quick: Quick
-): 'on' | 'off' | 'law' {
+): 'on' | 'off' | 'law' | 'none' {
   const parts = getQuick(draft, nodes, quick);
+  if (!parts.length) return 'none';
   const isSet = parts.every(([entry, name, value]) =>
     name === 'off' ? entry.off : (entry.set[name] ?? getOwn(entry, nodes, name)) === value
   );

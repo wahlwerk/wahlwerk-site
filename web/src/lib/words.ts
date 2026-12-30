@@ -1,6 +1,6 @@
 /** What a page says about elections and steps, in the language of the page. */
 import { cite, fill, TEXTS, type Language } from './language.ts';
-import type { SettingValue, StepEntry, Vote } from './types.ts';
+import type { Outcome, SettingValue, StepEntry, Vote } from './types.ts';
 
 /** A text by a key that comes from the data. The build has checked that it is there. */
 function look<Value>(part: Record<string, Value>, key: string): Value {
@@ -20,6 +20,19 @@ export function getDay(day: string, language: Language): string {
 
 export function getTitle(vote: Vote, language: Language): string {
   return `${look(TEXTS[language].bodies, vote.body)}, ${getDay(vote.day, language)}`;
+}
+
+/** The words for the kind of unit in which one person each is elected. */
+export function getUnitWords(
+  unit: string,
+  language: Language
+): (typeof TEXTS)[Language]['units']['wahlkreis'] {
+  return look(TEXTS[language].units, unit);
+}
+
+/** Whether a law gives seats by votes, and so can have lists, overhang and levelling. */
+export function hasSeatsByVotes(outcome: Outcome): boolean {
+  return Object.values(outcome.seats).some((origin) => origin.owed !== null);
 }
 
 export function getPhase(phase: string, language: Language): string {
@@ -73,9 +86,12 @@ export function getValue(name: string, value: SettingValue, language: Language):
   return name === 'share' ? `${number}\u00a0%` : number;
 }
 
-/** A provision with the law it stands in. */
+/** A provision with the law it stands in. One that ends in the year of a statute names its own:
+ *  s. 1 (1) PCA 1986 stands in another Act than the law that cites it. */
 export function getProvision(provision: string | null, law: string, language: Language): string {
-  return provision ? `${cite(provision, language)} ${law}` : law;
+  if (!provision) return law;
+  const form = cite(provision, language);
+  return / \d{4}$/.test(provision) ? form : `${form} ${law}`;
 }
 
 /** From when until when a law held. */

@@ -20,11 +20,12 @@ from pathlib import Path
 from typing import Any, cast
 
 import wahlwerk
+from wahlwerk import LawRegistry
 from wahlwerk.facts import Fact
 from wahlwerk.io import get_folder, read_bundle, read_winners
 from wahlwerk.io.files import read_toml
 from wahlwerk.rules import ELECTION, MANDATES_UNIT, get_election_inputs, leave_out_section
-from wahlwerk.systems.de import LAWS as REGISTRY
+from wahlwerk.systems import de, uk
 
 WEB = Path(__file__).parent
 sys.path[:0] = [str(WEB), str(WEB / "python")]
@@ -35,6 +36,7 @@ from official import get_official  # noqa: E402
 
 ARCHIVE = WEB.parents[1] / "wahlwerk-data"
 DOCS = "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws"
+REGISTRY = LawRegistry([*de.LAWS, *uk.LAWS])
 FIRST_VOTES = "erststimme"
 
 
@@ -42,7 +44,7 @@ FIRST_VOTES = "erststimme"
 class Shown:
     """An election the site shows. A golden test of the engine compares each with its result."""
 
-    land: str  # the first part of its address
+    land: str  # the first part of its address: the Land, or the country
     body: str
     day: date
     has_winners: bool = False  # the winners of the Wahlkreise are given, not worked out
@@ -58,6 +60,7 @@ SAXONY_ANHALT, MECKLENBURG, BERLIN = (
     ("mecklenburg-vorpommern", "de.mv.landtag"),
     ("berlin", "de.be.abgeordnetenhaus"),
 )
+UNITED_KINGDOM = ("united-kingdom", "uk.union.commons")
 SHOWN = (
     Shown(*SAXONY_ANHALT, date(2026, 9, 6)),
     Shown(*SAXONY_ANHALT, date(2021, 6, 6)),
@@ -75,6 +78,11 @@ SHOWN = (
     Shown(*BERLIN, date(1999, 10, 10)),
     Shown(*BERLIN, date(1995, 10, 22)),
     Shown(*BERLIN, date(1990, 12, 2), has_winners=True),
+    Shown(*UNITED_KINGDOM, date(2024, 7, 4)),
+    Shown(*UNITED_KINGDOM, date(2019, 12, 12)),
+    Shown(*UNITED_KINGDOM, date(2017, 6, 8)),
+    Shown(*UNITED_KINGDOM, date(2015, 5, 7)),
+    Shown(*UNITED_KINGDOM, date(2010, 5, 6)),
 )
 
 
@@ -161,11 +169,25 @@ def check_nodes(nodes: dict[str, dict[str, Any]], texts: dict[str, dict[str, Any
 # ------------------------------------------------------------------
 # Elections
 # ------------------------------------------------------------------
+PARTY_FILES = ("de/de.bund.json", "uk/uk.union.json")
+
+
 def get_names() -> dict[str, str]:
-    """The name of every party on record, the short one where it has one."""
-    path = ARCHIVE / "parties" / "de" / "de.bund.json"
-    parties = json.loads(path.read_text(encoding="utf-8"))["parties"]
-    return {party: entry.get("short_name", entry["name"]) for party, entry in parties.items()}
+    """The name of every party on record, the short one where it has one.
+
+    Raises
+    ------
+    ValueError
+        If two countries use the same id for a party.
+    """
+    names: dict[str, str] = {}
+    for file in PARTY_FILES:
+        parties = json.loads((ARCHIVE / "parties" / file).read_text(encoding="utf-8"))["parties"]
+        twice = sorted(names.keys() & parties.keys())
+        if twice:
+            raise ValueError(f"{file}: the party ids {twice} stand in another country too")
+        names |= {party: entry.get("short_name", entry["name"]) for party, entry in parties.items()}
+    return names
 
 
 def get_government(slug: str, seats: dict[str, int]) -> dict[str, Any] | None:
@@ -188,9 +210,16 @@ def get_government(slug: str, seats: dict[str, int]) -> dict[str, Any] | None:
     return governments[slug]
 
 
-def get_places(day: date) -> dict[str, str]:
-    """The name of every Bezirk of Berlin on a day, by its id."""
-    path = ARCHIVE / "places" / "de" / "de.be.json"
+def get_places(body: str, day: date) -> dict[str, str]:
+    """The name of every unit of a body that has one on a day, by its id.
+
+    These are the Bezirke of Berlin, and the constituencies of the United Kingdom. A body
+    without a file of names has none.
+    """
+    country, land, _ = body.split(".")
+    path = ARCHIVE / "places" / country / f"{country}.{land}.json"
+    if not path.exists():
+        return {}
     periods = json.loads(path.read_text(encoding="utf-8"))["periods"]
     found = [its for its in periods if date.fromisoformat(its["first_election"]) <= day]
     units: dict[str, str] = found[-1]["units"]
@@ -207,10 +236,9 @@ def build_election(
     # every law is offered every input, so that a law of another body can be tried
     inputs: dict[Fact, object] = get_election_inputs(bundle, workbench.INPUTS)
     protocol = law.protocol
+    level = workbench.get_unit_level(law)
     if shown.has_winners:
-        inputs[MANDATES_UNIT] = read_winners(
-            folder, bundle.hierarchies["electoral"], level="wahlkreis"
-        )
+        inputs[MANDATES_UNIT] = read_winners(folder, bundle.hierarchies["electoral"], level=level)
         protocol = leave_out_section(protocol, FIRST_VOTES)
     result = workbench.get_result(protocol, inputs, names)
     country, land, *rest = law.id.split(".")
@@ -227,15 +255,21 @@ def build_election(
         },
         "source": {key: bundle.source[key] for key in ("publisher", "url", "licence")},
         "winners": "given" if shown.has_winners else "counted",
-        "places": get_places(shown.day) if has_lists else {},
+        # the kind of unit in which one person each is elected; the texts speak of it
+        "unit": level,
+        "places": get_places(shown.body, shown.day) if has_lists else {},
         # as published, beside our own calculation
         "official": (official := get_official(shown.body, shown.day)),
         "government": get_government(shown.slug, official),
         **result,
+        # the step from which parties are out; a law without a threshold has none
         "threshold": next(
-            place
-            for place, step in enumerate(result["steps"])
-            if any(fact.endswith("eligible party") for fact in step["writes"])
+            (
+                place
+                for place, step in enumerate(result["steps"])
+                if any(fact.endswith("eligible party") for fact in step["writes"])
+            ),
+            None,
         ),
         "built": date.today().isoformat(),
     }, inputs
@@ -278,6 +312,7 @@ FAMILIES = {
     "berlin": tuple(name for name in workbench.LAWS if name.startswith("de.be.")),
     "sachsen-anhalt": ("de.st.lwg.2021",),
     "mecklenburg-vorpommern": ("de.mv.lkwg.2011",),
+    "united-kingdom": ("uk.union.rpa.2010",),
 }
 """The versions of each law, the oldest first, by the last part of the address of its page."""
 
@@ -409,7 +444,7 @@ def main() -> None:
         check_steps(shown.slug, election["steps"], texts)
         packed = write_json(
             WEB / "static" / "votes" / f"{shown.slug}.json",
-            workbench.pack_votes(inputs, names),
+            workbench.pack_votes(inputs, names, election["unit"]),
             indent=None,
         )
         offered[shown.slug] = get_offered(shown, election, packed, texts)
@@ -421,7 +456,9 @@ def main() -> None:
             law = REGISTRY.get_in_force(shown.body, shown.day, matter=ELECTION)
             write_json(
                 WEB / "static" / "districts" / f"{shown.slug}.json",
-                workbench.get_districts(law.protocol, inputs, names),
+                workbench.get_districts(
+                    law.protocol, inputs, names, get_places(shown.body, shown.day)
+                ),
                 indent=None,
             )
         print(

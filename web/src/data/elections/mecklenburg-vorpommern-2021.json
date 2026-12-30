@@ -14,6 +14,7 @@
   "licence": "keine Lizenz angegeben"
  },
  "winners": "counted",
+ "unit": "wahlkreis",
  "places": {},
  "official": {
   "spd": 34,
@@ -596,7 +597,7 @@
    "lists": null
   },
   {
-   "text": "SumVotes.option",
+   "text": "SumVotes.option.wahlkreis",
    "kind": "SumVotes",
    "phase": "count",
    "provision": "Sec. 57",
@@ -676,7 +677,7 @@
    "lists": null
   },
   {
-   "text": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
    "kind": "ElectOnePerUnit",
    "phase": "qualify",
    "provision": "Sec. 57",

@@ -5,7 +5,15 @@
   import { goto } from '$app/navigation';
   import { cite, fill, TEXTS, type Language } from '#lib/language.ts';
   import type { Column, Election } from '#lib/types.ts';
-  import { getPhase, getProvision, getStepText, getStepTitle, getTitle } from '#lib/words.ts';
+  import {
+    getPhase,
+    getProvision,
+    getStepText,
+    getStepTitle,
+    getTitle,
+    getUnitWords,
+    hasSeatsByVotes
+  } from '#lib/words.ts';
   import { toOutcome } from '#lib/outcome.ts';
   import { countGroups, getGroup, type Pick, type Shown } from '#lib/seats.ts';
   import Chamber from './Chamber.svelte';
@@ -24,6 +32,16 @@
   const COLUMNS: Column[] = ['votes', 'share', 'won', 'entitlement', 'seats_list', 'overhang'];
 
   const texts = $derived(TEXTS[language]);
+  const units = $derived(getUnitWords(election.unit, language));
+  // a column no step of this law ever sets is left out
+  const columns = $derived(
+    COLUMNS.filter((column) =>
+      election.steps.some((entry) => Object.values(entry.rows).some((row) => column in row))
+    )
+  );
+  function getColumnName(column: Column): string {
+    return column === 'votes' || column === 'won' ? units[column] : texts.columns[column];
+  }
   const title = $derived(getTitle(election, language));
   const steps = $derived(election.steps);
   const last = $derived(steps.length - 1);
@@ -40,6 +58,12 @@
   let isTwoTone = $state(false);
   const together = $derived(election.government?.parties ?? []);
   const outcome = $derived(toOutcome(election));
+  // seats are told apart by list, overhang and levelling only where the law has them
+  const looks = $derived(
+    (['party', 'origin', 'win', 'close', 'extra'] as const).filter(
+      (name) => hasSeatsByVotes(outcome) || (name !== 'origin' && name !== 'extra')
+    )
+  );
   const provisions = $derived({
     won: getProvisionOf('ElectOnePerUnit'),
     list: getProvisionOf('DeductUnitSeats')
@@ -185,7 +209,8 @@
             <SeatLook
               bind:shown
               bind:isTwoTone
-              options={['party', 'origin', 'win', 'close', 'extra']}
+              options={looks}
+              unit={election.unit}
               count={(name) => countGroups(name, outcome, together)}
               {language}
             />
@@ -206,21 +231,21 @@
         <thead>
           <tr>
             <th scope="col">{texts.columns.party}</th>
-            {#each COLUMNS as column (column)}<th scope="col">{texts.columns[column]}</th>{/each}
+            {#each columns as column (column)}<th scope="col">{getColumnName(column)}</th>{/each}
             <th scope="col">{texts.page.official}</th>
           </tr>
         </thead>
         <tbody>
           {#each [...election.parties, null] as party (party?.id)}
             {const row = $derived(step.rows[party?.id ?? 'other'])}
-            <tr class={{ out: !party && at >= election.threshold }}>
+            <tr class={{ out: !party && election.threshold !== null && at >= election.threshold }}>
               <th scope="row">
                 <span
                   class="dot"
                   style={party && `background:light-dark(${party.colors[0]},${party.colors[1]})`}
                 ></span>{party?.name ?? texts.page.others}
               </th>
-              {#each COLUMNS as column (column)}
+              {#each columns as column (column)}
                 {const value = $derived(row[column])}
                 {#if value === undefined}
                   <td class="none">–</td>
@@ -324,6 +349,7 @@
         name={texts.page.final}
         slug={election.slug}
         {folder}
+        unit={election.unit}
         places={election.places}
         {provisions}
         {language}
