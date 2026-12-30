@@ -1,11 +1,13 @@
-<!-- One election, step by step. The picture fills the page and has two views, the chamber and the
-     table. The steps are left, and right is only what the chosen step did. -->
+<!-- One election: its votes and a law, chosen left, and what they lead to step by step. In the
+     middle is the chamber as it fills, and under it the numbers known after the chosen step. Right
+     is what the step did, who has a majority, and what the chosen seat is. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { goto } from '$app/navigation';
-  import { cite, TEXTS, type Language } from '#lib/language.ts';
-  import type { Column, Election } from '#lib/types.ts';
+  import { cite, fill, TEXTS, type Language } from '#lib/language.ts';
+  import type { Choice, Column, Election, MajorityKind, Outcome, Plan } from '#lib/types.ts';
   import {
+    getDay,
     getPhase,
     getProvision,
     getStepNumbers,
@@ -16,7 +18,16 @@
     hasSeatsByVotes
   } from '#lib/words.ts';
   import { toOutcome } from '#lib/outcome.ts';
-  import { countGroups, getGroup, type Pick, type Shown } from '#lib/seats.ts';
+  import {
+    countGroups,
+    getGroup,
+    SHOWN,
+    type Group,
+    type Pick,
+    type Shown
+  } from '#lib/seats.ts';
+  import { Walk } from '#lib/walk.svelte.ts';
+  import Builder from './Builder.svelte';
   import Chamber from './Chamber.svelte';
   import SeatFacts from './SeatFacts.svelte';
   import SeatLook from './SeatLook.svelte';
@@ -25,94 +36,196 @@
 
   let {
     election,
+    elections,
+    laws,
     language,
     folder,
+    all,
     change
-  }: { election: Election; language: Language; folder: string; change: string } = $props();
+  }: {
+    election: Election;
+    elections: Choice[];
+    /** The laws that can be run on these votes, the one in force first. */
+    laws: { id: string; short: string; docs: string }[];
+    language: Language;
+    folder: string;
+    /** The address of the list of all elections, and of the page on which this one is changed. */
+    all: string;
+    change: string;
+  } = $props();
 
-  const COLUMNS: Column[] = ['votes', 'share', 'won', 'entitlement', 'seats_list', 'overhang'];
+  const COLUMNS: Column[] = [
+    'votes',
+    'share',
+    'won',
+    'entitlement',
+    'seats_list',
+    'overhang',
+    'given'
+  ];
+  /** Width by height of the room a seating plan takes. */
+  const RATIOS: Record<Plan, number> = {
+    semicircle: 1.75,
+    horseshoe: 1,
+    circle: 0.95,
+    opposing_benches: 1.15,
+    classroom: 1.1
+  };
+
+  // svelte-ignore state_referenced_locally -- the route makes a new page for every election
+  const walk = new Walk(
+    election,
+    laws.map((law) => law.id),
+    folder
+  );
+  const { result, steps, at, last, step, isLast, picture } = $derived({
+    result: walk.result,
+    steps: walk.result.steps,
+    at: walk.at,
+    last: walk.last,
+    step: walk.step,
+    isLast: walk.isLast,
+    picture: walk.picture
+  });
 
   const texts = $derived(TEXTS[language]);
   const units = $derived(getUnitWords(election.unit, language));
-  // a column no step of this law ever sets is left out
+  const law = $derived(laws.find(({ id }) => id === walk.lawShown) ?? laws[0]);
+  const title = $derived(getTitle(election, language));
+  const lead = $derived(texts.page.lead);
+  const lands = $derived([...new Set(elections.map((its) => its.land))]);
+
+  // a column no step of this law ever sets is left out; without seats by votes, the seats given
+  // are those won
+  const hasLists = $derived(steps.some((entry) => entry.changed.includes('entitlement')));
   const columns = $derived(
-    COLUMNS.filter((column) =>
-      election.steps.some((entry) => Object.values(entry.rows).some((row) => column in row))
+    COLUMNS.filter(
+      (column) =>
+        steps.some((entry) => Object.values(entry.rows).some((row) => column in row)) &&
+        (column !== 'given' || hasLists)
     )
   );
   function getColumnName(column: Column): string {
     return column === 'votes' || column === 'won' ? units[column] : texts.columns[column];
   }
-  const title = $derived(getTitle(election, language));
-  const steps = $derived(election.steps);
-  const last = $derived(steps.length - 1);
-  const lead = $derived(texts.page.lead);
 
-  // null until a step is chosen: the page opens with the result
-  let chosen = $state<number | null>(null);
-  const at = $derived(chosen ?? last);
-  const step = $derived(steps[at]);
-  // the views of the same state
-  let view = $state<'chamber' | 'numbers' | 'lists'>('chamber');
-  let picked = $state<Pick | null>(null);
+  // ------------------------------------------------------------------
+  // The chamber
+  // ------------------------------------------------------------------
+  // svelte-ignore state_referenced_locally
+  let plan = $state<Plan>(election.plan);
+  let hasSeats = $state(true);
   let shown = $state<Shown>('party');
   let isTwoTone = $state(false);
-  const together = $derived(election.government?.parties ?? []);
-  const outcome = $derived(toOutcome(election));
+  let majority = $state<MajorityKind | number>('half');
+  // svelte-ignore state_referenced_locally -- the government, until the reader chooses parties
+  let together = $state<string[]>(election.government?.parties ?? []);
+  let picked = $state<Pick | null>(null);
+  let side = $state<'step' | 'majority' | 'seat'>('step');
+  let isMounted = $state(false);
+
+  const outcome = $derived(toOutcome(result));
   // seats are told apart by list, overhang and levelling only where the law has them
   const looks = $derived(
-    (['party', 'origin', 'win', 'close', 'extra'] as const).filter(
-      (name) => hasSeatsByVotes(outcome) || (name !== 'origin' && name !== 'extra')
-    )
+    SHOWN.filter((name) => hasSeatsByVotes(outcome) || (name !== 'origin' && name !== 'extra'))
   );
+  /** The seats of the chamber that is drawn: given, owed to a party, and still open. */
+  const filled = $derived.by(() => {
+    if (picture.isLast) return null;
+    const counts = { given: 0, owed: 0, open: 0 };
+    for (const [party, seats, given] of picture.seats) {
+      counts.given += given;
+      counts[party === null ? 'open' : 'owed'] += seats - given;
+    }
+    return counts;
+  });
+  function getLook(pick: Pick, seats: number): Group {
+    if (picture.isLast) return getGroup(shown, outcome, together, pick, seats);
+    const its = picture.seats.find(([party]) => party === pick.party);
+    return its && pick.number <= its[2] ? 'first' : 'second';
+  }
+  /** On the way a seat is known as soon as it is won in a unit, and in the end every seat. */
+  function isKnown(pick: Pick): boolean {
+    if (picture.isLast) return true;
+    const won = pick.party === null ? 0 : (result.seats[pick.party]?.won.length ?? 0);
+    return pick.number <= won && getLook(pick, 0) === 'first';
+  }
+  /** The chamber as it stands after the step, to be asked for majorities like the result. */
+  const now = $derived.by((): Outcome => {
+    const needed = step.needed ?? { half: 0, three_fifths: 0, two_thirds: 0 };
+    const get = (kind: MajorityKind) => ({ needed: needed[kind], groups: [] });
+    const given = new Map(step.seats.map(([party, , its]) => [party, its]));
+    return {
+      size: step.seats.reduce((sum, [, seats]) => sum + seats, 0),
+      parties: result.parties.map((party) => ({ ...party, seats: given.get(party.id) ?? 0 })),
+      independent: given.get(null) ?? 0,
+      seats: {},
+      shares: {},
+      majorities: {
+        half: get('half'),
+        three_fifths: get('three_fifths'),
+        two_thirds: get('two_thirds')
+      }
+    };
+  });
   const provisions = $derived({
     won: getProvisionOf('ElectOnePerUnit'),
     list: getProvisionOf('DeductUnitSeats')
   });
-  let list: HTMLOListElement;
-  let panel: HTMLElement;
 
+  // ------------------------------------------------------------------
+  // The numbers
+  // ------------------------------------------------------------------
   const whole = $derived(new Intl.NumberFormat(language));
   const tenth = $derived(
     new Intl.NumberFormat(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   );
-
-  // the shape of the tallest chamber, whose room all of them take
-  const shape = $derived.by(() => {
-    const boxes = Object.values(election.drawings).map((drawing) =>
-      (/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(drawing) ?? []).slice(1).map(Number)
-    );
-    const [width, height] = boxes.reduce((most, box) => (box[1] / box[0] > most[1] / most[0] ? box : most));
-    return `${width} / ${height}`;
-  });
   const hasRounds = $derived(steps.some((entry) => (entry.round ?? 0) > 1));
-  const places = $derived(Object.entries(election.places));
-  const table = $derived(step.lists === null ? null : election.lists[step.lists]);
+  const places = $derived(
+    result.lists.some((its) => Object.values(its).some((units) => Object.keys(units).some(Boolean)))
+      ? Object.entries(election.places)
+      : []
+  );
+  const table = $derived(step.lists === null ? null : result.lists[step.lists]);
+  // what the step has changed in the seats of the lists is marked as well
+  const tableBefore = $derived.by(() => {
+    const before = steps[at - 1]?.lists ?? null;
+    return before === null ? null : result.lists[before];
+  });
   // a party with one list for the whole has no seats in a single unit
   const withOneList = $derived(
-    election.parties.filter((party) => election.lists.some((its) => '' in (its[party.id] ?? {})))
+    result.parties.filter((party) => result.lists.some((its) => '' in (its[party.id] ?? {})))
   );
-  function getSeats(party: string, unit: string): number | undefined {
-    return table?.[party]?.[unit];
-  }
 
   function getProvisionOf(kind: string): string {
     const entry = steps.find((its) => its.kind.startsWith(kind));
-    return entry ? getProvision(entry.provision, election.law.short, language) : '';
+    return entry ? getProvision(entry.provision, law.short, language) : '';
   }
 
-  /** Choose the step the address names, `#step-8`; any other address keeps what is shown. */
+  // ------------------------------------------------------------------
+  // Choosing
+  // ------------------------------------------------------------------
+  let list: HTMLOListElement;
+  let panel: HTMLElement;
+
   function follow(): void {
-    const match = /^#step-(\d+)$/.exec(location.hash);
-    const number = match ? Number(match[1]) : 0;
-    if (number < 1 || number > steps.length) return;
-    chosen = number - 1;
-    show(chosen);
+    walk.follow(location.hash.slice(1));
+    void tick().then(() => show(walk.at));
   }
   function choose(place: number): void {
-    chosen = Math.max(0, Math.min(last, place));
-    void goto(`#step-${chosen + 1}`, { shallow: true, replace: true });
-    show(chosen);
+    walk.setStep(place);
+    void goto(`#${walk.address}`, { shallow: true, replace: true });
+    show(walk.at);
+  }
+  function setLaw(id: string): void {
+    picked = null;
+    void walk.setLaw(id).then(() => goto(`#${walk.address}`, { shallow: true, replace: true }));
+  }
+  /** Go to another election, and take the law along where it can be run there too. */
+  function setElection(slug: string): void {
+    const its = elections.find((other) => other.slug === slug);
+    const isKept = !walk.isOwn && its?.offered.includes(walk.law);
+    void goto(`${all}/${slug}/${isKept ? `#${walk.law}` : ''}`);
   }
   /** Bring a step into sight where the list scrolls by itself. The page never scrolls. */
   function show(place: number): void {
@@ -130,7 +243,16 @@
     await tick();
     list.querySelectorAll('button')[at].focus({ preventScroll: true });
   }
-  onMount(follow);
+  onMount(() => {
+    follow();
+    isMounted = true;
+  });
+  $effect(() => {
+    if (isMounted) walk.draw({ plan, left: together, majority, hasSeats });
+  });
+  $effect(() => {
+    if (isMounted) walk.askGroups(majority);
+  });
 </script>
 
 <svelte:window onhashchange={follow} />
@@ -142,10 +264,47 @@
   <meta property="og:description" content={lead} />
 </svelte:head>
 
-<main class="screen">
+<main class="screen walk">
   <section class="list" bind:this={panel}>
     <h1>{title}</h1>
     <p class="lead">{lead}</p>
+    <div class="choose">
+      <label
+        >{texts.try.votes}
+        <select value={election.slug} onchange={(event) => setElection(event.currentTarget.value)}>
+          {#each lands as land (land)}
+            {const name = $derived(texts.lands[land as keyof typeof texts.lands])}
+            <optgroup label={name}>
+              {#each elections.filter((its) => its.land === land) as its (its.slug)}
+                <option value={its.slug}>{name}, {getDay(its.day, language)}</option>
+              {/each}
+            </optgroup>
+          {/each}
+        </select></label
+      >
+      <label
+        >{texts.try.law}
+        <select bind:value={() => walk.law, setLaw}>
+          {#each laws as { id, short } (id)}
+            <option value={id}
+              >{short}{id === election.law.id ? ` (${texts.try.in_force})` : ''}</option
+            >
+          {/each}
+        </select></label
+      >
+      <p class={{ status: true, bad: walk.notice }} role="status">
+        {#if walk.notice}
+          {texts.page[walk.notice]}
+          {#if walk.notice === 'failed'}
+            <button class="link" onclick={() => walk.retry()}>{texts.try.again}</button>
+          {/if}
+        {:else if walk.state !== 'done'}
+          {texts.try[walk.state]}
+        {:else if !walk.isOwn}
+          {texts.page.law_other}
+        {/if}
+      </p>
+    </div>
     <h2>{texts.page.steps}</h2>
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <ol bind:this={list} onkeydown={move}>
@@ -167,152 +326,136 @@
     </ol>
   </section>
 
-  <section class="state">
-    <div class="top">
-      <!-- in the chamber the number stands in the drawing -->
-      <p class={{ size: true, hidden: view === 'chamber' }}>
-        <output>{at === last ? election.size : (step.size ?? '')}</output>
-        {texts.page.seats}
-      </p>
-      <div class="views" role="group" aria-label={texts.page.views}>
-        <button onclick={() => (view = 'chamber')} aria-pressed={view === 'chamber'}>
-          {texts.page.chamber}
-        </button>
-        <button onclick={() => (view = 'numbers')} aria-pressed={view === 'numbers'}>
-          {texts.page.numbers}
-        </button>
-        {#if places.length}
-          <button onclick={() => (view = 'lists')} aria-pressed={view === 'lists'}>
-            {texts.page.lists}
-          </button>
-        {/if}
-      </div>
-    </div>
-
-    <div class={{ view: true, off: view !== 'chamber' }}>
-      <div class="drawing" style:--shape={shape}>
-        <Chamber
-          drawing={election.drawings[at === last ? 'formed' : (step.size ?? '')]}
-          label={texts.page.chamber}
-          group={(seat, all) =>
-            at === last ? getGroup(shown, outcome, together, seat, all) : 'first'}
-          isTwoTone={isTwoTone && shown !== 'party' && at === last}
-          isFaint={shown === 'together'}
-          picked={at === last ? picked : null}
-          pick={at === last ? (seat) => (picked = seat) : undefined}
-        />
-      </div>
-      <div class="stack key">
-        <p class={{ hidden: at === last }} aria-hidden={at === last}>{texts.page.open}</p>
-        <div class={{ hidden: at !== last }} aria-hidden={at !== last}>
-          <Seats result={election} {language} />
-          <div class="tell">
-            <SeatLook
-              bind:shown
-              bind:isTwoTone
-              options={looks}
-              unit={election.unit}
-              count={(name) => countGroups(name, outcome, together)}
-              {language}
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- svelte-ignore a11y_no_noninteractive_tabindex -- a box that scrolls needs the keyboard -->
-    <div
-      class={{ view: true, box: true, off: view !== 'numbers' }}
-      role="region"
-      aria-label={texts.page.table}
-      tabindex={view === 'numbers' ? 0 : -1}
-    >
-      <table>
-        <caption>{texts.page.caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{texts.columns.party}</th>
-            {#each columns as column (column)}<th scope="col">{getColumnName(column)}</th>{/each}
-            <th scope="col">{texts.page.official}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {#each [...election.parties, null] as party (party?.id)}
-            {const row = $derived(step.rows[party?.id ?? 'other'])}
-            <tr class={{ out: !party && election.threshold !== null && at >= election.threshold }}>
-              <th scope="row">
-                <span
-                  class="dot"
-                  style={party && `background:light-dark(${party.colors[0]},${party.colors[1]})`}
-                ></span>{party?.name ?? texts.page.others}
-              </th>
-              {#each columns as column (column)}
-                {const value = $derived(row[column])}
-                {#if value === undefined}
-                  <td class="none">–</td>
-                {:else}
-                  <td class={{ new: step.changed.includes(column) }}>
-                    {(column === 'share' ? tenth : whole).format(value)}
-                  </td>
-                {/if}
-              {/each}
-              <td>{party ? (election.official[party.id] ?? 0) : election.independent}</td>
-            </tr>
-          {/each}
-        </tbody>
-      </table>
-    </div>
-
-    {#if places.length}
-      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-      <div
-        class={{ view: true, box: true, off: view !== 'lists' }}
-        role="region"
-        aria-label={texts.page.list_table}
-        tabindex={view === 'lists' ? 0 : -1}
+  <section class={{ state: true, old: walk.isOld }}>
+    <div class="look">
+      <SeatLook
+        bind:shown
+        bind:isTwoTone
+        bind:plan
+        bind:hasSeats
+        options={looks}
+        {filled}
+        unit={election.unit}
+        count={(name) => countGroups(name, outcome, together)}
+        {language}
       >
-        <table class="lists">
-          <caption>
-            <span class="stack">
-              <span class={{ hidden: !table }} aria-hidden={!table}>{texts.page.list_caption}</span>
-              <span class={{ hidden: table }} aria-hidden={!!table}>{texts.page.list_none}</span>
-            </span>
-          </caption>
+        <div class="drawing" style:--ratio={RATIOS[plan]}>
+          <Chamber
+            drawing={picture.svg}
+            label={fill(texts.page.after, { number: String(at + 1), all: String(steps.length) })}
+            election={election.slug}
+            group={getLook}
+            isTwoTone={isTwoTone && shown !== 'party' && picture.isLast}
+            isFaint={shown === 'together' && picture.isLast}
+            {picked}
+            can={isKnown}
+            pick={hasSeats
+              ? (seat) => {
+                  picked = seat;
+                  side = 'seat';
+                }
+              : undefined}
+          />
+        </div>
+        <div class="legend">
+          <Seats
+            result={now}
+            {language}
+            digits={String(result.size).length}
+            hasIndependent={result.independent > 0}
+          />
+        </div>
+      </SeatLook>
+    </div>
+
+    <div class="numbers">
+      <h2>{texts.page.result}</h2>
+      <p class="after">
+        {fill(texts.page.after, { number: String(at + 1), all: String(steps.length) })}:
+        {getStepTitle(step.text, language)}
+      </p>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -- a box that scrolls needs the keyboard -->
+      <div class="box" role="region" aria-label={texts.page.table} tabindex="0">
+        <table>
+          <caption>{texts.page.caption}</caption>
           <thead>
             <tr>
-              <th scope="col">Bezirk</th>
-              {#each election.parties as party (party.id)}<th scope="col">{party.name}</th>{/each}
+              <th scope="col">{texts.columns.party}</th>
+              {#each columns as column (column)}<th scope="col">{getColumnName(column)}</th>{/each}
+              <th scope="col">{texts.page.official}</th>
             </tr>
           </thead>
           <tbody>
-            {#each places as [unit, name] (unit)}
-              <tr>
-                <th scope="row">{name}</th>
-                {#each election.parties as party (party.id)}
-                  {const seats = $derived(getSeats(party.id, unit))}
-                  <td class={{ none: seats === undefined }}>{seats ?? '–'}</td>
+            {#each [...result.parties, null] as party (party?.id)}
+              {const row = $derived(step.rows[party?.id ?? 'other'])}
+              <tr class={{ out: !party && result.threshold !== null && at >= result.threshold }}>
+                <th scope="row">
+                  <span
+                    class="dot"
+                    style={party && `background:light-dark(${party.colors[0]},${party.colors[1]})`}
+                  ></span>{party?.name ?? texts.page.others}
+                </th>
+                {#each columns as column (column)}
+                  {const value = $derived(row[column])}
+                  {#if value === undefined}
+                    <td class="none">–</td>
+                  {:else}
+                    <td class={{ new: step.changed.includes(column) }}>
+                      {(column === 'share' ? tenth : whole).format(value)}
+                    </td>
+                  {/if}
                 {/each}
+                <td>{party ? (election.official[party.id] ?? 0) : election.independent}</td>
               </tr>
             {/each}
-            {#if withOneList.length}
-              <tr>
-                <th scope="row">{texts.page.whole}</th>
-                {#each election.parties as party (party.id)}
-                  {const seats = $derived(getSeats(party.id, ''))}
-                  <td class={{ none: seats === undefined }}>{seats ?? '–'}</td>
-                {/each}
-              </tr>
-            {/if}
           </tbody>
         </table>
       </div>
-    {/if}
+
+      {#if places.length}
+        <h2>{texts.page.list_table}</h2>
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <div class="box" role="region" aria-label={texts.page.list_table} tabindex="0">
+          <table class="lists">
+            <caption>
+              <span class="stack">
+                <span class={{ hidden: !table }} aria-hidden={!table}>{texts.page.list_caption}</span>
+                <span class={{ hidden: table }} aria-hidden={!!table}>{texts.page.list_none}</span>
+              </span>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{texts.page.list_unit}</th>
+                {#each result.parties as party (party.id)}<th scope="col">{party.name}</th>{/each}
+              </tr>
+            </thead>
+            <tbody>
+              {#each withOneList.length ? [...places, ['', texts.page.whole]] : places as [unit, name] (unit)}
+                <tr>
+                  <th scope="row">{name}</th>
+                  {#each result.parties as party (party.id)}
+                    {const seats = $derived(table?.[party.id]?.[unit])}
+                    {const isNew = $derived(
+                      seats !== undefined &&
+                        table !== tableBefore &&
+                        seats !== tableBefore?.[party.id]?.[unit]
+                    )}
+                    <td class={{ none: seats === undefined, new: isNew }}>{seats ?? '–'}</td>
+                  {/each}
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      {/if}
+    </div>
 
     <p class="source">
       {texts.page.source}: <a href={election.source.url}>{election.source.publisher}</a>,
       {election.source.licence === 'keine Lizenz angegeben'
         ? texts.page.no_licence
         : election.source.licence}, {texts.page.own}
+      {#if walk.isOwn}{texts.page.equal}{/if}
       {#if election.winners === 'given'}{texts.page.given}{/if}
       {texts.page.built}
       {election.built}.
@@ -322,38 +465,26 @@
   <aside>
     <div class="move">
       <button onclick={() => choose(at - 1)} disabled={at === 0}>{texts.page.back}</button>
-      <button onclick={() => choose(at + 1)} disabled={at === last}>{texts.page.next}</button>
+      <button onclick={() => choose(at + 1)} disabled={isLast}>{texts.page.next}</button>
     </div>
-    <!-- All steps lie in one place and only the chosen one is seen, so the longest one keeps the
-         room and nothing below moves. -->
-    <div class="stack" aria-live="polite">
-      {#each steps as entry, place (place)}
-        <div class={{ hidden: place !== at }} aria-hidden={place !== at}>
-          <h2>{place + 1}. {getStepTitle(entry.text, language)}</h2>
-          <!-- eslint-disable-next-line svelte/no-at-html-tags -- our own texts -->
-          <p>{@html getStepText(entry.text, language)}</p>
-          {const numbers = $derived(getStepNumbers(entry, language))}
-          {#if numbers.length}
-            <table class="numbers">
-              <tbody>
-                {#each numbers as { name, value } (name)}
-                  <tr><th scope="row">{name}</th><td>{value}</td></tr>
-                {/each}
-              </tbody>
-            </table>
-          {/if}
-          <p class="law">{getProvision(entry.provision, election.law.short, language)}</p>
-        </div>
+    <div class="views" role="group" aria-label={texts.side.title}>
+      {#each ['step', 'majority', 'seat'] as const as name (name)}
+        <button aria-pressed={side === name} onclick={() => (side = name)}>{texts.side[name]}</button>
       {/each}
     </div>
-    <p class="more"><a href={change}>{texts.page.change}</a></p>
-    <details>
-      <summary>{texts.page.details}</summary>
-      <p><a href={election.law.docs}>{texts.page.docs}</a></p>
-      <p class="label">{texts.page.writes}</p>
-      <p class="facts">{step.writes.join(', ')}</p>
-    </details>
-    <div class="fact">
+    {#if side === 'majority'}
+      <Builder
+        chambers={[
+          { key: 'now', name: texts.page.now, outcome: now, isOld: walk.isOld },
+          { key: 'end', name: texts.page.end, outcome, isOld: walk.isOld }
+        ]}
+        bind:together
+        bind:majority
+        government={election.government}
+        groups={walk.getGroups(majority)}
+        {language}
+      />
+    {:else if side === 'seat'}
       <SeatFacts
         pick={picked}
         {outcome}
@@ -365,36 +496,109 @@
         {provisions}
         {language}
       />
+    {:else}
+    <!-- All steps lie in one place and only the chosen one is seen, so the longest one keeps the
+         room and nothing below moves. -->
+    <div class="stack" aria-live="polite">
+      {#each steps as entry, place (place)}
+        <div class={{ hidden: place !== at }} aria-hidden={place !== at}>
+          <h2>{place + 1}. {getStepTitle(entry.text, language)}</h2>
+          <!-- eslint-disable-next-line svelte/no-at-html-tags -- our own texts -->
+          <p>{@html getStepText(entry.text, language)}</p>
+          {const numbers = $derived(getStepNumbers(entry, language))}
+          {#if numbers.length}
+            <table class="values">
+              <tbody>
+                {#each numbers as { name, value } (name)}
+                  <tr><th scope="row">{name}</th><td>{value}</td></tr>
+                {/each}
+              </tbody>
+            </table>
+          {/if}
+          <p class="law">{getProvision(entry.provision, law.short, language)}</p>
+        </div>
+      {/each}
     </div>
+    <p class="more"><a href={walk.isOwn ? change : `${change}/${law.id}`}>{texts.page.change}</a></p>
+    <details>
+      <summary>{texts.page.details}</summary>
+      <p><a href={law.docs}>{texts.page.docs}</a></p>
+      <p class="label">{texts.page.writes}</p>
+      <p class="facts">{step.writes.join(', ')}</p>
+    </details>
+    {/if}
   </aside>
 </main>
 
 <style>
-  .tell {
-    margin-top: 16px;
-    text-align: center;
+  .choose {
+    margin-bottom: 24px;
   }
-  .tell :global(.groups) {
-    justify-content: center;
+  /* two lines are kept free, so that a message moves nothing */
+  .status {
+    min-height: 2.7em;
+    margin-top: 8px;
   }
-  .tell :global(.fields),
-  .tell :global(.signs) {
-    justify-content: center;
+  .state.old :is(.drawing, .numbers) {
+    opacity: 0.45;
+  }
+  .drawing {
+    margin: 16px 0;
+  }
+  .legend {
+    margin-bottom: 16px;
+    font-size: var(--size-list);
   }
   .numbers {
+    max-width: 860px;
+    margin: 24px auto 0;
+  }
+  .numbers h2 {
+    margin: 0;
+  }
+  .numbers .box + h2 {
+    margin: 40px 0 8px;
+  }
+  .after {
+    margin: 0 0 12px;
+    font-size: var(--size-list);
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .source {
+    max-width: 860px;
+    margin: 24px auto 0;
+  }
+  aside .views {
+    margin-bottom: 20px;
+  }
+  .values {
     margin-top: 12px;
   }
-  .numbers th {
+  .values th {
     white-space: normal;
     line-height: 1.3;
     padding-block: 4px;
   }
-  .numbers td {
+  .values td {
     padding: 4px 0 4px 8px;
   }
-  .fact {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
+  @media (max-width: 1160px), (max-height: 640px) {
+    .walk {
+      padding-bottom: 76px;
+    }
+  }
+  @media (max-width: 820px) {
+    /* the numbers after what the step did, and before the list of all steps */
+    .numbers {
+      order: 1;
+      max-width: none;
+      margin-inline: 0;
+    }
+    .views {
+      margin-top: 24px;
+    }
   }
 </style>

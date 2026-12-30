@@ -60,7 +60,12 @@ export type Column =
   | 'won'
   | 'entitlement'
   | 'seats_list'
-  | 'overhang';
+  | 'overhang'
+  | 'given';
+
+/** The seats of a party after a step, and how many of them are given: won, or filled from a list.
+ *  Under null stand the members without a party, as given, and the seats still open. */
+export type StepSeats = [party: string | null, seats: number, given: number];
 
 /** What is known of a party after a step. A column that is missing is not known yet. */
 export type Row = Partial<Record<Column, number>>;
@@ -74,6 +79,9 @@ export interface StepEntry {
   round: number | null;
   /** Not known before the step that sets it. */
   size: number | null;
+  seats: StepSeats[];
+  /** The seats each kind of majority needs in the chamber as it stands then. */
+  needed: Record<MajorityKind, number> | null;
   changed: Column[];
   rows: Record<string, Row>;
   /** Numbers and names for the places in its text. */
@@ -94,6 +102,8 @@ export interface Result {
   lists: Record<string, Record<string, number>>[];
   seats: Record<string, Origin>;
   majorities: Record<MajorityKind, Majority>;
+  /** From this step on the parties without seats are out. Null without a threshold. */
+  threshold: number | null;
 }
 
 /** What is compared of a run: all of it but the way there. */
@@ -139,8 +149,11 @@ export interface Election extends Vote, Result {
   /** The seats as they were published. */
   official: Record<string, number>;
   plan: Plan;
-  /** One drawing per size of the chamber, and the one with the parties. */
-  drawings: Record<string, string>;
+  /** The chamber as it fills, each drawing once, and for every step the place of its own. */
+  drawings: string[];
+  drawn: number[];
+  /** The chamber for the list of all elections. */
+  formed: string;
   government: Government | null;
   /** Whether the winners of the units are worked out or given. */
   winners: 'counted' | 'given';
@@ -148,9 +161,12 @@ export interface Election extends Vote, Result {
   unit: string;
   /** The names of the units that have lists, empty where there are none. */
   places: Record<string, string>;
-  /** From this step on the parties without seats are out. Null without a threshold. */
-  threshold: number | null;
   built: string;
+}
+
+/** An election whose steps can be shown, and the laws that can be run on it. */
+export interface Choice extends Vote {
+  offered: string[];
 }
 
 /** An election in the list of all. */

@@ -13,6 +13,7 @@
     isTwoTone = false,
     isFaint = false,
     picked = null,
+    can = () => true,
     pick
   }: {
     drawing: string;
@@ -26,6 +27,8 @@
     /** Whether the second group only steps back. */
     isFaint?: boolean;
     picked?: Pick | null;
+    /** Whether something is known of a seat, so that it can be chosen. */
+    can?: (pick: Pick) => boolean;
     pick?: (pick: Pick) => void;
   } = $props();
 
@@ -65,6 +68,7 @@
       circle.classList.toggle('hollow', !isTwoTone && its === 'second' && !isFaint);
       circle.classList.toggle('pale', !isTwoTone && (its === 'third' || (its === 'second' && isFaint)));
       circle.classList.toggle('toned', isTwoTone);
+      circle.classList.toggle('open', can({ party, number }));
       circle.style.setProperty(
         '--own',
         isTwoTone ? `var(--seat-${its})` : `var(--ww-party-${party ?? 'unrecorded'})`
@@ -90,15 +94,16 @@
         best = seat;
       }
     }
-    if (best) pick({ party: best.party, number: best.number });
+    if (best && can(best)) pick({ party: best.party, number: best.number });
   }
   function step(event: KeyboardEvent): void {
     const by = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!by || !pick) return;
     event.preventDefault();
-    const seats = getSeats().sort((a, b) =>
+    const seats = getSeats().filter(can).sort((a, b) =>
       a.party === b.party ? a.number - b.number : 0
     );
+    if (!seats.length) return;
     const at = seats.findIndex(
       (seat) => seat.party === picked?.party && seat.number === picked.number
     );
@@ -126,10 +131,10 @@
     justify-content: center;
   }
   /* only a seat can be clicked, so only a seat says so */
-  .can :global(g[id^='party-'] circle) {
+  .can :global(circle.open) {
     cursor: pointer;
   }
-  .can :global(g[id^='party-'] circle:hover) {
+  .can :global(circle.open:hover) {
     stroke: var(--ink) !important;
     stroke-width: 2px !important;
   }

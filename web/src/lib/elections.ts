@@ -3,7 +3,7 @@ import { error } from '@sveltejs/kit';
 import first from '#data/first.json';
 import data from '#data/laws.json';
 import { toOutcome } from './outcome.ts';
-import type { Case, Election, Family, First, LawEntry, Laws, Listed, Party } from './types.ts';
+import type { Case, Choice, Election, Family, First, LawEntry, Laws, Listed, Party } from './types.ts';
 
 const files = import.meta.glob<Election>('../data/elections/*.json', {
   eager: true,
@@ -26,9 +26,26 @@ export function getSlugs(): string[] {
 
 export function getList(): Listed[] {
   return getSlugs().map((slug) => {
-    const { land, body, day, size, parties, drawings } = getElection(slug);
-    return { slug, land, body, day, size, parties, drawing: drawings.formed };
+    const { land, body, day, size, parties, formed } = getElection(slug);
+    return { slug, land, body, day, size, parties, drawing: formed };
   });
+}
+
+/** What the page of an election needs: the election, all others, and the laws to run on it. */
+export function getWalk(slug: string): {
+  election: Election;
+  elections: Choice[];
+  laws: { id: string; short: string; docs: string }[];
+} {
+  const election = getElection(slug);
+  return {
+    election: { ...election, formed: '' }, // only the list of all shows it
+    elections: getSlugs().map((other) => {
+      const { land, body, day } = getElection(other);
+      return { slug: other, land, body, day, offered: OFFERED[other] };
+    }),
+    laws: OFFERED[slug].map((id) => ({ id, short: LAWS.laws[id].short, docs: LAWS.laws[id].docs }))
+  };
 }
 
 /** What the page to try laws needs: every election with its result, and every law. */

@@ -104,29 +104,32 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 +--------------------------------------------------------------------+
 | wahlwerk  Elections  Laws  Concepts  ...             Dark  Deutsch |  52 px
 +-----------------+------------------------------+-------------------+
-| Title           |            [Chamber | Table] | [Back] [Next]     |
-| One sentence.   |                              | 18. Name          |
+| Title           | how the chamber is drawn     | [Back] [Next]     |
+| One sentence.   |                              | [Step|Major.|Seat]|
+| [votes] [law]   |        (the picture)         | 18. Name          |
 |                 |                              | What happened     |
-| steps           |        (the picture)         | Provision         |
+| steps           |    party 40   party 23       | Provision         |
 |  1 ...          |                              |                   |
-|  2 ...          |                              | More (folded)     |
-|  ...            |    party 40   party 23       |                   |
+|  2 ...          | the numbers after this step  | More (folded)     |
+|  ...            | the seats of each list       |                   |
 |                 | Source                       |                   |
 +-----------------+------------------------------+-------------------+
    372 px           the rest                       300 px
 ```
 
-- **Two views of the same thing lie in the same place**, and a switch above them changes between
-  them, like a map and its model. An election has the chamber and the table, and in Berlin the
-  seats per Bezirk. The chosen step
-  stays, and so does the switch.
+- **The page of an election is general.** The votes and a law are chosen on the left, and only they
+  shape what is shown: the steps, the columns, the lists. Under another law than that of the
+  election the engine runs in the page, and the page says that this law was not in force.
+- **The middle scrolls**: the chamber on top, under it the votes and seats of each party, and the
+  seats of each list where the law has lists. The panels stay, so a step can be chosen while the
+  numbers are in view.
 - **Only what is needed now is on the screen.** What is needed now and then (what a step writes,
   the way to the docs) is folded under "More".
-- The picture is as large as the window allows, up to 860 px. The page does not scroll. A panel
+- The picture is as large as the window allows, up to 860 px. The page does not scroll. A part
   that is longer than the window scrolls by itself and keeps the chosen step in sight.
 - Under 1160 px, or in a window lower than 640 px, the right panel moves under the picture and
-  the page scrolls. Under 820 px all stands in one column: switch, picture, what the
-  step did, and the list of steps last. Back and Next then lie at the bottom of the screen.
+  the page scrolls. Back and Next then lie at the bottom of the screen. Under 820 px
+  all stands in one column: votes and law, picture, what the step did, the steps, the numbers.
 - **The page to try laws** shows the way from votes to seats as one picture: votes on top, laws in
   the middle, chambers below, joined by lines. One of a row is joined to all of the next. Above it
   a switch says what is compared.
@@ -158,8 +161,11 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 - **What the chosen step has set is marked** in the list and in the table with the same
   ground, and is bold in the list. It can be read without seeing the colour, because the text
   on the right says it as well.
-- **A value that is not known yet is a dash**, never a 0. The seats are grey until the law
-  gives them to a party.
+- **A value that is not known yet is a dash**, never a 0.
+- **The chamber fills with the steps.** A seat is filled in the colour of its party once it is won
+  or given from a list. A ring in that colour is owed to the party by its votes and not filled
+  yet, a grey ring is still open. Overhang that is not levelled yet stands beyond the size of the
+  chamber. A seat won in a Wahlkreis can be chosen from the step on in which it is won.
 - **Only seats move.** When the same seats get another place (another majority, seating plan or
   law), they go there in one movement of 0.42 s, by the clock. A pointer that is pressed ends it,
   and so does a page that draws fewer than 24 pictures in a second. With `prefers-reduced-motion`

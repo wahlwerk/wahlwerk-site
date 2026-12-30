@@ -6,9 +6,13 @@
   let { data }: PageProps = $props();
 </script>
 
-<ElectionPage
-  election={data.election}
-  language="de"
-  folder={resolve('/').replace(/\/$/, '')}
-  change={`${resolve('/de/try')}#change/${data.election.slug}`}
-/>
+<!-- every election starts with its own government, plan and law -->
+{#key data.election.slug}
+  <ElectionPage
+    {...data}
+    language="de"
+    folder={resolve('/').replace(/\/$/, '')}
+    all={resolve('/de/elections')}
+    change={`${resolve('/de/try')}#change/${data.election.slug}`}
+  />
+{/key}

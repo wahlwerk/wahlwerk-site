@@ -10,7 +10,6 @@
     countGroups,
     getGroup,
     GROUPS,
-    PLANS,
     SHOWN,
     type Group,
     type Pick,
@@ -427,26 +426,11 @@
             bind:shown
             bind:isTwoTone
             options={looks}
-            {hasSeats}
+            bind:plan
+            bind:hasSeats
             unit={study.case.unit}
             {language}
-          >
-            <label
-              >{texts.plan}
-              <select bind:value={plan}>
-                {#each PLANS as name (name)}<option value={name}>{texts.plans[name]}</option>{/each}
-              </select></label
-            >
-            <div class="field">
-              <span id="form">{texts.form}</span>
-              <div class="switch" role="group" aria-labelledby="form">
-                <button aria-pressed={hasSeats} onclick={() => (hasSeats = true)}>{texts.seats}</button>
-                <button aria-pressed={!hasSeats} onclick={() => (hasSeats = false)}
-                  >{texts.shape}</button
-                >
-              </div>
-            </div>
-          </SeatLook>
+          />
         </div>
       {/snippet}
       <Comparison
@@ -535,24 +519,6 @@
     border-bottom: 1px solid var(--line);
     padding-bottom: 16px;
     margin-bottom: 16px;
-  }
-  .choose label {
-    display: block;
-    margin-top: 8px;
-    font-size: var(--size-small);
-    color: var(--muted);
-  }
-  .choose select {
-    display: block;
-    width: 100%;
-    height: 38px;
-    padding: 0 8px;
-    font: inherit;
-    font-size: var(--size-list);
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--control);
-    border-radius: 4px;
   }
   .rules h2:not(:first-child) {
     margin-top: 20px;
@@ -643,20 +609,6 @@
     align-items: center;
     min-height: 58px;
   }
-  .status {
-    margin: 0;
-    font-size: var(--size-small);
-    line-height: 1.35;
-    color: var(--muted);
-  }
-  .status.bad {
-    color: var(--stop);
-    font-weight: 600;
-  }
-  .link {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
   .acts {
     display: flex;
     gap: 8px;
@@ -724,7 +676,6 @@
     .modes button,
     .quick button,
     .acts button,
-    .choose select,
     .choice {
       min-height: 44px;
     }

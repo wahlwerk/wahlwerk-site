@@ -5,18 +5,32 @@
 
   let {
     result,
-    language
-  }: { result: { parties: Party[]; independent?: number }; language: Language } = $props();
+    language,
+    digits = 1,
+    hasIndependent = !!result.independent
+  }: {
+    result: { parties: Party[]; independent?: number };
+    language: Language;
+    /** The digits every number keeps room for, where the numbers change. */
+    digits?: number;
+    /** Whether members without a party are listed, also while there are none yet. */
+    hasIndependent?: boolean;
+  } = $props();
 </script>
 
 <ul>
   {#each result.parties as party (party.id)}
     <li>
       <span class="dot" style={`background:light-dark(${party.colors[0]},${party.colors[1]})`}
-      ></span>{party.name} {party.seats}
+      ></span>{party.name} <span class="seats" style:min-width={`${digits}ch`}>{party.seats}</span>
     </li>
   {/each}
-  {#if result.independent}<li>{TEXTS[language].page.independent} {result.independent}</li>{/if}
+  {#if hasIndependent}
+    <li>
+      {TEXTS[language].page.independent}
+      <span class="seats" style:min-width={`${digits}ch`}>{result.independent}</span>
+    </li>
+  {/if}
 </ul>
 
 <style>
@@ -32,6 +46,10 @@
   }
   li {
     white-space: nowrap;
+  }
+  .seats {
+    display: inline-block;
+    text-align: right;
   }
   @media (max-width: 820px) {
     ul {

@@ -278,3 +278,29 @@ def test_the_first_drawing_of_an_election_lies_in_a_file(path: Path) -> None:
         drawing = (WEB / "static" / "chambers" / f"{name}.svg").read_text(encoding="utf-8")
         assert drawing.count("<circle") == election["size"]
         assert ('class="dimension"' in drawing) == name.endswith("-government")
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
+def test_the_chamber_fills_step_by_step(path: Path) -> None:
+    election = read(path)
+    final = [[party["id"], party["seats"], party["seats"]] for party in election["parties"]]
+    steps = election["steps"]
+    assert steps[-1]["seats"] == [*final, [None, *[election["independent"]] * 2]]
+    for step, place in zip(steps, election["drawn"], strict=True):
+        assert all(0 <= given <= seats for _, seats, given in step["seats"])
+        total = sum(seats for _, seats, _ in step["seats"])
+        # more than the size of the chamber only by overhang that is not levelled yet
+        assert total >= step["size"]
+        assert election["drawings"][place].count("<circle") == total
+        rows = step["rows"]
+        for party, _, given in step["seats"]:
+            assert rows[party or "other"].get("given", 0) == given
+    won = next(step for step in steps if "won" in step["rows"][final[0][0]])
+    for party, seats, given in won["seats"][:-1]:
+        assert seats == given == won["rows"][party]["won"]
+
+
+def test_overhang_stands_beyond_the_size_until_it_is_levelled() -> None:
+    steps = read(WEB / "src" / "data" / "elections" / "sachsen-anhalt-2021.json")["steps"]
+    first = next(step for step in steps if "overhang" in step["changed"])
+    assert (first["size"], sum(seats for _, seats, _ in first["seats"])) == (83, 89)

@@ -19,7 +19,6 @@
     "steps": "Schritte des Gesetzes",
     "round": "Runde",
     "seats": "Sitze",
-    "open": "Die Sitze sind noch keiner Partei zugeteilt.",
     "table": "Stimmen und Sitze jeder Partei",
     "caption": "Die Tabelle zeigt, was nach dem gewählten Schritt feststeht. Markiert sind die Zahlen, die dieser Schritt gesetzt hat.",
     "others": "alle übrigen",
@@ -28,24 +27,34 @@
     "writes": "Dieser Schritt schreibt",
     "docs": "Das Gesetz, Vorschrift für Vorschrift (englisch)",
     "source": "Quelle",
-    "own": "eigene Berechnung. Die Sitze entsprechen dem amtlichen Ergebnis.",
+    "own": "eigene Berechnung.",
     "built": "Erstellt am",
-    "views": "Ansicht",
-    "chamber": "Sitze",
-    "numbers": "Tabelle",
     "details": "Mehr",
     "lead": "Das Gesetz führt Schritt für Schritt von den Stimmen zu den Sitzen. Jeder folgt einer Vorschrift. Wähle einen Schritt, um zu sehen, was danach feststand.",
     "change": "Ein anderes Gesetz auf diese Stimmen anwenden",
-    "lists": "Bezirke",
     "list_table": "Sitze jeder Liste",
-    "list_caption": "Die Tabelle zeigt die Sitze jeder Liste nach dem gewählten Schritt. Eine Partei mit einer Liste für ganz Berlin steht in der letzten Zeile.",
+    "list_caption": "Die Tabelle zeigt die Sitze jeder Liste nach dem gewählten Schritt.",
     "list_none": "Die Sitze kommen erst in einem späteren Schritt auf die Listen.",
-    "whole": "eine Liste für Berlin",
+    "whole": "eine Liste für das Ganze",
     "given": "Die Erststimmen stehen nicht in der veröffentlichten Datei. Wer die Wahlkreise gewann, ist dem Endbericht entnommen.",
     "no_licence": "keine Lizenz angegeben",
     "independent": "ohne Partei",
     "official": "amtliche Sitze",
-    "final": "nach dem letzten Schritt"
+    "final": "nach dem letzten Schritt",
+    "list_unit": "Liste",
+    "after": "Nach Schritt {number} von {all}",
+    "result": "Was nach diesem Schritt feststeht",
+    "law_other": "Dieses Gesetz galt bei der Wahl nicht. Die amtlichen Sitze stehen in der letzten Spalte.",
+    "blocked": "Dieses Gesetz ist auf diese Stimmen nicht anwendbar.",
+    "bad_link": "Diese Adresse nennt ein Gesetz oder einen Schritt, den es hier nicht gibt. Gezeigt wird das Ergebnis nach dem geltenden Gesetz.",
+    "failed": "Das Rechenwerk konnte nicht geladen werden. Neues lässt sich deshalb nicht zeichnen oder rechnen.",
+    "state_given": "vergeben: gewonnen oder von einer Liste besetzt",
+    "state_owed": "einer Partei nach Stimmen zustehend, noch nicht besetzt",
+    "state_open": "noch offen",
+    "now": "Nach diesem Schritt",
+    "end": "Ergebnis",
+    "equal": "Die Sitze entsprechen dem amtlichen Ergebnis.",
+    "state_shape": "Jede Fläche ist eine Partei mit den Sitzen, die vergeben sind oder ihr zustehen. Grau ist noch offen."
   },
   "phases": {
     "frame": "Rahmen",
@@ -59,7 +68,8 @@
     "share": "Anteil / %",
     "entitlement": "Sitze nach Stimmen",
     "seats_list": "von der Liste",
-    "overhang": "Überhang"
+    "overhang": "Überhang",
+    "given": "Sitze vergeben"
   },
   "units": {
     "wahlkreis": {
@@ -673,6 +683,7 @@
   "side": {
     "title": "Rechte Seite",
     "seat": "Sitz",
-    "majority": "Mehrheit"
+    "majority": "Mehrheit",
+    "step": "Schritt"
   }
 }

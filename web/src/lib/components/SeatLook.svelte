@@ -3,7 +3,8 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { TEXTS, type Language } from '#lib/language.ts';
-  import { GROUPS, SHOWN, type Group, type Shown } from '#lib/seats.ts';
+  import { GROUPS, PLANS, SHOWN, type Group, type Shown } from '#lib/seats.ts';
+  import type { Plan } from '#lib/types.ts';
   import { getGroupName, getUnitWords } from '#lib/words.ts';
   import Swatch from './Swatch.svelte';
 
@@ -11,7 +12,9 @@
     shown = $bindable(),
     isTwoTone = $bindable(),
     options = SHOWN,
-    hasSeats = true,
+    plan = $bindable(),
+    hasSeats = $bindable(),
+    filled,
     unit,
     count,
     language,
@@ -20,23 +23,29 @@
     shown: Shown;
     isTwoTone: boolean;
     options?: readonly Shown[];
-    /** Whether there are seats to tell apart, and not one shape per party. */
-    hasSeats?: boolean;
+    plan: Plan;
+    /** Whether every seat is drawn, and not one shape per party. */
+    hasSeats: boolean;
+    /** The seats of a chamber that still fills. They are told apart by that alone; null once it
+     *  is full, and left out where a page shows no other. */
+    filled?: { given: number; owed: number; open: number } | null;
     /** The kind of unit in which one person each is elected. */
     unit: string;
     /** Counts the seats of each group, where no table under the chamber does. */
     count?: (shown: Shown) => Record<Group, number>;
     language: Language;
-    /** More fields in the same row. */
+    /** What stands between the fields and the key: the chamber, where there is only one. */
     children?: Snippet;
   } = $props();
 
   const texts = $derived(TEXTS[language].look);
+  const forms = $derived(TEXTS[language].try);
+  const stages = $derived(TEXTS[language].page);
   const units = $derived(getUnitWords(unit, language));
   const tenth = $derived(
     new Intl.NumberFormat(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   );
-  const now = $derived(hasSeats ? shown : 'party');
+  const now = $derived(hasSeats && !filled ? shown : 'party');
 
   function getName(name: Shown): string {
     return name === 'origin' ? units.origin : texts.names[name];
@@ -48,10 +57,22 @@
 </script>
 
 <div class="fields">
-  {@render children?.()}
+  <label
+    >{forms.plan}
+    <select bind:value={plan}>
+      {#each PLANS as name (name)}<option value={name}>{forms.plans[name]}</option>{/each}
+    </select></label
+  >
+  <div class="field">
+    <span id="form">{forms.form}</span>
+    <div class="switch" role="group" aria-labelledby="form">
+      <button aria-pressed={hasSeats} onclick={() => (hasSeats = true)}>{forms.seats}</button>
+      <button aria-pressed={!hasSeats} onclick={() => (hasSeats = false)}>{forms.shape}</button>
+    </div>
+  </div>
   <label
     >{texts.title}
-    <select bind:value={shown} disabled={!hasSeats}>
+    <select bind:value={shown} disabled={!hasSeats || !!filled}>
       {#each options as name (name)}<option value={name}>{getName(name)}</option>{/each}
     </select></label
   >
@@ -68,10 +89,37 @@
     </div>
   </div>
 </div>
+{@render children?.()}
 <!-- All keys lie in one place and only one is seen, so the longest keeps the room. -->
 <div class="signs">
+  {#if filled !== undefined}
+    <div class={{ groups: true, unseen: !filled }} aria-hidden={!filled}>
+      <table>
+        <tbody>
+          {#each [{ key: 'given', name: stages.state_given }, { key: 'owed', name: stages.state_owed }, { key: 'open', name: stages.state_open }] as const as { key, name } (key)}
+            <tr>
+              <th scope="row"
+                ><span class="group"
+                  ><span class={{ unseen: !hasSeats }}><Swatch
+                    group={key === 'given' ? 'first' : 'second'}
+                    isTwoTone={false}
+                    isFaint={false}
+                    isOpen={key === 'open'}
+                  /></span>{name}</span
+                ></th
+              >
+              <td>{filled?.[key] ?? 0}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+      <!-- its room is kept, so that the numbers below stay where they are -->
+      <span class={{ note: true, unseen: hasSeats || !filled }}>{stages.state_shape}</span>
+    </div>
+  {/if}
   {#each options as name (name)}
-    <div class={{ groups: true, unseen: name !== now }} aria-hidden={name !== now}>
+    {const isSeen = $derived(name === now && !filled)}
+    <div class={{ groups: true, unseen: !isSeen }} aria-hidden={!isSeen}>
       {#if name === 'party'}
         <span>{hasSeats ? texts.party : texts.shape}</span>
       {:else if count}
@@ -182,6 +230,9 @@
   }
   .unseen {
     visibility: hidden;
+  }
+  .note {
+    flex-basis: 100%;
   }
   .group {
     display: inline-flex;

@@ -2,11 +2,23 @@
 <script lang="ts">
   import type { Group } from '#lib/seats.ts';
 
-  let { group, isTwoTone, isFaint }: { group: Group; isTwoTone: boolean; isFaint: boolean } = $props();
+  let {
+    group,
+    isTwoTone,
+    isFaint,
+    isOpen = false
+  }: {
+    group: Group;
+    isTwoTone: boolean;
+    isFaint: boolean;
+    /** The sign of a seat that is nobody's yet. */
+    isOpen?: boolean;
+  } = $props();
 </script>
 
 <i
   class={{
+    open: isOpen,
     hollow: !isTwoTone && group === 'second' && !isFaint,
     pale: !isTwoTone && (group === 'third' || (group === 'second' && isFaint))
   }}
@@ -25,6 +37,9 @@
   .hollow {
     background: none;
     border: 2px solid var(--ink);
+  }
+  .open {
+    border-color: var(--control);
   }
   .pale {
     opacity: 0.25;

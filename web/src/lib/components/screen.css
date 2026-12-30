@@ -94,25 +94,43 @@
     font-weight: 600;
   }
 
-  /* the picture and its two views */
-  .state {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    row-gap: 16px;
+  /* votes and law, and what the page says while it works */
+  .choose label {
+    display: block;
+    margin-top: 8px;
+    font-size: var(--size-small);
+    color: var(--muted);
   }
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
+  .choose select {
+    display: block;
+    width: 100%;
+    height: 38px;
+    padding: 0 8px;
+    font: inherit;
+    font-size: var(--size-list);
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--control);
+    border-radius: 4px;
   }
-  .size {
+  .status {
     margin: 0;
+    font-size: var(--size-small);
+    line-height: 1.35;
+    color: var(--muted);
   }
-  output {
-    font-size: var(--size-number);
-    line-height: 1;
+  .status.bad {
+    color: var(--stop);
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
+  }
+  .link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* the picture, and under it what is known */
+  .state {
+    scrollbar-gutter: stable;
   }
   .views {
     display: flex;
@@ -120,9 +138,9 @@
     border-radius: 4px;
   }
   .views button {
-    min-width: 88px;
+    flex: 1;
     height: 42px;
-    padding: 0 12px;
+    padding: 0 8px;
     text-align: center;
     white-space: nowrap;
     font-size: var(--size-list);
@@ -131,26 +149,17 @@
     background: var(--ink);
     color: var(--paper);
   }
-  /* both views lie in the same place */
-  .view {
-    grid-area: 2 / 1;
-    min-width: 0;
-    align-self: center;
-  }
-  .view.off {
-    visibility: hidden;
-  }
   .drawing {
     display: flex;
     justify-content: center;
   }
-  /* as large as the window allows, in the shape of the drawing */
+  /* as large as the window allows. Every chamber of a plan takes the same room, so that nothing
+     under it moves */
   .drawing .chamber {
-    width: min(100%, 860px, (100svh - 400px) * 1.88);
+    width: min(100%, 860px, (100svh - 370px) * var(--ratio));
   }
   .drawing svg {
-    /* chambers of two sizes differ by a hair in height; all take the room of the tallest */
-    aspect-ratio: var(--shape, auto);
+    aspect-ratio: var(--ratio);
   }
   .key {
     margin-top: 16px;
@@ -331,6 +340,18 @@
       border-left: 0;
       border-top: 1px solid var(--line);
     }
+    /* the step is told under a long picture, so the way through the steps stays in reach */
+    .move {
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+      padding: 8px 16px;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+    }
   }
   @media (max-width: 820px) {
     & {
@@ -349,12 +370,8 @@
     .lead {
       margin-bottom: 16px;
     }
-    .view {
-      align-self: stretch;
-      margin-top: 16px;
-    }
-    .view.off {
-      display: none;
+    .choose select {
+      height: 44px;
     }
     aside .stack {
       margin-top: 24px;
@@ -379,16 +396,6 @@
       font-weight: 400;
       text-decoration: underline;
       text-underline-offset: 3px;
-    }
-    .move {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      margin: 0;
-      padding: 8px 16px;
-      background: var(--paper);
-      border-top: 1px solid var(--line);
     }
     details a {
       line-height: 44px;

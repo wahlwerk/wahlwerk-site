@@ -19,7 +19,6 @@
     "steps": "Steps of the law",
     "round": "round",
     "seats": "seats",
-    "open": "The seats are not given to parties yet.",
     "table": "Votes and seats of each party",
     "caption": "The table shows what is known after the chosen step. Marked are the numbers this step has set.",
     "others": "all others",
@@ -28,24 +27,34 @@
     "writes": "Written by this step",
     "docs": "The law, provision by provision",
     "source": "Source",
-    "own": "own calculation. The seats equal the official result.",
+    "own": "own calculation.",
     "built": "Built on",
-    "views": "View",
-    "chamber": "Chamber",
-    "numbers": "Table",
     "details": "More",
     "lead": "The law leads from the votes to the seats, step by step. Each one follows a provision. Choose a step to see what was known after it.",
     "change": "Try another law on these votes",
-    "lists": "Bezirke",
     "list_table": "Seats of each list",
-    "list_caption": "The table shows the seats of each list after the chosen step. A party with one list for all of Berlin stands in the last row.",
+    "list_caption": "The table shows the seats of each list after the chosen step.",
     "list_none": "The seats are given to lists in a later step.",
-    "whole": "one list for Berlin",
+    "whole": "one list for the whole",
     "given": "The votes for candidates are not in the published file. Who won each Wahlkreis is taken from the final report.",
     "no_licence": "no licence stated",
     "independent": "without a party",
     "official": "official seats",
-    "final": "after the last step"
+    "final": "after the last step",
+    "list_unit": "list",
+    "after": "After step {number} of {all}",
+    "result": "What is known after this step",
+    "law_other": "This law was not in force at the election. The official seats are in the last column.",
+    "blocked": "This law cannot be run on these votes.",
+    "bad_link": "This address names a law or a step that is not here. The result under the law in force is shown.",
+    "failed": "The engine could not be loaded, so nothing new can be drawn or run.",
+    "state_given": "given: won, or filled from a list",
+    "state_owed": "owed to a party by its votes, not filled yet",
+    "state_open": "still open",
+    "now": "After this step",
+    "end": "Result",
+    "equal": "The seats equal the official result.",
+    "state_shape": "Each area is a party with the seats given and owed to it. Grey is still open."
   },
   "phases": {
     "frame": "Frame",
@@ -59,7 +68,8 @@
     "share": "share / %",
     "entitlement": "seats by votes",
     "seats_list": "from the list",
-    "overhang": "overhang"
+    "overhang": "overhang",
+    "given": "seats given"
   },
   "units": {
     "wahlkreis": {
@@ -673,6 +683,7 @@
   "side": {
     "title": "Right side",
     "seat": "Seat",
-    "majority": "Majority"
+    "majority": "Majority",
+    "step": "Step"
   }
 }

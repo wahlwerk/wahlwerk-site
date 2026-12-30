@@ -433,6 +433,15 @@ def get_result(
         "majorities": get_majorities({party: seats[party] for party in parties}, chamber.size),
         "steps": steps,
         "lists": lists,
+        # the step from which parties are out; a law without a threshold has none
+        "threshold": next(
+            (
+                place
+                for place, step in enumerate(steps)
+                if any(fact.endswith("eligible party") for fact in step["writes"])
+            ),
+            None,
+        ),
     }
 
 
@@ -581,16 +590,20 @@ def get_districts(
 
 def get_majorities(seats: Mapping[str, int], size: int) -> dict[str, dict[str, Any]]:
     """For each kind of majority the seats it needs, and the parties that could reach it."""
-    found = {}
-    for name, (share, is_enough) in MAJORITIES.items():
-        needed = (calc.compute_share_needed if is_enough else calc.compute_majority_needed)(
+    return {
+        name: {"needed": needed, "groups": _get_groups(seats, needed)}
+        for name, needed in _get_needed(size).items()
+    }
+
+
+def _get_needed(size: int) -> dict[str, int]:
+    """The seats each kind of majority needs in a chamber of a size."""
+    return {
+        name: (calc.compute_share_needed if is_enough else calc.compute_majority_needed)(
             size, share
         )
-        found[name] = {
-            "needed": needed,
-            "groups": _get_groups(seats, needed),
-        }
-    return found
+        for name, (share, is_enough) in MAJORITIES.items()
+    }
 
 
 def _get_groups(seats: Mapping[str, int], needed: int) -> list[list[str]]:
@@ -640,6 +653,51 @@ def _get_colors(parties: Sequence[str]) -> dict[str, tuple[str, str]]:
     return colors
 
 
+class _Filling:
+    """The chamber while it fills: the seats of each party so far, and those that are given.
+
+    A party is owed seats by its votes before they are filled, and keeps a seat it has won even
+    where it is owed fewer. So its seats are the larger of the two, and what is given of them are
+    the seats won and those from a list.
+    """
+
+    def __init__(self, parties: Sequence[str]) -> None:
+        self.parties = parties
+        self.seats = dict.fromkeys(parties, 0)
+        self.given = dict.fromkeys(parties, 0)
+        self.independent = 0
+        self._won = dict.fromkeys(parties, 0)
+
+    def set_winners(self, winners: Sequence[UnitResult]) -> None:
+        """Give the seats won in a unit."""
+        won = _count_won(winners)
+        self._won = {party: won[party] for party in self.parties}
+        self.seats, self.given = dict(self._won), dict(self._won)
+        self.independent = len(winners) - won.total()
+
+    def set_owed(self, owed: Mapping[str, int]) -> None:
+        """Set aside the seats owed by votes. What was given beyond them is open again."""
+        self.seats = {party: max(self._won[party], owed.get(party, 0)) for party in self.parties}
+        self.given = {party: min(self.given[party], self.seats[party]) for party in self.parties}
+
+    def set_listed(self, listed: Mapping[str, int]) -> None:
+        """Give the seats from the lists."""
+        self.given = {party: self._won[party] + listed.get(party, 0) for party in self.parties}
+        self.seats = dict(self.given)
+
+    def describe(self, size: int | None) -> list[list[Any]]:
+        """Every party with its seats and those given; last, under ``None``, what is no party's.
+
+        The seats that are not a party's are those of members without one, who come first, and
+        those that are still open.
+        """
+        rows: list[list[Any]] = [
+            [party, self.seats[party], self.given[party]] for party in self.parties
+        ]
+        others = max(self.independent, (size or 0) - sum(self.seats.values()))
+        return [*rows, [None, others, self.independent]]
+
+
 def _get_steps(
     protocol: Sequence[Step | Phase],
     trace: Trace,
@@ -659,9 +717,11 @@ def _get_steps(
     table: Table = {party: {} for party in [*parties, "other"]}
     values: dict[str, int | float | str] = {}  # for the places in the texts
     size: int | None = None
+    filling = _Filling(parties)
     winners = trace.get_state(-1).get("mandates_unit")
     if winners is not None:  # known from the start, where the votes for them are not on record
         _fill(table, parties, "won", _count_won(winners))
+        filling.set_winners(cast("tuple[UnitResult, ...]", winners))
     for entry, step, is_own in _match(protocol, trace):
         changed: list[str] = []
         text = _get_text(step)
@@ -695,13 +755,19 @@ def _get_steps(
                 won = _count_won(value)
                 _fill(table, parties, "won", won)
                 changed.append("won")
+                filling.set_winners(cast("tuple[UnitResult, ...]", value))
                 values["units"] = len(cast("tuple[UnitResult, ...]", value))
                 if won:
                     first = won.most_common(1)[0][0]
                     values |= {"party": names.get(first, first), "won": won[first]}
             elif fact in ("entitlement", "seats_list", "overhang"):
-                _fill(table, parties, fact, cast("dict[str, int]", value))
+                numbers = cast("dict[str, int]", value)
+                _fill(table, parties, fact, numbers)
                 changed.append(fact)
+                if fact == "entitlement":
+                    filling.set_owed(numbers)
+                elif fact == "seats_list":
+                    filling.set_listed(numbers)
             elif fact in ("entitlement_per_list", "held_per_list"):
                 lists.append(
                     {
@@ -737,6 +803,15 @@ def _get_steps(
                 text += ".none"
         if entry.step == "FormChamber":
             values["members"] = len(cast(Chamber, entry.writes["chamber"]).mandates)
+        seats = filling.describe(size)
+        total = sum(count for _, count, _ in seats)
+        # known once somebody has a seat
+        if any(given for *_, given in seats):
+            before = {party: row.get("given") for party, row in table.items()}
+            _fill(table, parties, "given", filling.given)
+            table["other"]["given"] = filling.independent
+            if before != {party: row["given"] for party, row in table.items()}:
+                changed.append("given")
         steps.append(
             {
                 "text": text,
@@ -745,6 +820,8 @@ def _get_steps(
                 "provision": entry.provision,
                 "round": None if entry.round is None else entry.round + 1,
                 "size": size,
+                "seats": seats,
+                "needed": _get_needed(total) if total else None,
                 "changed": changed,
                 "rows": {party: dict(row) for party, row in table.items()},
                 "values": {"size": size, **values},

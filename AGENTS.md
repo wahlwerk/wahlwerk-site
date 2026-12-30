@@ -41,11 +41,13 @@ web/
   src/lib/words.ts          titles, dates, and the texts of steps and settings
   src/lib/draft.ts          changes to a law, and the law in the address
   src/lib/study.svelte.ts   what is chosen on the page to try laws: runs, drawings, undo, address
+  src/lib/walk.svelte.ts    what is chosen on the page of an election: law, step, and the drawing after it
   src/lib/seats.ts          how a seat was won, by what seats are told apart, how many a majority needs
   src/lib/motion.ts         seats that go to their new places
   src/lib/outcome.ts        what several runs are compared by, and the columns picture and table share
   src/lib/engine.ts         asks the worker, and stops a run that does not end
-  src/lib/components/       pages: HomePage, IndexPage (all elections), ElectionPage (one, step by step),
+  src/lib/components/       pages: HomePage, IndexPage (all elections), ElectionPage (one, step by step, under
+                            any law that runs on its votes),
                             TryPage, LawsPage, LawPage. Parts: Flow (votes, laws, chambers in one
                             picture), Chamber (seats to choose), Rules, Comparison, Builder (majorities),
                             SeatFacts, SeatLook (by what seats are told apart), Swatch, Seats (a legend). screen.css: the frame of one screen

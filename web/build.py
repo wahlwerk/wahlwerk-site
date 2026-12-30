@@ -234,19 +234,16 @@ def get_places(body: str, day: date) -> dict[str, str]:
 
 
 def draw(
-    result: dict[str, Any], plan: str, *, left: list[str] | None = None, has_line: bool = False
+    seats: list[list[Any]], plan: str, *, left: list[str] | None = None, majority: int | None = None
 ) -> str:
-    """The chamber of a result, with some parties on the left and the line of one half."""
-    seats: list[list[Any]] = [[party["id"], party["seats"]] for party in result["parties"]]
-    if result["independent"]:
-        seats.append([None, result["independent"]])
+    """A chamber of seats per party, with some parties on the left and the line of a majority."""
     return workbench.draw(
         json.dumps(
             {
                 "seats": seats,
                 "plan": plan,
                 "left": left or [],
-                "majority": result["majorities"]["half"]["needed"] if has_line else None,
+                "majority": majority,
                 "has_seats": True,
                 "width": WIDTH_DRAWING,
             }
@@ -254,14 +251,36 @@ def draw(
     )
 
 
-def draw_rounds(result: dict[str, Any], plan: str, government: list[str]) -> dict[str, str]:
-    """A chamber of the size of each round, without parties until the last step."""
-    sizes = sorted({step["size"] for step in result["steps"] if step["size"]})
-    empty: dict[str, Any] = {"parties": [], "majorities": {}}
-    drawings = {str(size): draw({**empty, "independent": size}, plan) for size in sizes}
+def get_seats(result: dict[str, Any]) -> list[list[Any]]:
+    """The seats of each party in a result, and those of members without one."""
+    seats: list[list[Any]] = [[party["id"], party["seats"]] for party in result["parties"]]
+    return [*seats, [None, result["independent"]]] if result["independent"] else seats
+
+
+def draw_steps(result: dict[str, Any], plan: str, government: list[str]) -> dict[str, Any]:
+    """The chamber after each step, as the page opens with it: each drawing once.
+
+    The government sits on the left as soon as it has a seat, behind the line of one half.
+    ``drawn`` holds for every step the place of its drawing. ``formed`` is the chamber for the
+    list of all elections, without the line.
+    """
+    drawings: list[str] = []
+    drawn: list[int] = []
+    for step in result["steps"]:
+        seats = [[party, count] for party, count, _ in step["seats"]]
+        left = [party for party, count in seats if count and party in government]
+        line = step["needed"]["half"] if left else None
+        drawing = draw(seats, plan, left=left, majority=line)
+        if drawing not in drawings:
+            drawings.append(drawing)
+        drawn.append(drawings.index(drawing))
     # where two sides face each other, the government has one of them
     left = government if plan == "opposing_benches" else []
-    return {**drawings, "formed": draw(result, plan, left=left)}
+    return {
+        "drawings": drawings,
+        "drawn": drawn,
+        "formed": draw(get_seats(result), plan, left=left),
+    }
 
 
 def write_chambers(election: dict[str, Any]) -> None:
@@ -269,11 +288,12 @@ def write_chambers(election: dict[str, Any]) -> None:
     folder = WEB / "static" / "chambers"
     folder.mkdir(parents=True, exist_ok=True)
     slug, plan, government = election["slug"], election["plan"], election["government"]
-    files = {slug: draw(election, plan)}
+    seats = get_seats(election)
+    files = {slug: draw(seats, plan)}
     if government:
-        files[f"{slug}-government"] = draw(
-            election, plan, left=government["parties"], has_line=True
-        )
+        needed = election["majorities"]["half"]["needed"]
+        left = government["parties"]
+        files[f"{slug}-government"] = draw(seats, plan, left=left, majority=needed)
     for name, drawing in files.items():
         (folder / f"{name}.svg").write_text(drawing, encoding="utf-8", newline="\n")
 
@@ -318,16 +338,7 @@ def build_election(
         **result,
         # how the seats stand when a page opens
         "plan": plan,
-        "drawings": draw_rounds(result, plan, government["parties"] if government else []),
-        # the step from which parties are out; a law without a threshold has none
-        "threshold": next(
-            (
-                place
-                for place, step in enumerate(result["steps"])
-                if any(fact.endswith("eligible party") for fact in step["writes"])
-            ),
-            None,
-        ),
+        **draw_steps(result, plan, government["parties"] if government else []),
         "built": date.today().isoformat(),
     }, inputs
 
@@ -454,7 +465,7 @@ def build_first() -> dict[str, Any]:
             {
                 "law": law_id,
                 **{key: result[key] for key in ("size", "parties", "independent")},
-                "drawing": draw(result, "semicircle"),
+                "drawing": draw(get_seats(result), "semicircle"),
             }
         )
     return {"slug": FIRST_SLUG, "runs": runs}
