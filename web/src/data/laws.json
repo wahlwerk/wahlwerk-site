@@ -1,0 +1,3825 @@
+{
+ "laws": {
+  "de.st.lwg.2021": {
+   "short": "LWG LSA",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.st.lwg.2021/frame.0",
+       "key": "de.st.lwg.2021/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.st.lwg.2021/count.0",
+       "key": "de.st.lwg.2021/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.st.lwg.2021/count.1",
+       "key": "de.st.lwg.2021/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.st.lwg.2021/qualify.0",
+       "key": "de.st.lwg.2021/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.st.lwg.2021/qualify.1",
+       "key": "de.st.lwg.2021/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.st.lwg.2021/allocate.0",
+       "key": "de.st.lwg.2021/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.st.lwg.2021/allocate.1",
+       "key": "de.st.lwg.2021/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.st.lwg.2021/allocate.2",
+       "key": "de.st.lwg.2021/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.st.lwg.2021/allocate.3",
+       "key": "de.st.lwg.2021/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.st.lwg.2021/allocate.4",
+       "key": "de.st.lwg.2021/allocate.4",
+       "off": false,
+       "set": {},
+       "block": [
+        {
+         "id": "de.st.lwg.2021/allocate.4.0",
+         "key": "de.st.lwg.2021/allocate.4.0",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.st.lwg.2021/allocate.4.1",
+         "key": "de.st.lwg.2021/allocate.4.1",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.st.lwg.2021/allocate.4.2",
+         "key": "de.st.lwg.2021/allocate.4.2",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.st.lwg.2021/allocate.4.3",
+         "key": "de.st.lwg.2021/allocate.4.3",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.st.lwg.2021/allocate.4.4",
+         "key": "de.st.lwg.2021/allocate.4.4",
+         "off": false,
+         "set": {},
+         "block": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.st.lwg.2021/form.0",
+       "key": "de.st.lwg.2021/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.mv.lkwg.2011": {
+   "short": "LKWG M-V",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.mv.lkwg.2011/frame.0",
+       "key": "de.mv.lkwg.2011/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.mv.lkwg.2011/count.0",
+       "key": "de.mv.lkwg.2011/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.mv.lkwg.2011/count.1",
+       "key": "de.mv.lkwg.2011/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.mv.lkwg.2011/qualify.0",
+       "key": "de.mv.lkwg.2011/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.mv.lkwg.2011/qualify.1",
+       "key": "de.mv.lkwg.2011/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.mv.lkwg.2011/allocate.0",
+       "key": "de.mv.lkwg.2011/allocate.0",
+       "off": false,
+       "set": {},
+       "block": [
+        {
+         "id": "de.mv.lkwg.2011/allocate.0.0",
+         "key": "de.mv.lkwg.2011/allocate.0.0",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.mv.lkwg.2011/allocate.0.1",
+         "key": "de.mv.lkwg.2011/allocate.0.1",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.mv.lkwg.2011/allocate.0.2",
+         "key": "de.mv.lkwg.2011/allocate.0.2",
+         "off": false,
+         "set": {},
+         "block": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.mv.lkwg.2011/form.0",
+       "key": "de.mv.lkwg.2011/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.be.lwahlg.1990": {
+   "short": "LWahlG Berlin 1990",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1990/frame.0",
+       "key": "de.be.lwahlg.1990/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1990/count.0",
+       "key": "de.be.lwahlg.1990/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1990/count.1",
+       "key": "de.be.lwahlg.1990/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1990/count.2",
+       "key": "de.be.lwahlg.1990/count.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1990/count.3",
+       "key": "de.be.lwahlg.1990/count.3",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1990/qualify.0",
+       "key": "de.be.lwahlg.1990/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1990/qualify.1",
+       "key": "de.be.lwahlg.1990/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1990/allocate.0",
+       "key": "de.be.lwahlg.1990/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1990/allocate.1",
+       "key": "de.be.lwahlg.1990/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1990/allocate.2",
+       "key": "de.be.lwahlg.1990/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1990/allocate.3",
+       "key": "de.be.lwahlg.1990/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1990/allocate.4",
+       "key": "de.be.lwahlg.1990/allocate.4",
+       "off": false,
+       "set": {},
+       "block": [
+        {
+         "id": "de.be.lwahlg.1990/allocate.4.0",
+         "key": "de.be.lwahlg.1990/allocate.4.0",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.1990/allocate.4.1",
+         "key": "de.be.lwahlg.1990/allocate.4.1",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.1990/allocate.4.2",
+         "key": "de.be.lwahlg.1990/allocate.4.2",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.1990/allocate.4.3",
+         "key": "de.be.lwahlg.1990/allocate.4.3",
+         "off": false,
+         "set": {},
+         "block": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1990/form.0",
+       "key": "de.be.lwahlg.1990/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.be.lwahlg.1995": {
+   "short": "LWahlG Berlin 1995",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1995/frame.0",
+       "key": "de.be.lwahlg.1995/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1995/count.0",
+       "key": "de.be.lwahlg.1995/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1995/count.1",
+       "key": "de.be.lwahlg.1995/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1995/count.2",
+       "key": "de.be.lwahlg.1995/count.2",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1995/qualify.0",
+       "key": "de.be.lwahlg.1995/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1995/qualify.1",
+       "key": "de.be.lwahlg.1995/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1995/allocate.0",
+       "key": "de.be.lwahlg.1995/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1995/allocate.1",
+       "key": "de.be.lwahlg.1995/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1995/allocate.2",
+       "key": "de.be.lwahlg.1995/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1995/allocate.3",
+       "key": "de.be.lwahlg.1995/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1995/allocate.4",
+       "key": "de.be.lwahlg.1995/allocate.4",
+       "off": false,
+       "set": {},
+       "block": [
+        {
+         "id": "de.be.lwahlg.1995/allocate.4.0",
+         "key": "de.be.lwahlg.1995/allocate.4.0",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.1995/allocate.4.1",
+         "key": "de.be.lwahlg.1995/allocate.4.1",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.1995/allocate.4.2",
+         "key": "de.be.lwahlg.1995/allocate.4.2",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.1995/allocate.4.3",
+         "key": "de.be.lwahlg.1995/allocate.4.3",
+         "off": false,
+         "set": {},
+         "block": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1995/form.0",
+       "key": "de.be.lwahlg.1995/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.be.lwahlg.1999": {
+   "short": "LWahlG Berlin 1999",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1999/frame.0",
+       "key": "de.be.lwahlg.1999/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1999/count.0",
+       "key": "de.be.lwahlg.1999/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1999/count.1",
+       "key": "de.be.lwahlg.1999/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1999/count.2",
+       "key": "de.be.lwahlg.1999/count.2",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1999/qualify.0",
+       "key": "de.be.lwahlg.1999/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1999/qualify.1",
+       "key": "de.be.lwahlg.1999/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1999/allocate.0",
+       "key": "de.be.lwahlg.1999/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1999/allocate.1",
+       "key": "de.be.lwahlg.1999/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1999/allocate.2",
+       "key": "de.be.lwahlg.1999/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1999/allocate.3",
+       "key": "de.be.lwahlg.1999/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.1999/allocate.4",
+       "key": "de.be.lwahlg.1999/allocate.4",
+       "off": false,
+       "set": {},
+       "block": [
+        {
+         "id": "de.be.lwahlg.1999/allocate.4.0",
+         "key": "de.be.lwahlg.1999/allocate.4.0",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.1999/allocate.4.1",
+         "key": "de.be.lwahlg.1999/allocate.4.1",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.1999/allocate.4.2",
+         "key": "de.be.lwahlg.1999/allocate.4.2",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.1999/allocate.4.3",
+         "key": "de.be.lwahlg.1999/allocate.4.3",
+         "off": false,
+         "set": {},
+         "block": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.1999/form.0",
+       "key": "de.be.lwahlg.1999/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.be.lwahlg.2006": {
+   "short": "LWahlG Berlin 2006",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.2006/frame.0",
+       "key": "de.be.lwahlg.2006/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.2006/count.0",
+       "key": "de.be.lwahlg.2006/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2006/count.1",
+       "key": "de.be.lwahlg.2006/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2006/count.2",
+       "key": "de.be.lwahlg.2006/count.2",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.2006/qualify.0",
+       "key": "de.be.lwahlg.2006/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2006/qualify.1",
+       "key": "de.be.lwahlg.2006/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.2006/allocate.0",
+       "key": "de.be.lwahlg.2006/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2006/allocate.1",
+       "key": "de.be.lwahlg.2006/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2006/allocate.2",
+       "key": "de.be.lwahlg.2006/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2006/allocate.3",
+       "key": "de.be.lwahlg.2006/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2006/allocate.4",
+       "key": "de.be.lwahlg.2006/allocate.4",
+       "off": false,
+       "set": {},
+       "block": [
+        {
+         "id": "de.be.lwahlg.2006/allocate.4.0",
+         "key": "de.be.lwahlg.2006/allocate.4.0",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.2006/allocate.4.1",
+         "key": "de.be.lwahlg.2006/allocate.4.1",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.2006/allocate.4.2",
+         "key": "de.be.lwahlg.2006/allocate.4.2",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.2006/allocate.4.3",
+         "key": "de.be.lwahlg.2006/allocate.4.3",
+         "off": false,
+         "set": {},
+         "block": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.2006/form.0",
+       "key": "de.be.lwahlg.2006/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.be.lwahlg.2025": {
+   "short": "LWahlG Berlin 2025",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.2025/frame.0",
+       "key": "de.be.lwahlg.2025/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.2025/count.0",
+       "key": "de.be.lwahlg.2025/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2025/count.1",
+       "key": "de.be.lwahlg.2025/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.2025/qualify.0",
+       "key": "de.be.lwahlg.2025/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2025/qualify.1",
+       "key": "de.be.lwahlg.2025/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.2025/allocate.0",
+       "key": "de.be.lwahlg.2025/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2025/allocate.1",
+       "key": "de.be.lwahlg.2025/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2025/allocate.2",
+       "key": "de.be.lwahlg.2025/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2025/allocate.3",
+       "key": "de.be.lwahlg.2025/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.be.lwahlg.2025/allocate.4",
+       "key": "de.be.lwahlg.2025/allocate.4",
+       "off": false,
+       "set": {},
+       "block": [
+        {
+         "id": "de.be.lwahlg.2025/allocate.4.0",
+         "key": "de.be.lwahlg.2025/allocate.4.0",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.2025/allocate.4.1",
+         "key": "de.be.lwahlg.2025/allocate.4.1",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.2025/allocate.4.2",
+         "key": "de.be.lwahlg.2025/allocate.4.2",
+         "off": false,
+         "set": {},
+         "block": null
+        },
+        {
+         "id": "de.be.lwahlg.2025/allocate.4.3",
+         "key": "de.be.lwahlg.2025/allocate.4.3",
+         "off": false,
+         "set": {},
+         "block": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.be.lwahlg.2025/form.0",
+       "key": "de.be.lwahlg.2025/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "nodes": {
+  "de.st.lwg.2021/frame.0": {
+   "id": "de.st.lwg.2021/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 1 (1)",
+   "law": "LWG LSA",
+   "section": null,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 83,
+     "optional": false
+    }
+   ],
+   "same": "de.st.lwg.2021/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.st.lwg.2021/count.0": {
+   "id": "de.st.lwg.2021/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option",
+   "provision": "Sec. 31, 32",
+   "law": "LWG LSA",
+   "section": "erststimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.st.lwg.2021/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.st.lwg.2021/count.1": {
+   "id": "de.st.lwg.2021/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 35 (2)",
+   "law": "LWG LSA",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.st.lwg.2021/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.st.lwg.2021/qualify.0": {
+   "id": "de.st.lwg.2021/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit",
+   "provision": "Sec. 33",
+   "law": "LWG LSA",
+   "section": "erststimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.st.lwg.2021/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.st.lwg.2021/qualify.1": {
+   "id": "de.st.lwg.2021/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid",
+   "provision": "Sec. 35 (3)",
+   "law": "LWG LSA",
+   "section": "zweitstimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": null,
+     "optional": true
+    }
+   ],
+   "same": "de.st.lwg.2021/qualify.1",
+   "reads": [
+    "zweitstimme per land and party"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.st.lwg.2021/allocate.0": {
+   "id": "de.st.lwg.2021/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 35 (4)",
+   "law": "LWG LSA",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.st.lwg.2021/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.st.lwg.2021/allocate.1": {
+   "id": "de.st.lwg.2021/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 35 (5), (6)",
+   "law": "LWG LSA",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "majority_first",
+     "optional": false
+    }
+   ],
+   "same": "de.st.lwg.2021/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.st.lwg.2021/allocate.2": {
+   "id": "de.st.lwg.2021/allocate.2",
+   "kind": "DeductUnitSeats",
+   "text": "DeductUnitSeats",
+   "provision": "Sec. 35 (7)",
+   "law": "LWG LSA",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.st.lwg.2021/allocate.2",
+   "reads": [
+    "entitlement",
+    "mandates_unit"
+   ],
+   "writes": [
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.st.lwg.2021/allocate.3": {
+   "id": "de.st.lwg.2021/allocate.3",
+   "kind": "SetCaucusSizeFromAllVotes",
+   "text": "SetCaucusSizeFromAllVotes",
+   "provision": "Sec. 35 (8a)",
+   "law": "LWG LSA",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    }
+   ],
+   "same": "de.st.lwg.2021/allocate.3",
+   "reads": [
+    "zweitstimme per land and party",
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion"
+   ],
+   "writes": [
+    "size_caucus"
+   ]
+  },
+  "de.st.lwg.2021/allocate.4": {
+   "id": "de.st.lwg.2021/allocate.4",
+   "kind": "RaiseByOverhang",
+   "text": "RaiseByOverhang",
+   "provision": "Sec. 35 (8), (8a)",
+   "law": "LWG LSA",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "number_rounds_full",
+     "kind": "whole",
+     "value": 2,
+     "optional": false
+    }
+   ],
+   "same": "de.st.lwg.2021/allocate.4",
+   "reads": [
+    "overhang",
+    "size_caucus",
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party",
+    "lots",
+    "zweitstimme per land and party"
+   ],
+   "writes": [
+    "size_chamber",
+    "seats_to_apportion",
+    "entitlement",
+    "lot_entitlement",
+    "seats_list",
+    "overhang",
+    "size_caucus"
+   ]
+  },
+  "de.st.lwg.2021/allocate.4.0": {
+   "id": "de.st.lwg.2021/allocate.4.0",
+   "kind": "RaiseChamberSize",
+   "text": "RaiseChamberSize",
+   "provision": "Sec. 35 (8)",
+   "law": "LWG LSA",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "factor",
+     "kind": "whole",
+     "value": 2,
+     "optional": false
+    }
+   ],
+   "same": "de.st.lwg.2021/allocate.4.0",
+   "reads": [
+    "size_chamber",
+    "overhang"
+   ],
+   "writes": [
+    "size_chamber"
+   ]
+  },
+  "de.st.lwg.2021/allocate.4.1": {
+   "id": "de.st.lwg.2021/allocate.4.1",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 35 (4)",
+   "law": "LWG LSA",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.st.lwg.2021/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.st.lwg.2021/allocate.4.2": {
+   "id": "de.st.lwg.2021/allocate.4.2",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 35 (5), (6)",
+   "law": "LWG LSA",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "majority_first",
+     "optional": false
+    }
+   ],
+   "same": "de.st.lwg.2021/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.st.lwg.2021/allocate.4.3": {
+   "id": "de.st.lwg.2021/allocate.4.3",
+   "kind": "DeductUnitSeats",
+   "text": "DeductUnitSeats",
+   "provision": "Sec. 35 (7)",
+   "law": "LWG LSA",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.st.lwg.2021/allocate.2",
+   "reads": [
+    "entitlement",
+    "mandates_unit"
+   ],
+   "writes": [
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.st.lwg.2021/allocate.4.4": {
+   "id": "de.st.lwg.2021/allocate.4.4",
+   "kind": "SetCaucusSizeFromAllVotes",
+   "text": "SetCaucusSizeFromAllVotes",
+   "provision": "Sec. 35 (8a)",
+   "law": "LWG LSA",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    }
+   ],
+   "same": "de.st.lwg.2021/allocate.3",
+   "reads": [
+    "zweitstimme per land and party",
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion"
+   ],
+   "writes": [
+    "size_caucus"
+   ]
+  },
+  "de.st.lwg.2021/form.0": {
+   "id": "de.st.lwg.2021/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 33, 35",
+   "law": "LWG LSA",
+   "section": null,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.st.lwg.2021/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.mv.lkwg.2011/frame.0": {
+   "id": "de.mv.lkwg.2011/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Art. 20 (2) Verf. M-V",
+   "law": "LKWG M-V",
+   "section": null,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 71,
+     "optional": false
+    }
+   ],
+   "same": "de.mv.lkwg.2011/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.mv.lkwg.2011/count.0": {
+   "id": "de.mv.lkwg.2011/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option",
+   "provision": "Sec. 57",
+   "law": "LKWG M-V",
+   "section": "erststimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.mv.lkwg.2011/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.mv.lkwg.2011/count.1": {
+   "id": "de.mv.lkwg.2011/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 58 (2) S. 1",
+   "law": "LKWG M-V",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.mv.lkwg.2011/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.mv.lkwg.2011/qualify.0": {
+   "id": "de.mv.lkwg.2011/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit",
+   "provision": "Sec. 57",
+   "law": "LKWG M-V",
+   "section": "erststimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.mv.lkwg.2011/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.mv.lkwg.2011/qualify.1": {
+   "id": "de.mv.lkwg.2011/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid",
+   "provision": "Sec. 58 (1)",
+   "law": "LKWG M-V",
+   "section": "zweitstimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": null,
+     "optional": true
+    }
+   ],
+   "same": "de.mv.lkwg.2011/qualify.1",
+   "reads": [
+    "zweitstimme per land and party"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.mv.lkwg.2011/allocate.0": {
+   "id": "de.mv.lkwg.2011/allocate.0",
+   "kind": "RaiseUntilBalanced",
+   "text": "RaiseUntilBalanced",
+   "provision": "Sec. 58 (6)",
+   "law": "LKWG M-V",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "limit",
+     "kind": "whole",
+     "value": 2,
+     "optional": true
+    },
+    {
+     "name": "has_odd_size",
+     "kind": "yes",
+     "value": true,
+     "optional": false
+    }
+   ],
+   "same": "de.mv.lkwg.2011/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party",
+    "lots"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "entitlement",
+    "lot_entitlement",
+    "seats_list",
+    "overhang",
+    "size_chamber"
+   ]
+  },
+  "de.mv.lkwg.2011/allocate.0.0": {
+   "id": "de.mv.lkwg.2011/allocate.0.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 58 (2) S. 3",
+   "law": "LKWG M-V",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.mv.lkwg.2011/allocate.0.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.mv.lkwg.2011/allocate.0.1": {
+   "id": "de.mv.lkwg.2011/allocate.0.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 58 (3), (4)",
+   "law": "LKWG M-V",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "majority_first",
+     "optional": false
+    }
+   ],
+   "same": "de.mv.lkwg.2011/allocate.0.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.mv.lkwg.2011/allocate.0.2": {
+   "id": "de.mv.lkwg.2011/allocate.0.2",
+   "kind": "DeductUnitSeats",
+   "text": "DeductUnitSeats",
+   "provision": "Sec. 58 (5)",
+   "law": "LKWG M-V",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.mv.lkwg.2011/allocate.0.2",
+   "reads": [
+    "entitlement",
+    "mandates_unit"
+   ],
+   "writes": [
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.mv.lkwg.2011/form.0": {
+   "id": "de.mv.lkwg.2011/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 57, 58",
+   "law": "LKWG M-V",
+   "section": null,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.mv.lkwg.2011/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.be.lwahlg.1990/frame.0": {
+   "id": "de.be.lwahlg.1990/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Art. 25 (2) VvB",
+   "law": "LWahlG Berlin 1990",
+   "section": null,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 200,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1990/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.be.lwahlg.1990/count.0": {
+   "id": "de.be.lwahlg.1990/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option",
+   "provision": "Sec. 16",
+   "law": "LWahlG Berlin 1990",
+   "section": "erststimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.be.lwahlg.1990/count.1": {
+   "id": "de.be.lwahlg.1990/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.bezirk",
+   "provision": "Sec. 17 (1) S. 1",
+   "law": "LWahlG Berlin 1990",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per bezirk and party"
+   ]
+  },
+  "de.be.lwahlg.1990/count.2": {
+   "id": "de.be.lwahlg.1990/count.2",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.stadthaelfte",
+   "provision": "Sec. 32a (3)",
+   "law": "LWahlG Berlin 1990",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/count.2",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per stadthaelfte and party"
+   ]
+  },
+  "de.be.lwahlg.1990/count.3": {
+   "id": "de.be.lwahlg.1990/count.3",
+   "kind": "SumCastVotesPerUnit",
+   "text": "SumCastVotesPerUnit",
+   "provision": "Sec. 32a (3)",
+   "law": "LWahlG Berlin 1990",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/count.3",
+   "reads": [
+    "tally",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme cast per stadthaelfte"
+   ]
+  },
+  "de.be.lwahlg.1990/qualify.0": {
+   "id": "de.be.lwahlg.1990/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit",
+   "provision": "Sec. 16",
+   "law": "LWahlG Berlin 1990",
+   "section": "erststimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.be.lwahlg.1990/qualify.1": {
+   "id": "de.be.lwahlg.1990/qualify.1",
+   "kind": "ApplyThresholdPerPart",
+   "text": "ApplyThresholdPerPart",
+   "provision": "Sec. 32a (3)",
+   "law": "LWahlG Berlin 1990",
+   "section": "zweitstimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 1,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1990/qualify.1",
+   "reads": [
+    "zweitstimme per bezirk and party",
+    "zweitstimme per stadthaelfte and party",
+    "zweitstimme cast per stadthaelfte",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per bezirk and eligible party"
+   ]
+  },
+  "de.be.lwahlg.1990/allocate.0": {
+   "id": "de.be.lwahlg.1990/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 17 (1) S. 2",
+   "law": "LWahlG Berlin 1990",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per bezirk and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.be.lwahlg.1990/allocate.1": {
+   "id": "de.be.lwahlg.1990/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 17 (2)",
+   "law": "LWahlG Berlin 1990",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1990/allocate.1",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.be.lwahlg.1990/allocate.2": {
+   "id": "de.be.lwahlg.1990/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists",
+   "provision": "Sec. 17 (3)",
+   "law": "LWahlG Berlin 1990",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1990/allocate.2",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.be.lwahlg.1990/allocate.3": {
+   "id": "de.be.lwahlg.1990/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 17 (4), 19 (1)",
+   "law": "LWahlG Berlin 1990",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.be.lwahlg.1990/allocate.4": {
+   "id": "de.be.lwahlg.1990/allocate.4",
+   "kind": "RaiseInProportion",
+   "text": "RaiseInProportion",
+   "provision": "Sec. 19 (2)",
+   "law": "LWahlG Berlin 1990",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/allocate.4",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "size_chamber",
+    "seats_to_apportion",
+    "entitlement",
+    "overhang",
+    "mandates_unit",
+    "lots",
+    "held_per_list",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "entitlement",
+    "lot_entitlement",
+    "entitlement_per_list",
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang",
+    "size_chamber"
+   ]
+  },
+  "de.be.lwahlg.1990/allocate.4.0": {
+   "id": "de.be.lwahlg.1990/allocate.4.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 17 (1) S. 2",
+   "law": "LWahlG Berlin 1990",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per bezirk and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.be.lwahlg.1990/allocate.4.1": {
+   "id": "de.be.lwahlg.1990/allocate.4.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 17 (2)",
+   "law": "LWahlG Berlin 1990",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1990/allocate.1",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.be.lwahlg.1990/allocate.4.2": {
+   "id": "de.be.lwahlg.1990/allocate.4.2",
+   "kind": "RaiseListsFromUnitSeats",
+   "text": "RaiseListsFromUnitSeats",
+   "provision": "Sec. 73 LWO",
+   "law": "LWahlG Berlin 1990",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/allocate.4.2",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "entitlement",
+    "held_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.be.lwahlg.1990/allocate.4.3": {
+   "id": "de.be.lwahlg.1990/allocate.4.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 17 (4), 19 (1)",
+   "law": "LWahlG Berlin 1990",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.be.lwahlg.1990/form.0": {
+   "id": "de.be.lwahlg.1990/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 16 to 19",
+   "law": "LWahlG Berlin 1990",
+   "section": null,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1990/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.be.lwahlg.1995/frame.0": {
+   "id": "de.be.lwahlg.1995/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Art. 25 (2) VvB",
+   "law": "LWahlG Berlin 1995",
+   "section": null,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 150,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1995/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.be.lwahlg.1995/count.0": {
+   "id": "de.be.lwahlg.1995/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option",
+   "provision": "Sec. 16",
+   "law": "LWahlG Berlin 1995",
+   "section": "erststimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1995/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.be.lwahlg.1995/count.1": {
+   "id": "de.be.lwahlg.1995/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.bezirk",
+   "provision": "Sec. 17 (1) S. 1",
+   "law": "LWahlG Berlin 1995",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1995/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per bezirk and party"
+   ]
+  },
+  "de.be.lwahlg.1995/count.2": {
+   "id": "de.be.lwahlg.1995/count.2",
+   "kind": "SumCastVotes",
+   "text": "SumCastVotes",
+   "provision": "Sec. 18",
+   "law": "LWahlG Berlin 1995",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1995/count.2",
+   "reads": [
+    "tally"
+   ],
+   "writes": [
+    "zweitstimme cast"
+   ]
+  },
+  "de.be.lwahlg.1995/qualify.0": {
+   "id": "de.be.lwahlg.1995/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit",
+   "provision": "Sec. 16",
+   "law": "LWahlG Berlin 1995",
+   "section": "erststimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1995/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.be.lwahlg.1995/qualify.1": {
+   "id": "de.be.lwahlg.1995/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.cast.units",
+   "provision": "Sec. 18",
+   "law": "LWahlG Berlin 1995",
+   "section": "zweitstimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": true,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 1,
+     "optional": true
+    }
+   ],
+   "same": "de.be.lwahlg.1995/qualify.1",
+   "reads": [
+    "zweitstimme per bezirk and party",
+    "zweitstimme cast",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per bezirk and eligible party"
+   ]
+  },
+  "de.be.lwahlg.1995/allocate.0": {
+   "id": "de.be.lwahlg.1995/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 17 (1) S. 2",
+   "law": "LWahlG Berlin 1995",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1995/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per bezirk and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.be.lwahlg.1995/allocate.1": {
+   "id": "de.be.lwahlg.1995/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 17 (2)",
+   "law": "LWahlG Berlin 1995",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1995/allocate.1",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.be.lwahlg.1995/allocate.2": {
+   "id": "de.be.lwahlg.1995/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists",
+   "provision": "Sec. 17 (3)",
+   "law": "LWahlG Berlin 1995",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1995/allocate.2",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.be.lwahlg.1995/allocate.3": {
+   "id": "de.be.lwahlg.1995/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 17 (4), 19 (1)",
+   "law": "LWahlG Berlin 1995",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1995/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.be.lwahlg.1995/allocate.4": {
+   "id": "de.be.lwahlg.1995/allocate.4",
+   "kind": "RaiseInProportion",
+   "text": "RaiseInProportion",
+   "provision": "Sec. 19 (2)",
+   "law": "LWahlG Berlin 1995",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1995/allocate.4",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "size_chamber",
+    "seats_to_apportion",
+    "entitlement",
+    "overhang",
+    "mandates_unit",
+    "lots",
+    "held_per_list",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "entitlement",
+    "lot_entitlement",
+    "entitlement_per_list",
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang",
+    "size_chamber"
+   ]
+  },
+  "de.be.lwahlg.1995/allocate.4.0": {
+   "id": "de.be.lwahlg.1995/allocate.4.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 17 (1) S. 2",
+   "law": "LWahlG Berlin 1995",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1995/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per bezirk and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.be.lwahlg.1995/allocate.4.1": {
+   "id": "de.be.lwahlg.1995/allocate.4.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 17 (2)",
+   "law": "LWahlG Berlin 1995",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1995/allocate.1",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.be.lwahlg.1995/allocate.4.2": {
+   "id": "de.be.lwahlg.1995/allocate.4.2",
+   "kind": "RaiseListsByVotesLeft",
+   "text": "RaiseListsByVotesLeft",
+   "provision": "Sec. 73 (6) LWO",
+   "law": "LWahlG Berlin 1995",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1995/allocate.4.2",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "entitlement",
+    "held_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.be.lwahlg.1995/allocate.4.3": {
+   "id": "de.be.lwahlg.1995/allocate.4.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 17 (4), 19 (1)",
+   "law": "LWahlG Berlin 1995",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1995/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.be.lwahlg.1995/form.0": {
+   "id": "de.be.lwahlg.1995/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 16 to 19",
+   "law": "LWahlG Berlin 1995",
+   "section": null,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1995/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.be.lwahlg.1999/frame.0": {
+   "id": "de.be.lwahlg.1999/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 7 (2)",
+   "law": "LWahlG Berlin 1999",
+   "section": null,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 130,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1999/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.be.lwahlg.1999/count.0": {
+   "id": "de.be.lwahlg.1999/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option",
+   "provision": "Sec. 16",
+   "law": "LWahlG Berlin 1999",
+   "section": "erststimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1999/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.be.lwahlg.1999/count.1": {
+   "id": "de.be.lwahlg.1999/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.bezirk",
+   "provision": "Sec. 17 (1) S. 1",
+   "law": "LWahlG Berlin 1999",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1999/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per bezirk and party"
+   ]
+  },
+  "de.be.lwahlg.1999/count.2": {
+   "id": "de.be.lwahlg.1999/count.2",
+   "kind": "SumCastVotes",
+   "text": "SumCastVotes",
+   "provision": "Sec. 18",
+   "law": "LWahlG Berlin 1999",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1999/count.2",
+   "reads": [
+    "tally"
+   ],
+   "writes": [
+    "zweitstimme cast"
+   ]
+  },
+  "de.be.lwahlg.1999/qualify.0": {
+   "id": "de.be.lwahlg.1999/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit",
+   "provision": "Sec. 16",
+   "law": "LWahlG Berlin 1999",
+   "section": "erststimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1999/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.be.lwahlg.1999/qualify.1": {
+   "id": "de.be.lwahlg.1999/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.cast.units",
+   "provision": "Sec. 18",
+   "law": "LWahlG Berlin 1999",
+   "section": "zweitstimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": true,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 1,
+     "optional": true
+    }
+   ],
+   "same": "de.be.lwahlg.1999/qualify.1",
+   "reads": [
+    "zweitstimme per bezirk and party",
+    "zweitstimme cast",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per bezirk and eligible party"
+   ]
+  },
+  "de.be.lwahlg.1999/allocate.0": {
+   "id": "de.be.lwahlg.1999/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 17 (1) S. 2",
+   "law": "LWahlG Berlin 1999",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1999/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per bezirk and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.be.lwahlg.1999/allocate.1": {
+   "id": "de.be.lwahlg.1999/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 17 (2)",
+   "law": "LWahlG Berlin 1999",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1999/allocate.1",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.be.lwahlg.1999/allocate.2": {
+   "id": "de.be.lwahlg.1999/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists",
+   "provision": "Sec. 17 (3)",
+   "law": "LWahlG Berlin 1999",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1999/allocate.2",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.be.lwahlg.1999/allocate.3": {
+   "id": "de.be.lwahlg.1999/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 17 (4), 19 (1)",
+   "law": "LWahlG Berlin 1999",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1999/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.be.lwahlg.1999/allocate.4": {
+   "id": "de.be.lwahlg.1999/allocate.4",
+   "kind": "RaiseInProportion",
+   "text": "RaiseInProportion",
+   "provision": "Sec. 19 (2)",
+   "law": "LWahlG Berlin 1999",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1999/allocate.4",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "size_chamber",
+    "seats_to_apportion",
+    "entitlement",
+    "overhang",
+    "mandates_unit",
+    "lots",
+    "held_per_list",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "entitlement",
+    "lot_entitlement",
+    "entitlement_per_list",
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang",
+    "size_chamber"
+   ]
+  },
+  "de.be.lwahlg.1999/allocate.4.0": {
+   "id": "de.be.lwahlg.1999/allocate.4.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 17 (1) S. 2",
+   "law": "LWahlG Berlin 1999",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1999/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per bezirk and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.be.lwahlg.1999/allocate.4.1": {
+   "id": "de.be.lwahlg.1999/allocate.4.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 17 (2)",
+   "law": "LWahlG Berlin 1999",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.1999/allocate.1",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.be.lwahlg.1999/allocate.4.2": {
+   "id": "de.be.lwahlg.1999/allocate.4.2",
+   "kind": "RaiseListsByVotesLeft",
+   "text": "RaiseListsByVotesLeft",
+   "provision": "Sec. 73 (6) LWO",
+   "law": "LWahlG Berlin 1999",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1999/allocate.4.2",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "entitlement",
+    "held_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.be.lwahlg.1999/allocate.4.3": {
+   "id": "de.be.lwahlg.1999/allocate.4.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 17 (4), 19 (1)",
+   "law": "LWahlG Berlin 1999",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1999/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.be.lwahlg.1999/form.0": {
+   "id": "de.be.lwahlg.1999/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 16 to 19",
+   "law": "LWahlG Berlin 1999",
+   "section": null,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.1999/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.be.lwahlg.2006/frame.0": {
+   "id": "de.be.lwahlg.2006/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 7 (2)",
+   "law": "LWahlG Berlin 2006",
+   "section": null,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 130,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.2006/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.be.lwahlg.2006/count.0": {
+   "id": "de.be.lwahlg.2006/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option",
+   "provision": "Sec. 16",
+   "law": "LWahlG Berlin 2006",
+   "section": "erststimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2006/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.be.lwahlg.2006/count.1": {
+   "id": "de.be.lwahlg.2006/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.bezirk",
+   "provision": "Sec. 17 (1) S. 1",
+   "law": "LWahlG Berlin 2006",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2006/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per bezirk and party"
+   ]
+  },
+  "de.be.lwahlg.2006/count.2": {
+   "id": "de.be.lwahlg.2006/count.2",
+   "kind": "SumCastVotes",
+   "text": "SumCastVotes",
+   "provision": "Sec. 18",
+   "law": "LWahlG Berlin 2006",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2006/count.2",
+   "reads": [
+    "tally"
+   ],
+   "writes": [
+    "zweitstimme cast"
+   ]
+  },
+  "de.be.lwahlg.2006/qualify.0": {
+   "id": "de.be.lwahlg.2006/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit",
+   "provision": "Sec. 16",
+   "law": "LWahlG Berlin 2006",
+   "section": "erststimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2006/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.be.lwahlg.2006/qualify.1": {
+   "id": "de.be.lwahlg.2006/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.cast.units",
+   "provision": "Sec. 18",
+   "law": "LWahlG Berlin 2006",
+   "section": "zweitstimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": true,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 1,
+     "optional": true
+    }
+   ],
+   "same": "de.be.lwahlg.2006/qualify.1",
+   "reads": [
+    "zweitstimme per bezirk and party",
+    "zweitstimme cast",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per bezirk and eligible party"
+   ]
+  },
+  "de.be.lwahlg.2006/allocate.0": {
+   "id": "de.be.lwahlg.2006/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 17 (1) S. 2",
+   "law": "LWahlG Berlin 2006",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2006/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per bezirk and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.be.lwahlg.2006/allocate.1": {
+   "id": "de.be.lwahlg.2006/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 17 (2)",
+   "law": "LWahlG Berlin 2006",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.2006/allocate.1",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.be.lwahlg.2006/allocate.2": {
+   "id": "de.be.lwahlg.2006/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists",
+   "provision": "Sec. 17 (3)",
+   "law": "LWahlG Berlin 2006",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.2006/allocate.2",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.be.lwahlg.2006/allocate.3": {
+   "id": "de.be.lwahlg.2006/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 17 (4), 19 (1)",
+   "law": "LWahlG Berlin 2006",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2006/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.be.lwahlg.2006/allocate.4": {
+   "id": "de.be.lwahlg.2006/allocate.4",
+   "kind": "RaiseInProportion",
+   "text": "RaiseInProportion",
+   "provision": "Sec. 19 (2)",
+   "law": "LWahlG Berlin 2006",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2006/allocate.4",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "size_chamber",
+    "seats_to_apportion",
+    "entitlement",
+    "overhang",
+    "mandates_unit",
+    "lots",
+    "lists",
+    "held_per_list",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "entitlement",
+    "lot_entitlement",
+    "entitlement_per_list",
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang",
+    "size_chamber"
+   ]
+  },
+  "de.be.lwahlg.2006/allocate.4.0": {
+   "id": "de.be.lwahlg.2006/allocate.4.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 17 (1) S. 2",
+   "law": "LWahlG Berlin 2006",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2006/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per bezirk and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.be.lwahlg.2006/allocate.4.1": {
+   "id": "de.be.lwahlg.2006/allocate.4.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 17 (2)",
+   "law": "LWahlG Berlin 2006",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.2006/allocate.1",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.be.lwahlg.2006/allocate.4.2": {
+   "id": "de.be.lwahlg.2006/allocate.4.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.held",
+   "provision": "Sec. 17 (3), 19 (1)",
+   "law": "LWahlG Berlin 2006",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": true,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.2006/allocate.4.2",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "entitlement",
+    "lists",
+    "held_per_list"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.be.lwahlg.2006/allocate.4.3": {
+   "id": "de.be.lwahlg.2006/allocate.4.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 17 (4), 19 (1)",
+   "law": "LWahlG Berlin 2006",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2006/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.be.lwahlg.2006/form.0": {
+   "id": "de.be.lwahlg.2006/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 16 to 19",
+   "law": "LWahlG Berlin 2006",
+   "section": null,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2006/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.be.lwahlg.2025/frame.0": {
+   "id": "de.be.lwahlg.2025/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 7 (2)",
+   "law": "LWahlG Berlin 2025",
+   "section": null,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 130,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.2025/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.be.lwahlg.2025/count.0": {
+   "id": "de.be.lwahlg.2025/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option",
+   "provision": "Sec. 16",
+   "law": "LWahlG Berlin 2025",
+   "section": "erststimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2025/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.be.lwahlg.2025/count.1": {
+   "id": "de.be.lwahlg.2025/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.bezirk",
+   "provision": "Sec. 17 (1) S. 1",
+   "law": "LWahlG Berlin 2025",
+   "section": "zweitstimme",
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2025/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per bezirk and party"
+   ]
+  },
+  "de.be.lwahlg.2025/qualify.0": {
+   "id": "de.be.lwahlg.2025/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit",
+   "provision": "Sec. 16",
+   "law": "LWahlG Berlin 2025",
+   "section": "erststimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2025/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.be.lwahlg.2025/qualify.1": {
+   "id": "de.be.lwahlg.2025/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid.units",
+   "provision": "Sec. 18",
+   "law": "LWahlG Berlin 2025",
+   "section": "zweitstimme",
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 1,
+     "optional": true
+    }
+   ],
+   "same": "de.be.lwahlg.2025/qualify.1",
+   "reads": [
+    "zweitstimme per bezirk and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per bezirk and eligible party"
+   ]
+  },
+  "de.be.lwahlg.2025/allocate.0": {
+   "id": "de.be.lwahlg.2025/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 17 (1) S. 2",
+   "law": "LWahlG Berlin 2025",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2025/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per bezirk and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.be.lwahlg.2025/allocate.1": {
+   "id": "de.be.lwahlg.2025/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 17 (2)",
+   "law": "LWahlG Berlin 2025",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.2025/allocate.1",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.be.lwahlg.2025/allocate.2": {
+   "id": "de.be.lwahlg.2025/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists",
+   "provision": "Sec. 17 (3)",
+   "law": "LWahlG Berlin 2025",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.2025/allocate.2",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.be.lwahlg.2025/allocate.3": {
+   "id": "de.be.lwahlg.2025/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 17 (4), 19 (1)",
+   "law": "LWahlG Berlin 2025",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2025/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.be.lwahlg.2025/allocate.4": {
+   "id": "de.be.lwahlg.2025/allocate.4",
+   "kind": "RaiseInProportion",
+   "text": "RaiseInProportion",
+   "provision": "Sec. 19 (2)",
+   "law": "LWahlG Berlin 2025",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2025/allocate.4",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "size_chamber",
+    "seats_to_apportion",
+    "entitlement",
+    "overhang",
+    "mandates_unit",
+    "lots",
+    "lists",
+    "held_per_list",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "entitlement",
+    "lot_entitlement",
+    "entitlement_per_list",
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang",
+    "size_chamber"
+   ]
+  },
+  "de.be.lwahlg.2025/allocate.4.0": {
+   "id": "de.be.lwahlg.2025/allocate.4.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 17 (1) S. 2",
+   "law": "LWahlG Berlin 2025",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2025/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per bezirk and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.be.lwahlg.2025/allocate.4.1": {
+   "id": "de.be.lwahlg.2025/allocate.4.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 17 (2)",
+   "law": "LWahlG Berlin 2025",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.2025/allocate.1",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.be.lwahlg.2025/allocate.4.2": {
+   "id": "de.be.lwahlg.2025/allocate.4.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.held",
+   "provision": "Sec. 17 (3), 19 (1)",
+   "law": "LWahlG Berlin 2025",
+   "section": "zweitstimme",
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": true,
+     "optional": false
+    }
+   ],
+   "same": "de.be.lwahlg.2025/allocate.4.2",
+   "reads": [
+    "zweitstimme per bezirk and eligible party",
+    "entitlement",
+    "lists",
+    "held_per_list"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.be.lwahlg.2025/allocate.4.3": {
+   "id": "de.be.lwahlg.2025/allocate.4.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 17 (4), 19 (1)",
+   "law": "LWahlG Berlin 2025",
+   "section": null,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2025/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.be.lwahlg.2025/form.0": {
+   "id": "de.be.lwahlg.2025/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 16 to 19",
+   "law": "LWahlG Berlin 2025",
+   "section": null,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.be.lwahlg.2025/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  }
+ },
+ "methods": [
+  "largest_remainder",
+  "majority_first",
+  "d_hondt",
+  "sainte_lague",
+  "modified_sainte_lague",
+  "adams",
+  "huntington_hill",
+  "dean",
+  "danish",
+  "imperiali",
+  "macau"
+ ],
+ "offered": {
+  "sachsen-anhalt-2026": [
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011"
+  ],
+  "sachsen-anhalt-2021": [
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011"
+  ],
+  "mecklenburg-vorpommern-2026": [
+   "de.mv.lkwg.2011",
+   "de.st.lwg.2021"
+  ],
+  "mecklenburg-vorpommern-2021": [
+   "de.mv.lkwg.2011",
+   "de.st.lwg.2021"
+  ],
+  "mecklenburg-vorpommern-2016": [
+   "de.mv.lkwg.2011",
+   "de.st.lwg.2021"
+  ],
+  "mecklenburg-vorpommern-2011": [
+   "de.mv.lkwg.2011",
+   "de.st.lwg.2021"
+  ],
+  "berlin-2026": [
+   "de.be.lwahlg.2025",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006"
+  ],
+  "berlin-2023": [
+   "de.be.lwahlg.2006",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2025"
+  ],
+  "berlin-2021": [
+   "de.be.lwahlg.2006",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2025"
+  ],
+  "berlin-2016": [
+   "de.be.lwahlg.2006",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2025"
+  ],
+  "berlin-2011": [
+   "de.be.lwahlg.2006",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2025"
+  ],
+  "berlin-2006": [
+   "de.be.lwahlg.2006",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2025"
+  ],
+  "berlin-2001": [
+   "de.be.lwahlg.1999",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025"
+  ],
+  "berlin-1999": [
+   "de.be.lwahlg.1999",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025"
+  ],
+  "berlin-1995": [
+   "de.be.lwahlg.1995",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025"
+  ],
+  "berlin-1990": [
+   "de.be.lwahlg.1990",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025"
+  ]
+ }
+}

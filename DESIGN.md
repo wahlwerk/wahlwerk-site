@@ -51,6 +51,7 @@ Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre
 | `faint` | `#6e6b64` | `#90929a` | A value that does not count or is not known yet | 4.9, 5.3, never | 5.8, 5.3, never |
 | `law` | `#7d5806` | `#e0b54a` | A provision | 5.9, 6.4, 5.2 | 9.4, 8.5, 6.6 |
 | `law-soft` | `#f3e7c4` | `#3a3222` | The ground of the chosen step and of what it has set | | |
+| `stop` | `#a3261c` | `#f08a7c` | A step or a law that cannot be run, a number that does not fit; always with words | 6.8, 7.4, 6.0 | 7.4, 6.8, 5.2 |
 | `line` | `#dcd9d0` | `#34363d` | A hairline that only separates | not needed | not needed |
 | `control` | `#85888f` | `#7e818a` | The border of a button or a field | 3.3, 3.5, never | 4.6, 4.2, 3.3 |
 
@@ -116,7 +117,8 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 ```
 
 - **Two views of the same thing lie in the same place**, and a switch above them changes between
-  them, like a map and its model. An election has the chamber and the table. The chosen step
+  them, like a map and its model. An election has the chamber and the table, and in Berlin the
+  seats per Bezirk. The chosen step
   stays, and so do the switch and the number beside it.
 - **Only what is needed now is on the screen.** What is needed now and then (what a step writes,
   the way to the docs) is folded under "More".
@@ -125,6 +127,10 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 - Under 1160 px, or in a window lower than 640 px, the right panel moves under the picture and
   the page scrolls. Under 820 px all stands in one column: number and switch, picture, what the
   step did, and the list of steps last. Back and Next then lie at the bottom of the screen.
+- **The page to change a law** has the same frame: left the election, the law and all its rules,
+  each with a box to switch it off; in the middle the two chambers at one height, as it was and
+  changed, with one table under both; right the chosen rule with its numbers, and the list of
+  what was changed. On a phone the comparison comes first, then the chosen rule, then the list.
 - A concept page has the same frame: its settings left, its drawing in the middle.
 - A page of text only is one column of 680 px.
 - The first screen shows the result. The steps lead back to how it came about.
@@ -152,8 +158,13 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 - **The page never scrolls sideways.** A wide table scrolls in its own box, which shows a
   shadow only at the edge where more follows.
 - **All text can be marked and copied.** Numbers and provisions are text, also in a drawing.
-- **A long calculation** (stage 10) runs in a worker. The page says in words what is running,
-  and the last result stays visible, marked as outdated.
+- **The engine runs in a worker.** The page says in words what is loading or running. The last
+  result stays visible and turns pale when it no longer belongs to the law on the left. A new
+  change replaces the waiting one. A run is stopped after 20 seconds, and the page says so.
+- **A law that cannot be run is a result, not an error.** Each step that lacks something says
+  "cannot run" in the list, and on the right which fact is missing and which step would give it.
+- **Every change can be taken back**: a number with the ↺ beside it, the last change with Undo,
+  all of them with "Back to the law". A step of the law is switched off and never deleted.
 
 ## 5. Numbers
 
@@ -161,7 +172,8 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 - The unit stands in the head of the column (`share / %`), never in the cell.
 - The language of the page sets the marks: 394,810 and 37.1 in English, 394.810 and 37,1 in
   German. A copied number is what is seen; a table to take along is a file with plain numbers.
-- Every number is read from the engine through `build.py`. The page adds up nothing.
+- Every number is read from the engine, through `build.py` or from its run in the page. The page
+  itself only takes the difference of two numbers it shows.
 
 ## 6. Languages
 

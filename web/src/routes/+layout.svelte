@@ -13,12 +13,24 @@
   const home = $derived(language === 'de' ? resolve('/de') : resolve('/'));
   // the same page in the other language
   const other = $derived.by(() => {
-    const election = page.params.election;
-    if (language === 'en') {
-      return election ? resolve('/de/elections/[election]', { election }) : resolve('/de');
+    const { election } = page.params;
+    const isGerman = language === 'en'; // where the switch leads
+    if (page.route.id?.endsWith('/change') && election) {
+      return isGerman
+        ? resolve('/de/elections/[election]/change', { election })
+        : resolve('/elections/[election]/change', { election });
     }
-    return election ? resolve('/elections/[election]', { election }) : resolve('/');
+    if (election) {
+      return isGerman
+        ? resolve('/de/elections/[election]', { election })
+        : resolve('/elections/[election]', { election });
+    }
+    if (page.route.id?.endsWith('/elections')) {
+      return isGerman ? resolve('/de/elections') : resolve('/elections');
+    }
+    return isGerman ? resolve('/de') : resolve('/');
   });
+  const elections = $derived(language === 'de' ? resolve('/de/elections') : resolve('/elections'));
 
   /** Remember a choice. Where the browser stores nothing it holds for this page only. */
   function remember(key: string, value: string): void {
@@ -41,7 +53,7 @@
   function switchLanguage(event: MouseEvent): void {
     event.preventDefault();
     remember('language', language === 'en' ? 'de' : 'en');
-    // the chosen step stays
+    // the chosen step or the changed law stays
     location.href = other + location.hash;
   }
 
@@ -59,7 +71,9 @@
   <div class="bar">
     <a class="name" href={home}>wahlwerk</a>
     <nav aria-label={texts.site.pages}>
-      <a href={home} aria-current="page">{texts.site.elections}</a>
+      <a href={elections} aria-current={page.route.id?.endsWith('/elections') ? 'page' : undefined}
+        >{texts.site.elections}</a
+      >
     </nav>
     <button class="theme" onclick={switchTheme}>
       <span class="to-dark">{texts.site.dark}</span><span class="to-light">{texts.site.light}</span>

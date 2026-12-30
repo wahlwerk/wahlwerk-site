@@ -3,7 +3,8 @@
 This repository is the website of wahlwerk. It explains concepts and shows examples;
 the full reference is in `../wahlwerk/docs`.
 
-- A page shows what a trace of the engine holds. It computes nothing of its own.
+- A page shows what a trace of the engine holds. It computes nothing of its own. Where a reader
+  changes a law, the engine itself runs in the page; no rule is written again in TypeScript.
 - `PLAN.md` says what the new site is, and `DESIGN.md` how it looks and behaves. For a new
   page they win over the notes on the current build below. `PLAN.md` was agreed
   to on 2026-12-30; its stages are built in order, in `web/`.
@@ -16,20 +17,32 @@ the full reference is in `../wahlwerk/docs`.
 
 ```
 web/
-  build.py                  runs the engine, writes src/data/, checks the texts
+  build.py                  runs the engine, writes src/data/ and static/, checks the texts
+  python/workbench.py       a law as a draft that can be changed and run; used by build.py and,
+                            the same file, by the page in the browser
+  test_data.py              the data against the published seats, and changed laws
+  scripts/copy-python.mjs   copies Pyodide from node_modules to static/python/ (ignored by git)
+  static/python/            worker.js by hand; wahlwerk.zip (engine and workbench) by build.py
+  static/votes/             one small file of votes per election; written by build.py only
   src/data/elections/       one file per election; written by build.py only, committed
   src/texts/en.json, de.json  every visible text, same keys and same {places} in both
   src/lib/tokens.ts         every colour, size and face
   src/lib/language.ts       languages, {places} of a text, the form of a provision
   src/lib/elections.ts      reads the data while the pages are written
+  src/data/laws.json        every rule of every law, for the page to change a law; by build.py
   src/lib/types.ts          the shape of the data
-  src/lib/components/       ElectionPage.svelte: one election, step by step
+  src/lib/words.ts          titles, dates, and the texts of steps and settings
+  src/lib/draft.ts          changes to a law, and the law in the address
+  src/lib/engine.ts         asks the worker, and stops a run that does not end
+  src/lib/components/       ElectionPage: one election, step by step. ChangePage: change its law.
+                            IndexPage: all elections. Seats: a legend. screen.css: their frame
   src/routes/               the addresses; English at the root, German under de/
 ```
 
 - An election is added in `SHOWN` in `build.py` with its title in both text files. A new kind
   of step needs its text in both; the build names what is missing.
-- Commands are in the README. Before a commit: `build.py`, `npm run check`, `npm run build`,
+- After a change to the engine run `build.py`, or the browser keeps the old one; a test says so.
+- Commands are in the README. Before a commit: `build.py`, `test_data.py`, ruff, mypy, `npm run check`, `npm run build`,
   and for a changed page the list at the end of `DESIGN.md`.
 - SvelteKit is configured in `vite.config.ts`. A visible text is never written in a component.
 

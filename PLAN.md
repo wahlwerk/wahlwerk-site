@@ -2,8 +2,9 @@
 
 Written on 2026-12-30, step 6b of [the plan of the engine](https://github.com/wahlwerk/wahlwerk/blob/main/docs/plan.md).
 Status: agreed on 2026-12-30, with three changes: the site has parts, one of them explains single
-concepts with demos; it is built with SvelteKit; and it is set in Source Sans 3. Stage 1 is built
-in [`web/`](web/).
+concepts with demos; it is built with SvelteKit; and it is set in Source Sans 3. Stages 1, 2 and 3 are
+built in [`web/`](web/). Stage 3, the page on which a law is changed, was asked for by the
+maintainer on 2026-12-30 and moved the later stages down by one.
 
 ## 1. What it does
 
@@ -23,6 +24,7 @@ it uses them.
 | Page | What it shows | Done when |
 | --- | --- | --- |
 | Elections | One election from the votes to the chamber. Each step has its provision, its result and one or two sentences. Any election can be chosen that the engine reproduces: today sixteen. | The seats of every election shown equal the published ones, and the steps are those of its trace. |
+| Change the law | One large view: an election, the law it starts from, and every rule of that law. A number can be changed, a step or a phase switched off, moved or added. The election is run again at once and stands beside the result as it was. | A change gives the seats the same change gives in Python, and a law that cannot be run says which step lacks what, and why. |
 | Laws | One page per law: its steps, what the law sets in each, its versions side by side, and the elections held under it. | A law that is added to the engine appears after a build, and the steps in which two versions differ are marked. |
 | Concepts | One page per concept, listed below: the question, one demo, a short text, and the elections and laws in which it matters. | Someone who has never read an electoral law can say, after the page, what the concept does to a result. |
 | Formulas | Each formula with an example in numbers, its source and the laws that use it. | No formula is typed on the site; all come from `wahlwerk.calc`. |
@@ -51,10 +53,10 @@ The order is the one in which a law meets them.
 | How proportional it is | The votes against the seats | The gap per party and what the indices make of it |
 
 A demo has at most three settings and one drawing. Its settings are always there. What it shows
-for each setting is worked out by `build.py` with the engine and stored, so that the page still
-computes nothing. A demo that needs free numbers waits for step 10.
+for each setting is worked out by `build.py` with the engine and stored. A demo that needs free
+numbers runs the engine in the page, as the page to change a law does.
 
-Not in this version: a page to change a law (step 10a comes after it), votes in a parliament,
+Not in this version: votes of one's own (step 10 of the engine's plan), votes in a parliament,
 accounts, comments, statistics about visitors.
 
 ## 2. What it is built on
@@ -62,8 +64,9 @@ accounts, comments, statistics about visitors.
 | Area | Choice | Why |
 | --- | --- | --- |
 | Kind | A static site. `build.py` runs the engine and writes one file of data per election and law. | Nobody has to log in, and the results do not change between two builds. |
+| Engine in the page | The page to change a law loads Python (Pyodide, 6.5 MB compressed) and the engine itself, and runs them in a worker. Only this page loads them. | The page must not contain a second version of a rule. One run takes less than a tenth of a second, and no server is needed. |
 | Interface | Svelte and TypeScript, as today, with SvelteKit (agreed on 2026-12-30). | It is there and works. The components are written anew, since the data and the design are new. |
-| Place | The new site is in `web/`, with its own `build.py`. The first site stays in `frontend/` and `docs/` until stage 5. | The first site is online and can no longer be built. Nothing of it is lost while the new one grows. |
+| Place | The new site is in `web/`, with its own `build.py`. The first site stays in `frontend/` and `docs/` until stage 6. | The first site is online and can no longer be built. Nothing of it is lost while the new one grows. |
 | Addresses | A real address for each page and language, `/elections/…` and `/de/elections/…`, written as finished HTML by SvelteKit. | Today everything after `#` is one page to a search engine and to a shared link. With finished HTML the text can be read before the script runs. |
 | Texts | One file per language with the same keys, checked by the build. | A missing translation stops the build and does not show up online. |
 | Hosting | GitHub Pages, as today. | |
@@ -72,6 +75,10 @@ accounts, comments, statistics about visitors.
 
 - A reader opens the site, sees a chamber and the steps that led to it, goes back through
   them, and from a step to the law or to the formula.
+- A reader asks "what if": they go from an election to its law, change a rule, and compare. The
+  address holds the changed law, so it can be sent to someone.
+- A changed law that cannot be run keeps the last result on the page, pale, and marks each step
+  that lacks something. Undo and "Back to the law" are always there.
 - A reader who does not know a word in an election opens its concept, changes the demo, and
   goes back to the step they came from.
 - A user goes to "Use it", copies the lines, and goes on in the docs.
@@ -86,12 +93,14 @@ accounts, comments, statistics about visitors.
 
 ## 5. What it stores
 
-The site stores nothing but the chosen language and theme, in the browser. Its data files are
+The site stores nothing but the chosen language and theme, in the browser. A changed law stands
+in the address and nowhere else. Its data files are
 written by `build.py`:
 
 | Record | Fields | From |
 | --- | --- | --- |
 | Election | body, day, law, steps with provision, phase, round and the values each one set, the drawings, source and licence | The trace of a run and its bundle |
+| Votes for the page to change a law | The votes added up as far as the laws need them, the lists, the winners where a source gives them | The bundle. The build checks that they give the same result as the archive |
 | Law | id, title, version, dates, source, steps with their settings | `wahlwerk.systems` |
 | Concept | id, the settings of its demo, and for each of them the values and the drawing | The engine, run once per setting |
 | Formula | name, LaTeX, text, example, literature | `wahlwerk.calc` |
@@ -102,13 +111,14 @@ written by `build.py`:
 | Stage | What it gives | How it is tested |
 | --- | --- | --- |
 | 1. One election | Landtag of Sachsen-Anhalt 2021 in both languages, with the frame of the site, the tokens and the texts. Built on 2026-12-30. | The checks at the end of `DESIGN.md`, and nothing imports the first engine. |
-| 2. All elections | The sixteen elections. Berlin comes last, because its seats go down to the Bezirke, 23 or 12 of them, and need a table of their own. | A test compares the data files with the published seats. |
-| 3. Laws | The pages of the laws, and two versions side by side. | The page of a law has the steps of `draw_protocol`. |
-| 4. Concepts | Threshold, dividing seats, and overhang first, because every election page needs them. Then the others, one at a time. | Each value a demo shows equals a run of the engine with that setting. |
-| 5. Formulas and How wahlwerk works | The rest, then the old pages are taken down, with `frontend/` and the old `build.py`. | No link of the site leads nowhere. |
+| 2. All elections | The sixteen elections. Berlin comes last, because its seats go down to the Bezirke, 23 or 12 of them, and need a table of their own. Built on 2026-12-30. | A test compares the data files with the published seats (`web/test_data.py`). |
+| 3. Change the law | The page described above, for all sixteen elections and every law that can be run on their votes. Built on 2026-12-30. | The unchanged law gives the published seats in the browser. The tests switch off, move and change steps and compare the result or the reason given. |
+| 4. Laws | The pages of the laws, and two versions side by side. | The page of a law has the steps of `draw_protocol`. |
+| 5. Concepts | Threshold, dividing seats, and overhang first, because every election page needs them. Then the others, one at a time. | Each value a demo shows equals a run of the engine with that setting. |
+| 6. Formulas and How wahlwerk works | The rest, then the old pages are taken down, with `frontend/` and the old `build.py`. | No link of the site leads nowhere. |
 
 The new site goes online after stage 2 at the earliest, in one go, with an Impressum and a
 preview picture for shared links. Until then the old one stays.
 
 The docs are read on GitHub until they are built as pages. Under `wahlwerk.github.io/wahlwerk/`
-stands the reference of the first engine, which should be taken down or replaced with stage 5.
+stands the reference of the first engine, which should be taken down or replaced with stage 6.

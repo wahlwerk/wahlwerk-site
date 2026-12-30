@@ -8,9 +8,9 @@
   },
   "error": {
     "title": "There is no page at this address",
-    "text": "These elections are on the site:",
+    "text": "All elections of the site are here:",
     "failed": "The page could not be loaded",
-    "retry": "Try again, or open one of these elections:",
+    "retry": "Try again, or go to the list of elections:",
     "again": "Try again"
   },
   "page": {
@@ -18,15 +18,12 @@
     "round": "round",
     "seats": "seats",
     "open": "The seats are not given to parties yet.",
-    "formed": "Each dot is one seat, in the colour of its party.",
     "table": "Votes and seats of each party",
     "caption": "The table shows what is known after the chosen step. Marked are the numbers this step has set.",
     "others": "all others",
     "back": "Back",
     "next": "Next",
-    "provision": "Provision",
     "writes": "Written by this step",
-    "more": "In full",
     "docs": "The law, provision by provision",
     "source": "Source",
     "own": "own calculation. The seats equal the official result.",
@@ -34,7 +31,17 @@
     "views": "View",
     "chamber": "Chamber",
     "numbers": "Table",
-    "details": "More"
+    "details": "More",
+    "lead": "The law leads from the votes to the seats in {steps} steps. Each one follows a provision. Choose a step to see what was known after it.",
+    "change": "Change this law",
+    "lists": "Bezirke",
+    "list_table": "Seats of each list",
+    "list_caption": "The table shows the seats of each list after the chosen step. A party with one list for all of Berlin stands in the last row.",
+    "list_none": "The seats are given to lists in a later step.",
+    "whole": "one list for Berlin",
+    "given": "The votes for candidates are not in the published file. Who won each Wahlkreis is taken from the final report.",
+    "no_licence": "no licence stated",
+    "independent": "without a party"
   },
   "phases": {
     "frame": "Frame",
@@ -52,11 +59,19 @@
     "seats_list": "from the list",
     "overhang": "overhang"
   },
-  "elections": {
-    "sachsen-anhalt-2021": {
-      "title": "Landtag of Sachsen-Anhalt, 6 June 2021",
-      "lead": "The law leads from the votes to the seats in {steps} steps. Each one follows a provision. Choose a step to see what was known after it."
-    }
+  "bodies": {
+    "de.st.landtag": "Landtag of Sachsen-Anhalt",
+    "de.mv.landtag": "Landtag of Mecklenburg-Vorpommern",
+    "de.be.abgeordnetenhaus": "Abgeordnetenhaus of Berlin"
+  },
+  "lands": {
+    "sachsen-anhalt": "Sachsen-Anhalt",
+    "mecklenburg-vorpommern": "Mecklenburg-Vorpommern",
+    "berlin": "Berlin"
+  },
+  "index": {
+    "title": "Elections",
+    "lead": "{count} elections, each worked out from its votes under the law of its day. The seats equal the official result."
   },
   "steps": {
     "SetChamberSize": {
@@ -67,17 +82,49 @@
       "title": "Count the first votes",
       "text": "The <i lang=\"de\">Erststimmen</i> are added up in each of the {units} <i lang=\"de\">Wahlkreise</i>."
     },
-    "SumVotes.party": {
+    "SumVotes.party.land": {
       "title": "Count the second votes",
       "text": "The <i lang=\"de\">Zweitstimmen</i> are added up for the whole <i lang=\"de\">Land</i>."
     },
+    "SumVotes.party.bezirk": {
+      "title": "Count the second votes",
+      "text": "The <i lang=\"de\">Zweitstimmen</i> are added up in each of the {parts} <i lang=\"de\">Bezirke</i>."
+    },
+    "SumVotes.party.stadthaelfte": {
+      "title": "Count them per half",
+      "text": "The <i lang=\"de\">Zweitstimmen</i> are added up again for the western and for the eastern half of Berlin."
+    },
+    "SumCastVotes": {
+      "title": "Count all votes cast",
+      "text": "{cast} <i lang=\"de\">Zweitstimmen</i> were cast, invalid ones included. The threshold is a share of these."
+    },
+    "SumCastVotesPerUnit": {
+      "title": "Count all votes per half",
+      "text": "The <i lang=\"de\">Zweitstimmen</i> cast in each half of Berlin are counted, invalid ones included. The threshold is a share of these."
+    },
     "ElectOnePerUnit": {
       "title": "Elect one per Wahlkreis",
-      "text": "In each <i lang=\"de\">Wahlkreis</i> the candidate with the most <i lang=\"de\">Erststimmen</i> wins. The {party} wins {won} of {units}."
+      "text": "In each <i lang=\"de\">Wahlkreis</i> the candidate with the most <i lang=\"de\">Erststimmen</i> wins. Most of the {units} <i lang=\"de\">Wahlkreise</i> go to {party}: {won}."
     },
-    "ApplyThreshold": {
+    "ApplyThreshold.valid": {
       "title": "Apply the threshold",
-      "text": "Parties below 5&nbsp;% of the valid <i lang=\"de\">Zweitstimmen</i> get no seats. {passed} of {number} parties are over it."
+      "text": "A party needs {share}&nbsp;% of the valid <i lang=\"de\">Zweitstimmen</i>. {passed} of {number} parties take part."
+    },
+    "ApplyThreshold.valid.units": {
+      "title": "Apply the threshold",
+      "text": "A party needs {share}&nbsp;% of the valid <i lang=\"de\">Zweitstimmen</i>, or <i lang=\"de\">Wahlkreise</i> won (at least {number_unit_seats}). {passed} of {number} parties take part."
+    },
+    "ApplyThreshold.cast": {
+      "title": "Apply the threshold",
+      "text": "A party needs {share}&nbsp;% of all <i lang=\"de\">Zweitstimmen</i> cast, invalid ones included. {passed} of {number} parties take part."
+    },
+    "ApplyThreshold.cast.units": {
+      "title": "Apply the threshold",
+      "text": "A party needs {share}&nbsp;% of all <i lang=\"de\">Zweitstimmen</i> cast, invalid ones included, or <i lang=\"de\">Wahlkreise</i> won (at least {number_unit_seats}). {passed} of {number} parties take part."
+    },
+    "ApplyThresholdPerPart": {
+      "title": "Apply the threshold",
+      "text": "A party needs {share}&nbsp;% of the <i lang=\"de\">Zweitstimmen</i> in one half of Berlin, or <i lang=\"de\">Wahlkreise</i> won (at least {number_unit_seats}). {passed} of {number} parties take part."
     },
     "SetSeatsToApportion": {
       "title": "Seats to share out",
@@ -85,11 +132,31 @@
     },
     "ApportionSeats": {
       "title": "Share out the seats",
-      "text": "Each party gets the seats its votes are worth, by <i lang=\"de\">Hare/Niemeyer</i>."
+      "text": "Each party gets the seats its votes are worth. The method is {method}."
+    },
+    "ApportionToLists": {
+      "title": "Share out among the lists",
+      "text": "A party with one list per <i lang=\"de\">Bezirk</i> divides its seats by its votes in each. The method is {method}."
+    },
+    "ApportionToLists.held": {
+      "title": "Share out among the lists",
+      "text": "The seats of a party are divided among its lists again. No list gets fewer than it had."
     },
     "DeductUnitSeats": {
       "title": "Deduct the seats won",
-      "text": "The {party} is owed {owed} seats and has won {won} <i lang=\"de\">Wahlkreise</i>. Its overhang is {overhang}."
+      "text": "By votes {party} is owed {owed} seats, and it has won {won} <i lang=\"de\">Wahlkreise</i>. Its overhang is {overhang}, that of all parties together {over}."
+    },
+    "DeductUnitSeats.none": {
+      "title": "Deduct the seats won",
+      "text": "No party has won more <i lang=\"de\">Wahlkreise</i> than it is owed seats. There is no overhang."
+    },
+    "DeductUnitSeatsPerList": {
+      "title": "Deduct the seats won per list",
+      "text": "The <i lang=\"de\">Wahlkreise</i> won are taken off the seats of each list. By votes {party} is owed {owed} seats, and it has won {won} <i lang=\"de\">Wahlkreise</i>. Its overhang over all lists is {overhang}, that of all parties together {over}."
+    },
+    "DeductUnitSeatsPerList.none": {
+      "title": "Deduct the seats won per list",
+      "text": "The <i lang=\"de\">Wahlkreise</i> won are taken off the seats of each list. No list has more of them than seats. There is no overhang."
     },
     "SetCaucusSizeFromAllVotes": {
       "title": "Size of a caucus",
@@ -97,11 +164,191 @@
     },
     "RaiseChamberSize": {
       "title": "Raise the chamber",
-      "text": "Two seats are added for each seat of overhang. The chamber now has {size} seats."
+      "text": "For each seat of overhang the chamber gains seats: {factor}. It now has {size} seats."
+    },
+    "RaiseByOverhang": {
+      "title": "While there is overhang",
+      "text": "The chamber is raised and the seats are shared out again."
+    },
+    "RaiseByOverhang.skipped": {
+      "title": "No further round",
+      "text": "There is no overhang that asks for a larger chamber. It keeps {size} seats."
+    },
+    "RaiseUntilBalanced": {
+      "title": "Add one seat",
+      "text": "The chamber gains one seat, because overhang is left or its size is even. It now has {size} seats before overhang."
+    },
+    "RaiseUntilBalanced.skipped": {
+      "title": "Stop at the limit",
+      "text": "One seat more would need more levelling seats than the law allows, which is {limit} per seat of the first overhang. The size stays at {size}."
+    },
+    "RaiseInProportion": {
+      "title": "Raise the chamber once",
+      "text": "The chamber grows to the size at which every party has its share again. It now has {size} seats."
+    },
+    "RaiseInProportion.skipped": {
+      "title": "No larger chamber",
+      "text": "There is no overhang, so the chamber keeps {size} seats."
+    },
+    "RaiseListsByVotesLeft": {
+      "title": "Give the new seats to lists",
+      "text": "The seats a party gains go to its lists, by the votes that are left after its <i lang=\"de\">Wahlkreise</i>."
+    },
+    "RaiseListsFromUnitSeats": {
+      "title": "Share out among the lists again",
+      "text": "The seats of a party are divided among its lists again. Each list keeps at least its <i lang=\"de\">Wahlkreise</i>."
     },
     "FormChamber": {
       "title": "Form the chamber",
-      "text": "The Landtag has {size} members."
+      "text": "{members} members are elected."
     }
+  },
+  "rules": {
+    "SetChamberSize": "The size the law gives the chamber before overhang is looked at.",
+    "SumVotes": "Adds up the votes of one kind for the units the law names.",
+    "SumCastVotes": "Counts all second votes that were cast, invalid ones included.",
+    "SumCastVotesPerUnit": "Counts all second votes that were cast in each half of Berlin, invalid ones included.",
+    "ElectOnePerUnit": "Gives the seat of each Wahlkreis to the candidate with the most first votes.",
+    "ApplyThreshold": "Decides which parties take part. For a law without a threshold, set the share to 0 instead of switching the step off, because the steps after it work on its result.",
+    "ApplyThresholdPerPart": "Decides which parties take part. The share is enough in one half of Berlin.",
+    "SetSeatsToApportion": "Takes off the seats won by those who take no part in the division. The rest is shared out.",
+    "ApportionSeats": "Turns the votes of each party into whole seats.",
+    "ApportionToLists": "Divides the seats of a party among its lists in the Bezirke.",
+    "DeductUnitSeats": "Takes the Wahlkreise won off the seats a party is owed. What it won beyond them is its overhang.",
+    "DeductUnitSeatsPerList": "Takes the Wahlkreise won off the seats of each list. What was won beyond them is overhang.",
+    "SetCaucusSizeFromAllVotes": "Works out how many members a Fraktion needs. The law uses it to say how much overhang may stay.",
+    "RaiseChamberSize": "Adds seats to the chamber for each seat of overhang.",
+    "RaiseByOverhang": "Repeats the steps inside it while there is overhang. After the full rounds, only an overhang of more than half a Fraktion counts.",
+    "RaiseUntilBalanced": "Repeats the steps inside it and adds one seat each time, until no overhang is left or the limit is reached.",
+    "RaiseInProportion": "Raises the chamber once, to the size at which all seats won are covered by votes, and runs the steps inside it.",
+    "RaiseListsByVotesLeft": "Gives the seats a party gains to its lists, by the votes left after its Wahlkreise.",
+    "RaiseListsFromUnitSeats": "Divides the seats of a party among its lists again, with their Wahlkreise as the least number.",
+    "FormChamber": "Puts the winners of the Wahlkreise and the seats from the lists together."
+  },
+  "settings": {
+    "seats": "Seats",
+    "share": "Share of the votes / %",
+    "counts_invalid": "Invalid votes count towards the share",
+    "number_unit_seats": "Or this many Wahlkreise won",
+    "method": "Method",
+    "keeps_held": "No list loses a seat",
+    "number_rounds_full": "Full rounds",
+    "factor": "Seats added per seat of overhang",
+    "limit": "Levelling seats allowed per seat of overhang",
+    "has_odd_size": "The number of seats is made odd"
+  },
+  "methods": {
+    "largest_remainder": "Hare/Niemeyer",
+    "majority_first": "Hare/Niemeyer with a majority clause",
+    "d_hondt": "D'Hondt",
+    "sainte_lague": "Sainte-Laguë",
+    "modified_sainte_lague": "Sainte-Laguë, modified",
+    "adams": "Adams",
+    "huntington_hill": "Huntington/Hill",
+    "dean": "Dean",
+    "danish": "Danish method",
+    "imperiali": "Imperiali",
+    "macau": "Macau"
+  },
+  "facts": {
+    "tally": "the votes",
+    "options": "the names on the paper",
+    "hierarchies": "the units",
+    "lots": "the lots drawn",
+    "lists": "the lists",
+    "size_chamber": "the size of the chamber",
+    "size_minimum": "the least number of seats",
+    "erststimme per wahlkreis and option": "the first votes per Wahlkreis",
+    "zweitstimme per bezirk and party": "the second votes per Bezirk",
+    "zweitstimme per stadthaelfte and party": "the second votes per half of the city",
+    "zweitstimme per land and party": "the second votes in the Land",
+    "zweitstimme cast": "the number of all second votes cast",
+    "zweitstimme cast per stadthaelfte": "the number of all second votes cast per half of the city",
+    "zweitstimme per bezirk and eligible party": "the parties that take part, with their votes per Bezirk",
+    "zweitstimme per land and eligible party": "the parties that take part, with their votes in the Land",
+    "mandates_unit": "the winners of the Wahlkreise",
+    "seats_to_apportion": "the number of seats to share out",
+    "entitlement": "the seats by votes",
+    "lot_entitlement": "the lot for the last seat",
+    "entitlement_per_list": "the seats of each list by votes",
+    "held_per_list": "the seats each list has for certain",
+    "seats_per_list": "the seats filled from each list",
+    "seats_list": "the seats from the lists",
+    "overhang": "the overhang",
+    "size_caucus": "the size of a Fraktion",
+    "chamber": "the chamber"
+  },
+  "change": {
+    "title": "Change the law",
+    "lead": "Change a number, switch a step off, move it or add one. The election is run again at once, on the real votes.",
+    "election": "Election",
+    "law": "Start from the law",
+    "in_force": "in force",
+    "rules": "Rules of the law",
+    "steps": "What happened",
+    "compare": "Comparison",
+    "views": "View",
+    "before": "As it was",
+    "after": "Changed law",
+    "other": "Other law",
+    "same": "Unchanged",
+    "seats_before": "as it was",
+    "seats_after": "changed",
+    "difference": "difference",
+    "all": "all seats",
+    "table": "Seats before and after",
+    "caption": "This is a law nobody passed, on votes that were cast under another one. With a different law people might have voted differently.",
+    "caption_same": "Nothing is changed. Both sides show the official result.",
+    "loading": "The engine is loading (up to 13 MB, once) ...",
+    "running": "Running the election ...",
+    "done": "The law can be run.",
+    "broken": "The law cannot be run. The last result is still shown.",
+    "stopped": "The run stopped. The last result is still shown.",
+    "tie": "Two have the same claim to a seat. The law asks for a lot, and none was drawn.",
+    "endless": "The rounds did not come to an end within 20 seconds, so the run was stopped.",
+    "failed": "The engine could not be loaded. The law as it was is still shown.",
+    "again": "Try again",
+    "message": "Message of the engine: {message}",
+    "off": "Switch off",
+    "on": "Switch on",
+    "up": "Earlier",
+    "down": "Later",
+    "remove": "Remove",
+    "is_off": "off",
+    "is_new": "added",
+    "phase_off": "Switch {phase} off",
+    "phase_on": "Switch {phase} on",
+    "add": "Add a step after this one",
+    "add_choose": "Choose a step",
+    "add_none": "No step of another law fits here.",
+    "back": "Undo",
+    "reset": "Back to the law",
+    "reset_one": "Back to {value}",
+    "changes": "What was changed",
+    "no_changes": "Nothing yet.",
+    "did_off": "{step}: off",
+    "did_on": "{step}: on",
+    "did_add": "{step}: added",
+    "did_move": "{step}: moved",
+    "did_set": "{step}, {setting}: {value} instead of {before}",
+    "twice": "The step stands in this law twice. A setting holds for both.",
+    "no_settings": "This step has no number to change.",
+    "empty_none": "empty: no such rule",
+    "invalid": "Not a number that fits here.",
+    "missing": "Cannot run. Missing: {fact}.",
+    "why_off": "{step} would give it and is switched off.",
+    "why_later": "{step} gives it only later.",
+    "why_blocked": "{step} would give it and cannot run itself.",
+    "why_none": "No step of this law gives it.",
+    "why_empty": "All steps inside it are switched off.",
+    "yes": "yes",
+    "no": "no",
+    "none": "none",
+    "to_election": "The election step by step",
+    "is_blocked": "cannot run",
+    "is_changed": "changed",
+    "address": "The address of this page holds the changed law, so it can be saved or sent.",
+    "bad_link": "The law in this address cannot be used here. The law in force is shown.",
+    "caption_other": "This law was made for another year or another Land. The votes were cast under the law in force, and with a different one people might have voted differently."
   }
 }

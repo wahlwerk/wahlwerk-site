@@ -12,6 +12,7 @@ export const COLORS = {
   faint: ['#6e6b64', '#90929a'],
   law: ['#7d5806', '#e0b54a'],
   'law-soft': ['#f3e7c4', '#3a3222'],
+  stop: ['#a3261c', '#f08a7c'],
   line: ['#dcd9d0', '#34363d'],
   control: ['#85888f', '#7e818a']
 } as const satisfies Record<string, readonly [string, string]>;

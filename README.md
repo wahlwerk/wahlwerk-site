@@ -18,8 +18,19 @@ npm run check                                      # types, must report no error
 npm run build                                      # every page as finished HTML in web/build/
 ```
 
+The page to change a law stands at `/elections/berlin-2023/change/`. The checks of the Python
+part run in `web/`:
+
+```sh
+uv run --project ../../wahlwerk pytest test_data.py   # the seats shown are the published ones
+uv run --project ../../wahlwerk ruff check .
+MYPYPATH=python uv run --project ../../wahlwerk mypy --config-file ../../wahlwerk/pyproject.toml build.py python/workbench.py test_data.py
+```
+
 `BASE_FOLDER=wahlwerk-site npm run build` builds it for a folder of a host. The typeface is
 Source Sans 3, whose licence (OFL) stands beside the font files in `web/src/lib/fonts/`.
+The engine runs in the browser with [Pyodide](https://pyodide.org) (MPL-2.0), which `npm install`
+fetches and `npm run dev` and `npm run build` copy into `web/static/python/`.
 
 ## The first site
 

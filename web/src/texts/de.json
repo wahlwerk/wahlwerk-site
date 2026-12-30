@@ -8,9 +8,9 @@
   },
   "error": {
     "title": "Unter dieser Adresse gibt es keine Seite",
-    "text": "Diese Wahlen gibt es hier:",
+    "text": "Hier stehen alle Wahlen der Seite:",
     "failed": "Die Seite konnte nicht geladen werden",
-    "retry": "Versuche es noch einmal, oder öffne eine dieser Wahlen:",
+    "retry": "Versuche es noch einmal, oder geh zur Liste der Wahlen:",
     "again": "Noch einmal"
   },
   "page": {
@@ -18,23 +18,30 @@
     "round": "Runde",
     "seats": "Sitze",
     "open": "Die Sitze sind noch keiner Partei zugeteilt.",
-    "formed": "Jeder Punkt ist ein Sitz in der Farbe seiner Partei.",
     "table": "Stimmen und Sitze jeder Partei",
     "caption": "Die Tabelle zeigt, was nach dem gewählten Schritt feststeht. Markiert sind die Zahlen, die dieser Schritt gesetzt hat.",
     "others": "alle übrigen",
     "back": "Zurück",
     "next": "Weiter",
-    "provision": "Vorschrift",
     "writes": "Dieser Schritt schreibt",
-    "more": "Ausführlich",
     "docs": "Das Gesetz, Vorschrift für Vorschrift (englisch)",
     "source": "Quelle",
     "own": "eigene Berechnung. Die Sitze entsprechen dem amtlichen Ergebnis.",
     "built": "Erstellt am",
     "views": "Ansicht",
-    "chamber": "Landtag",
+    "chamber": "Sitze",
     "numbers": "Tabelle",
-    "details": "Mehr"
+    "details": "Mehr",
+    "lead": "Das Gesetz führt in {steps} Schritten von den Stimmen zu den Sitzen. Jeder folgt einer Vorschrift. Wähle einen Schritt, um zu sehen, was danach feststand.",
+    "change": "Dieses Gesetz ändern",
+    "lists": "Bezirke",
+    "list_table": "Sitze jeder Liste",
+    "list_caption": "Die Tabelle zeigt die Sitze jeder Liste nach dem gewählten Schritt. Eine Partei mit einer Liste für ganz Berlin steht in der letzten Zeile.",
+    "list_none": "Die Sitze kommen erst in einem späteren Schritt auf die Listen.",
+    "whole": "eine Liste für Berlin",
+    "given": "Die Erststimmen stehen nicht in der veröffentlichten Datei. Wer die Wahlkreise gewann, ist dem Endbericht entnommen.",
+    "no_licence": "keine Lizenz angegeben",
+    "independent": "ohne Partei"
   },
   "phases": {
     "frame": "Rahmen",
@@ -52,11 +59,19 @@
     "seats_list": "von der Liste",
     "overhang": "Überhang"
   },
-  "elections": {
-    "sachsen-anhalt-2021": {
-      "title": "Landtag von Sachsen-Anhalt, 6. Juni 2021",
-      "lead": "Das Gesetz führt in {steps} Schritten von den Stimmen zu den Sitzen. Jeder folgt einer Vorschrift. Wähle einen Schritt, um zu sehen, was danach feststand."
-    }
+  "bodies": {
+    "de.st.landtag": "Landtag von Sachsen-Anhalt",
+    "de.mv.landtag": "Landtag von Mecklenburg-Vorpommern",
+    "de.be.abgeordnetenhaus": "Abgeordnetenhaus von Berlin"
+  },
+  "lands": {
+    "sachsen-anhalt": "Sachsen-Anhalt",
+    "mecklenburg-vorpommern": "Mecklenburg-Vorpommern",
+    "berlin": "Berlin"
+  },
+  "index": {
+    "title": "Wahlen",
+    "lead": "{count} Wahlen, jede aus ihren Stimmen nach dem Gesetz ihres Tages berechnet. Die Sitze entsprechen dem amtlichen Ergebnis."
   },
   "steps": {
     "SetChamberSize": {
@@ -67,17 +82,49 @@
       "title": "Erststimmen zählen",
       "text": "Die Erststimmen werden in jedem der {units} Wahlkreise zusammengezählt."
     },
-    "SumVotes.party": {
+    "SumVotes.party.land": {
       "title": "Zweitstimmen zählen",
       "text": "Die Zweitstimmen werden im ganzen Land zusammengezählt."
     },
+    "SumVotes.party.bezirk": {
+      "title": "Zweitstimmen zählen",
+      "text": "Die Zweitstimmen werden in jedem der {parts} Bezirke zusammengezählt."
+    },
+    "SumVotes.party.stadthaelfte": {
+      "title": "Je Stadthälfte zählen",
+      "text": "Die Zweitstimmen werden noch einmal für die westliche und die östliche Hälfte Berlins zusammengezählt."
+    },
+    "SumCastVotes": {
+      "title": "Alle Stimmen zählen",
+      "text": "{cast} Zweitstimmen wurden abgegeben, ungültige eingeschlossen. An ihnen wird die Sperrklausel gemessen."
+    },
+    "SumCastVotesPerUnit": {
+      "title": "Alle Stimmen je Hälfte",
+      "text": "Die in jeder Hälfte Berlins abgegebenen Zweitstimmen werden gezählt, ungültige eingeschlossen. An ihnen wird die Sperrklausel gemessen."
+    },
     "ElectOnePerUnit": {
       "title": "Wahlkreise vergeben",
-      "text": "In jedem Wahlkreis gewinnt, wer die meisten Erststimmen hat. Die {party} gewinnt {won} von {units}."
+      "text": "In jedem Wahlkreis gewinnt, wer die meisten Erststimmen hat. Die meisten der {units} Wahlkreise gehen an {party}: {won}."
     },
-    "ApplyThreshold": {
+    "ApplyThreshold.valid": {
       "title": "Sperrklausel anwenden",
-      "text": "Parteien unter 5&nbsp;% der gültigen Zweitstimmen erhalten keine Sitze. {passed} von {number} Parteien liegen darüber."
+      "text": "Eine Partei braucht {share}&nbsp;% der gültigen Zweitstimmen. {passed} von {number} Parteien nehmen teil."
+    },
+    "ApplyThreshold.valid.units": {
+      "title": "Sperrklausel anwenden",
+      "text": "Eine Partei braucht {share}&nbsp;% der gültigen Zweitstimmen oder gewonnene Wahlkreise (mindestens {number_unit_seats}). {passed} von {number} Parteien nehmen teil."
+    },
+    "ApplyThreshold.cast": {
+      "title": "Sperrklausel anwenden",
+      "text": "Eine Partei braucht {share}&nbsp;% aller abgegebenen Zweitstimmen, ungültige eingeschlossen. {passed} von {number} Parteien nehmen teil."
+    },
+    "ApplyThreshold.cast.units": {
+      "title": "Sperrklausel anwenden",
+      "text": "Eine Partei braucht {share}&nbsp;% aller abgegebenen Zweitstimmen, ungültige eingeschlossen, oder gewonnene Wahlkreise (mindestens {number_unit_seats}). {passed} von {number} Parteien nehmen teil."
+    },
+    "ApplyThresholdPerPart": {
+      "title": "Sperrklausel anwenden",
+      "text": "Eine Partei braucht {share}&nbsp;% der Zweitstimmen in einer Hälfte Berlins oder gewonnene Wahlkreise (mindestens {number_unit_seats}). {passed} von {number} Parteien nehmen teil."
     },
     "SetSeatsToApportion": {
       "title": "Zu verteilende Sitze",
@@ -85,23 +132,223 @@
     },
     "ApportionSeats": {
       "title": "Sitze verteilen",
-      "text": "Jede Partei erhält die Sitze, die ihren Stimmen entsprechen, nach Hare/Niemeyer."
+      "text": "Jede Partei erhält die Sitze, die ihren Stimmen entsprechen. Das Verfahren ist {method}."
+    },
+    "ApportionToLists": {
+      "title": "Auf die Listen verteilen",
+      "text": "Eine Partei mit Bezirkslisten teilt ihre Sitze nach ihren Stimmen in jedem Bezirk auf. Das Verfahren ist {method}."
+    },
+    "ApportionToLists.held": {
+      "title": "Auf die Listen verteilen",
+      "text": "Die Sitze einer Partei werden noch einmal auf ihre Listen verteilt. Keine Liste erhält weniger, als sie schon hatte."
     },
     "DeductUnitSeats": {
       "title": "Wahlkreise abziehen",
-      "text": "Der {party} stehen {owed} Sitze zu, und sie hat {won} Wahlkreise gewonnen. Ihr Überhang ist {overhang}."
+      "text": "Nach Stimmen stehen {party} {owed} Sitze zu, gewonnen sind {won} Wahlkreise. Der Überhang ist {overhang}, bei allen Parteien zusammen {over}."
+    },
+    "DeductUnitSeats.none": {
+      "title": "Wahlkreise abziehen",
+      "text": "Keine Partei hat mehr Wahlkreise gewonnen, als ihr Sitze zustehen. Es gibt keinen Überhang."
+    },
+    "DeductUnitSeatsPerList": {
+      "title": "Je Liste Wahlkreise abziehen",
+      "text": "Die gewonnenen Wahlkreise werden von den Sitzen jeder Liste abgezogen. Nach Stimmen stehen {party} {owed} Sitze zu, gewonnen sind {won} Wahlkreise. Der Überhang aller Listen ist {overhang}, bei allen Parteien zusammen {over}."
+    },
+    "DeductUnitSeatsPerList.none": {
+      "title": "Je Liste Wahlkreise abziehen",
+      "text": "Die gewonnenen Wahlkreise werden von den Sitzen jeder Liste abgezogen. Keine Liste hat mehr davon als Sitze. Es gibt keinen Überhang."
     },
     "SetCaucusSizeFromAllVotes": {
       "title": "Fraktionsstärke",
       "text": "Eine Fraktion braucht {caucus} Mitglieder."
     },
     "RaiseChamberSize": {
-      "title": "Landtag vergrößern",
-      "text": "Für jeden Sitz Überhang kommen zwei Sitze hinzu. Der Landtag hat jetzt {size} Sitze."
+      "title": "Parlament vergrößern",
+      "text": "Für jeden Sitz Überhang kommen Sitze hinzu: {factor}. Das Parlament hat jetzt {size} Sitze."
+    },
+    "RaiseByOverhang": {
+      "title": "Solange es Überhang gibt",
+      "text": "Das Parlament wird vergrößert und die Sitze werden neu verteilt."
+    },
+    "RaiseByOverhang.skipped": {
+      "title": "Keine weitere Runde",
+      "text": "Es gibt keinen Überhang, der ein größeres Parlament verlangt. Es bleibt bei {size} Sitzen."
+    },
+    "RaiseUntilBalanced": {
+      "title": "Einen Sitz hinzufügen",
+      "text": "Das Parlament wird um einen Sitz größer, weil Überhang besteht oder die Zahl der Sitze gerade ist. Es hat jetzt {size} Sitze ohne Überhang."
+    },
+    "RaiseUntilBalanced.skipped": {
+      "title": "An der Grenze anhalten",
+      "text": "Ein weiterer Sitz brauchte mehr Ausgleichssitze, als das Gesetz erlaubt, nämlich {limit} je Sitz des ersten Überhangs. Es bleibt bei {size} Sitzen."
+    },
+    "RaiseInProportion": {
+      "title": "Einmal vergrößern",
+      "text": "Das Parlament wird so groß, dass jede Partei wieder ihren Anteil hat. Es hat jetzt {size} Sitze."
+    },
+    "RaiseInProportion.skipped": {
+      "title": "Keine Vergrößerung",
+      "text": "Es gibt keinen Überhang, also bleibt es bei {size} Sitzen."
+    },
+    "RaiseListsByVotesLeft": {
+      "title": "Neue Sitze auf die Listen",
+      "text": "Die Sitze, die eine Partei gewinnt, gehen an ihre Listen, nach den Stimmen, die nach ihren Wahlkreisen übrig sind."
+    },
+    "RaiseListsFromUnitSeats": {
+      "title": "Neu auf die Listen verteilen",
+      "text": "Die Sitze einer Partei werden noch einmal auf ihre Listen verteilt. Jede Liste behält mindestens ihre Wahlkreise."
     },
     "FormChamber": {
-      "title": "Landtag bilden",
-      "text": "Der Landtag hat {size} Mitglieder."
+      "title": "Parlament bilden",
+      "text": "{members} Mitglieder sind gewählt."
     }
+  },
+  "rules": {
+    "SetChamberSize": "Die Größe, die das Gesetz dem Parlament gibt, bevor es um Überhang geht.",
+    "SumVotes": "Zählt die Stimmen einer Art für die Gebiete zusammen, die das Gesetz nennt.",
+    "SumCastVotes": "Zählt alle abgegebenen Zweitstimmen, auch die ungültigen.",
+    "SumCastVotesPerUnit": "Zählt alle abgegebenen Zweitstimmen je Stadthälfte, auch die ungültigen.",
+    "ElectOnePerUnit": "Gibt den Sitz jedes Wahlkreises an die Person mit den meisten Erststimmen.",
+    "ApplyThreshold": "Entscheidet, welche Parteien teilnehmen. Für ein Gesetz ohne Sperrklausel setze den Anteil auf 0, statt den Schritt auszuschalten, denn die Schritte danach arbeiten mit seinem Ergebnis.",
+    "ApplyThresholdPerPart": "Entscheidet, welche Parteien teilnehmen. Der Anteil genügt in einer Hälfte Berlins.",
+    "SetSeatsToApportion": "Zieht die Sitze ab, die jemand außerhalb der Verteilung gewonnen hat. Der Rest wird verteilt.",
+    "ApportionSeats": "Macht aus den Stimmen jeder Partei ganze Sitze.",
+    "ApportionToLists": "Teilt die Sitze einer Partei auf ihre Listen in den Bezirken auf.",
+    "DeductUnitSeats": "Zieht die gewonnenen Wahlkreise von den Sitzen ab, die einer Partei zustehen. Was sie darüber hinaus gewonnen hat, ist ihr Überhang.",
+    "DeductUnitSeatsPerList": "Zieht die gewonnenen Wahlkreise von den Sitzen jeder Liste ab. Was darüber hinaus gewonnen wurde, ist Überhang.",
+    "SetCaucusSizeFromAllVotes": "Berechnet, wie viele Mitglieder eine Fraktion braucht. Das Gesetz misst daran, wie viel Überhang bleiben darf.",
+    "RaiseChamberSize": "Vergrößert das Parlament für jeden Sitz Überhang.",
+    "RaiseByOverhang": "Wiederholt die Schritte darin, solange es Überhang gibt. Nach den vollen Runden zählt nur ein Überhang von mehr als einer halben Fraktion.",
+    "RaiseUntilBalanced": "Wiederholt die Schritte darin mit jedes Mal einem Sitz mehr, bis kein Überhang bleibt oder die Grenze erreicht ist.",
+    "RaiseInProportion": "Vergrößert das Parlament einmal, bis alle gewonnenen Sitze durch Stimmen gedeckt sind, und führt die Schritte darin aus.",
+    "RaiseListsByVotesLeft": "Gibt die Sitze, die eine Partei gewinnt, an ihre Listen, nach den Stimmen, die nach ihren Wahlkreisen übrig sind.",
+    "RaiseListsFromUnitSeats": "Verteilt die Sitze einer Partei neu auf ihre Listen, mit deren Wahlkreisen als Mindestzahl.",
+    "FormChamber": "Fügt die Gewinner der Wahlkreise und die Sitze von den Listen zusammen."
+  },
+  "settings": {
+    "seats": "Sitze",
+    "share": "Anteil der Stimmen / %",
+    "counts_invalid": "Ungültige Stimmen zählen beim Anteil mit",
+    "number_unit_seats": "Oder so viele gewonnene Wahlkreise",
+    "method": "Verfahren",
+    "keeps_held": "Keine Liste verliert einen Sitz",
+    "number_rounds_full": "Volle Runden",
+    "factor": "Neue Sitze je Sitz Überhang",
+    "limit": "Erlaubte Ausgleichssitze je Sitz Überhang",
+    "has_odd_size": "Die Zahl der Sitze wird ungerade gemacht"
+  },
+  "methods": {
+    "largest_remainder": "Hare/Niemeyer",
+    "majority_first": "Hare/Niemeyer mit Mehrheitsklausel",
+    "d_hondt": "D'Hondt",
+    "sainte_lague": "Sainte-Laguë",
+    "modified_sainte_lague": "Sainte-Laguë, modifiziert",
+    "adams": "Adams",
+    "huntington_hill": "Huntington/Hill",
+    "dean": "Dean",
+    "danish": "Dänisches Verfahren",
+    "imperiali": "Imperiali",
+    "macau": "Macau"
+  },
+  "facts": {
+    "tally": "die Stimmen",
+    "options": "die Namen auf dem Stimmzettel",
+    "hierarchies": "die Gebiete",
+    "lots": "die gezogenen Lose",
+    "lists": "die Listen",
+    "size_chamber": "die Größe des Parlaments",
+    "size_minimum": "die Mindestzahl der Sitze",
+    "erststimme per wahlkreis and option": "die Erststimmen je Wahlkreis",
+    "zweitstimme per bezirk and party": "die Zweitstimmen je Bezirk",
+    "zweitstimme per stadthaelfte and party": "die Zweitstimmen je Stadthälfte",
+    "zweitstimme per land and party": "die Zweitstimmen im Land",
+    "zweitstimme cast": "die Zahl aller abgegebenen Zweitstimmen",
+    "zweitstimme cast per stadthaelfte": "die Zahl aller abgegebenen Zweitstimmen je Stadthälfte",
+    "zweitstimme per bezirk and eligible party": "die teilnehmenden Parteien mit ihren Stimmen je Bezirk",
+    "zweitstimme per land and eligible party": "die teilnehmenden Parteien mit ihren Stimmen im Land",
+    "mandates_unit": "die Gewinner der Wahlkreise",
+    "seats_to_apportion": "die Zahl der zu verteilenden Sitze",
+    "entitlement": "die Sitze nach Stimmen",
+    "lot_entitlement": "das Los um den letzten Sitz",
+    "entitlement_per_list": "die Sitze jeder Liste nach Stimmen",
+    "held_per_list": "die sicheren Sitze jeder Liste",
+    "seats_per_list": "die Sitze aus jeder Liste",
+    "seats_list": "die Sitze von den Listen",
+    "overhang": "der Überhang",
+    "size_caucus": "die Fraktionsstärke",
+    "chamber": "das Parlament"
+  },
+  "change": {
+    "title": "Das Gesetz ändern",
+    "lead": "Ändere eine Zahl, schalte einen Schritt aus, verschiebe ihn oder füge einen hinzu. Die Wahl wird sofort neu gerechnet, mit den echten Stimmen.",
+    "election": "Wahl",
+    "law": "Ausgehen vom Gesetz",
+    "in_force": "in Kraft",
+    "rules": "Regeln des Gesetzes",
+    "steps": "Was geschah",
+    "compare": "Vergleich",
+    "views": "Ansicht",
+    "before": "Wie es war",
+    "after": "Geändertes Gesetz",
+    "other": "Anderes Gesetz",
+    "same": "Unverändert",
+    "seats_before": "wie es war",
+    "seats_after": "geändert",
+    "difference": "Unterschied",
+    "all": "alle Sitze",
+    "table": "Sitze vorher und nachher",
+    "caption": "Das ist ein Gesetz, das niemand beschlossen hat, mit Stimmen, die unter einem anderen abgegeben wurden. Mit einem anderen Gesetz hätten manche vielleicht anders gewählt.",
+    "caption_same": "Nichts ist geändert. Beide Seiten zeigen das amtliche Ergebnis.",
+    "loading": "Das Rechenwerk wird geladen (bis zu 13 MB, einmal) ...",
+    "running": "Die Wahl wird gerechnet ...",
+    "done": "Das Gesetz ist ausführbar.",
+    "broken": "Das Gesetz ist nicht ausführbar. Zu sehen ist noch das letzte Ergebnis.",
+    "stopped": "Die Rechnung ist abgebrochen. Zu sehen ist noch das letzte Ergebnis.",
+    "tie": "Zwei haben denselben Anspruch auf einen Sitz. Das Gesetz verlangt ein Los, und keines wurde gezogen.",
+    "endless": "Die Runden kamen in 20 Sekunden zu keinem Ende, deshalb wurde die Rechnung angehalten.",
+    "failed": "Das Rechenwerk konnte nicht geladen werden. Zu sehen ist weiter das Gesetz, wie es war.",
+    "again": "Noch einmal",
+    "message": "Meldung des Rechenwerks (englisch): {message}",
+    "off": "Ausschalten",
+    "on": "Einschalten",
+    "up": "Früher",
+    "down": "Später",
+    "remove": "Entfernen",
+    "is_off": "aus",
+    "is_new": "neu",
+    "phase_off": "{phase} ausschalten",
+    "phase_on": "{phase} einschalten",
+    "add": "Einen Schritt danach einfügen",
+    "add_choose": "Schritt wählen",
+    "add_none": "Hier passt kein Schritt eines anderen Gesetzes.",
+    "back": "Rückgängig",
+    "reset": "Zurück zum Gesetz",
+    "reset_one": "Zurück auf {value}",
+    "changes": "Was geändert ist",
+    "no_changes": "Noch nichts.",
+    "did_off": "{step}: aus",
+    "did_on": "{step}: an",
+    "did_add": "{step}: hinzugefügt",
+    "did_move": "{step}: verschoben",
+    "did_set": "{step}, {setting}: {value} statt {before}",
+    "twice": "Der Schritt steht zweimal in diesem Gesetz. Eine Einstellung gilt für beide.",
+    "no_settings": "Dieser Schritt hat keine Zahl, die man ändern kann.",
+    "empty_none": "leer: keine solche Regel",
+    "invalid": "Keine Zahl, die hier passt.",
+    "missing": "Nicht ausführbar. Es fehlt: {fact}.",
+    "why_off": "{step} würde es liefern und ist ausgeschaltet.",
+    "why_later": "{step} liefert es erst später.",
+    "why_blocked": "{step} würde es liefern und ist selbst nicht ausführbar.",
+    "why_none": "Kein Schritt dieses Gesetzes liefert es.",
+    "why_empty": "Alle Schritte darin sind ausgeschaltet.",
+    "yes": "ja",
+    "no": "nein",
+    "none": "keine",
+    "to_election": "Die Wahl Schritt für Schritt",
+    "is_blocked": "geht nicht",
+    "is_changed": "geändert",
+    "address": "Die Adresse dieser Seite enthält das geänderte Gesetz. Sie lässt sich speichern und verschicken.",
+    "bad_link": "Das Gesetz in dieser Adresse ist hier nicht zu gebrauchen. Gezeigt wird das geltende.",
+    "caption_other": "Dieses Gesetz galt in einem anderen Jahr oder einem anderen Land. Die Stimmen wurden unter dem geltenden abgegeben. Mit einem anderen hätten manche vielleicht anders gewählt."
   }
 }

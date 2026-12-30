@@ -5,13 +5,7 @@
 
   const language = $derived(getLanguage(page.url.pathname));
   const texts = $derived(TEXTS[language].error);
-  const elections = $derived(Object.entries(TEXTS[language].elections));
-
-  function getAddress(election: string): string {
-    return language === 'de'
-      ? resolve('/de/elections/[election]', { election })
-      : resolve('/elections/[election]', { election });
-  }
+  const elections = $derived(language === 'de' ? resolve('/de/elections') : resolve('/elections'));
 </script>
 
 <svelte:head><title>{texts.title}</title></svelte:head>
@@ -22,13 +16,7 @@
   {#if page.status !== 404}
     <button onclick={() => location.reload()}>{texts.again}</button>
   {/if}
-  <ul>
-    {#each elections as [slug, election] (slug)}
-      <li>
-        <a href={getAddress(slug)}>{election.title}</a>
-      </li>
-    {/each}
-  </ul>
+  <p><a href={elections}>{TEXTS[language].index.title}</a></p>
 </main>
 
 <style>
@@ -38,7 +26,7 @@
     border: 1px solid var(--control);
     border-radius: 4px;
   }
-  li {
+  a {
     line-height: 44px;
   }
 </style>

@@ -1,0 +1,400 @@
+/* The page that is one screen: choices left, the picture in the middle, the chosen thing right.
+   Shared by the page of an election and the one on which a law is changed. */
+.screen {
+  /* One screen: the picture in the middle, a panel on each side that scrolls by itself. */
+  & {
+    display: grid;
+    grid-template-columns: 372px minmax(0, 1fr) 300px;
+    height: calc(100svh - 53px);
+  }
+  .list,
+  .state,
+  aside {
+    overflow-y: auto;
+    padding: 24px;
+  }
+  /* a scroll bar that comes and goes would change the width of the panel */
+  .list,
+  aside {
+    scrollbar-gutter: stable;
+  }
+  .list {
+    border-right: 1px solid var(--line);
+  }
+  aside {
+    border-left: 1px solid var(--line);
+    font-size: var(--size-list);
+  }
+  h1 {
+    font-size: var(--size-section);
+    margin: 0 0 8px;
+  }
+  .lead {
+    margin: 0 0 24px;
+    font-size: var(--size-list);
+    color: var(--muted);
+  }
+
+  /* the steps */
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--size-list);
+  }
+  li.phase:not(:first-child) {
+    border-top: 1px solid var(--line);
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .name,
+  .round {
+    display: block;
+    font-size: var(--size-small);
+    line-height: 22px;
+  }
+  .name {
+    font-weight: 600;
+  }
+  .round {
+    color: var(--faint);
+    padding-left: 48px;
+  }
+  li button {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    gap: 8px;
+    width: 100%;
+    padding: 3px 8px 3px 0;
+    align-items: baseline;
+  }
+  li.in button {
+    padding-left: 16px;
+  }
+  .number {
+    font-size: var(--size-small);
+    color: var(--muted);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .provision {
+    font-size: var(--size-law);
+    color: var(--law);
+    white-space: nowrap;
+  }
+  li button:hover .title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  li button[aria-current] {
+    background: var(--law-soft);
+  }
+  li button[aria-current] .title {
+    font-weight: 600;
+  }
+
+  /* the picture and its two views */
+  .state {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    row-gap: 16px;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+  }
+  .size {
+    margin: 0;
+  }
+  output {
+    font-size: var(--size-number);
+    line-height: 1;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .views {
+    display: flex;
+    border: 1px solid var(--control);
+    border-radius: 4px;
+  }
+  .views button {
+    min-width: 88px;
+    height: 42px;
+    padding: 0 12px;
+    text-align: center;
+    white-space: nowrap;
+    font-size: var(--size-list);
+  }
+  .views button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  /* both views lie in the same place */
+  .view {
+    grid-area: 2 / 1;
+    min-width: 0;
+    align-self: center;
+  }
+  .off {
+    visibility: hidden;
+  }
+  .drawing {
+    display: flex;
+    justify-content: center;
+  }
+  /* as large as the window allows, in the shape of the drawing */
+  .drawing svg {
+    width: min(100%, 860px, (100svh - 330px) * 1.88);
+    height: auto;
+    /* chambers of two sizes differ by a hair in height; all take the room of the tallest */
+    aspect-ratio: var(--shape, auto);
+  }
+  /* the number above says it, in the language of the page */
+  .drawing .label {
+    display: none;
+  }
+  .key {
+    margin-top: 16px;
+    justify-items: center;
+    font-size: var(--size-list);
+  }
+  .key p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .source {
+    margin: 0;
+    font-size: var(--size-small);
+    color: var(--muted);
+  }
+  .box {
+    width: 100%;
+    max-width: 860px;
+    justify-self: center;
+    overflow-x: auto;
+    /* a shadow only at the edge where more follows */
+    background:
+      linear-gradient(90deg, var(--paper) 30%, transparent) 0 0 / 32px 100% no-repeat local,
+      linear-gradient(270deg, var(--paper) 30%, transparent) 100% 0 / 32px 100% no-repeat local,
+      linear-gradient(90deg, var(--line), transparent) 0 0 / 12px 100% no-repeat scroll,
+      linear-gradient(270deg, var(--line), transparent) 100% 0 / 12px 100% no-repeat scroll;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--size-list);
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    caption-side: bottom;
+    text-align: left;
+    font-size: var(--size-small);
+    color: var(--muted);
+    padding-top: 8px;
+  }
+  thead th {
+    font-weight: 400;
+    font-size: var(--size-small);
+    color: var(--muted);
+    text-align: right;
+    vertical-align: bottom;
+    padding: 0 8px 8px;
+    line-height: 1.3;
+  }
+  thead th:nth-child(2) {
+    min-width: 80px;
+  }
+  td {
+    text-align: right;
+    padding: 7px 8px;
+  }
+  tbody th {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  thead th:first-child,
+  tbody th {
+    text-align: left;
+    padding-left: 0;
+  }
+  tbody tr {
+    border-top: 1px solid var(--line);
+  }
+  .lists td,
+  .lists tbody th {
+    padding-block: 3px;
+  }
+  .lists thead th:nth-child(2) {
+    min-width: 0;
+  }
+  td.new {
+    background: var(--law-soft);
+  }
+  td.none,
+  tr.out > * {
+    color: var(--faint);
+  }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    border: 1px solid var(--muted);
+  }
+
+  /* the chosen step */
+  .move {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 24px;
+  }
+  .move button {
+    flex: 1;
+    height: 44px;
+    border: 1px solid var(--control);
+    border-radius: 4px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .move button:disabled {
+    color: var(--faint);
+    border-color: var(--line);
+    cursor: default;
+  }
+  .stack {
+    display: grid;
+  }
+  .stack > * {
+    grid-area: 1 / 1;
+  }
+  .hidden {
+    visibility: hidden;
+  }
+  .stack h2 {
+    font-size: var(--size-text);
+    margin: 0;
+  }
+  aside .stack p {
+    margin: 8px 0 0;
+  }
+  .stack .law {
+    color: var(--law);
+  }
+  .more {
+    margin: 24px 0 0;
+  }
+  .more a {
+    line-height: 44px;
+  }
+  details {
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  summary {
+    line-height: 44px;
+    cursor: pointer;
+  }
+  details p {
+    margin: 0 0 8px;
+  }
+  .label {
+    font-size: var(--size-small);
+    color: var(--muted);
+  }
+  details .label {
+    margin: 0;
+  }
+  .facts {
+    font: var(--size-small) / 1.5 var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+
+  /* Too narrow or too low for one screen: the page scrolls, the right panel goes under the
+     picture. */
+  @media (max-width: 1160px), (max-height: 640px) {
+    & {
+      grid-template-columns: 372px minmax(0, 1fr);
+      height: auto;
+    }
+    .list,
+    .state,
+    aside {
+      overflow: visible;
+    }
+    .list {
+      grid-row: span 2;
+    }
+    .drawing svg {
+      width: min(100%, 640px);
+    }
+    aside {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 820px) {
+    & {
+      display: flex;
+      flex-direction: column;
+      padding: 0 16px 76px;
+    }
+    .list,
+    .state,
+    aside {
+      display: contents;
+    }
+    h1 {
+      margin-top: 16px;
+    }
+    .lead {
+      margin-bottom: 16px;
+    }
+    .view {
+      align-self: stretch;
+      margin-top: 16px;
+    }
+    .off {
+      display: none;
+    }
+    aside .stack {
+      margin-top: 24px;
+    }
+    .list h2,
+    ol {
+      order: 1;
+    }
+    .list h2 {
+      margin-top: 32px;
+    }
+    .source {
+      order: 2;
+      margin-top: 24px;
+    }
+    li button {
+      min-height: 44px;
+      align-items: center;
+    }
+    /* bold would need a second line here and push the rest down */
+    li button[aria-current] .title {
+      font-weight: 400;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .move {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+      padding: 8px 16px;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+    }
+    details a {
+      line-height: 44px;
+    }
+  }
+}

@@ -3,24 +3,31 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { cite, fill, TEXTS, type Language } from '#lib/language.ts';
-  import type { Column, Election, StepEntry } from '#lib/types.ts';
+  import type { Column, Election } from '#lib/types.ts';
+  import { getPhase, getProvision, getStepText, getStepTitle, getTitle } from '#lib/words.ts';
+  import Seats from './Seats.svelte';
+  import './screen.css';
 
-  let { election, language }: { election: Election; language: Language } = $props();
+  let {
+    election,
+    language,
+    change
+  }: { election: Election; language: Language; change: string } = $props();
 
   const COLUMNS: Column[] = ['votes', 'share', 'won', 'entitlement', 'seats_list', 'overhang'];
 
   const texts = $derived(TEXTS[language]);
-  const own = $derived(texts.elections[election.slug as keyof typeof texts.elections]);
+  const title = $derived(getTitle(election, language));
   const steps = $derived(election.steps);
   const last = $derived(steps.length - 1);
-  const lead = $derived(fill(own.lead, { steps: String(steps.length) }));
+  const lead = $derived(fill(texts.page.lead, { steps: String(steps.length) }));
 
   // null until a step is chosen: the page opens with the result
   let chosen = $state<number | null>(null);
   const at = $derived(chosen ?? last);
   const step = $derived(steps[at]);
-  // the two views of the same state
-  let view = $state<'chamber' | 'numbers'>('chamber');
+  // the views of the same state
+  let view = $state<'chamber' | 'numbers' | 'lists'>('chamber');
   let list: HTMLOListElement;
   let panel: HTMLElement;
 
@@ -29,20 +36,23 @@
     new Intl.NumberFormat(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   );
 
-  function getTitle(entry: StepEntry): string {
-    return texts.steps[entry.text as keyof typeof texts.steps].title;
-  }
-  function getText(entry: StepEntry): string {
-    const values = Object.fromEntries(
-      Object.entries(entry.values).map(([name, value]) => [
-        name,
-        typeof value === 'number' ? whole.format(value) : value
-      ])
+  // the shape of the tallest chamber, whose room all of them take
+  const shape = $derived.by(() => {
+    const boxes = Object.values(election.drawings).map((drawing) =>
+      (/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(drawing) ?? []).slice(1).map(Number)
     );
-    return fill(texts.steps[entry.text as keyof typeof texts.steps].text, values);
-  }
-  function getPhase(entry: StepEntry): string {
-    return texts.phases[entry.phase as keyof typeof texts.phases];
+    const [width, height] = boxes.reduce((most, box) => (box[1] / box[0] > most[1] / most[0] ? box : most));
+    return `${width} / ${height}`;
+  });
+  const hasRounds = $derived(steps.some((entry) => (entry.round ?? 0) > 1));
+  const places = $derived(Object.entries(election.places));
+  const table = $derived(step.lists === null ? null : election.lists[step.lists]);
+  // a party with one list for the whole has no seats in a single unit
+  const withOneList = $derived(
+    election.parties.filter((party) => election.lists.some((its) => '' in (its[party.id] ?? {})))
+  );
+  function getSeats(party: string, unit: string): number | undefined {
+    return table?.[party]?.[unit];
   }
 
   /** Choose the step the address names, `#step-8`; any other address keeps what is shown. */
@@ -80,29 +90,31 @@
 <svelte:window onhashchange={follow} />
 
 <svelte:head>
-  <title>{own.title} | wahlwerk</title>
+  <title>{title} | wahlwerk</title>
   <meta name="description" content={lead} />
-  <meta property="og:title" content={own.title} />
+  <meta property="og:title" content={title} />
   <meta property="og:description" content={lead} />
 </svelte:head>
 
-<main>
+<main class="screen">
   <section class="list" bind:this={panel}>
-  <h1>{own.title}</h1>
-  <p class="lead">{lead}</p>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
     <h2>{texts.page.steps}</h2>
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <ol bind:this={list} onkeydown={move}>
       {#each steps as entry, place (place)}
         {const before = $derived(steps[place - 1])}
         <li class={{ phase: entry.phase !== before?.phase, in: entry.round !== null }}>
-          {#if entry.phase !== before?.phase}<span class="name">{getPhase(entry)}</span>{/if}
-          {#if entry.round !== null && entry.round !== before?.round}
+          {#if entry.phase !== before?.phase}<span class="name">{getPhase(entry.phase, language)}</span>{/if}
+          {#if entry.round !== null && entry.round !== before?.round && hasRounds}
             <span class="round">{texts.page.round} {entry.round}</span>
           {/if}
           <button onclick={() => choose(place)} aria-current={place === at ? 'step' : undefined}>
-            <span class="number">{place + 1}</span><span class="title">{getTitle(entry)}</span>
-            <span class="provision">{cite(entry.provision, language)}</span>
+            <span class="number">{place + 1}</span><span class="title"
+              >{getStepTitle(entry.text, language)}</span
+            >
+            <span class="provision">{cite(entry.provision ?? '', language)}</span>
           </button>
         </li>
       {/each}
@@ -111,7 +123,7 @@
 
   <section class="state">
     <div class="top">
-      <p class="size"><output>{step.size}</output> {texts.page.seats}</p>
+      <p class="size"><output>{at === last ? election.size : (step.size ?? '')}</output> {texts.page.seats}</p>
       <div class="views" role="group" aria-label={texts.page.views}>
         <button onclick={() => (view = 'chamber')} aria-pressed={view === 'chamber'}>
           {texts.page.chamber}
@@ -119,22 +131,22 @@
         <button onclick={() => (view = 'numbers')} aria-pressed={view === 'numbers'}>
           {texts.page.numbers}
         </button>
+        {#if places.length}
+          <button onclick={() => (view = 'lists')} aria-pressed={view === 'lists'}>
+            {texts.page.lists}
+          </button>
+        {/if}
       </div>
     </div>
 
     <div class={{ view: true, off: view !== 'chamber' }}>
       <!-- eslint-disable-next-line svelte/no-at-html-tags -- drawn by the engine -->
-      <div class="drawing">{@html election.drawings[at === last ? 'formed' : step.size]}</div>
+      <div class="drawing" style:--shape={shape}>{@html election.drawings[at === last ? 'formed' : (step.size ?? '')]}</div>
       <div class="stack key">
         <p class={{ hidden: at === last }} aria-hidden={at === last}>{texts.page.open}</p>
-        <ul class={{ hidden: at !== last }} aria-hidden={at !== last}>
-          {#each election.parties as party (party.id)}
-            <li>
-              <span class="dot" style={`background:light-dark(${party.colors[0]},${party.colors[1]})`}
-              ></span>{party.name} {party.seats}
-            </li>
-          {/each}
-        </ul>
+        <div class={{ hidden: at !== last }} aria-hidden={at !== last}>
+          <Seats result={election} {language} />
+        </div>
       </div>
     </div>
 
@@ -179,9 +191,57 @@
       </table>
     </div>
 
+    {#if places.length}
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div
+        class={{ view: true, box: true, off: view !== 'lists' }}
+        role="region"
+        aria-label={texts.page.list_table}
+        tabindex={view === 'lists' ? 0 : -1}
+      >
+        <table class="lists">
+          <caption>
+            <span class="stack">
+              <span class={{ hidden: !table }} aria-hidden={!table}>{texts.page.list_caption}</span>
+              <span class={{ hidden: table }} aria-hidden={!!table}>{texts.page.list_none}</span>
+            </span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Bezirk</th>
+              {#each election.parties as party (party.id)}<th scope="col">{party.name}</th>{/each}
+            </tr>
+          </thead>
+          <tbody>
+            {#each places as [unit, name] (unit)}
+              <tr>
+                <th scope="row">{name}</th>
+                {#each election.parties as party (party.id)}
+                  {const seats = $derived(getSeats(party.id, unit))}
+                  <td class={{ none: seats === undefined }}>{seats ?? '–'}</td>
+                {/each}
+              </tr>
+            {/each}
+            {#if withOneList.length}
+              <tr>
+                <th scope="row">{texts.page.whole}</th>
+                {#each election.parties as party (party.id)}
+                  {const seats = $derived(getSeats(party.id, ''))}
+                  <td class={{ none: seats === undefined }}>{seats ?? '–'}</td>
+                {/each}
+              </tr>
+            {/if}
+          </tbody>
+        </table>
+      </div>
+    {/if}
+
     <p class="source">
       {texts.page.source}: <a href={election.source.url}>{election.source.publisher}</a>,
-      {election.source.licence}, {texts.page.own}
+      {election.source.licence === 'keine Lizenz angegeben'
+        ? texts.page.no_licence
+        : election.source.licence}, {texts.page.own}
+      {#if election.winners === 'given'}{texts.page.given}{/if}
       {texts.page.built}
       {election.built}.
     </p>
@@ -197,13 +257,14 @@
     <div class="stack" aria-live="polite">
       {#each steps as entry, place (place)}
         <div class={{ hidden: place !== at }} aria-hidden={place !== at}>
-          <h2>{place + 1}. {getTitle(entry)}</h2>
+          <h2>{place + 1}. {getStepTitle(entry.text, language)}</h2>
           <!-- eslint-disable-next-line svelte/no-at-html-tags -- our own texts -->
-          <p>{@html getText(entry)}</p>
-          <p class="law">{cite(entry.provision, language)} {election.law.short}</p>
+          <p>{@html getStepText(entry, language)}</p>
+          <p class="law">{getProvision(entry.provision, election.law.short, language)}</p>
         </div>
       {/each}
     </div>
+    <p class="more"><a href={change}>{texts.page.change}</a></p>
     <details>
       <summary>{texts.page.details}</summary>
       <p><a href={election.law.docs}>{texts.page.docs}</a></p>
@@ -212,388 +273,3 @@
     </details>
   </aside>
 </main>
-<style>
-  /* One screen: the picture in the middle, a panel on each side that scrolls by itself. */
-  main {
-    display: grid;
-    grid-template-columns: 372px minmax(0, 1fr) 300px;
-    height: calc(100svh - 53px);
-  }
-  .list,
-  .state,
-  aside {
-    overflow-y: auto;
-    padding: 24px;
-  }
-  .list {
-    border-right: 1px solid var(--line);
-  }
-  aside {
-    border-left: 1px solid var(--line);
-    font-size: var(--size-list);
-  }
-  h1 {
-    font-size: var(--size-section);
-    margin: 0 0 8px;
-  }
-  .lead {
-    margin: 0 0 24px;
-    font-size: var(--size-list);
-    color: var(--muted);
-  }
-
-  /* the steps */
-  ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    font-size: var(--size-list);
-  }
-  li.phase:not(:first-child) {
-    border-top: 1px solid var(--line);
-    margin-top: 8px;
-    padding-top: 8px;
-  }
-  .name,
-  .round {
-    display: block;
-    font-size: var(--size-small);
-    line-height: 22px;
-  }
-  .name {
-    font-weight: 600;
-  }
-  .round {
-    color: var(--faint);
-    padding-left: 48px;
-  }
-  li button {
-    display: grid;
-    grid-template-columns: 24px 1fr auto;
-    gap: 8px;
-    width: 100%;
-    padding: 3px 8px 3px 0;
-    align-items: baseline;
-  }
-  li.in button {
-    padding-left: 16px;
-  }
-  .number {
-    font-size: var(--size-small);
-    color: var(--muted);
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-  .provision {
-    font-size: var(--size-law);
-    color: var(--law);
-    white-space: nowrap;
-  }
-  li button:hover .title {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-  }
-  li button[aria-current] {
-    background: var(--law-soft);
-  }
-  li button[aria-current] .title {
-    font-weight: 600;
-  }
-
-  /* the picture and its two views */
-  .state {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    row-gap: 16px;
-  }
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-  }
-  .size {
-    margin: 0;
-  }
-  output {
-    font-size: var(--size-number);
-    line-height: 1;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-  .views {
-    display: flex;
-    border: 1px solid var(--control);
-    border-radius: 4px;
-  }
-  .views button {
-    min-width: 88px;
-    height: 42px;
-    padding: 0 12px;
-    text-align: center;
-    white-space: nowrap;
-    font-size: var(--size-list);
-  }
-  .views button[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  /* both views lie in the same place */
-  .view {
-    grid-area: 2 / 1;
-    min-width: 0;
-    align-self: center;
-  }
-  .off {
-    visibility: hidden;
-  }
-  .drawing {
-    display: flex;
-    justify-content: center;
-  }
-  /* as large as the window allows, in the shape of the drawing */
-  .drawing :global(svg) {
-    width: min(100%, 860px, (100svh - 330px) * 1.88);
-    height: auto;
-  }
-  /* the number above says it, in the language of the page */
-  .drawing :global(.label) {
-    display: none;
-  }
-  .key {
-    margin-top: 16px;
-    justify-items: center;
-    font-size: var(--size-list);
-  }
-  .key p {
-    margin: 0;
-    color: var(--muted);
-  }
-  .key ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px 24px;
-    font-variant-numeric: tabular-nums;
-  }
-  .source {
-    margin: 0;
-    font-size: var(--size-small);
-    color: var(--muted);
-  }
-  .box {
-    width: 100%;
-    max-width: 860px;
-    justify-self: center;
-    overflow-x: auto;
-    /* a shadow only at the edge where more follows */
-    background:
-      linear-gradient(90deg, var(--paper) 30%, transparent) 0 0 / 32px 100% no-repeat local,
-      linear-gradient(270deg, var(--paper) 30%, transparent) 100% 0 / 32px 100% no-repeat local,
-      linear-gradient(90deg, var(--line), transparent) 0 0 / 12px 100% no-repeat scroll,
-      linear-gradient(270deg, var(--line), transparent) 100% 0 / 12px 100% no-repeat scroll;
-  }
-  table {
-    border-collapse: collapse;
-    width: 100%;
-    font-size: var(--size-list);
-    font-variant-numeric: tabular-nums;
-  }
-  caption {
-    caption-side: bottom;
-    text-align: left;
-    font-size: var(--size-small);
-    color: var(--muted);
-    padding-top: 8px;
-  }
-  thead th {
-    font-weight: 400;
-    font-size: var(--size-small);
-    color: var(--muted);
-    text-align: right;
-    vertical-align: bottom;
-    padding: 0 8px 8px;
-    line-height: 1.3;
-  }
-  thead th:nth-child(2) {
-    min-width: 80px;
-  }
-  td {
-    text-align: right;
-    padding: 7px 8px;
-  }
-  tbody th {
-    font-weight: 400;
-    white-space: nowrap;
-  }
-  thead th:first-child,
-  tbody th {
-    text-align: left;
-    padding-left: 0;
-  }
-  tbody tr {
-    border-top: 1px solid var(--line);
-  }
-  td.new {
-    background: var(--law-soft);
-  }
-  td.none,
-  tr.out > * {
-    color: var(--faint);
-  }
-  .dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-right: 8px;
-    border: 1px solid var(--muted);
-  }
-
-  /* the chosen step */
-  .move {
-    display: flex;
-    gap: 8px;
-    margin: 0 0 24px;
-  }
-  .move button {
-    flex: 1;
-    height: 44px;
-    border: 1px solid var(--control);
-    border-radius: 4px;
-    text-align: center;
-    white-space: nowrap;
-  }
-  .move button:disabled {
-    color: var(--faint);
-    border-color: var(--line);
-    cursor: default;
-  }
-  .stack {
-    display: grid;
-  }
-  .stack > * {
-    grid-area: 1 / 1;
-  }
-  .hidden {
-    visibility: hidden;
-  }
-  .stack h2 {
-    font-size: var(--size-text);
-    margin: 0;
-  }
-  aside .stack p {
-    margin: 8px 0 0;
-  }
-  .stack .law {
-    color: var(--law);
-  }
-  details {
-    margin-top: 24px;
-    border-top: 1px solid var(--line);
-  }
-  summary {
-    line-height: 44px;
-    cursor: pointer;
-  }
-  details p {
-    margin: 0 0 8px;
-  }
-  .label {
-    font-size: var(--size-small);
-    color: var(--muted);
-  }
-  details .label {
-    margin: 0;
-  }
-  .facts {
-    font: var(--size-small) / 1.5 var(--font-mono);
-    overflow-wrap: anywhere;
-  }
-
-  /* Too narrow or too low for one screen: the page scrolls, the right panel goes under the
-     picture. */
-  @media (max-width: 1160px), (max-height: 640px) {
-    main {
-      grid-template-columns: 372px minmax(0, 1fr);
-      height: auto;
-    }
-    .list,
-    .state,
-    aside {
-      overflow: visible;
-    }
-    .list {
-      grid-row: span 2;
-    }
-    .drawing :global(svg) {
-      width: min(100%, 640px);
-    }
-    aside {
-      border-left: 0;
-      border-top: 1px solid var(--line);
-    }
-  }
-  @media (max-width: 820px) {
-    main {
-      display: flex;
-      flex-direction: column;
-      padding: 0 16px 76px;
-    }
-    .list,
-    .state,
-    aside {
-      display: contents;
-    }
-    h1 {
-      margin-top: 16px;
-    }
-    .lead {
-      margin-bottom: 16px;
-    }
-    .view {
-      align-self: stretch;
-      margin-top: 16px;
-    }
-    .off {
-      display: none;
-    }
-    aside .stack {
-      margin-top: 24px;
-    }
-    .list h2,
-    ol {
-      order: 1;
-    }
-    .list h2 {
-      margin-top: 32px;
-    }
-    .source {
-      order: 2;
-      margin-top: 24px;
-    }
-    li button {
-      min-height: 44px;
-      align-items: center;
-    }
-    .key ul {
-      gap: 4px 16px;
-    }
-    .move {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      margin: 0;
-      padding: 8px 16px;
-      background: var(--paper);
-      border-top: 1px solid var(--line);
-    }
-    details a {
-      line-height: 44px;
-    }
-  }
-</style>
