@@ -25,6 +25,7 @@ from wahlwerk.systems import de  # noqa: E402
 
 from archive import take_stock  # noqa: E402
 from official import BERLIN, COMMONS, LANDTAG, get_official  # noqa: E402
+from outlines import get_map  # noqa: E402
 
 FILES = sorted((WEB / "src" / "data" / "elections").glob("*.json"))
 LAWS = json.loads((WEB / "src" / "data" / "laws.json").read_text(encoding="utf-8"))
@@ -61,6 +62,13 @@ def test_every_golden_election_is_shown() -> None:
 def read(path: Path) -> dict[str, Any]:
     election: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
     return election
+
+
+def test_every_election_has_its_place_on_the_map() -> None:
+    drawn = read(WEB / "src" / "data" / "map.json")
+    assert drawn == get_map(WEB.parents[1] / "wahlwerk-data")
+    places = {its["key"] for kind in ("countries", "parts") for its in drawn[kind]}
+    assert {read(path)["body"].rsplit(".", 1)[0] for path in FILES} <= places
 
 
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)

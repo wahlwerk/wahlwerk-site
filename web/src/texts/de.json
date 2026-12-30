@@ -137,7 +137,13 @@
   },
   "index": {
     "title": "Wahlen",
-    "lead": "{count} Wahlen, jede aus ihren Stimmen nach dem Gesetz ihres Tages berechnet. Die Sitze entsprechen dem amtlichen Ergebnis."
+    "lead": "{count} Wahlen, jede aus ihren Stimmen nach dem Gesetz ihres Tages berechnet. Die Sitze entsprechen dem amtlichen Ergebnis.",
+    "choose": "Staat wählen",
+    "all": "Alle Staaten",
+    "count": "{count} Wahlen",
+    "count_one": "1 Wahl",
+    "none": "{name}: noch keine Wahl auf dieser Seite",
+    "source": "Umrisse: Natural Earth"
   },
   "steps": {
     "SetChamberSize": {

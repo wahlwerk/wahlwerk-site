@@ -40,6 +40,7 @@ import workbench  # noqa: E402 -- it lies beside the site, not in a package
 
 from archive import take_stock  # noqa: E402
 from official import get_official  # noqa: E402
+from outlines import get_map  # noqa: E402
 
 ARCHIVE = WEB.parents[1] / "wahlwerk-data"
 DOCS = "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws"
@@ -577,6 +578,7 @@ def main() -> None:
         },
     )
     write_json(WEB / "src" / "data" / "first.json", build_first())
+    write_json(WEB / "src" / "data" / "map.json", get_map(ARCHIVE))
     stock = take_stock(
         ARCHIVE,
         REGISTRY,

@@ -21,6 +21,7 @@ web/
   build.py                  runs the engine, writes src/data/ and static/, checks the texts
   python/workbench.py       a law as a draft that can be changed and run; used by build.py and,
                             the same file, by the page in the browser
+  outlines.py               the map of the page of all elections, from places/outlines of the archive
   official.py               the published seats of an election, from its bundle
   archive.py                what is on record for each election of the archive; runs nothing
   governments.toml          the first government after each election, by hand, with its source
@@ -45,6 +46,7 @@ web/
   src/lib/study.svelte.ts   what is chosen on the page to try laws: runs, drawings, undo, address
   src/lib/walk.svelte.ts    what is chosen on the page of an election: law, step, and the drawing after it
   src/lib/seats.ts          how a seat was won, by what seats are told apart, how many a majority needs
+  src/data/map.json         that map, one drawing in km; by build.py only
   src/lib/regions.ts        elections and laws by country, then the whole country and its parts
   src/lib/archive.ts        what the page of the archive chooses by: country, level, years, what is on record
   src/lib/point.ts          pointing at a party leaves only that party strong, on the whole page;
@@ -59,6 +61,7 @@ web/
                             table), ImpressumPage. Parts: Timeline (elections, laws and votes in the chamber on a line of years), Flow (votes, laws, chambers in one
                             picture), Chamber (seats to choose), Rules, Comparison, Builder (majorities),
                             SeatFacts, StepData (what the engine holds after a step), SeatLook (by what seats are told apart), Swatch, Seats (a legend). screen.css: the frame of one screen
+                            Places (choose a country on a map, then a part of it)
   src/routes/               the addresses; English at the root, German under de/
 ```
 

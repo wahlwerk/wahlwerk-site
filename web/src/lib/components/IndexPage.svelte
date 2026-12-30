@@ -1,9 +1,13 @@
-<!-- Every election of the site, by country and Land, each as its chamber. -->
+<!-- Every election of the site, by country and Land, each as its chamber. A map on top leads to a
+     country and then to a part of it; without a choice all are shown. -->
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
   import { fill, TEXTS, type Language } from '#lib/language.ts';
   import { groupByRegion } from '#lib/regions.ts';
   import type { Listed } from '#lib/types.ts';
   import { getDay } from '#lib/words.ts';
+  import Places from './Places.svelte';
 
   let {
     elections,
@@ -14,7 +18,31 @@
   const texts = $derived(TEXTS[language]);
   const lead = $derived(fill(texts.index.lead, { count: String(elections.length) }));
   const countries = $derived(groupByRegion(elections, ({ body }) => body, language));
+
+  /** What is chosen: nothing, a country (`de`) or a part of it (`de.st`). It stands in the address. */
+  let choice = $state('');
+  const shown = $derived(
+    countries
+      .filter(({ key }) => !choice || key === choice.split('.')[0])
+      .map((country) => ({
+        ...country,
+        regions: country.regions.filter(({ key }) => !choice.includes('.') || key === choice)
+      }))
+  );
+
+  function follow(): void {
+    const asked = location.hash.slice(1);
+    const known = countries.flatMap(({ key, regions }) => [key, ...regions.map((its) => its.key)]);
+    choice = known.includes(asked) ? asked : '';
+  }
+  function choose(key: string): void {
+    choice = key;
+    void goto(`#${key || 'all'}`, { shallow: true });
+  }
+  onMount(follow);
 </script>
+
+<svelte:window onhashchange={follow} />
 
 <svelte:head>
   <title>{texts.index.title} | wahlwerk</title>
@@ -26,7 +54,8 @@
 <main class="frame">
   <h1>{texts.index.title}</h1>
   <p>{lead}</p>
-  {#each countries as country (country.key)}
+  <Places {countries} {choice} {language} {choose} />
+  {#each shown as country (country.key)}
     <section>
       <h2>{country.name}</h2>
       {#each country.regions as region (region.key)}
@@ -50,6 +79,8 @@
 
 <style>
   main {
+    /* a short list leaves the page as long as the window, so the map stays where it is */
+    min-height: 200svh;
     padding-bottom: 48px;
   }
   section {

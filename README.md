@@ -24,7 +24,7 @@ part run in `web/`:
 ```sh
 uv run --project ../../wahlwerk pytest test_data.py   # the seats shown are the published ones
 uv run --project ../../wahlwerk ruff check .
-MYPYPATH=python uv run --project ../../wahlwerk mypy --config-file ../../wahlwerk/pyproject.toml build.py official.py archive.py python/workbench.py test_data.py
+MYPYPATH=python uv run --project ../../wahlwerk mypy --config-file ../../wahlwerk/pyproject.toml build.py official.py archive.py outlines.py python/workbench.py test_data.py
 ```
 
 `BASE_FOLDER=wahlwerk-site npm run build` builds it for a folder of a host. The typeface is

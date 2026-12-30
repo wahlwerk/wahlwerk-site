@@ -137,7 +137,13 @@
   },
   "index": {
     "title": "Elections",
-    "lead": "{count} elections, each worked out from its votes under the law of its day. The seats equal the official result."
+    "lead": "{count} elections, each worked out from its votes under the law of its day. The seats equal the official result.",
+    "choose": "Choose a country",
+    "all": "All countries",
+    "count": "{count} elections",
+    "count_one": "1 election",
+    "none": "{name}: no election on this site yet",
+    "source": "Outlines: Natural Earth"
   },
   "steps": {
     "SetChamberSize": {

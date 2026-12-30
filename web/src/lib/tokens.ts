@@ -18,6 +18,8 @@ export const COLORS = {
   loss: ['#a8401a', '#f2a07a'],
   line: ['#dcd9d0', '#34363d'],
   control: ['#85888f', '#7e818a'],
+  // land on a map that can be chosen; a name in ink stands on it
+  land: ['#b5b1a5', '#585c66'],
   // groups of seats, where they are not in the colours of their parties
   'seat-first': ['#1f5fa8', '#6aa9ee'],
   'seat-second': ['#e0912f', '#f0b45c'],

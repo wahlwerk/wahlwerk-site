@@ -55,6 +55,7 @@ Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre
 | `gain` | `#0b6b5e` | `#5ccbb6` | A number that is more than in the published result; always with its sign | 5.9, 6.4, never | 9.2, 8.4, never |
 | `loss` | `#a8401a` | `#f2a07a` | A number that is less; always with its sign | 5.6, 6.2, never | 8.7, 7.9, never |
 | `line` | `#dcd9d0` | `#34363d` | A hairline that only separates | not needed | not needed |
+| `land` | `#b5b1a5` | `#585c66` | Land on a map that can be chosen. Ink stands on it. | ink 7.7 | ink 5.4 |
 | `control` | `#85888f` | `#7e818a` | The border of a button or a field | 3.3, 3.5, never | 4.6, 4.2, 3.3 |
 
 - 4.5 to 1 is needed for text, and 3 to 1 for the border of a control. "Never" means that the
@@ -180,6 +181,9 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   page. Nothing moves, and it ends when the pointer leaves. On a touch screen a tap does it.
 - **Elections and laws are ordered by country, then by the level in it**: the whole country first, then
   its parts by name. This holds for the lists of pages and for every selector.
+- **A place is chosen in steps on one map**: first a country, then the map comes closer and a part of it is
+  chosen. The list beside the map offers the same steps. A click beside the land or Esc goes one step
+  back, and the choice stands in the address (`#de.be`). The frame of the map keeps its size.
 - **A value that is not known yet is a dash**, never a 0.
 - **The chamber fills with the steps.** A seat is filled in the colour of its party once it is won
   or given from a list. A ring in that colour is owed to the party by its votes and not filled
