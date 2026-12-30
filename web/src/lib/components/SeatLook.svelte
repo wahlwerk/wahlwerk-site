@@ -1,5 +1,5 @@
 <!-- How a chamber is drawn: by what its seats are told apart, in which colours, and what a page
-     adds to that. Under it stands the key. -->
+     adds to that. Beside it, at the top right, stands the key. -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { TEXTS, type Language } from '#lib/language.ts';
@@ -56,6 +56,7 @@
   });
 </script>
 
+<div class="head">
 <div class="fields">
   <label
     >{forms.plan}
@@ -89,7 +90,6 @@
     </div>
   </div>
 </div>
-{@render children?.()}
 <!-- All keys lie in one place and only one is seen, so the longest keeps the room. -->
 <div class="signs">
   {#if filled !== undefined}
@@ -164,8 +164,18 @@
     </div>
   {/each}
 </div>
+</div>
+{@render children?.()}
 
 <style>
+  /* the fields left and the key right; where both do not fit, the key stands under the fields */
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 8px 24px;
+  }
   .fields {
     display: flex;
     flex-wrap: wrap;
@@ -216,7 +226,7 @@
   .signs {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 8px;
+    flex: 0 1 320px;
     font-size: var(--size-small);
     line-height: 24px;
     color: var(--muted);
@@ -226,7 +236,9 @@
     display: flex;
     flex-wrap: wrap;
     align-content: start;
+    justify-content: flex-end;
     gap: 2px 20px;
+    text-align: right;
   }
   .unseen {
     visibility: hidden;

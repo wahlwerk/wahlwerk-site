@@ -153,9 +153,10 @@
   });
   $effect(() => {
     void drawing; // a new drawing has new seats
-    // the gap between two seats is half as wide as a seat's radius, and the line lies in it
+    // the gap between two seats is half as wide as a seat's radius, and the line lies in it; it is
+    // never wider than the line under the chosen page of the site
     const radius = box?.querySelector('circle')?.r.baseVal.value;
-    if (radius) box?.style.setProperty('--line-width', `${Math.min(3, Math.max(1.2, 0.2 * radius))}px`);
+    if (radius) box?.style.setProperty('--line-width', `${Math.min(2, Math.max(1.2, 0.2 * radius))}px`);
     const front: SVGCircleElement[] = [];
     const seats = getSeats();
     for (const { circle, party, number, all } of seats) {
@@ -269,6 +270,7 @@
     stroke: var(--ink) !important;
     stroke-width: var(--line-width, 2px) !important;
     stroke-linejoin: round;
+    stroke-linecap: round;
   }
   /* the number of a shape stays readable where the line runs behind it */
   .chamber :global(svg:has(.count) .dimension) {

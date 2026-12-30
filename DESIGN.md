@@ -220,7 +220,9 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 - **Seats are told apart** by party, by majority or minority, by Wahlkreis or list, by absolute or
   relative win, by close wins (a lead under 5 points) and by overhang. The groups are filled, hollow
   and pale in the colours of the parties, or have three colours of their own (`seat-first`,
-  `seat-second`, `seat-third`). The key names each group, and its seats are counted.
+  `seat-second`, `seat-third`). The key names each group, and its seats are counted. It stands at
+  the top right, beside the fields that say how the chamber is drawn, and under them where the
+  two do not fit side by side.
 - **The parties put together stand on one ground**, as soon as one is chosen for a majority and
   whatever the seats are told apart by. The ground is a little off the paper in both themes, has a
   shadow and one smooth outline that follows the seats closely, also around the bend of a
@@ -230,7 +232,9 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   only smaller (0.7). The two colours of their own for majority and minority stay a choice.
 - **A majority is half, 3/5, 2/3 or a number that is typed in.** The parties put together sit on the
   left in every plan, and a line crosses the chamber behind the last seat that is needed. It runs through the gaps and is thinner
-  than they are, so of every seat it is plain on which side it is. With no
+  than they are, so of every seat it is plain on which side it is. It is 2 px of ink, as the line
+  under the chosen page, and thinner where the seats are small. It reaches a little beyond the
+  outermost seats, and its corners and ends are round. With no
   party chosen, the parties sit as they are and there is no line.
 - **A chamber is drawn as seats or as shapes**, one shape per party with its number. A shape has no
   seats, so none can be chosen or told apart there. A number that has no room is left out; it

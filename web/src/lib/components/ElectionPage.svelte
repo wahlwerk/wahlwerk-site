@@ -74,7 +74,7 @@
     horseshoe: 0.93,
     circle: 1,
     opposing_benches: 1.85,
-    classroom: 1.05
+    classroom: 1.27
   };
 
   // svelte-ignore state_referenced_locally -- the route makes a new page for every election
