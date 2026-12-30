@@ -11,26 +11,20 @@
   const language = $derived(getLanguage(page.route.id ?? page.url.pathname));
   const texts = $derived(TEXTS[language]);
   const home = $derived(language === 'de' ? resolve('/de') : resolve('/'));
-  // the same page in the other language
+  // the same page in the other language: the same route with or without the folder
   const other = $derived.by(() => {
-    const { election } = page.params;
-    const isGerman = language === 'en'; // where the switch leads
-    if (page.route.id?.endsWith('/change') && election) {
-      return isGerman
-        ? resolve('/de/elections/[election]/change', { election })
-        : resolve('/elections/[election]/change', { election });
-    }
-    if (election) {
-      return isGerman
-        ? resolve('/de/elections/[election]', { election })
-        : resolve('/elections/[election]', { election });
-    }
-    if (page.route.id?.endsWith('/elections')) {
-      return isGerman ? resolve('/de/elections') : resolve('/elections');
-    }
-    return isGerman ? resolve('/de') : resolve('/');
+    const route = (page.route.id ?? '/').replace(/^\/de(?=\/|$)/, '') || '/';
+    const id = language === 'en' ? `/de${route === '/' ? '' : route}` : route;
+    return resolve(id as '/laws/[law]', page.params as { law: string });
   });
-  const elections = $derived(language === 'de' ? resolve('/de/elections') : resolve('/elections'));
+  const links = $derived(
+    (['elections', 'laws', 'try'] as const).map((name) => ({
+      name,
+      to: language === 'de' ? resolve(`/de/${name}`) : resolve(`/${name}`)
+    }))
+  );
+  /** The part of the site a page belongs to. */
+  const part = $derived(page.route.id?.replace(/^\/de(?=\/)/, '').split('/')[1]);
 
   /** Remember a choice. Where the browser stores nothing it holds for this page only. */
   function remember(key: string, value: string): void {
@@ -71,9 +65,9 @@
   <div class="bar">
     <a class="name" href={home}>wahlwerk</a>
     <nav aria-label={texts.site.pages}>
-      <a href={elections} aria-current={page.route.id?.endsWith('/elections') ? 'page' : undefined}
-        >{texts.site.elections}</a
-      >
+      {#each links as { name, to } (name)}
+        <a href={to} aria-current={part === name ? 'page' : undefined}>{texts.site[name]}</a>
+      {/each}
     </nav>
     <button class="theme" onclick={switchTheme}>
       <span class="to-dark">{texts.site.dark}</span><span class="to-light">{texts.site.light}</span>
@@ -100,9 +94,19 @@
     text-decoration: none;
     line-height: 44px;
   }
+  nav {
+    display: flex;
+    gap: inherit;
+  }
   nav a {
     text-decoration: none;
     line-height: 44px;
+    white-space: nowrap;
+  }
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
   }
   .theme {
     margin-left: auto;
@@ -144,6 +148,19 @@
     .bar {
       gap: 16px;
       padding: 0 16px;
+    }
+  }
+  /* the parts of the site get a line of their own */
+  @media (max-width: 560px) {
+    .bar {
+      flex-wrap: wrap;
+      gap: 0 16px;
+      height: auto;
+    }
+    nav {
+      order: 1;
+      width: 100%;
+      gap: 24px;
     }
   }
 </style>

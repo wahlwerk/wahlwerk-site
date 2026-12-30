@@ -64,6 +64,7 @@ __all__ = [
     "answer",
     "build_protocol",
     "describe_node",
+    "draw",
     "get_draft",
     "get_result",
     "pack_votes",
@@ -120,6 +121,17 @@ LARGEST_CHAMBER = 5000
 """A chamber with more seats is not drawn; the run stops and says so."""
 
 WIDTH_DRAWING = 440
+
+MAJORITIES: dict[str, tuple[Fraction, bool]] = {
+    "half": (Fraction(1, 2), False),
+    "three_fifths": (Fraction(3, 5), True),
+    "two_thirds": (Fraction(2, 3), True),
+}
+"""The majorities a page asks for: the share, and whether exactly that share is enough."""
+
+LARGEST_GROUPS = 8
+"""Possible majorities are listed for this many parties, the largest. With thirty of them, as
+without a threshold, there would be millions."""
 
 Table = dict[str, dict[str, int | float]]
 """Party, then column, then the number that is known. The parties without seats are ``other``."""
@@ -404,10 +416,12 @@ def get_result(
     steps, lists = _get_steps(protocol, trace, parties, names)
     # a chamber of the size of each round, without parties until the last step
     drawings = {
-        str(size): str(draw_chamber({None: size}, width=WIDTH_DRAWING))
+        str(size): str(draw_chamber({None: size}, width=WIDTH_DRAWING, has_chair=True))
         for size in sorted({step["size"] for step in steps if step["size"]})
     }
-    drawings["formed"] = str(draw_chamber(chamber, colors=colors, width=WIDTH_DRAWING))
+    drawings["formed"] = str(
+        draw_chamber(chamber, colors=colors, width=WIDTH_DRAWING, has_chair=True)
+    )
     return {
         "size": sum(seats.values()),
         "parties": [
@@ -416,14 +430,104 @@ def get_result(
                 "name": names.get(party, party),
                 "colors": list(colors[party]),
                 "seats": seats[party],
+                # its share of all seats, in per cent
+                "part": float(round(100 * Fraction(seats[party], sum(seats.values())), 1)),
             }
             for party in parties
         ],
-        "independent": seats.get(None, 0),
+        "independent": seats[None] if None in seats else 0,
+        "seats": _get_seats(trace, inputs, parties, seats),
+        "majorities": get_majorities({party: seats[party] for party in parties}, chamber.size),
         "steps": steps,
         "lists": lists,
         "drawings": drawings,
     }
+
+
+def _get_seats(
+    trace: Trace,
+    inputs: Mapping[Fact, object],
+    parties: Sequence[str],
+    seats: Mapping[str | None, int],
+) -> dict[str, dict[str, Any]]:
+    """How each seat of a party came about, in the order in which the seats are drawn.
+
+    First come the Wahlkreise it won, with the votes and the lead where the votes for persons are
+    on record, then the seats from each of its lists. The law does not say which single seat is
+    one of overhang or levelling, only how many there are.
+    """
+    state = trace.get_state(len(trace.entries) - 1)
+    winners = cast("tuple[UnitResult, ...]", state["mandates_unit"])
+    table = next((state[name] for name in state if name.startswith("erststimme per")), None)
+    won: dict[str, list[dict[str, Any]]] = {party: [] for party in parties}
+    for winner in winners:
+        if winner.party is None:
+            continue
+        votes = lead = None
+        if table is not None and "mandates_unit" not in {fact.name for fact in inputs}:
+            row = cast(Counts, table).rows[winner.unit]
+            votes = row[winner.option]
+            others = [count for option, count in row.items() if option != winner.option]
+            lead = votes - max(others, default=0)
+        won[winner.party].append({"unit": winner.unit, "votes": votes, "lead": lead})
+    listed = cast("dict[str, int]", state["seats_list"])
+    per_list = cast(
+        "dict[str, dict[str | None, int]]",
+        state["seats_per_list"] if "seats_per_list" in state else {},
+    )
+
+    def get_first(fact: str) -> dict[str, int]:
+        return cast("dict[str, int]", trace.get_history(fact)[0][1]) if fact in state else {}
+
+    owed, over = get_first("entitlement"), get_first("overhang")
+    found = {}
+    for party in parties:
+        lists = per_list[party] if party in per_list else {None: listed.get(party, 0)}
+        first = owed.get(party, 0)
+        found[party] = {
+            "won": won[party],
+            "lists": [[unit or "", count] for unit, count in lists.items() if count],
+            "owed": first,
+            "overhang": over.get(party, 0),
+            # what came on top when the chamber was raised
+            "levelling": seats[party] - first - over.get(party, 0),
+        }
+    return found
+
+
+def get_majorities(seats: Mapping[str, int], size: int) -> dict[str, dict[str, Any]]:
+    """For each kind of majority the seats it needs, and the parties that could reach it."""
+    largest = dict(sorted(seats.items(), key=lambda its: -its[1])[:LARGEST_GROUPS])
+    found = {}
+    for name, (share, is_enough) in MAJORITIES.items():
+        needed = (calc.compute_share_needed if is_enough else calc.compute_majority_needed)(
+            size, share
+        )
+        found[name] = {
+            "needed": needed,
+            "groups": [list(its) for its in calc.compute_minimal_majorities(largest, needed)],
+        }
+    return found
+
+
+def draw(seats: str, plan: str, left: str) -> str:
+    """Draw a chamber in a seating plan. Texts in are JSON.
+
+    ``seats`` lists ``[party, seats]`` as a result does, with ``null`` for members without a
+    party. ``left`` lists the parties on the left of the chair, which counts for opposing
+    benches only.
+    """
+    given: dict[str | None, int] = dict(json.loads(seats))
+    return str(
+        draw_chamber(
+            given,
+            colors=_get_colors([party for party in given if party is not None]),
+            width=WIDTH_DRAWING,
+            plan=plan,
+            side_left=json.loads(left) if plan == "opposing_benches" else (),
+            has_chair=True,
+        )
+    )
 
 
 def _get_colors(parties: Sequence[str]) -> dict[str, tuple[str, str]]:

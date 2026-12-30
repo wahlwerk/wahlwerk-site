@@ -9,5 +9,5 @@
 <ElectionPage
   election={data.election}
   language="de"
-  change={resolve('/de/elections/[election]/change', { election: data.election.slug })}
+  change={`${resolve('/de/try')}#change/${data.election.slug}`}
 />

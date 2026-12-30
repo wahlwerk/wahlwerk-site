@@ -1,4 +1,4 @@
 import type { PageServerLoad } from './$types';
-import { FIRST, getElection } from '#lib/elections.ts';
+import { getHome } from '#lib/elections.ts';
 
-export const load: PageServerLoad = () => ({ election: getElection(FIRST) });
+export const load: PageServerLoad = () => getHome();

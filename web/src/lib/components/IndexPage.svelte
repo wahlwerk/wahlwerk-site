@@ -72,7 +72,7 @@
     max-width: 240px;
     height: auto;
   }
-  .drawing :global(.label) {
+  .drawing :global(.label:not(.total)) {
     display: none;
   }
   .day {

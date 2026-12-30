@@ -1,7 +1,9 @@
 /** The elections and laws on record. Read while the pages are written, not in the browser. */
 import { error } from '@sveltejs/kit';
+import first from '#data/first.json';
 import data from '#data/laws.json';
-import type { Election, Laws, Listed, Vote } from './types.ts';
+import { toOutcome } from './outcome.ts';
+import type { Case, Election, Family, First, LawEntry, Laws, Listed, Party } from './types.ts';
 
 const files = import.meta.glob<Election>('../data/elections/*.json', {
   eager: true,
@@ -10,9 +12,6 @@ const files = import.meta.glob<Election>('../data/elections/*.json', {
 const ELECTIONS = new Map(Object.values(files).map((election) => [election.slug, election]));
 const OFFERED: Record<string, string[]> = data.offered;
 const LAWS = { laws: data.laws, nodes: data.nodes, methods: data.methods } as unknown as Laws;
-
-/** The election the site opens with. */
-export const FIRST = 'sachsen-anhalt-2021';
 
 export function getElection(slug: string): Election {
   const election = ELECTIONS.get(slug);
@@ -32,21 +31,71 @@ export function getList(): Listed[] {
   });
 }
 
-/** What the page needs on which the law of an election can be changed. */
-export function getChange(slug: string): {
-  election: Election;
-  laws: Laws;
-  offered: string[];
-  votes: Vote[];
-} {
-  const { steps, drawings, ...rest } = getElection(slug);
+/** What the page to try laws needs: every election with its result, and every law. */
+export function getStudy(): { cases: Case[]; laws: Laws } {
+  const cases = getSlugs().map((slug) => {
+    const election = getElection(slug);
+    const { land, body, day, law, winners, places, source, government } = election;
+    return {
+      ...{ slug, land, body, day, winners, places, government },
+      law: { id: law.id, short: law.short },
+      source: { publisher: source.publisher, url: source.url },
+      offered: OFFERED[slug],
+      // the drawing lies in static/chambers/
+      outcome: { ...toOutcome(election), drawing: null }
+    };
+  });
+  return { cases, laws: LAWS };
+}
+
+const FAMILIES = data.families as unknown as Record<string, Family>;
+
+/** The laws that have a page, each with its versions. */
+export function getFamilies(): { slug: string; versions: LawEntry[] }[] {
+  return Object.entries(FAMILIES).map(([slug, { versions }]) => ({
+    slug,
+    versions: versions.map((id) => LAWS.laws[id])
+  }));
+}
+
+/** What the main page shows: one election under several laws. */
+export function getHome(): { first: First; counts: { elections: number; laws: number } } {
+  const election = getElection(first.slug);
+  const { slug, land, body, day } = election;
   return {
-    election: { ...rest, steps, drawings: { formed: drawings.formed } },
-    laws: LAWS,
-    offered: OFFERED[slug],
-    votes: getSlugs().map((other) => {
-      const { land, body, day } = getElection(other);
-      return { slug: other, land, body, day };
-    })
+    first: {
+      vote: { slug, land, body, day },
+      outcome: { ...toOutcome(election), drawing: null },
+      runs: first.runs.map((run) => {
+        const { short, draft } = LAWS.laws[run.law];
+        const { law, size, drawing } = run;
+        return { law, short, draft, size, parties: run.parties as unknown as Party[], drawing };
+      })
+    },
+    counts: { elections: getSlugs().length, laws: Object.keys(LAWS.laws).length }
+  };
+}
+
+/** What the page of a law shows: its versions side by side, and the elections held under it. */
+export function getLaw(slug: string): {
+  slug: string;
+  family: Family;
+  laws: Laws;
+  elections: (Listed & { law: string })[];
+} {
+  const family = FAMILIES[slug];
+  if (!family) error(404, slug);
+  const isPart = (id: string): boolean => family.versions.includes(id.split('/')[0]);
+  return {
+    slug,
+    family,
+    laws: {
+      laws: Object.fromEntries(Object.entries(LAWS.laws).filter(([id]) => isPart(id))),
+      nodes: Object.fromEntries(Object.entries(LAWS.nodes).filter(([id]) => isPart(id))),
+      methods: LAWS.methods
+    },
+    elections: getList()
+      .map((listed) => ({ ...listed, law: getElection(listed.slug).law.id }))
+      .filter((listed) => isPart(listed.law))
   };
 }

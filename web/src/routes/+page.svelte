@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import type { PageProps } from './$types';
-  import ElectionPage from '#lib/components/ElectionPage.svelte';
+  import HomePage from '#lib/components/HomePage.svelte';
 
   let { data }: PageProps = $props();
 </script>
@@ -18,8 +18,8 @@
   </script>
 </svelte:head>
 
-<ElectionPage
-  election={data.election}
+<HomePage
+  {...data}
   language="en"
-  change={resolve('/elections/[election]/change', { election: data.election.slug })}
+  links={{ elections: resolve('/elections'), try: resolve('/try'), laws: resolve('/laws') }}
 />

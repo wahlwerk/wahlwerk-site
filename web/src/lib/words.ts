@@ -77,3 +77,16 @@ export function getValue(name: string, value: SettingValue, language: Language):
 export function getProvision(provision: string | null, law: string, language: Language): string {
   return provision ? `${cite(provision, language)} ${law}` : law;
 }
+
+/** From when until when a law held. */
+export function getPeriod(
+  law: { from: string | null; until: string | null },
+  language: Language
+): string {
+  const texts = TEXTS[language].laws;
+  const parts = [
+    law.from && fill(texts.from, { day: getDay(law.from, language) }),
+    law.until && fill(texts.until, { day: getDay(law.until, language) })
+  ].filter(Boolean);
+  return parts.join(' ') || texts.no_dates;
+}

@@ -145,15 +145,12 @@
     justify-content: center;
   }
   /* as large as the window allows, in the shape of the drawing */
-  .drawing svg {
+  .drawing .chamber {
     width: min(100%, 860px, (100svh - 330px) * 1.88);
-    height: auto;
+  }
+  .drawing svg {
     /* chambers of two sizes differ by a hair in height; all take the room of the tallest */
     aspect-ratio: var(--shape, auto);
-  }
-  /* the number above says it, in the language of the page */
-  .drawing .label {
-    display: none;
   }
   .key {
     margin-top: 16px;
@@ -327,7 +324,7 @@
     .list {
       grid-row: span 2;
     }
-    .drawing svg {
+    .drawing .chamber {
       width: min(100%, 640px);
     }
     aside {

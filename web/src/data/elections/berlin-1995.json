@@ -39,6 +39,20 @@
   "de.be.bez.22": "Hohenschönhausen",
   "de.be.bez.23": "Hellersdorf"
  },
+ "official": {
+  "cdu": 87,
+  "spd": 55,
+  "pds": 34,
+  "gruene": 30
+ },
+ "government": {
+  "parties": [
+   "cdu",
+   "spd"
+  ],
+  "url": "https://www.berlin.de/rbmskzl/politik/senat/senatsgalerie/artikel.18618.php",
+  "publisher": "berlin.de"
+ },
  "size": 206,
  "parties": [
   {
@@ -48,7 +62,8 @@
     "#2a2c31",
     "#c9c7c0"
    ],
-   "seats": 87
+   "seats": 87,
+   "part": 42.2
   },
   {
    "id": "spd",
@@ -57,7 +72,8 @@
     "#d0141e",
     "#ec4a4f"
    ],
-   "seats": 55
+   "seats": 55,
+   "part": 26.7
   },
   {
    "id": "pds",
@@ -66,7 +82,8 @@
     "#b3276d",
     "#dc5a98"
    ],
-   "seats": 34
+   "seats": 34,
+   "part": 16.5
   },
   {
    "id": "gruene",
@@ -75,10 +92,718 @@
     "#3e8a25",
     "#62b046"
    ],
-   "seats": 30
+   "seats": 30,
+   "part": 14.6
   }
  ],
  "independent": 0,
+ "seats": {
+  "cdu": {
+   "won": [
+    {
+     "unit": "de.be.bez.02.wk.001",
+     "votes": 6841,
+     "lead": 1754
+    },
+    {
+     "unit": "de.be.bez.02.wk.002",
+     "votes": 8469,
+     "lead": 2438
+    },
+    {
+     "unit": "de.be.bez.03.wk.001",
+     "votes": 7338,
+     "lead": 1823
+    },
+    {
+     "unit": "de.be.bez.03.wk.003",
+     "votes": 6265,
+     "lead": 1631
+    },
+    {
+     "unit": "de.be.bez.03.wk.004",
+     "votes": 5452,
+     "lead": 408
+    },
+    {
+     "unit": "de.be.bez.06.wk.001",
+     "votes": 5433,
+     "lead": 29
+    },
+    {
+     "unit": "de.be.bez.07.wk.001",
+     "votes": 10182,
+     "lead": 3555
+    },
+    {
+     "unit": "de.be.bez.07.wk.002",
+     "votes": 8610,
+     "lead": 2318
+    },
+    {
+     "unit": "de.be.bez.07.wk.003",
+     "votes": 11879,
+     "lead": 6289
+    },
+    {
+     "unit": "de.be.bez.08.wk.001",
+     "votes": 8630,
+     "lead": 2312
+    },
+    {
+     "unit": "de.be.bez.08.wk.002",
+     "votes": 7260,
+     "lead": 1489
+    },
+    {
+     "unit": "de.be.bez.08.wk.003",
+     "votes": 8769,
+     "lead": 1932
+    },
+    {
+     "unit": "de.be.bez.08.wk.004",
+     "votes": 9395,
+     "lead": 2870
+    },
+    {
+     "unit": "de.be.bez.08.wk.005",
+     "votes": 11081,
+     "lead": 5552
+    },
+    {
+     "unit": "de.be.bez.08.wk.006",
+     "votes": 7374,
+     "lead": 2381
+    },
+    {
+     "unit": "de.be.bez.09.wk.001",
+     "votes": 9673,
+     "lead": 4700
+    },
+    {
+     "unit": "de.be.bez.09.wk.002",
+     "votes": 9102,
+     "lead": 3764
+    },
+    {
+     "unit": "de.be.bez.09.wk.003",
+     "votes": 8734,
+     "lead": 3005
+    },
+    {
+     "unit": "de.be.bez.09.wk.004",
+     "votes": 10210,
+     "lead": 5070
+    },
+    {
+     "unit": "de.be.bez.10.wk.001",
+     "votes": 10035,
+     "lead": 5693
+    },
+    {
+     "unit": "de.be.bez.10.wk.002",
+     "votes": 11342,
+     "lead": 7059
+    },
+    {
+     "unit": "de.be.bez.10.wk.003",
+     "votes": 11264,
+     "lead": 5845
+    },
+    {
+     "unit": "de.be.bez.11.wk.001",
+     "votes": 6148,
+     "lead": 1664
+    },
+    {
+     "unit": "de.be.bez.11.wk.002",
+     "votes": 6874,
+     "lead": 1839
+    },
+    {
+     "unit": "de.be.bez.11.wk.003",
+     "votes": 5651,
+     "lead": 621
+    },
+    {
+     "unit": "de.be.bez.11.wk.004",
+     "votes": 6924,
+     "lead": 1500
+    },
+    {
+     "unit": "de.be.bez.12.wk.001",
+     "votes": 9424,
+     "lead": 3243
+    },
+    {
+     "unit": "de.be.bez.12.wk.002",
+     "votes": 10506,
+     "lead": 4592
+    },
+    {
+     "unit": "de.be.bez.12.wk.003",
+     "votes": 11546,
+     "lead": 5336
+    },
+    {
+     "unit": "de.be.bez.12.wk.004",
+     "votes": 11664,
+     "lead": 6205
+    },
+    {
+     "unit": "de.be.bez.12.wk.005",
+     "votes": 11152,
+     "lead": 5768
+    },
+    {
+     "unit": "de.be.bez.13.wk.001",
+     "votes": 10633,
+     "lead": 4613
+    },
+    {
+     "unit": "de.be.bez.13.wk.002",
+     "votes": 10680,
+     "lead": 4846
+    },
+    {
+     "unit": "de.be.bez.13.wk.003",
+     "votes": 11651,
+     "lead": 6320
+    },
+    {
+     "unit": "de.be.bez.13.wk.004",
+     "votes": 12270,
+     "lead": 5831
+    },
+    {
+     "unit": "de.be.bez.13.wk.005",
+     "votes": 12053,
+     "lead": 6641
+    },
+    {
+     "unit": "de.be.bez.14.wk.001",
+     "votes": 6115,
+     "lead": 758
+    },
+    {
+     "unit": "de.be.bez.14.wk.002",
+     "votes": 5938,
+     "lead": 697
+    },
+    {
+     "unit": "de.be.bez.14.wk.003",
+     "votes": 7554,
+     "lead": 1438
+    },
+    {
+     "unit": "de.be.bez.14.wk.004",
+     "votes": 9969,
+     "lead": 3413
+    },
+    {
+     "unit": "de.be.bez.14.wk.005",
+     "votes": 12776,
+     "lead": 7364
+    },
+    {
+     "unit": "de.be.bez.14.wk.006",
+     "votes": 12206,
+     "lead": 6261
+    },
+    {
+     "unit": "de.be.bez.14.wk.007",
+     "votes": 11690,
+     "lead": 5972
+    },
+    {
+     "unit": "de.be.bez.18.wk.002",
+     "votes": 4758,
+     "lead": 571
+    },
+    {
+     "unit": "de.be.bez.20.wk.001",
+     "votes": 8988,
+     "lead": 3265
+    },
+    {
+     "unit": "de.be.bez.20.wk.002",
+     "votes": 9222,
+     "lead": 3462
+    },
+    {
+     "unit": "de.be.bez.20.wk.003",
+     "votes": 10225,
+     "lead": 4323
+    },
+    {
+     "unit": "de.be.bez.20.wk.004",
+     "votes": 10763,
+     "lead": 5661
+    },
+    {
+     "unit": "de.be.bez.20.wk.005",
+     "votes": 13084,
+     "lead": 7974
+    },
+    {
+     "unit": "de.be.bez.20.wk.006",
+     "votes": 10174,
+     "lead": 4687
+    },
+    {
+     "unit": "de.be.bez.20.wk.007",
+     "votes": 8925,
+     "lead": 3526
+    }
+   ],
+   "lists": [
+    [
+     "de.be.bez.01",
+     1
+    ],
+    [
+     "de.be.bez.04",
+     2
+    ],
+    [
+     "de.be.bez.05",
+     2
+    ],
+    [
+     "de.be.bez.06",
+     1
+    ],
+    [
+     "de.be.bez.07",
+     2
+    ],
+    [
+     "de.be.bez.08",
+     1
+    ],
+    [
+     "de.be.bez.09",
+     1
+    ],
+    [
+     "de.be.bez.10",
+     1
+    ],
+    [
+     "de.be.bez.12",
+     2
+    ],
+    [
+     "de.be.bez.13",
+     3
+    ],
+    [
+     "de.be.bez.14",
+     2
+    ],
+    [
+     "de.be.bez.15",
+     2
+    ],
+    [
+     "de.be.bez.16",
+     2
+    ],
+    [
+     "de.be.bez.17",
+     3
+    ],
+    [
+     "de.be.bez.19",
+     2
+    ],
+    [
+     "de.be.bez.20",
+     3
+    ],
+    [
+     "de.be.bez.21",
+     2
+    ],
+    [
+     "de.be.bez.22",
+     2
+    ],
+    [
+     "de.be.bez.23",
+     2
+    ]
+   ],
+   "owed": 63,
+   "overhang": 3,
+   "levelling": 21
+  },
+  "spd": {
+   "won": [
+    {
+     "unit": "de.be.bez.03.wk.002",
+     "votes": 5191,
+     "lead": 360
+    },
+    {
+     "unit": "de.be.bez.07.wk.004",
+     "votes": 8701,
+     "lead": 727
+    },
+    {
+     "unit": "de.be.bez.23.wk.001",
+     "votes": 4860,
+     "lead": 12
+    }
+   ],
+   "lists": [
+    [
+     "de.be.bez.01",
+     1
+    ],
+    [
+     "de.be.bez.02",
+     1
+    ],
+    [
+     "de.be.bez.03",
+     2
+    ],
+    [
+     "de.be.bez.04",
+     2
+    ],
+    [
+     "de.be.bez.05",
+     1
+    ],
+    [
+     "de.be.bez.06",
+     2
+    ],
+    [
+     "de.be.bez.07",
+     2
+    ],
+    [
+     "de.be.bez.08",
+     4
+    ],
+    [
+     "de.be.bez.09",
+     3
+    ],
+    [
+     "de.be.bez.10",
+     2
+    ],
+    [
+     "de.be.bez.11",
+     2
+    ],
+    [
+     "de.be.bez.12",
+     4
+    ],
+    [
+     "de.be.bez.13",
+     4
+    ],
+    [
+     "de.be.bez.14",
+     5
+    ],
+    [
+     "de.be.bez.15",
+     2
+    ],
+    [
+     "de.be.bez.16",
+     2
+    ],
+    [
+     "de.be.bez.17",
+     2
+    ],
+    [
+     "de.be.bez.18",
+     1
+    ],
+    [
+     "de.be.bez.19",
+     2
+    ],
+    [
+     "de.be.bez.20",
+     5
+    ],
+    [
+     "de.be.bez.21",
+     2
+    ],
+    [
+     "de.be.bez.22",
+     1
+    ]
+   ],
+   "owed": 40,
+   "overhang": 0,
+   "levelling": 15
+  },
+  "pds": {
+   "won": [
+    {
+     "unit": "de.be.bez.01.wk.001",
+     "votes": 5348,
+     "lead": 1770
+    },
+    {
+     "unit": "de.be.bez.01.wk.002",
+     "votes": 11170,
+     "lead": 6490
+    },
+    {
+     "unit": "de.be.bez.04.wk.001",
+     "votes": 4812,
+     "lead": 1341
+    },
+    {
+     "unit": "de.be.bez.04.wk.002",
+     "votes": 5856,
+     "lead": 2045
+    },
+    {
+     "unit": "de.be.bez.04.wk.003",
+     "votes": 6104,
+     "lead": 1796
+    },
+    {
+     "unit": "de.be.bez.04.wk.004",
+     "votes": 4914,
+     "lead": 469
+    },
+    {
+     "unit": "de.be.bez.05.wk.001",
+     "votes": 7552,
+     "lead": 4179
+    },
+    {
+     "unit": "de.be.bez.05.wk.002",
+     "votes": 7128,
+     "lead": 3500
+    },
+    {
+     "unit": "de.be.bez.05.wk.003",
+     "votes": 4804,
+     "lead": 1364
+    },
+    {
+     "unit": "de.be.bez.15.wk.001",
+     "votes": 6710,
+     "lead": 1335
+    },
+    {
+     "unit": "de.be.bez.15.wk.002",
+     "votes": 8160,
+     "lead": 3173
+    },
+    {
+     "unit": "de.be.bez.15.wk.003",
+     "votes": 4962,
+     "lead": 470
+    },
+    {
+     "unit": "de.be.bez.16.wk.001",
+     "votes": 5391,
+     "lead": 668
+    },
+    {
+     "unit": "de.be.bez.16.wk.002",
+     "votes": 6154,
+     "lead": 565
+    },
+    {
+     "unit": "de.be.bez.16.wk.003",
+     "votes": 6346,
+     "lead": 842
+    },
+    {
+     "unit": "de.be.bez.17.wk.001",
+     "votes": 8933,
+     "lead": 5015
+    },
+    {
+     "unit": "de.be.bez.17.wk.002",
+     "votes": 7970,
+     "lead": 3172
+    },
+    {
+     "unit": "de.be.bez.17.wk.003",
+     "votes": 8158,
+     "lead": 3210
+    },
+    {
+     "unit": "de.be.bez.17.wk.004",
+     "votes": 9392,
+     "lead": 4461
+    },
+    {
+     "unit": "de.be.bez.18.wk.001",
+     "votes": 3611,
+     "lead": 127
+    },
+    {
+     "unit": "de.be.bez.19.wk.001",
+     "votes": 6811,
+     "lead": 2341
+    },
+    {
+     "unit": "de.be.bez.19.wk.002",
+     "votes": 6364,
+     "lead": 1466
+    },
+    {
+     "unit": "de.be.bez.19.wk.003",
+     "votes": 5413,
+     "lead": 84
+    },
+    {
+     "unit": "de.be.bez.21.wk.001",
+     "votes": 5385,
+     "lead": 2872
+    },
+    {
+     "unit": "de.be.bez.21.wk.002",
+     "votes": 5338,
+     "lead": 2739
+    },
+    {
+     "unit": "de.be.bez.21.wk.003",
+     "votes": 6961,
+     "lead": 3732
+    },
+    {
+     "unit": "de.be.bez.21.wk.004",
+     "votes": 7660,
+     "lead": 3800
+    },
+    {
+     "unit": "de.be.bez.21.wk.005",
+     "votes": 6011,
+     "lead": 1804
+    },
+    {
+     "unit": "de.be.bez.22.wk.001",
+     "votes": 7726,
+     "lead": 3342
+    },
+    {
+     "unit": "de.be.bez.22.wk.002",
+     "votes": 6901,
+     "lead": 3798
+    },
+    {
+     "unit": "de.be.bez.22.wk.003",
+     "votes": 7219,
+     "lead": 3256
+    },
+    {
+     "unit": "de.be.bez.23.wk.002",
+     "votes": 6073,
+     "lead": 3297
+    },
+    {
+     "unit": "de.be.bez.23.wk.003",
+     "votes": 5800,
+     "lead": 2517
+    },
+    {
+     "unit": "de.be.bez.23.wk.004",
+     "votes": 6518,
+     "lead": 3405
+    }
+   ],
+   "lists": [],
+   "owed": 25,
+   "overhang": 9,
+   "levelling": 0
+  },
+  "gruene": {
+   "won": [
+    {
+     "unit": "de.be.bez.06.wk.002",
+     "votes": 6936,
+     "lead": 2384
+    },
+    {
+     "unit": "de.be.bez.06.wk.003",
+     "votes": 5904,
+     "lead": 799
+    }
+   ],
+   "lists": [
+    [
+     "",
+     28
+    ]
+   ],
+   "owed": 22,
+   "overhang": 0,
+   "levelling": 8
+  }
+ },
+ "majorities": {
+  "half": {
+   "needed": 104,
+   "groups": [
+    [
+     "cdu",
+     "gruene"
+    ],
+    [
+     "spd",
+     "pds",
+     "gruene"
+    ],
+    [
+     "cdu",
+     "pds"
+    ],
+    [
+     "cdu",
+     "spd"
+    ]
+   ]
+  },
+  "three_fifths": {
+   "needed": 124,
+   "groups": [
+    [
+     "cdu",
+     "spd"
+    ],
+    [
+     "cdu",
+     "pds",
+     "gruene"
+    ]
+   ]
+  },
+  "two_thirds": {
+   "needed": 138,
+   "groups": [
+    [
+     "cdu",
+     "spd"
+    ],
+    [
+     "cdu",
+     "pds",
+     "gruene"
+    ]
+   ]
+  }
+ },
  "steps": [
   {
    "text": "SetChamberSize",
@@ -1215,9 +1940,9 @@
   }
  ],
  "drawings": {
-  "150": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:inkscape=\"http://www.inkscape.org/namespaces/inkscape\" id=\"ww-5b734107\" class=\"ww\" width=\"440\" height=\"232\" viewBox=\"0 0 440 232\" role=\"img\" aria-label=\"150 seats\">\n  <style>#ww-5b734107{--ww-construction:#cdcac1;--ww-dimension:#a7a49b;--ww-structure:#8a8d96;--ww-content:#5d606a;--ww-faint:#6e6b64;--ww-plain:#5d606a;--ww-strong:#1d1f24;--ww-surface:#ffffff;--ww-line:#dcd9d0;--ww-party-unrecorded:#c8c6c0;}@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]) #ww-5b734107{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}}[data-jp-theme-light=\"false\"] #ww-5b734107{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}[data-theme=\"dark\"] #ww-5b734107{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}#ww-5b734107 .construction{fill:none;stroke:var(--ww-construction);stroke-width:1.0;stroke-dasharray:2 2}#ww-5b734107 .dimension{fill:none;stroke:var(--ww-dimension);stroke-width:1.0}#ww-5b734107 .structure{fill:none;stroke:var(--ww-structure);stroke-width:1.0}#ww-5b734107 .rule{stroke:var(--ww-line);stroke-width:1.0}#ww-5b734107 .node{fill:var(--ww-surface);stroke:var(--ww-strong);stroke-width:1.0}#ww-5b734107 .edged{stroke:var(--ww-content);stroke-width:0.6}#ww-5b734107 .label{font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px}#ww-5b734107 .faint{fill:var(--ww-faint);color:var(--ww-faint)}#ww-5b734107 .plain{fill:var(--ww-plain);color:var(--ww-plain)}#ww-5b734107 .strong{fill:var(--ww-strong);color:var(--ww-strong)}#ww-5b734107 .name{font-weight:600}#ww-5b734107.card{display:inline-block;font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px;color:var(--ww-plain);background:var(--ww-surface);border:1px solid var(--ww-line);border-radius:6px;padding:8px 12px;line-height:1.35}#ww-5b734107 .card-title{margin-bottom:6px}#ww-5b734107 .card-body{display:flex;align-items:flex-end;gap:14px}#ww-5b734107 .legend{border-collapse:collapse;font:inherit;color:inherit}#ww-5b734107 .legend td{padding:1px 8px 1px 0;vertical-align:middle}#ww-5b734107 .legend td.num{padding-right:0;text-align:right}#ww-5b734107 .swatch{display:inline-block;width:8px;height:8px;border-radius:50%;box-sizing:border-box;border:0.6px solid var(--ww-content)}#ww-5b734107 .party-unrecorded{fill:var(--ww-party-unrecorded);background:var(--ww-party-unrecorded)}</style>\n  <g id=\"layer-construction\" inkscape:groupmode=\"layer\" inkscape:label=\"construction\">\n    <path class=\"construction\" d=\"M117.62,220 A102.38,102.38 0 0 1 322.38,220\" />\n    <path class=\"construction\" d=\"M99.56,220 A120.44,120.44 0 0 1 340.44,220\" />\n    <path class=\"construction\" d=\"M81.49,220 A138.51,138.51 0 0 1 358.51,220\" />\n    <path class=\"construction\" d=\"M63.43,220 A156.57,156.57 0 0 1 376.57,220\" />\n    <path class=\"construction\" d=\"M45.36,220 A174.64,174.64 0 0 1 394.64,220\" />\n    <path class=\"construction\" d=\"M27.29,220 A192.71,192.71 0 0 1 412.71,220\" />\n    <path class=\"construction\" d=\"M9.23,220 A210.77,210.77 0 0 1 430.77,220\" />\n    <line class=\"construction\" x1=\"220\" y1=\"132.08\" x2=\"220\" y2=\"0\" />\n  </g>\n  <g id=\"layer-structure\" inkscape:groupmode=\"layer\" inkscape:label=\"structure\">\n    <line class=\"structure\" x1=\"2\" y1=\"229.23\" x2=\"438\" y2=\"229.23\" />\n  </g>\n  <g id=\"layer-subject\" inkscape:groupmode=\"layer\" inkscape:label=\"subject\">\n    <g id=\"party-unrecorded\" class=\"party-unrecorded\">\n      <title>no party: 150</title>\n      <circle id=\"seat-unrecorded-001\" cx=\"117.62\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-002\" cx=\"99.56\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-003\" cx=\"81.49\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-004\" cx=\"63.43\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-005\" cx=\"45.36\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-006\" cx=\"27.29\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-007\" cx=\"9.23\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-008\" cx=\"10.55\" cy=\"196.4\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-009\" cx=\"28.81\" cy=\"195.85\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-010\" cx=\"46.99\" cy=\"196.22\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-011\" cx=\"65.17\" cy=\"196.66\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-012\" cx=\"83.6\" cy=\"195.95\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-013\" cx=\"102.19\" cy=\"194.96\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-014\" cx=\"14.51\" cy=\"173.1\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-015\" cx=\"120.6\" cy=\"195.5\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-016\" cx=\"33.35\" cy=\"172.08\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-017\" cx=\"51.84\" cy=\"172.88\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-018\" cx=\"70.38\" cy=\"173.85\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-019\" cx=\"21.05\" cy=\"150.39\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-020\" cx=\"89.84\" cy=\"172.63\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-021\" cx=\"40.83\" cy=\"149.06\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-022\" cx=\"59.82\" cy=\"150.42\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-023\" cx=\"109.97\" cy=\"171.01\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-024\" cx=\"78.93\" cy=\"152.06\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-025\" cx=\"30.1\" cy=\"128.55\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-026\" cx=\"129.35\" cy=\"172.42\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-027\" cx=\"51.13\" cy=\"127.16\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-028\" cx=\"100.05\" cy=\"150.75\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-029\" cx=\"70.78\" cy=\"129.26\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-030\" cx=\"41.53\" cy=\"107.86\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-031\" cx=\"90.63\" cy=\"131.8\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-032\" cx=\"122.56\" cy=\"149.21\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-033\" cx=\"64.1\" cy=\"106.73\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-034\" cx=\"55.21\" cy=\"88.58\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-035\" cx=\"84.53\" cy=\"109.79\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-036\" cx=\"113.9\" cy=\"130.97\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-037\" cx=\"143.37\" cy=\"152.11\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-038\" cx=\"105.22\" cy=\"113.5\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-039\" cx=\"79.52\" cy=\"88.08\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-040\" cx=\"70.96\" cy=\"70.96\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-041\" cx=\"100.8\" cy=\"92.37\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-042\" cx=\"139.41\" cy=\"130.49\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-043\" cx=\"130.97\" cy=\"113.9\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-044\" cx=\"97.16\" cy=\"71.52\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-045\" cx=\"122.38\" cy=\"97.59\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-046\" cx=\"88.58\" cy=\"55.21\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-047\" cx=\"119.29\" cy=\"77.32\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-048\" cx=\"161.84\" cy=\"135.75\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-049\" cx=\"116.74\" cy=\"57.29\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-050\" cx=\"107.86\" cy=\"41.53\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-051\" cx=\"159.78\" cy=\"115.69\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-052\" cx=\"150.75\" cy=\"100.05\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-053\" cx=\"141.71\" cy=\"84.4\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-054\" cx=\"139.65\" cy=\"64.94\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-055\" cx=\"128.55\" cy=\"30.1\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-056\" cx=\"137.95\" cy=\"45.63\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-057\" cx=\"162.8\" cy=\"74.25\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-058\" cx=\"183.7\" cy=\"124.28\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-059\" cx=\"172.63\" cy=\"89.84\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-060\" cx=\"161.52\" cy=\"55.44\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-061\" cx=\"150.39\" cy=\"21.05\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-062\" cx=\"182.78\" cy=\"105.45\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-063\" cx=\"160.45\" cy=\"36.72\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-064\" cx=\"185.16\" cy=\"67.35\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-065\" cx=\"173.1\" cy=\"14.51\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-066\" cx=\"184.47\" cy=\"49.01\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-067\" cx=\"183.89\" cy=\"30.71\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-068\" cx=\"195.95\" cy=\"83.6\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-069\" cx=\"207.66\" cy=\"118.37\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-070\" cx=\"196.4\" cy=\"10.55\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-071\" cx=\"207.41\" cy=\"100.22\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-072\" cx=\"208.3\" cy=\"63.86\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-073\" cx=\"208.08\" cy=\"45.77\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-074\" cx=\"207.9\" cy=\"27.67\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-075\" cx=\"220\" cy=\"81.49\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-076\" cx=\"220\" cy=\"9.23\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-077\" cx=\"232.1\" cy=\"27.67\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-078\" cx=\"231.92\" cy=\"45.77\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-079\" cx=\"231.7\" cy=\"63.86\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-080\" cx=\"232.59\" cy=\"100.22\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-081\" cx=\"243.6\" cy=\"10.55\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-082\" cx=\"232.34\" cy=\"118.37\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-083\" cx=\"244.05\" cy=\"83.6\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-084\" cx=\"256.11\" cy=\"30.71\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-085\" cx=\"255.53\" cy=\"49.01\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-086\" cx=\"254.84\" cy=\"67.35\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-087\" cx=\"266.9\" cy=\"14.51\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-088\" cx=\"257.22\" cy=\"105.45\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-089\" cx=\"279.55\" cy=\"36.72\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-090\" cx=\"289.61\" cy=\"21.05\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-091\" cx=\"278.48\" cy=\"55.44\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-092\" cx=\"267.37\" cy=\"89.84\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-093\" cx=\"256.3\" cy=\"124.28\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-094\" cx=\"277.2\" cy=\"74.25\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-095\" cx=\"302.05\" cy=\"45.63\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-096\" cx=\"311.45\" cy=\"30.1\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-097\" cx=\"300.35\" cy=\"64.94\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-098\" cx=\"280.22\" cy=\"115.69\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-099\" cx=\"289.25\" cy=\"100.05\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-100\" cx=\"298.29\" cy=\"84.4\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-101\" cx=\"332.14\" cy=\"41.53\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-102\" cx=\"323.26\" cy=\"57.29\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-103\" cx=\"278.16\" cy=\"135.75\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-104\" cx=\"320.71\" cy=\"77.32\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-105\" cx=\"317.62\" cy=\"97.59\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-106\" cx=\"351.42\" cy=\"55.21\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-107\" cx=\"342.84\" cy=\"71.52\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-108\" cx=\"309.03\" cy=\"113.9\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-109\" cx=\"300.59\" cy=\"130.49\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-110\" cx=\"339.2\" cy=\"92.37\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-111\" cx=\"369.04\" cy=\"70.96\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-112\" cx=\"360.48\" cy=\"88.08\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-113\" cx=\"334.78\" cy=\"113.5\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-114\" cx=\"296.63\" cy=\"152.11\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-115\" cx=\"326.1\" cy=\"130.97\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-116\" cx=\"355.47\" cy=\"109.79\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-117\" cx=\"384.79\" cy=\"88.58\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-118\" cx=\"317.44\" cy=\"149.21\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-119\" cx=\"375.9\" cy=\"106.73\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-120\" cx=\"349.37\" cy=\"131.8\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-121\" cx=\"398.47\" cy=\"107.86\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-122\" cx=\"369.22\" cy=\"129.26\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-123\" cx=\"339.95\" cy=\"150.75\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-124\" cx=\"388.87\" cy=\"127.16\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-125\" cx=\"310.65\" cy=\"172.42\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-126\" cx=\"361.07\" cy=\"152.06\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-127\" cx=\"409.9\" cy=\"128.55\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-128\" cx=\"330.03\" cy=\"171.01\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-129\" cx=\"380.18\" cy=\"150.42\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-130\" cx=\"399.17\" cy=\"149.06\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-131\" cx=\"350.16\" cy=\"172.63\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-132\" cx=\"418.95\" cy=\"150.39\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-133\" cx=\"369.62\" cy=\"173.85\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-134\" cx=\"388.16\" cy=\"172.88\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-135\" cx=\"406.65\" cy=\"172.08\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-136\" cx=\"319.4\" cy=\"195.5\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-137\" cx=\"425.49\" cy=\"173.1\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-138\" cx=\"337.81\" cy=\"194.96\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-139\" cx=\"356.4\" cy=\"195.95\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-140\" cx=\"374.83\" cy=\"196.66\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-141\" cx=\"393.01\" cy=\"196.22\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-142\" cx=\"411.19\" cy=\"195.85\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-143\" cx=\"429.45\" cy=\"196.4\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-144\" cx=\"322.38\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-145\" cx=\"340.44\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-146\" cx=\"358.51\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-147\" cx=\"376.57\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-148\" cx=\"394.64\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-149\" cx=\"412.71\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-150\" cx=\"430.77\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n    </g>\n  </g>\n  <g id=\"layer-labels\" inkscape:groupmode=\"layer\" inkscape:label=\"labels\">\n    <text class=\"label strong name\" x=\"220\" y=\"202\" text-anchor=\"middle\">150</text>\n    <text class=\"label faint\" x=\"220\" y=\"218\" text-anchor=\"middle\">seats</text>\n  </g>\n</svg>",
-  "206": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:inkscape=\"http://www.inkscape.org/namespaces/inkscape\" id=\"ww-a1b8f90a\" class=\"ww\" width=\"440\" height=\"231\" viewBox=\"0 0 440 231\" role=\"img\" aria-label=\"206 seats\">\n  <style>#ww-a1b8f90a{--ww-construction:#cdcac1;--ww-dimension:#a7a49b;--ww-structure:#8a8d96;--ww-content:#5d606a;--ww-faint:#6e6b64;--ww-plain:#5d606a;--ww-strong:#1d1f24;--ww-surface:#ffffff;--ww-line:#dcd9d0;--ww-party-unrecorded:#c8c6c0;}@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]) #ww-a1b8f90a{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}}[data-jp-theme-light=\"false\"] #ww-a1b8f90a{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}[data-theme=\"dark\"] #ww-a1b8f90a{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}#ww-a1b8f90a .construction{fill:none;stroke:var(--ww-construction);stroke-width:1.0;stroke-dasharray:2 2}#ww-a1b8f90a .dimension{fill:none;stroke:var(--ww-dimension);stroke-width:1.0}#ww-a1b8f90a .structure{fill:none;stroke:var(--ww-structure);stroke-width:1.0}#ww-a1b8f90a .rule{stroke:var(--ww-line);stroke-width:1.0}#ww-a1b8f90a .node{fill:var(--ww-surface);stroke:var(--ww-strong);stroke-width:1.0}#ww-a1b8f90a .edged{stroke:var(--ww-content);stroke-width:0.6}#ww-a1b8f90a .label{font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px}#ww-a1b8f90a .faint{fill:var(--ww-faint);color:var(--ww-faint)}#ww-a1b8f90a .plain{fill:var(--ww-plain);color:var(--ww-plain)}#ww-a1b8f90a .strong{fill:var(--ww-strong);color:var(--ww-strong)}#ww-a1b8f90a .name{font-weight:600}#ww-a1b8f90a.card{display:inline-block;font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px;color:var(--ww-plain);background:var(--ww-surface);border:1px solid var(--ww-line);border-radius:6px;padding:8px 12px;line-height:1.35}#ww-a1b8f90a .card-title{margin-bottom:6px}#ww-a1b8f90a .card-body{display:flex;align-items:flex-end;gap:14px}#ww-a1b8f90a .legend{border-collapse:collapse;font:inherit;color:inherit}#ww-a1b8f90a .legend td{padding:1px 8px 1px 0;vertical-align:middle}#ww-a1b8f90a .legend td.num{padding-right:0;text-align:right}#ww-a1b8f90a .swatch{display:inline-block;width:8px;height:8px;border-radius:50%;box-sizing:border-box;border:0.6px solid var(--ww-content)}#ww-a1b8f90a .party-unrecorded{fill:var(--ww-party-unrecorded);background:var(--ww-party-unrecorded)}</style>\n  <g id=\"layer-construction\" inkscape:groupmode=\"layer\" inkscape:label=\"construction\">\n    <path class=\"construction\" d=\"M119.47,220 A100.53,100.53 0 0 1 320.53,220\" />\n    <path class=\"construction\" d=\"M103.59,220 A116.41,116.41 0 0 1 336.41,220\" />\n    <path class=\"construction\" d=\"M87.72,220 A132.28,132.28 0 0 1 352.28,220\" />\n    <path class=\"construction\" d=\"M71.84,220 A148.16,148.16 0 0 1 368.16,220\" />\n    <path class=\"construction\" d=\"M55.97,220 A164.03,164.03 0 0 1 384.03,220\" />\n    <path class=\"construction\" d=\"M40.1,220 A179.9,179.9 0 0 1 399.9,220\" />\n    <path class=\"construction\" d=\"M24.22,220 A195.78,195.78 0 0 1 415.78,220\" />\n    <path class=\"construction\" d=\"M8.35,220 A211.65,211.65 0 0 1 431.65,220\" />\n    <line class=\"construction\" x1=\"220\" y1=\"132.17\" x2=\"220\" y2=\"0\" />\n  </g>\n  <g id=\"layer-structure\" inkscape:groupmode=\"layer\" inkscape:label=\"structure\">\n    <line class=\"structure\" x1=\"2\" y1=\"228.35\" x2=\"438\" y2=\"228.35\" />\n  </g>\n  <g id=\"layer-subject\" inkscape:groupmode=\"layer\" inkscape:label=\"subject\">\n    <g id=\"party-unrecorded\" class=\"party-unrecorded\">\n      <title>no party: 206</title>\n      <circle id=\"seat-unrecorded-001\" cx=\"119.47\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-002\" cx=\"103.59\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-003\" cx=\"87.72\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-004\" cx=\"71.84\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-005\" cx=\"55.97\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-006\" cx=\"40.1\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-007\" cx=\"24.22\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-008\" cx=\"8.35\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-009\" cx=\"9.31\" cy=\"199.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-010\" cx=\"25.23\" cy=\"200.19\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-011\" cx=\"41.15\" cy=\"200.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-012\" cx=\"57.17\" cy=\"200.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-013\" cx=\"73.11\" cy=\"200.66\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-014\" cx=\"89.2\" cy=\"200.28\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-015\" cx=\"105.18\" cy=\"200.84\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-016\" cx=\"12.17\" cy=\"179.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-017\" cx=\"28.23\" cy=\"180.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-018\" cx=\"121.66\" cy=\"199.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-019\" cx=\"44.3\" cy=\"181.33\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-020\" cx=\"60.74\" cy=\"180.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-021\" cx=\"76.89\" cy=\"181.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-022\" cx=\"16.92\" cy=\"160.37\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-023\" cx=\"93.6\" cy=\"181.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-024\" cx=\"33.2\" cy=\"161.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-025\" cx=\"49.51\" cy=\"162.56\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-026\" cx=\"109.9\" cy=\"182.2\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-027\" cx=\"66.63\" cy=\"161.83\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-028\" cx=\"23.51\" cy=\"141.34\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-029\" cx=\"83.12\" cy=\"163.3\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-030\" cx=\"40.09\" cy=\"142.79\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-031\" cx=\"128.16\" cy=\"179.11\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-032\" cx=\"56.72\" cy=\"144.46\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-033\" cx=\"100.82\" cy=\"162.61\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-034\" cx=\"31.88\" cy=\"123.02\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-035\" cx=\"74.76\" cy=\"143.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-036\" cx=\"117.62\" cy=\"164.6\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-037\" cx=\"48.82\" cy=\"124.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-038\" cx=\"91.69\" cy=\"145.92\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-039\" cx=\"65.85\" cy=\"127.25\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-040\" cx=\"41.95\" cy=\"105.57\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-041\" cx=\"110.7\" cy=\"145.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-042\" cx=\"85.01\" cy=\"126.82\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-043\" cx=\"59.31\" cy=\"108.16\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-044\" cx=\"138.67\" cy=\"160.91\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-045\" cx=\"76.78\" cy=\"111.13\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-046\" cx=\"102.46\" cy=\"129.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-047\" cx=\"128.14\" cy=\"148.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-048\" cx=\"53.63\" cy=\"89.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-049\" cx=\"71.45\" cy=\"92.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-050\" cx=\"97.22\" cy=\"111.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-051\" cx=\"123.03\" cy=\"130.03\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-052\" cx=\"89.39\" cy=\"96.28\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-053\" cx=\"66.82\" cy=\"73.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-054\" cx=\"115.24\" cy=\"115.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-055\" cx=\"85.12\" cy=\"78.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-056\" cx=\"141.16\" cy=\"134.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-057\" cx=\"152.73\" cy=\"145.29\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-058\" cx=\"111.23\" cy=\"97.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-059\" cx=\"81.4\" cy=\"60.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-060\" cx=\"103.53\" cy=\"82.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-061\" cx=\"137.52\" cy=\"116.58\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-062\" cx=\"100.16\" cy=\"65.18\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-063\" cx=\"129.81\" cy=\"102.46\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-064\" cx=\"97.23\" cy=\"47.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-065\" cx=\"126.82\" cy=\"85.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-066\" cx=\"119.04\" cy=\"71.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-067\" cx=\"156.33\" cy=\"122.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-068\" cx=\"116.44\" cy=\"53.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-069\" cx=\"169.73\" cy=\"132.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-070\" cx=\"153.86\" cy=\"105.44\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-071\" cx=\"145.92\" cy=\"91.69\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-072\" cx=\"114.17\" cy=\"36.71\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-073\" cx=\"135.73\" cy=\"61.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-074\" cx=\"143.77\" cy=\"74.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-075\" cx=\"133.78\" cy=\"44.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-076\" cx=\"132.08\" cy=\"27.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-077\" cx=\"173.24\" cy=\"113.4\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-078\" cx=\"163.3\" cy=\"83.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-079\" cx=\"153.41\" cy=\"52.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-080\" cx=\"171.67\" cy=\"96.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-081\" cx=\"161.83\" cy=\"66.63\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-082\" cx=\"152.01\" cy=\"36.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-083\" cx=\"150.78\" cy=\"19.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-084\" cx=\"188.93\" cy=\"124.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-085\" cx=\"171.87\" cy=\"46.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-086\" cx=\"181.65\" cy=\"76.89\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-087\" cx=\"170.93\" cy=\"30.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-088\" cx=\"191.42\" cy=\"107.15\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-089\" cx=\"180.75\" cy=\"60.74\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-090\" cx=\"170.1\" cy=\"14.32\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-091\" cx=\"190.56\" cy=\"91.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-092\" cx=\"190.89\" cy=\"42.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-093\" cx=\"190.35\" cy=\"26.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-094\" cx=\"189.88\" cy=\"10.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-095\" cx=\"200.66\" cy=\"73.11\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-096\" cx=\"200.23\" cy=\"57.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-097\" cx=\"209.49\" cy=\"120.02\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-098\" cx=\"210.39\" cy=\"103.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-099\" cx=\"210.11\" cy=\"88.09\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-100\" cx=\"210.26\" cy=\"40.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-101\" cx=\"210.08\" cy=\"24.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-102\" cx=\"209.93\" cy=\"8.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-103\" cx=\"220\" cy=\"71.84\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-104\" cx=\"220\" cy=\"55.97\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-105\" cx=\"230.07\" cy=\"8.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-106\" cx=\"229.92\" cy=\"24.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-107\" cx=\"229.74\" cy=\"40.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-108\" cx=\"229.89\" cy=\"88.09\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-109\" cx=\"229.61\" cy=\"103.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-110\" cx=\"230.51\" cy=\"120.02\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-111\" cx=\"239.77\" cy=\"57.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-112\" cx=\"239.34\" cy=\"73.11\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-113\" cx=\"250.12\" cy=\"10.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-114\" cx=\"249.65\" cy=\"26.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-115\" cx=\"249.11\" cy=\"42.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-116\" cx=\"249.44\" cy=\"91.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-117\" cx=\"269.9\" cy=\"14.32\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-118\" cx=\"259.25\" cy=\"60.74\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-119\" cx=\"248.58\" cy=\"107.15\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-120\" cx=\"269.07\" cy=\"30.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-121\" cx=\"258.35\" cy=\"76.89\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-122\" cx=\"268.13\" cy=\"46.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-123\" cx=\"251.07\" cy=\"124.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-124\" cx=\"289.22\" cy=\"19.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-125\" cx=\"287.99\" cy=\"36.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-126\" cx=\"278.17\" cy=\"66.63\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-127\" cx=\"268.33\" cy=\"96.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-128\" cx=\"286.59\" cy=\"52.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-129\" cx=\"276.7\" cy=\"83.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-130\" cx=\"266.76\" cy=\"113.4\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-131\" cx=\"307.92\" cy=\"27.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-132\" cx=\"306.22\" cy=\"44.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-133\" cx=\"296.23\" cy=\"74.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-134\" cx=\"304.27\" cy=\"61.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-135\" cx=\"270.27\" cy=\"132.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-136\" cx=\"286.14\" cy=\"105.44\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-137\" cx=\"294.08\" cy=\"91.69\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-138\" cx=\"325.83\" cy=\"36.71\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-139\" cx=\"323.56\" cy=\"53.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-140\" cx=\"283.67\" cy=\"122.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-141\" cx=\"320.96\" cy=\"71.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-142\" cx=\"313.18\" cy=\"85.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-143\" cx=\"342.77\" cy=\"47.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-144\" cx=\"310.19\" cy=\"102.46\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-145\" cx=\"339.84\" cy=\"65.18\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-146\" cx=\"302.48\" cy=\"116.58\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-147\" cx=\"336.47\" cy=\"82.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-148\" cx=\"358.6\" cy=\"60.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-149\" cx=\"328.77\" cy=\"97.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-150\" cx=\"287.27\" cy=\"145.29\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-151\" cx=\"298.84\" cy=\"134.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-152\" cx=\"354.88\" cy=\"78.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-153\" cx=\"324.76\" cy=\"115.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-154\" cx=\"373.18\" cy=\"73.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-155\" cx=\"350.61\" cy=\"96.28\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-156\" cx=\"316.97\" cy=\"130.03\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-157\" cx=\"342.78\" cy=\"111.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-158\" cx=\"368.55\" cy=\"92.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-159\" cx=\"386.37\" cy=\"89.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-160\" cx=\"311.86\" cy=\"148.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-161\" cx=\"337.54\" cy=\"129.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-162\" cx=\"363.22\" cy=\"111.13\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-163\" cx=\"301.33\" cy=\"160.91\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-164\" cx=\"380.69\" cy=\"108.16\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-165\" cx=\"354.99\" cy=\"126.82\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-166\" cx=\"329.3\" cy=\"145.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-167\" cx=\"398.05\" cy=\"105.57\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-168\" cx=\"374.15\" cy=\"127.25\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-169\" cx=\"348.31\" cy=\"145.92\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-170\" cx=\"391.18\" cy=\"124.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-171\" cx=\"322.38\" cy=\"164.6\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-172\" cx=\"365.24\" cy=\"143.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-173\" cx=\"408.12\" cy=\"123.02\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-174\" cx=\"339.18\" cy=\"162.61\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-175\" cx=\"383.28\" cy=\"144.46\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-176\" cx=\"311.84\" cy=\"179.11\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-177\" cx=\"399.91\" cy=\"142.79\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-178\" cx=\"356.88\" cy=\"163.3\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-179\" cx=\"416.49\" cy=\"141.34\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-180\" cx=\"373.37\" cy=\"161.83\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-181\" cx=\"330.1\" cy=\"182.2\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-182\" cx=\"390.49\" cy=\"162.56\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-183\" cx=\"406.8\" cy=\"161.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-184\" cx=\"346.4\" cy=\"181.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-185\" cx=\"423.08\" cy=\"160.37\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-186\" cx=\"363.11\" cy=\"181.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-187\" cx=\"379.26\" cy=\"180.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-188\" cx=\"395.7\" cy=\"181.33\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-189\" cx=\"318.34\" cy=\"199.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-190\" cx=\"411.77\" cy=\"180.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-191\" cx=\"427.83\" cy=\"179.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-192\" cx=\"334.82\" cy=\"200.84\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-193\" cx=\"350.8\" cy=\"200.28\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-194\" cx=\"366.89\" cy=\"200.66\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-195\" cx=\"382.83\" cy=\"200.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-196\" cx=\"398.85\" cy=\"200.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-197\" cx=\"414.77\" cy=\"200.19\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-198\" cx=\"430.69\" cy=\"199.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-199\" cx=\"320.53\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-200\" cx=\"336.41\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-201\" cx=\"352.28\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-202\" cx=\"368.16\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-203\" cx=\"384.03\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-204\" cx=\"399.9\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-205\" cx=\"415.78\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-206\" cx=\"431.65\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n    </g>\n  </g>\n  <g id=\"layer-labels\" inkscape:groupmode=\"layer\" inkscape:label=\"labels\">\n    <text class=\"label strong name\" x=\"220\" y=\"202\" text-anchor=\"middle\">206</text>\n    <text class=\"label faint\" x=\"220\" y=\"218\" text-anchor=\"middle\">seats</text>\n  </g>\n</svg>",
-  "formed": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:inkscape=\"http://www.inkscape.org/namespaces/inkscape\" id=\"ww-8e4bd6f1\" class=\"ww\" width=\"440\" height=\"231\" viewBox=\"0 0 440 231\" role=\"img\" aria-label=\"206 seats\">\n  <style>#ww-8e4bd6f1{--ww-construction:#cdcac1;--ww-dimension:#a7a49b;--ww-structure:#8a8d96;--ww-content:#5d606a;--ww-faint:#6e6b64;--ww-plain:#5d606a;--ww-strong:#1d1f24;--ww-surface:#ffffff;--ww-line:#dcd9d0;--ww-party-pds:#b3276d;--ww-party-gruene:#3e8a25;--ww-party-spd:#d0141e;--ww-party-cdu:#2a2c31;}@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]) #ww-8e4bd6f1{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-pds:#dc5a98;--ww-party-gruene:#62b046;--ww-party-spd:#ec4a4f;--ww-party-cdu:#c9c7c0;}}[data-jp-theme-light=\"false\"] #ww-8e4bd6f1{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-pds:#dc5a98;--ww-party-gruene:#62b046;--ww-party-spd:#ec4a4f;--ww-party-cdu:#c9c7c0;}[data-theme=\"dark\"] #ww-8e4bd6f1{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-pds:#dc5a98;--ww-party-gruene:#62b046;--ww-party-spd:#ec4a4f;--ww-party-cdu:#c9c7c0;}#ww-8e4bd6f1 .construction{fill:none;stroke:var(--ww-construction);stroke-width:1.0;stroke-dasharray:2 2}#ww-8e4bd6f1 .dimension{fill:none;stroke:var(--ww-dimension);stroke-width:1.0}#ww-8e4bd6f1 .structure{fill:none;stroke:var(--ww-structure);stroke-width:1.0}#ww-8e4bd6f1 .rule{stroke:var(--ww-line);stroke-width:1.0}#ww-8e4bd6f1 .node{fill:var(--ww-surface);stroke:var(--ww-strong);stroke-width:1.0}#ww-8e4bd6f1 .edged{stroke:var(--ww-content);stroke-width:0.6}#ww-8e4bd6f1 .label{font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px}#ww-8e4bd6f1 .faint{fill:var(--ww-faint);color:var(--ww-faint)}#ww-8e4bd6f1 .plain{fill:var(--ww-plain);color:var(--ww-plain)}#ww-8e4bd6f1 .strong{fill:var(--ww-strong);color:var(--ww-strong)}#ww-8e4bd6f1 .name{font-weight:600}#ww-8e4bd6f1.card{display:inline-block;font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px;color:var(--ww-plain);background:var(--ww-surface);border:1px solid var(--ww-line);border-radius:6px;padding:8px 12px;line-height:1.35}#ww-8e4bd6f1 .card-title{margin-bottom:6px}#ww-8e4bd6f1 .card-body{display:flex;align-items:flex-end;gap:14px}#ww-8e4bd6f1 .legend{border-collapse:collapse;font:inherit;color:inherit}#ww-8e4bd6f1 .legend td{padding:1px 8px 1px 0;vertical-align:middle}#ww-8e4bd6f1 .legend td.num{padding-right:0;text-align:right}#ww-8e4bd6f1 .swatch{display:inline-block;width:8px;height:8px;border-radius:50%;box-sizing:border-box;border:0.6px solid var(--ww-content)}#ww-8e4bd6f1 .party-pds{fill:var(--ww-party-pds);background:var(--ww-party-pds)}#ww-8e4bd6f1 .party-gruene{fill:var(--ww-party-gruene);background:var(--ww-party-gruene)}#ww-8e4bd6f1 .party-spd{fill:var(--ww-party-spd);background:var(--ww-party-spd)}#ww-8e4bd6f1 .party-cdu{fill:var(--ww-party-cdu);background:var(--ww-party-cdu)}</style>\n  <g id=\"layer-construction\" inkscape:groupmode=\"layer\" inkscape:label=\"construction\">\n    <path class=\"construction\" d=\"M119.47,220 A100.53,100.53 0 0 1 320.53,220\" />\n    <path class=\"construction\" d=\"M103.59,220 A116.41,116.41 0 0 1 336.41,220\" />\n    <path class=\"construction\" d=\"M87.72,220 A132.28,132.28 0 0 1 352.28,220\" />\n    <path class=\"construction\" d=\"M71.84,220 A148.16,148.16 0 0 1 368.16,220\" />\n    <path class=\"construction\" d=\"M55.97,220 A164.03,164.03 0 0 1 384.03,220\" />\n    <path class=\"construction\" d=\"M40.1,220 A179.9,179.9 0 0 1 399.9,220\" />\n    <path class=\"construction\" d=\"M24.22,220 A195.78,195.78 0 0 1 415.78,220\" />\n    <path class=\"construction\" d=\"M8.35,220 A211.65,211.65 0 0 1 431.65,220\" />\n    <line class=\"construction\" x1=\"220\" y1=\"132.17\" x2=\"220\" y2=\"0\" />\n  </g>\n  <g id=\"layer-structure\" inkscape:groupmode=\"layer\" inkscape:label=\"structure\">\n    <line class=\"structure\" x1=\"2\" y1=\"228.35\" x2=\"438\" y2=\"228.35\" />\n  </g>\n  <g id=\"layer-subject\" inkscape:groupmode=\"layer\" inkscape:label=\"subject\">\n    <g id=\"party-pds\" class=\"party-pds\">\n      <title>pds: 34</title>\n      <circle id=\"seat-pds-001\" cx=\"119.47\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-002\" cx=\"103.59\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-003\" cx=\"87.72\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-004\" cx=\"71.84\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-005\" cx=\"55.97\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-006\" cx=\"40.1\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-007\" cx=\"24.22\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-008\" cx=\"8.35\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-009\" cx=\"9.31\" cy=\"199.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-010\" cx=\"25.23\" cy=\"200.19\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-011\" cx=\"41.15\" cy=\"200.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-012\" cx=\"57.17\" cy=\"200.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-013\" cx=\"73.11\" cy=\"200.66\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-014\" cx=\"89.2\" cy=\"200.28\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-015\" cx=\"105.18\" cy=\"200.84\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-016\" cx=\"12.17\" cy=\"179.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-017\" cx=\"28.23\" cy=\"180.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-018\" cx=\"121.66\" cy=\"199.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-019\" cx=\"44.3\" cy=\"181.33\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-020\" cx=\"60.74\" cy=\"180.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-021\" cx=\"76.89\" cy=\"181.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-022\" cx=\"16.92\" cy=\"160.37\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-023\" cx=\"93.6\" cy=\"181.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-024\" cx=\"33.2\" cy=\"161.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-025\" cx=\"49.51\" cy=\"162.56\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-026\" cx=\"109.9\" cy=\"182.2\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-027\" cx=\"66.63\" cy=\"161.83\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-028\" cx=\"23.51\" cy=\"141.34\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-029\" cx=\"83.12\" cy=\"163.3\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-030\" cx=\"40.09\" cy=\"142.79\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-031\" cx=\"128.16\" cy=\"179.11\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-032\" cx=\"56.72\" cy=\"144.46\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-033\" cx=\"100.82\" cy=\"162.61\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-034\" cx=\"31.88\" cy=\"123.02\" r=\"6.35\" class=\"edged\" />\n    </g>\n    <g id=\"party-gruene\" class=\"party-gruene\">\n      <title>gruene: 30</title>\n      <circle id=\"seat-gruene-001\" cx=\"74.76\" cy=\"143.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-002\" cx=\"117.62\" cy=\"164.6\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-003\" cx=\"48.82\" cy=\"124.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-004\" cx=\"91.69\" cy=\"145.92\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-005\" cx=\"65.85\" cy=\"127.25\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-006\" cx=\"41.95\" cy=\"105.57\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-007\" cx=\"110.7\" cy=\"145.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-008\" cx=\"85.01\" cy=\"126.82\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-009\" cx=\"59.31\" cy=\"108.16\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-010\" cx=\"138.67\" cy=\"160.91\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-011\" cx=\"76.78\" cy=\"111.13\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-012\" cx=\"102.46\" cy=\"129.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-013\" cx=\"128.14\" cy=\"148.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-014\" cx=\"53.63\" cy=\"89.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-015\" cx=\"71.45\" cy=\"92.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-016\" cx=\"97.22\" cy=\"111.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-017\" cx=\"123.03\" cy=\"130.03\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-018\" cx=\"89.39\" cy=\"96.28\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-019\" cx=\"66.82\" cy=\"73.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-020\" cx=\"115.24\" cy=\"115.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-021\" cx=\"85.12\" cy=\"78.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-022\" cx=\"141.16\" cy=\"134.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-023\" cx=\"152.73\" cy=\"145.29\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-024\" cx=\"111.23\" cy=\"97.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-025\" cx=\"81.4\" cy=\"60.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-026\" cx=\"103.53\" cy=\"82.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-027\" cx=\"137.52\" cy=\"116.58\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-028\" cx=\"100.16\" cy=\"65.18\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-029\" cx=\"129.81\" cy=\"102.46\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-030\" cx=\"97.23\" cy=\"47.59\" r=\"6.35\" class=\"edged\" />\n    </g>\n    <g id=\"party-spd\" class=\"party-spd\">\n      <title>spd: 55</title>\n      <circle id=\"seat-spd-001\" cx=\"126.82\" cy=\"85.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-002\" cx=\"119.04\" cy=\"71.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-003\" cx=\"156.33\" cy=\"122.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-004\" cx=\"116.44\" cy=\"53.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-005\" cx=\"169.73\" cy=\"132.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-006\" cx=\"153.86\" cy=\"105.44\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-007\" cx=\"145.92\" cy=\"91.69\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-008\" cx=\"114.17\" cy=\"36.71\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-009\" cx=\"135.73\" cy=\"61.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-010\" cx=\"143.77\" cy=\"74.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-011\" cx=\"133.78\" cy=\"44.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-012\" cx=\"132.08\" cy=\"27.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-013\" cx=\"173.24\" cy=\"113.4\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-014\" cx=\"163.3\" cy=\"83.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-015\" cx=\"153.41\" cy=\"52.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-016\" cx=\"171.67\" cy=\"96.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-017\" cx=\"161.83\" cy=\"66.63\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-018\" cx=\"152.01\" cy=\"36.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-019\" cx=\"150.78\" cy=\"19.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-020\" cx=\"188.93\" cy=\"124.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-021\" cx=\"171.87\" cy=\"46.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-022\" cx=\"181.65\" cy=\"76.89\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-023\" cx=\"170.93\" cy=\"30.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-024\" cx=\"191.42\" cy=\"107.15\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-025\" cx=\"180.75\" cy=\"60.74\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-026\" cx=\"170.1\" cy=\"14.32\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-027\" cx=\"190.56\" cy=\"91.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-028\" cx=\"190.89\" cy=\"42.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-029\" cx=\"190.35\" cy=\"26.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-030\" cx=\"189.88\" cy=\"10.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-031\" cx=\"200.66\" cy=\"73.11\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-032\" cx=\"200.23\" cy=\"57.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-033\" cx=\"209.49\" cy=\"120.02\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-034\" cx=\"210.39\" cy=\"103.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-035\" cx=\"210.11\" cy=\"88.09\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-036\" cx=\"210.26\" cy=\"40.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-037\" cx=\"210.08\" cy=\"24.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-038\" cx=\"209.93\" cy=\"8.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-039\" cx=\"220\" cy=\"71.84\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-040\" cx=\"220\" cy=\"55.97\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-041\" cx=\"230.07\" cy=\"8.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-042\" cx=\"229.92\" cy=\"24.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-043\" cx=\"229.74\" cy=\"40.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-044\" cx=\"229.89\" cy=\"88.09\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-045\" cx=\"229.61\" cy=\"103.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-046\" cx=\"230.51\" cy=\"120.02\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-047\" cx=\"239.77\" cy=\"57.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-048\" cx=\"239.34\" cy=\"73.11\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-049\" cx=\"250.12\" cy=\"10.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-050\" cx=\"249.65\" cy=\"26.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-051\" cx=\"249.11\" cy=\"42.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-052\" cx=\"249.44\" cy=\"91.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-053\" cx=\"269.9\" cy=\"14.32\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-054\" cx=\"259.25\" cy=\"60.74\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-055\" cx=\"248.58\" cy=\"107.15\" r=\"6.35\" class=\"edged\" />\n    </g>\n    <g id=\"party-cdu\" class=\"party-cdu\">\n      <title>cdu: 87</title>\n      <circle id=\"seat-cdu-001\" cx=\"269.07\" cy=\"30.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-002\" cx=\"258.35\" cy=\"76.89\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-003\" cx=\"268.13\" cy=\"46.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-004\" cx=\"251.07\" cy=\"124.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-005\" cx=\"289.22\" cy=\"19.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-006\" cx=\"287.99\" cy=\"36.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-007\" cx=\"278.17\" cy=\"66.63\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-008\" cx=\"268.33\" cy=\"96.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-009\" cx=\"286.59\" cy=\"52.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-010\" cx=\"276.7\" cy=\"83.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-011\" cx=\"266.76\" cy=\"113.4\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-012\" cx=\"307.92\" cy=\"27.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-013\" cx=\"306.22\" cy=\"44.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-014\" cx=\"296.23\" cy=\"74.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-015\" cx=\"304.27\" cy=\"61.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-016\" cx=\"270.27\" cy=\"132.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-017\" cx=\"286.14\" cy=\"105.44\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-018\" cx=\"294.08\" cy=\"91.69\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-019\" cx=\"325.83\" cy=\"36.71\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-020\" cx=\"323.56\" cy=\"53.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-021\" cx=\"283.67\" cy=\"122.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-022\" cx=\"320.96\" cy=\"71.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-023\" cx=\"313.18\" cy=\"85.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-024\" cx=\"342.77\" cy=\"47.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-025\" cx=\"310.19\" cy=\"102.46\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-026\" cx=\"339.84\" cy=\"65.18\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-027\" cx=\"302.48\" cy=\"116.58\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-028\" cx=\"336.47\" cy=\"82.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-029\" cx=\"358.6\" cy=\"60.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-030\" cx=\"328.77\" cy=\"97.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-031\" cx=\"287.27\" cy=\"145.29\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-032\" cx=\"298.84\" cy=\"134.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-033\" cx=\"354.88\" cy=\"78.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-034\" cx=\"324.76\" cy=\"115.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-035\" cx=\"373.18\" cy=\"73.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-036\" cx=\"350.61\" cy=\"96.28\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-037\" cx=\"316.97\" cy=\"130.03\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-038\" cx=\"342.78\" cy=\"111.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-039\" cx=\"368.55\" cy=\"92.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-040\" cx=\"386.37\" cy=\"89.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-041\" cx=\"311.86\" cy=\"148.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-042\" cx=\"337.54\" cy=\"129.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-043\" cx=\"363.22\" cy=\"111.13\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-044\" cx=\"301.33\" cy=\"160.91\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-045\" cx=\"380.69\" cy=\"108.16\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-046\" cx=\"354.99\" cy=\"126.82\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-047\" cx=\"329.3\" cy=\"145.48\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-048\" cx=\"398.05\" cy=\"105.57\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-049\" cx=\"374.15\" cy=\"127.25\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-050\" cx=\"348.31\" cy=\"145.92\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-051\" cx=\"391.18\" cy=\"124.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-052\" cx=\"322.38\" cy=\"164.6\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-053\" cx=\"365.24\" cy=\"143.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-054\" cx=\"408.12\" cy=\"123.02\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-055\" cx=\"339.18\" cy=\"162.61\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-056\" cx=\"383.28\" cy=\"144.46\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-057\" cx=\"311.84\" cy=\"179.11\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-058\" cx=\"399.91\" cy=\"142.79\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-059\" cx=\"356.88\" cy=\"163.3\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-060\" cx=\"416.49\" cy=\"141.34\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-061\" cx=\"373.37\" cy=\"161.83\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-062\" cx=\"330.1\" cy=\"182.2\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-063\" cx=\"390.49\" cy=\"162.56\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-064\" cx=\"406.8\" cy=\"161.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-065\" cx=\"346.4\" cy=\"181.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-066\" cx=\"423.08\" cy=\"160.37\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-067\" cx=\"363.11\" cy=\"181.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-068\" cx=\"379.26\" cy=\"180.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-069\" cx=\"395.7\" cy=\"181.33\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-070\" cx=\"318.34\" cy=\"199.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-071\" cx=\"411.77\" cy=\"180.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-072\" cx=\"427.83\" cy=\"179.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-073\" cx=\"334.82\" cy=\"200.84\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-074\" cx=\"350.8\" cy=\"200.28\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-075\" cx=\"366.89\" cy=\"200.66\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-076\" cx=\"382.83\" cy=\"200.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-077\" cx=\"398.85\" cy=\"200.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-078\" cx=\"414.77\" cy=\"200.19\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-079\" cx=\"430.69\" cy=\"199.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-080\" cx=\"320.53\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-081\" cx=\"336.41\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-082\" cx=\"352.28\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-083\" cx=\"368.16\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-084\" cx=\"384.03\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-085\" cx=\"399.9\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-086\" cx=\"415.78\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-087\" cx=\"431.65\" cy=\"220\" r=\"6.35\" class=\"edged\" />\n    </g>\n  </g>\n  <g id=\"layer-labels\" inkscape:groupmode=\"layer\" inkscape:label=\"labels\">\n    <text class=\"label strong name\" x=\"220\" y=\"202\" text-anchor=\"middle\">206</text>\n    <text class=\"label faint\" x=\"220\" y=\"218\" text-anchor=\"middle\">seats</text>\n  </g>\n</svg>"
+  "150": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:inkscape=\"http://www.inkscape.org/namespaces/inkscape\" id=\"ww-a7ff87c4\" class=\"ww\" width=\"440\" height=\"247\" viewBox=\"0 0 440 247\" role=\"img\" aria-label=\"150 seats\">\n  <style>#ww-a7ff87c4{--ww-construction:#cdcac1;--ww-dimension:#a7a49b;--ww-structure:#8a8d96;--ww-content:#5d606a;--ww-faint:#6e6b64;--ww-plain:#5d606a;--ww-strong:#1d1f24;--ww-surface:#ffffff;--ww-line:#dcd9d0;--ww-party-unrecorded:#c8c6c0;}@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]) #ww-a7ff87c4{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}}[data-jp-theme-light=\"false\"] #ww-a7ff87c4{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}[data-theme=\"dark\"] #ww-a7ff87c4{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}#ww-a7ff87c4 .construction{fill:none;stroke:var(--ww-construction);stroke-width:1.0;stroke-dasharray:2 2}#ww-a7ff87c4 .dimension{fill:none;stroke:var(--ww-dimension);stroke-width:1.0}#ww-a7ff87c4 .structure{fill:none;stroke:var(--ww-structure);stroke-width:1.0}#ww-a7ff87c4 .chair{fill:var(--ww-structure)}#ww-a7ff87c4 .rule{stroke:var(--ww-line);stroke-width:1.0}#ww-a7ff87c4 .node{fill:var(--ww-surface);stroke:var(--ww-strong);stroke-width:1.0}#ww-a7ff87c4 .edged{stroke:var(--ww-content);stroke-width:0.6}#ww-a7ff87c4 .label{font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px}#ww-a7ff87c4 .faint{fill:var(--ww-faint);color:var(--ww-faint)}#ww-a7ff87c4 .plain{fill:var(--ww-plain);color:var(--ww-plain)}#ww-a7ff87c4 .strong{fill:var(--ww-strong);color:var(--ww-strong)}#ww-a7ff87c4 .name{font-weight:600}#ww-a7ff87c4.card{display:inline-block;font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px;color:var(--ww-plain);background:var(--ww-surface);border:1px solid var(--ww-line);border-radius:6px;padding:8px 12px;line-height:1.35}#ww-a7ff87c4 .card-title{margin-bottom:6px}#ww-a7ff87c4 .card-body{display:flex;align-items:flex-end;gap:14px}#ww-a7ff87c4 .legend{border-collapse:collapse;font:inherit;color:inherit}#ww-a7ff87c4 .legend td{padding:1px 8px 1px 0;vertical-align:middle}#ww-a7ff87c4 .legend td.num{padding-right:0;text-align:right}#ww-a7ff87c4 .swatch{display:inline-block;width:8px;height:8px;border-radius:50%;box-sizing:border-box;border:0.6px solid var(--ww-content)}#ww-a7ff87c4 .party-unrecorded{fill:var(--ww-party-unrecorded);background:var(--ww-party-unrecorded)}</style>\n  <g id=\"layer-construction\" inkscape:groupmode=\"layer\" inkscape:label=\"construction\">\n    <path class=\"construction\" d=\"M117.62 220 A102.38 102.38 0 0 1 322.38 220\" />\n    <path class=\"construction\" d=\"M99.56 220 A120.44 120.44 0 0 1 340.44 220\" />\n    <path class=\"construction\" d=\"M81.49 220 A138.51 138.51 0 0 1 358.51 220\" />\n    <path class=\"construction\" d=\"M63.43 220 A156.57 156.57 0 0 1 376.57 220\" />\n    <path class=\"construction\" d=\"M45.36 220 A174.64 174.64 0 0 1 394.64 220\" />\n    <path class=\"construction\" d=\"M27.29 220 A192.71 192.71 0 0 1 412.71 220\" />\n    <path class=\"construction\" d=\"M9.23 220 A210.77 210.77 0 0 1 430.77 220\" />\n  </g>\n  <g id=\"layer-structure\" inkscape:groupmode=\"layer\" inkscape:label=\"structure\">\n    <line class=\"structure\" x1=\"2\" y1=\"229.23\" x2=\"438\" y2=\"229.23\" />\n    <rect class=\"chair\" x=\"210\" y=\"234.23\" width=\"5\" height=\"5\" />\n    <rect class=\"chair\" x=\"217.5\" y=\"234.23\" width=\"5\" height=\"5\" />\n    <rect class=\"chair\" x=\"225\" y=\"234.23\" width=\"5\" height=\"5\" />\n  </g>\n  <g id=\"layer-subject\" inkscape:groupmode=\"layer\" inkscape:label=\"subject\">\n    <g id=\"party-unrecorded\" class=\"party-unrecorded\">\n      <title>no party: 150</title>\n      <circle id=\"seat-unrecorded-001\" cx=\"117.62\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-002\" cx=\"99.56\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-003\" cx=\"81.49\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-004\" cx=\"63.43\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-005\" cx=\"45.36\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-006\" cx=\"27.29\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-007\" cx=\"9.23\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-008\" cx=\"10.55\" cy=\"196.4\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-009\" cx=\"28.81\" cy=\"195.85\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-010\" cx=\"46.99\" cy=\"196.22\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-011\" cx=\"65.17\" cy=\"196.66\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-012\" cx=\"83.6\" cy=\"195.95\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-013\" cx=\"102.19\" cy=\"194.96\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-014\" cx=\"14.51\" cy=\"173.1\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-015\" cx=\"120.6\" cy=\"195.5\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-016\" cx=\"33.35\" cy=\"172.08\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-017\" cx=\"51.84\" cy=\"172.88\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-018\" cx=\"70.38\" cy=\"173.85\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-019\" cx=\"21.05\" cy=\"150.39\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-020\" cx=\"89.84\" cy=\"172.63\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-021\" cx=\"40.83\" cy=\"149.06\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-022\" cx=\"59.82\" cy=\"150.42\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-023\" cx=\"109.97\" cy=\"171.01\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-024\" cx=\"78.93\" cy=\"152.06\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-025\" cx=\"30.1\" cy=\"128.55\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-026\" cx=\"129.35\" cy=\"172.42\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-027\" cx=\"51.13\" cy=\"127.16\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-028\" cx=\"100.05\" cy=\"150.75\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-029\" cx=\"70.78\" cy=\"129.26\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-030\" cx=\"41.53\" cy=\"107.86\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-031\" cx=\"90.63\" cy=\"131.8\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-032\" cx=\"122.56\" cy=\"149.21\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-033\" cx=\"64.1\" cy=\"106.73\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-034\" cx=\"55.21\" cy=\"88.58\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-035\" cx=\"84.53\" cy=\"109.79\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-036\" cx=\"113.9\" cy=\"130.97\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-037\" cx=\"143.37\" cy=\"152.11\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-038\" cx=\"105.22\" cy=\"113.5\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-039\" cx=\"79.52\" cy=\"88.08\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-040\" cx=\"70.96\" cy=\"70.96\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-041\" cx=\"100.8\" cy=\"92.37\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-042\" cx=\"139.41\" cy=\"130.49\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-043\" cx=\"130.97\" cy=\"113.9\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-044\" cx=\"97.16\" cy=\"71.52\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-045\" cx=\"122.38\" cy=\"97.59\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-046\" cx=\"88.58\" cy=\"55.21\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-047\" cx=\"119.29\" cy=\"77.32\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-048\" cx=\"161.84\" cy=\"135.75\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-049\" cx=\"116.74\" cy=\"57.29\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-050\" cx=\"107.86\" cy=\"41.53\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-051\" cx=\"159.78\" cy=\"115.69\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-052\" cx=\"150.75\" cy=\"100.05\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-053\" cx=\"141.71\" cy=\"84.4\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-054\" cx=\"139.65\" cy=\"64.94\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-055\" cx=\"128.55\" cy=\"30.1\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-056\" cx=\"137.95\" cy=\"45.63\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-057\" cx=\"162.8\" cy=\"74.25\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-058\" cx=\"183.7\" cy=\"124.28\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-059\" cx=\"172.63\" cy=\"89.84\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-060\" cx=\"161.52\" cy=\"55.44\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-061\" cx=\"150.39\" cy=\"21.05\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-062\" cx=\"182.78\" cy=\"105.45\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-063\" cx=\"160.45\" cy=\"36.72\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-064\" cx=\"185.16\" cy=\"67.35\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-065\" cx=\"173.1\" cy=\"14.51\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-066\" cx=\"184.47\" cy=\"49.01\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-067\" cx=\"183.89\" cy=\"30.71\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-068\" cx=\"195.95\" cy=\"83.6\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-069\" cx=\"207.66\" cy=\"118.37\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-070\" cx=\"196.4\" cy=\"10.55\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-071\" cx=\"207.41\" cy=\"100.22\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-072\" cx=\"208.3\" cy=\"63.86\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-073\" cx=\"208.08\" cy=\"45.77\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-074\" cx=\"207.9\" cy=\"27.67\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-075\" cx=\"220\" cy=\"81.49\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-076\" cx=\"220\" cy=\"9.23\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-077\" cx=\"232.1\" cy=\"27.67\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-078\" cx=\"231.92\" cy=\"45.77\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-079\" cx=\"231.7\" cy=\"63.86\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-080\" cx=\"232.59\" cy=\"100.22\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-081\" cx=\"243.6\" cy=\"10.55\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-082\" cx=\"232.34\" cy=\"118.37\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-083\" cx=\"244.05\" cy=\"83.6\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-084\" cx=\"256.11\" cy=\"30.71\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-085\" cx=\"255.53\" cy=\"49.01\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-086\" cx=\"254.84\" cy=\"67.35\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-087\" cx=\"266.9\" cy=\"14.51\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-088\" cx=\"257.22\" cy=\"105.45\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-089\" cx=\"279.55\" cy=\"36.72\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-090\" cx=\"289.61\" cy=\"21.05\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-091\" cx=\"278.48\" cy=\"55.44\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-092\" cx=\"267.37\" cy=\"89.84\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-093\" cx=\"256.3\" cy=\"124.28\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-094\" cx=\"277.2\" cy=\"74.25\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-095\" cx=\"302.05\" cy=\"45.63\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-096\" cx=\"311.45\" cy=\"30.1\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-097\" cx=\"300.35\" cy=\"64.94\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-098\" cx=\"280.22\" cy=\"115.69\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-099\" cx=\"289.25\" cy=\"100.05\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-100\" cx=\"298.29\" cy=\"84.4\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-101\" cx=\"332.14\" cy=\"41.53\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-102\" cx=\"323.26\" cy=\"57.29\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-103\" cx=\"278.16\" cy=\"135.75\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-104\" cx=\"320.71\" cy=\"77.32\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-105\" cx=\"317.62\" cy=\"97.59\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-106\" cx=\"351.42\" cy=\"55.21\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-107\" cx=\"342.84\" cy=\"71.52\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-108\" cx=\"309.03\" cy=\"113.9\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-109\" cx=\"300.59\" cy=\"130.49\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-110\" cx=\"339.2\" cy=\"92.37\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-111\" cx=\"369.04\" cy=\"70.96\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-112\" cx=\"360.48\" cy=\"88.08\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-113\" cx=\"334.78\" cy=\"113.5\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-114\" cx=\"296.63\" cy=\"152.11\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-115\" cx=\"326.1\" cy=\"130.97\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-116\" cx=\"355.47\" cy=\"109.79\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-117\" cx=\"384.79\" cy=\"88.58\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-118\" cx=\"317.44\" cy=\"149.21\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-119\" cx=\"375.9\" cy=\"106.73\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-120\" cx=\"349.37\" cy=\"131.8\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-121\" cx=\"398.47\" cy=\"107.86\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-122\" cx=\"369.22\" cy=\"129.26\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-123\" cx=\"339.95\" cy=\"150.75\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-124\" cx=\"388.87\" cy=\"127.16\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-125\" cx=\"310.65\" cy=\"172.42\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-126\" cx=\"361.07\" cy=\"152.06\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-127\" cx=\"409.9\" cy=\"128.55\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-128\" cx=\"330.03\" cy=\"171.01\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-129\" cx=\"380.18\" cy=\"150.42\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-130\" cx=\"399.17\" cy=\"149.06\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-131\" cx=\"350.16\" cy=\"172.63\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-132\" cx=\"418.95\" cy=\"150.39\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-133\" cx=\"369.62\" cy=\"173.85\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-134\" cx=\"388.16\" cy=\"172.88\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-135\" cx=\"406.65\" cy=\"172.08\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-136\" cx=\"319.4\" cy=\"195.5\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-137\" cx=\"425.49\" cy=\"173.1\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-138\" cx=\"337.81\" cy=\"194.96\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-139\" cx=\"356.4\" cy=\"195.95\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-140\" cx=\"374.83\" cy=\"196.66\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-141\" cx=\"393.01\" cy=\"196.22\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-142\" cx=\"411.19\" cy=\"195.85\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-143\" cx=\"429.45\" cy=\"196.4\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-144\" cx=\"322.38\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-145\" cx=\"340.44\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-146\" cx=\"358.51\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-147\" cx=\"376.57\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-148\" cx=\"394.64\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-149\" cx=\"412.71\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-150\" cx=\"430.77\" cy=\"220\" r=\"7.23\" class=\"edged\" />\n    </g>\n  </g>\n  <g id=\"layer-labels\" inkscape:groupmode=\"layer\" inkscape:label=\"labels\">\n    <text class=\"label strong name total\" x=\"220\" y=\"206\" text-anchor=\"middle\" style=\"font-size:57px\">150</text>\n    <text class=\"label faint\" x=\"220\" y=\"218\" text-anchor=\"middle\">seats</text>\n  </g>\n</svg>",
+  "206": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:inkscape=\"http://www.inkscape.org/namespaces/inkscape\" id=\"ww-d8b05608\" class=\"ww\" width=\"440\" height=\"246\" viewBox=\"0 0 440 246\" role=\"img\" aria-label=\"206 seats\">\n  <style>#ww-d8b05608{--ww-construction:#cdcac1;--ww-dimension:#a7a49b;--ww-structure:#8a8d96;--ww-content:#5d606a;--ww-faint:#6e6b64;--ww-plain:#5d606a;--ww-strong:#1d1f24;--ww-surface:#ffffff;--ww-line:#dcd9d0;--ww-party-unrecorded:#c8c6c0;}@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]) #ww-d8b05608{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}}[data-jp-theme-light=\"false\"] #ww-d8b05608{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}[data-theme=\"dark\"] #ww-d8b05608{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-unrecorded:#4f5158;}#ww-d8b05608 .construction{fill:none;stroke:var(--ww-construction);stroke-width:1.0;stroke-dasharray:2 2}#ww-d8b05608 .dimension{fill:none;stroke:var(--ww-dimension);stroke-width:1.0}#ww-d8b05608 .structure{fill:none;stroke:var(--ww-structure);stroke-width:1.0}#ww-d8b05608 .chair{fill:var(--ww-structure)}#ww-d8b05608 .rule{stroke:var(--ww-line);stroke-width:1.0}#ww-d8b05608 .node{fill:var(--ww-surface);stroke:var(--ww-strong);stroke-width:1.0}#ww-d8b05608 .edged{stroke:var(--ww-content);stroke-width:0.6}#ww-d8b05608 .label{font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px}#ww-d8b05608 .faint{fill:var(--ww-faint);color:var(--ww-faint)}#ww-d8b05608 .plain{fill:var(--ww-plain);color:var(--ww-plain)}#ww-d8b05608 .strong{fill:var(--ww-strong);color:var(--ww-strong)}#ww-d8b05608 .name{font-weight:600}#ww-d8b05608.card{display:inline-block;font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px;color:var(--ww-plain);background:var(--ww-surface);border:1px solid var(--ww-line);border-radius:6px;padding:8px 12px;line-height:1.35}#ww-d8b05608 .card-title{margin-bottom:6px}#ww-d8b05608 .card-body{display:flex;align-items:flex-end;gap:14px}#ww-d8b05608 .legend{border-collapse:collapse;font:inherit;color:inherit}#ww-d8b05608 .legend td{padding:1px 8px 1px 0;vertical-align:middle}#ww-d8b05608 .legend td.num{padding-right:0;text-align:right}#ww-d8b05608 .swatch{display:inline-block;width:8px;height:8px;border-radius:50%;box-sizing:border-box;border:0.6px solid var(--ww-content)}#ww-d8b05608 .party-unrecorded{fill:var(--ww-party-unrecorded);background:var(--ww-party-unrecorded)}</style>\n  <g id=\"layer-construction\" inkscape:groupmode=\"layer\" inkscape:label=\"construction\">\n    <path class=\"construction\" d=\"M119.47 219.76 A100.53 100.53 0 0 1 320.53 219.76\" />\n    <path class=\"construction\" d=\"M103.59 219.76 A116.41 116.41 0 0 1 336.41 219.76\" />\n    <path class=\"construction\" d=\"M87.72 219.76 A132.28 132.28 0 0 1 352.28 219.76\" />\n    <path class=\"construction\" d=\"M71.84 219.76 A148.16 148.16 0 0 1 368.16 219.76\" />\n    <path class=\"construction\" d=\"M55.97 219.76 A164.03 164.03 0 0 1 384.03 219.76\" />\n    <path class=\"construction\" d=\"M40.1 219.76 A179.9 179.9 0 0 1 399.9 219.76\" />\n    <path class=\"construction\" d=\"M24.22 219.76 A195.78 195.78 0 0 1 415.78 219.76\" />\n    <path class=\"construction\" d=\"M8.35 219.76 A211.65 211.65 0 0 1 431.65 219.76\" />\n  </g>\n  <g id=\"layer-structure\" inkscape:groupmode=\"layer\" inkscape:label=\"structure\">\n    <line class=\"structure\" x1=\"2\" y1=\"228.11\" x2=\"438\" y2=\"228.11\" />\n    <rect class=\"chair\" x=\"210\" y=\"233.11\" width=\"5\" height=\"5\" />\n    <rect class=\"chair\" x=\"217.5\" y=\"233.11\" width=\"5\" height=\"5\" />\n    <rect class=\"chair\" x=\"225\" y=\"233.11\" width=\"5\" height=\"5\" />\n  </g>\n  <g id=\"layer-subject\" inkscape:groupmode=\"layer\" inkscape:label=\"subject\">\n    <g id=\"party-unrecorded\" class=\"party-unrecorded\">\n      <title>no party: 206</title>\n      <circle id=\"seat-unrecorded-001\" cx=\"119.47\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-002\" cx=\"103.59\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-003\" cx=\"87.72\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-004\" cx=\"71.84\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-005\" cx=\"55.97\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-006\" cx=\"40.1\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-007\" cx=\"24.22\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-008\" cx=\"8.35\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-009\" cx=\"9.31\" cy=\"199.64\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-010\" cx=\"25.23\" cy=\"199.95\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-011\" cx=\"41.15\" cy=\"200.31\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-012\" cx=\"57.17\" cy=\"199.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-013\" cx=\"73.11\" cy=\"200.42\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-014\" cx=\"89.2\" cy=\"200.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-015\" cx=\"105.18\" cy=\"200.6\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-016\" cx=\"12.17\" cy=\"179.71\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-017\" cx=\"28.23\" cy=\"180.35\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-018\" cx=\"121.66\" cy=\"198.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-019\" cx=\"44.3\" cy=\"181.09\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-020\" cx=\"60.74\" cy=\"180.51\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-021\" cx=\"76.89\" cy=\"181.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-022\" cx=\"16.92\" cy=\"160.13\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-023\" cx=\"93.6\" cy=\"180.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-024\" cx=\"33.2\" cy=\"161.15\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-025\" cx=\"49.51\" cy=\"162.32\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-026\" cx=\"109.9\" cy=\"181.96\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-027\" cx=\"66.63\" cy=\"161.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-028\" cx=\"23.51\" cy=\"141.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-029\" cx=\"83.12\" cy=\"163.06\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-030\" cx=\"40.09\" cy=\"142.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-031\" cx=\"128.16\" cy=\"178.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-032\" cx=\"56.72\" cy=\"144.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-033\" cx=\"100.82\" cy=\"162.37\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-034\" cx=\"31.88\" cy=\"122.78\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-035\" cx=\"74.76\" cy=\"143.53\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-036\" cx=\"117.62\" cy=\"164.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-037\" cx=\"48.82\" cy=\"124.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-038\" cx=\"91.69\" cy=\"145.68\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-039\" cx=\"65.85\" cy=\"127.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-040\" cx=\"41.95\" cy=\"105.33\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-041\" cx=\"110.7\" cy=\"145.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-042\" cx=\"85.01\" cy=\"126.58\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-043\" cx=\"59.31\" cy=\"107.92\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-044\" cx=\"138.67\" cy=\"160.67\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-045\" cx=\"76.78\" cy=\"110.89\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-046\" cx=\"102.46\" cy=\"129.57\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-047\" cx=\"128.14\" cy=\"148.26\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-048\" cx=\"53.63\" cy=\"88.93\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-049\" cx=\"71.45\" cy=\"92.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-050\" cx=\"97.22\" cy=\"110.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-051\" cx=\"123.03\" cy=\"129.79\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-052\" cx=\"89.39\" cy=\"96.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-053\" cx=\"66.82\" cy=\"73.7\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-054\" cx=\"115.24\" cy=\"115\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-055\" cx=\"85.12\" cy=\"77.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-056\" cx=\"141.16\" cy=\"134.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-057\" cx=\"152.73\" cy=\"145.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-058\" cx=\"111.23\" cy=\"96.98\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-059\" cx=\"81.4\" cy=\"59.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-060\" cx=\"103.53\" cy=\"82.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-061\" cx=\"137.52\" cy=\"116.34\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-062\" cx=\"100.16\" cy=\"64.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-063\" cx=\"129.81\" cy=\"102.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-064\" cx=\"97.23\" cy=\"47.35\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-065\" cx=\"126.82\" cy=\"84.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-066\" cx=\"119.04\" cy=\"70.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-067\" cx=\"156.33\" cy=\"122.31\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-068\" cx=\"116.44\" cy=\"53.62\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-069\" cx=\"169.73\" cy=\"132.7\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-070\" cx=\"153.86\" cy=\"105.2\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-071\" cx=\"145.92\" cy=\"91.45\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-072\" cx=\"114.17\" cy=\"36.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-073\" cx=\"135.73\" cy=\"60.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-074\" cx=\"143.77\" cy=\"74.52\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-075\" cx=\"133.78\" cy=\"43.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-076\" cx=\"132.08\" cy=\"27.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-077\" cx=\"173.24\" cy=\"113.16\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-078\" cx=\"163.3\" cy=\"82.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-079\" cx=\"153.41\" cy=\"52.63\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-080\" cx=\"171.67\" cy=\"96.62\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-081\" cx=\"161.83\" cy=\"66.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-082\" cx=\"152.01\" cy=\"36.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-083\" cx=\"150.78\" cy=\"19.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-084\" cx=\"188.93\" cy=\"124.15\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-085\" cx=\"171.87\" cy=\"46.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-086\" cx=\"181.65\" cy=\"76.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-087\" cx=\"170.93\" cy=\"30.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-088\" cx=\"191.42\" cy=\"106.91\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-089\" cx=\"180.75\" cy=\"60.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-090\" cx=\"170.1\" cy=\"14.08\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-091\" cx=\"190.56\" cy=\"90.8\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-092\" cx=\"190.89\" cy=\"42.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-093\" cx=\"190.35\" cy=\"26.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-094\" cx=\"189.88\" cy=\"10.26\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-095\" cx=\"200.66\" cy=\"72.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-096\" cx=\"200.23\" cy=\"56.93\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-097\" cx=\"209.49\" cy=\"119.78\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-098\" cx=\"210.39\" cy=\"103.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-099\" cx=\"210.11\" cy=\"87.85\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-100\" cx=\"210.26\" cy=\"40.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-101\" cx=\"210.08\" cy=\"24.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-102\" cx=\"209.93\" cy=\"8.35\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-103\" cx=\"220\" cy=\"71.6\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-104\" cx=\"220\" cy=\"55.73\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-105\" cx=\"230.07\" cy=\"8.35\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-106\" cx=\"229.92\" cy=\"24.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-107\" cx=\"229.74\" cy=\"40.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-108\" cx=\"229.89\" cy=\"87.85\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-109\" cx=\"229.61\" cy=\"103.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-110\" cx=\"230.51\" cy=\"119.78\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-111\" cx=\"239.77\" cy=\"56.93\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-112\" cx=\"239.34\" cy=\"72.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-113\" cx=\"250.12\" cy=\"10.26\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-114\" cx=\"249.65\" cy=\"26.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-115\" cx=\"249.11\" cy=\"42.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-116\" cx=\"249.44\" cy=\"90.8\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-117\" cx=\"269.9\" cy=\"14.08\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-118\" cx=\"259.25\" cy=\"60.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-119\" cx=\"248.58\" cy=\"106.91\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-120\" cx=\"269.07\" cy=\"30.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-121\" cx=\"258.35\" cy=\"76.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-122\" cx=\"268.13\" cy=\"46.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-123\" cx=\"251.07\" cy=\"124.15\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-124\" cx=\"289.22\" cy=\"19.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-125\" cx=\"287.99\" cy=\"36.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-126\" cx=\"278.17\" cy=\"66.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-127\" cx=\"268.33\" cy=\"96.62\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-128\" cx=\"286.59\" cy=\"52.63\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-129\" cx=\"276.7\" cy=\"82.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-130\" cx=\"266.76\" cy=\"113.16\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-131\" cx=\"307.92\" cy=\"27.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-132\" cx=\"306.22\" cy=\"43.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-133\" cx=\"296.23\" cy=\"74.52\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-134\" cx=\"304.27\" cy=\"60.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-135\" cx=\"270.27\" cy=\"132.7\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-136\" cx=\"286.14\" cy=\"105.2\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-137\" cx=\"294.08\" cy=\"91.45\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-138\" cx=\"325.83\" cy=\"36.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-139\" cx=\"323.56\" cy=\"53.62\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-140\" cx=\"283.67\" cy=\"122.31\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-141\" cx=\"320.96\" cy=\"70.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-142\" cx=\"313.18\" cy=\"84.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-143\" cx=\"342.77\" cy=\"47.35\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-144\" cx=\"310.19\" cy=\"102.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-145\" cx=\"339.84\" cy=\"64.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-146\" cx=\"302.48\" cy=\"116.34\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-147\" cx=\"336.47\" cy=\"82.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-148\" cx=\"358.6\" cy=\"59.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-149\" cx=\"328.77\" cy=\"96.98\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-150\" cx=\"287.27\" cy=\"145.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-151\" cx=\"298.84\" cy=\"134.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-152\" cx=\"354.88\" cy=\"77.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-153\" cx=\"324.76\" cy=\"115\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-154\" cx=\"373.18\" cy=\"73.7\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-155\" cx=\"350.61\" cy=\"96.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-156\" cx=\"316.97\" cy=\"129.79\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-157\" cx=\"342.78\" cy=\"110.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-158\" cx=\"368.55\" cy=\"92.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-159\" cx=\"386.37\" cy=\"88.93\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-160\" cx=\"311.86\" cy=\"148.26\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-161\" cx=\"337.54\" cy=\"129.57\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-162\" cx=\"363.22\" cy=\"110.89\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-163\" cx=\"301.33\" cy=\"160.67\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-164\" cx=\"380.69\" cy=\"107.92\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-165\" cx=\"354.99\" cy=\"126.58\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-166\" cx=\"329.3\" cy=\"145.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-167\" cx=\"398.05\" cy=\"105.33\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-168\" cx=\"374.15\" cy=\"127.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-169\" cx=\"348.31\" cy=\"145.68\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-170\" cx=\"391.18\" cy=\"124.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-171\" cx=\"322.38\" cy=\"164.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-172\" cx=\"365.24\" cy=\"143.53\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-173\" cx=\"408.12\" cy=\"122.78\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-174\" cx=\"339.18\" cy=\"162.37\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-175\" cx=\"383.28\" cy=\"144.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-176\" cx=\"311.84\" cy=\"178.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-177\" cx=\"399.91\" cy=\"142.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-178\" cx=\"356.88\" cy=\"163.06\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-179\" cx=\"416.49\" cy=\"141.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-180\" cx=\"373.37\" cy=\"161.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-181\" cx=\"330.1\" cy=\"181.96\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-182\" cx=\"390.49\" cy=\"162.32\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-183\" cx=\"406.8\" cy=\"161.15\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-184\" cx=\"346.4\" cy=\"180.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-185\" cx=\"423.08\" cy=\"160.13\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-186\" cx=\"363.11\" cy=\"181.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-187\" cx=\"379.26\" cy=\"180.51\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-188\" cx=\"395.7\" cy=\"181.09\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-189\" cx=\"318.34\" cy=\"198.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-190\" cx=\"411.77\" cy=\"180.35\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-191\" cx=\"427.83\" cy=\"179.71\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-192\" cx=\"334.82\" cy=\"200.6\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-193\" cx=\"350.8\" cy=\"200.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-194\" cx=\"366.89\" cy=\"200.42\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-195\" cx=\"382.83\" cy=\"199.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-196\" cx=\"398.85\" cy=\"200.31\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-197\" cx=\"414.77\" cy=\"199.95\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-198\" cx=\"430.69\" cy=\"199.64\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-199\" cx=\"320.53\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-200\" cx=\"336.41\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-201\" cx=\"352.28\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-202\" cx=\"368.16\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-203\" cx=\"384.03\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-204\" cx=\"399.9\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-205\" cx=\"415.78\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-unrecorded-206\" cx=\"431.65\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n    </g>\n  </g>\n  <g id=\"layer-labels\" inkscape:groupmode=\"layer\" inkscape:label=\"labels\">\n    <text class=\"label strong name total\" x=\"220\" y=\"205.76\" text-anchor=\"middle\" style=\"font-size:57px\">206</text>\n    <text class=\"label faint\" x=\"220\" y=\"217.76\" text-anchor=\"middle\">seats</text>\n  </g>\n</svg>",
+  "formed": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:inkscape=\"http://www.inkscape.org/namespaces/inkscape\" id=\"ww-16e2b711\" class=\"ww\" width=\"440\" height=\"246\" viewBox=\"0 0 440 246\" role=\"img\" aria-label=\"206 seats\">\n  <style>#ww-16e2b711{--ww-construction:#cdcac1;--ww-dimension:#a7a49b;--ww-structure:#8a8d96;--ww-content:#5d606a;--ww-faint:#6e6b64;--ww-plain:#5d606a;--ww-strong:#1d1f24;--ww-surface:#ffffff;--ww-line:#dcd9d0;--ww-party-pds:#b3276d;--ww-party-gruene:#3e8a25;--ww-party-spd:#d0141e;--ww-party-cdu:#2a2c31;}@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]) #ww-16e2b711{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-pds:#dc5a98;--ww-party-gruene:#62b046;--ww-party-spd:#ec4a4f;--ww-party-cdu:#c9c7c0;}}[data-jp-theme-light=\"false\"] #ww-16e2b711{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-pds:#dc5a98;--ww-party-gruene:#62b046;--ww-party-spd:#ec4a4f;--ww-party-cdu:#c9c7c0;}[data-theme=\"dark\"] #ww-16e2b711{--ww-construction:#45474e;--ww-dimension:#6c6e76;--ww-structure:#7e818a;--ww-content:#a3a5ad;--ww-faint:#90929a;--ww-plain:#a3a5ad;--ww-strong:#e9e7e1;--ww-surface:#1d1f24;--ww-line:#34363d;--ww-party-pds:#dc5a98;--ww-party-gruene:#62b046;--ww-party-spd:#ec4a4f;--ww-party-cdu:#c9c7c0;}#ww-16e2b711 .construction{fill:none;stroke:var(--ww-construction);stroke-width:1.0;stroke-dasharray:2 2}#ww-16e2b711 .dimension{fill:none;stroke:var(--ww-dimension);stroke-width:1.0}#ww-16e2b711 .structure{fill:none;stroke:var(--ww-structure);stroke-width:1.0}#ww-16e2b711 .chair{fill:var(--ww-structure)}#ww-16e2b711 .rule{stroke:var(--ww-line);stroke-width:1.0}#ww-16e2b711 .node{fill:var(--ww-surface);stroke:var(--ww-strong);stroke-width:1.0}#ww-16e2b711 .edged{stroke:var(--ww-content);stroke-width:0.6}#ww-16e2b711 .label{font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px}#ww-16e2b711 .faint{fill:var(--ww-faint);color:var(--ww-faint)}#ww-16e2b711 .plain{fill:var(--ww-plain);color:var(--ww-plain)}#ww-16e2b711 .strong{fill:var(--ww-strong);color:var(--ww-strong)}#ww-16e2b711 .name{font-weight:600}#ww-16e2b711.card{display:inline-block;font-family:\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif;font-size:14px;color:var(--ww-plain);background:var(--ww-surface);border:1px solid var(--ww-line);border-radius:6px;padding:8px 12px;line-height:1.35}#ww-16e2b711 .card-title{margin-bottom:6px}#ww-16e2b711 .card-body{display:flex;align-items:flex-end;gap:14px}#ww-16e2b711 .legend{border-collapse:collapse;font:inherit;color:inherit}#ww-16e2b711 .legend td{padding:1px 8px 1px 0;vertical-align:middle}#ww-16e2b711 .legend td.num{padding-right:0;text-align:right}#ww-16e2b711 .swatch{display:inline-block;width:8px;height:8px;border-radius:50%;box-sizing:border-box;border:0.6px solid var(--ww-content)}#ww-16e2b711 .party-pds{fill:var(--ww-party-pds);background:var(--ww-party-pds)}#ww-16e2b711 .party-gruene{fill:var(--ww-party-gruene);background:var(--ww-party-gruene)}#ww-16e2b711 .party-spd{fill:var(--ww-party-spd);background:var(--ww-party-spd)}#ww-16e2b711 .party-cdu{fill:var(--ww-party-cdu);background:var(--ww-party-cdu)}</style>\n  <g id=\"layer-construction\" inkscape:groupmode=\"layer\" inkscape:label=\"construction\">\n    <path class=\"construction\" d=\"M119.47 219.76 A100.53 100.53 0 0 1 320.53 219.76\" />\n    <path class=\"construction\" d=\"M103.59 219.76 A116.41 116.41 0 0 1 336.41 219.76\" />\n    <path class=\"construction\" d=\"M87.72 219.76 A132.28 132.28 0 0 1 352.28 219.76\" />\n    <path class=\"construction\" d=\"M71.84 219.76 A148.16 148.16 0 0 1 368.16 219.76\" />\n    <path class=\"construction\" d=\"M55.97 219.76 A164.03 164.03 0 0 1 384.03 219.76\" />\n    <path class=\"construction\" d=\"M40.1 219.76 A179.9 179.9 0 0 1 399.9 219.76\" />\n    <path class=\"construction\" d=\"M24.22 219.76 A195.78 195.78 0 0 1 415.78 219.76\" />\n    <path class=\"construction\" d=\"M8.35 219.76 A211.65 211.65 0 0 1 431.65 219.76\" />\n  </g>\n  <g id=\"layer-structure\" inkscape:groupmode=\"layer\" inkscape:label=\"structure\">\n    <line class=\"structure\" x1=\"2\" y1=\"228.11\" x2=\"438\" y2=\"228.11\" />\n    <rect class=\"chair\" x=\"210\" y=\"233.11\" width=\"5\" height=\"5\" />\n    <rect class=\"chair\" x=\"217.5\" y=\"233.11\" width=\"5\" height=\"5\" />\n    <rect class=\"chair\" x=\"225\" y=\"233.11\" width=\"5\" height=\"5\" />\n  </g>\n  <g id=\"layer-subject\" inkscape:groupmode=\"layer\" inkscape:label=\"subject\">\n    <g id=\"party-pds\" class=\"party-pds\">\n      <title>pds: 34</title>\n      <circle id=\"seat-pds-001\" cx=\"119.47\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-002\" cx=\"103.59\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-003\" cx=\"87.72\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-004\" cx=\"71.84\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-005\" cx=\"55.97\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-006\" cx=\"40.1\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-007\" cx=\"24.22\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-008\" cx=\"8.35\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-009\" cx=\"9.31\" cy=\"199.64\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-010\" cx=\"25.23\" cy=\"199.95\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-011\" cx=\"41.15\" cy=\"200.31\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-012\" cx=\"57.17\" cy=\"199.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-013\" cx=\"73.11\" cy=\"200.42\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-014\" cx=\"89.2\" cy=\"200.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-015\" cx=\"105.18\" cy=\"200.6\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-016\" cx=\"12.17\" cy=\"179.71\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-017\" cx=\"28.23\" cy=\"180.35\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-018\" cx=\"121.66\" cy=\"198.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-019\" cx=\"44.3\" cy=\"181.09\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-020\" cx=\"60.74\" cy=\"180.51\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-021\" cx=\"76.89\" cy=\"181.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-022\" cx=\"16.92\" cy=\"160.13\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-023\" cx=\"93.6\" cy=\"180.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-024\" cx=\"33.2\" cy=\"161.15\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-025\" cx=\"49.51\" cy=\"162.32\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-026\" cx=\"109.9\" cy=\"181.96\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-027\" cx=\"66.63\" cy=\"161.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-028\" cx=\"23.51\" cy=\"141.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-029\" cx=\"83.12\" cy=\"163.06\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-030\" cx=\"40.09\" cy=\"142.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-031\" cx=\"128.16\" cy=\"178.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-032\" cx=\"56.72\" cy=\"144.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-033\" cx=\"100.82\" cy=\"162.37\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-pds-034\" cx=\"31.88\" cy=\"122.78\" r=\"6.35\" class=\"edged\" />\n    </g>\n    <g id=\"party-gruene\" class=\"party-gruene\">\n      <title>gruene: 30</title>\n      <circle id=\"seat-gruene-001\" cx=\"74.76\" cy=\"143.53\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-002\" cx=\"117.62\" cy=\"164.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-003\" cx=\"48.82\" cy=\"124.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-004\" cx=\"91.69\" cy=\"145.68\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-005\" cx=\"65.85\" cy=\"127.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-006\" cx=\"41.95\" cy=\"105.33\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-007\" cx=\"110.7\" cy=\"145.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-008\" cx=\"85.01\" cy=\"126.58\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-009\" cx=\"59.31\" cy=\"107.92\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-010\" cx=\"138.67\" cy=\"160.67\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-011\" cx=\"76.78\" cy=\"110.89\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-012\" cx=\"102.46\" cy=\"129.57\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-013\" cx=\"128.14\" cy=\"148.26\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-014\" cx=\"53.63\" cy=\"88.93\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-015\" cx=\"71.45\" cy=\"92.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-016\" cx=\"97.22\" cy=\"110.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-017\" cx=\"123.03\" cy=\"129.79\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-018\" cx=\"89.39\" cy=\"96.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-019\" cx=\"66.82\" cy=\"73.7\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-020\" cx=\"115.24\" cy=\"115\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-021\" cx=\"85.12\" cy=\"77.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-022\" cx=\"141.16\" cy=\"134.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-023\" cx=\"152.73\" cy=\"145.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-024\" cx=\"111.23\" cy=\"96.98\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-025\" cx=\"81.4\" cy=\"59.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-026\" cx=\"103.53\" cy=\"82.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-027\" cx=\"137.52\" cy=\"116.34\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-028\" cx=\"100.16\" cy=\"64.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-029\" cx=\"129.81\" cy=\"102.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-gruene-030\" cx=\"97.23\" cy=\"47.35\" r=\"6.35\" class=\"edged\" />\n    </g>\n    <g id=\"party-spd\" class=\"party-spd\">\n      <title>spd: 55</title>\n      <circle id=\"seat-spd-001\" cx=\"126.82\" cy=\"84.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-002\" cx=\"119.04\" cy=\"70.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-003\" cx=\"156.33\" cy=\"122.31\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-004\" cx=\"116.44\" cy=\"53.62\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-005\" cx=\"169.73\" cy=\"132.7\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-006\" cx=\"153.86\" cy=\"105.2\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-007\" cx=\"145.92\" cy=\"91.45\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-008\" cx=\"114.17\" cy=\"36.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-009\" cx=\"135.73\" cy=\"60.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-010\" cx=\"143.77\" cy=\"74.52\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-011\" cx=\"133.78\" cy=\"43.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-012\" cx=\"132.08\" cy=\"27.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-013\" cx=\"173.24\" cy=\"113.16\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-014\" cx=\"163.3\" cy=\"82.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-015\" cx=\"153.41\" cy=\"52.63\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-016\" cx=\"171.67\" cy=\"96.62\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-017\" cx=\"161.83\" cy=\"66.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-018\" cx=\"152.01\" cy=\"36.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-019\" cx=\"150.78\" cy=\"19.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-020\" cx=\"188.93\" cy=\"124.15\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-021\" cx=\"171.87\" cy=\"46.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-022\" cx=\"181.65\" cy=\"76.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-023\" cx=\"170.93\" cy=\"30.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-024\" cx=\"191.42\" cy=\"106.91\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-025\" cx=\"180.75\" cy=\"60.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-026\" cx=\"170.1\" cy=\"14.08\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-027\" cx=\"190.56\" cy=\"90.8\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-028\" cx=\"190.89\" cy=\"42.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-029\" cx=\"190.35\" cy=\"26.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-030\" cx=\"189.88\" cy=\"10.26\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-031\" cx=\"200.66\" cy=\"72.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-032\" cx=\"200.23\" cy=\"56.93\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-033\" cx=\"209.49\" cy=\"119.78\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-034\" cx=\"210.39\" cy=\"103.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-035\" cx=\"210.11\" cy=\"87.85\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-036\" cx=\"210.26\" cy=\"40.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-037\" cx=\"210.08\" cy=\"24.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-038\" cx=\"209.93\" cy=\"8.35\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-039\" cx=\"220\" cy=\"71.6\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-040\" cx=\"220\" cy=\"55.73\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-041\" cx=\"230.07\" cy=\"8.35\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-042\" cx=\"229.92\" cy=\"24.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-043\" cx=\"229.74\" cy=\"40.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-044\" cx=\"229.89\" cy=\"87.85\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-045\" cx=\"229.61\" cy=\"103.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-046\" cx=\"230.51\" cy=\"119.78\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-047\" cx=\"239.77\" cy=\"56.93\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-048\" cx=\"239.34\" cy=\"72.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-049\" cx=\"250.12\" cy=\"10.26\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-050\" cx=\"249.65\" cy=\"26.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-051\" cx=\"249.11\" cy=\"42.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-052\" cx=\"249.44\" cy=\"90.8\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-053\" cx=\"269.9\" cy=\"14.08\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-054\" cx=\"259.25\" cy=\"60.5\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-spd-055\" cx=\"248.58\" cy=\"106.91\" r=\"6.35\" class=\"edged\" />\n    </g>\n    <g id=\"party-cdu\" class=\"party-cdu\">\n      <title>cdu: 87</title>\n      <circle id=\"seat-cdu-001\" cx=\"269.07\" cy=\"30.23\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-002\" cx=\"258.35\" cy=\"76.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-003\" cx=\"268.13\" cy=\"46.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-004\" cx=\"251.07\" cy=\"124.15\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-005\" cx=\"289.22\" cy=\"19.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-006\" cx=\"287.99\" cy=\"36.17\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-007\" cx=\"278.17\" cy=\"66.39\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-008\" cx=\"268.33\" cy=\"96.62\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-009\" cx=\"286.59\" cy=\"52.63\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-010\" cx=\"276.7\" cy=\"82.88\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-011\" cx=\"266.76\" cy=\"113.16\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-012\" cx=\"307.92\" cy=\"27.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-013\" cx=\"306.22\" cy=\"43.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-014\" cx=\"296.23\" cy=\"74.52\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-015\" cx=\"304.27\" cy=\"60.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-016\" cx=\"270.27\" cy=\"132.7\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-017\" cx=\"286.14\" cy=\"105.2\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-018\" cx=\"294.08\" cy=\"91.45\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-019\" cx=\"325.83\" cy=\"36.47\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-020\" cx=\"323.56\" cy=\"53.62\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-021\" cx=\"283.67\" cy=\"122.31\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-022\" cx=\"320.96\" cy=\"70.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-023\" cx=\"313.18\" cy=\"84.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-024\" cx=\"342.77\" cy=\"47.35\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-025\" cx=\"310.19\" cy=\"102.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-026\" cx=\"339.84\" cy=\"64.94\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-027\" cx=\"302.48\" cy=\"116.34\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-028\" cx=\"336.47\" cy=\"82.65\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-029\" cx=\"358.6\" cy=\"59.81\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-030\" cx=\"328.77\" cy=\"96.98\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-031\" cx=\"287.27\" cy=\"145.05\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-032\" cx=\"298.84\" cy=\"134.12\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-033\" cx=\"354.88\" cy=\"77.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-034\" cx=\"324.76\" cy=\"115\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-035\" cx=\"373.18\" cy=\"73.7\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-036\" cx=\"350.61\" cy=\"96.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-037\" cx=\"316.97\" cy=\"129.79\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-038\" cx=\"342.78\" cy=\"110.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-039\" cx=\"368.55\" cy=\"92.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-040\" cx=\"386.37\" cy=\"88.93\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-041\" cx=\"311.86\" cy=\"148.26\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-042\" cx=\"337.54\" cy=\"129.57\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-043\" cx=\"363.22\" cy=\"110.89\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-044\" cx=\"301.33\" cy=\"160.67\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-045\" cx=\"380.69\" cy=\"107.92\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-046\" cx=\"354.99\" cy=\"126.58\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-047\" cx=\"329.3\" cy=\"145.24\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-048\" cx=\"398.05\" cy=\"105.33\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-049\" cx=\"374.15\" cy=\"127.01\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-050\" cx=\"348.31\" cy=\"145.68\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-051\" cx=\"391.18\" cy=\"124.75\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-052\" cx=\"322.38\" cy=\"164.36\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-053\" cx=\"365.24\" cy=\"143.53\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-054\" cx=\"408.12\" cy=\"122.78\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-055\" cx=\"339.18\" cy=\"162.37\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-056\" cx=\"383.28\" cy=\"144.22\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-057\" cx=\"311.84\" cy=\"178.87\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-058\" cx=\"399.91\" cy=\"142.55\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-059\" cx=\"356.88\" cy=\"163.06\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-060\" cx=\"416.49\" cy=\"141.1\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-061\" cx=\"373.37\" cy=\"161.59\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-062\" cx=\"330.1\" cy=\"181.96\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-063\" cx=\"390.49\" cy=\"162.32\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-064\" cx=\"406.8\" cy=\"161.15\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-065\" cx=\"346.4\" cy=\"180.77\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-066\" cx=\"423.08\" cy=\"160.13\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-067\" cx=\"363.11\" cy=\"181.41\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-068\" cx=\"379.26\" cy=\"180.51\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-069\" cx=\"395.7\" cy=\"181.09\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-070\" cx=\"318.34\" cy=\"198.86\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-071\" cx=\"411.77\" cy=\"180.35\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-072\" cx=\"427.83\" cy=\"179.71\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-073\" cx=\"334.82\" cy=\"200.6\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-074\" cx=\"350.8\" cy=\"200.04\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-075\" cx=\"366.89\" cy=\"200.42\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-076\" cx=\"382.83\" cy=\"199.99\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-077\" cx=\"398.85\" cy=\"200.31\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-078\" cx=\"414.77\" cy=\"199.95\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-079\" cx=\"430.69\" cy=\"199.64\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-080\" cx=\"320.53\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-081\" cx=\"336.41\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-082\" cx=\"352.28\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-083\" cx=\"368.16\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-084\" cx=\"384.03\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-085\" cx=\"399.9\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-086\" cx=\"415.78\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n      <circle id=\"seat-cdu-087\" cx=\"431.65\" cy=\"219.76\" r=\"6.35\" class=\"edged\" />\n    </g>\n  </g>\n  <g id=\"layer-labels\" inkscape:groupmode=\"layer\" inkscape:label=\"labels\">\n    <text class=\"label strong name total\" x=\"220\" y=\"205.76\" text-anchor=\"middle\" style=\"font-size:57px\">206</text>\n    <text class=\"label faint\" x=\"220\" y=\"217.76\" text-anchor=\"middle\">seats</text>\n  </g>\n</svg>"
  },
  "threshold": 5,
  "built": "2026-12-30"

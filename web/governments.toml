@@ -1,0 +1,80 @@
+# The first government formed after each election: the parties that were in it.
+# Typed in by hand from the page named in `url`, all read on 2026-12-30. The build checks that
+# every party has seats. An election without an entry has no government on record.
+
+[berlin-1990]
+parties = ["cdu", "spd"]
+url = "https://www.berlin.de/politische-bildung/politikportal/politik-in-berlin/wahlen-und-direkte-demokratie/wahlergebnisse-im-wandel/"
+publisher = "berlin.de"
+
+[berlin-1995]
+parties = ["cdu", "spd"]
+url = "https://www.berlin.de/rbmskzl/politik/senat/senatsgalerie/artikel.18618.php"
+publisher = "berlin.de"
+
+[berlin-1999]
+parties = ["cdu", "spd"]
+url = "https://www.berlin.de/rbmskzl/politik/senat/senatsgalerie/artikel.18618.php"
+publisher = "berlin.de"
+
+[berlin-2001]
+parties = ["spd", "pds"]
+url = "https://www.berlin.de/politische-bildung/politikportal/politik-in-berlin/wahlen-und-direkte-demokratie/wahlergebnisse-im-wandel/"
+publisher = "berlin.de"
+
+[berlin-2006]
+parties = ["spd", "linkspartei-pds"]
+url = "https://www.berlin.de/politische-bildung/politikportal/politik-in-berlin/wahlen-und-direkte-demokratie/wahlergebnisse-im-wandel/"
+publisher = "berlin.de"
+
+[berlin-2011]
+parties = ["spd", "cdu"]
+url = "https://www.berlin.de/politische-bildung/politikportal/politik-in-berlin/wahlen-und-direkte-demokratie/wahlergebnisse-im-wandel/"
+publisher = "berlin.de"
+
+[berlin-2016]
+parties = ["spd", "linke", "gruene"]
+url = "https://www.berlin.de/politische-bildung/politikportal/politik-in-berlin/wahlen-und-direkte-demokratie/wahlergebnisse-im-wandel/"
+publisher = "berlin.de"
+
+[berlin-2021]
+parties = ["spd", "gruene", "linke"]
+url = "https://www.berlin.de/politische-bildung/politikportal/politik-in-berlin/wahlen-und-direkte-demokratie/wahlergebnisse-im-wandel/"
+publisher = "berlin.de"
+
+[berlin-2023]
+parties = ["cdu", "spd"]
+url = "https://www.berlin.de/rbmskzl/politik/senat/senatsmitglieder/"
+publisher = "berlin.de"
+
+# berlin-2026: no new government by 2026-12-30.
+
+[mecklenburg-vorpommern-2011]
+parties = ["spd", "cdu"]
+url = "https://de.wikipedia.org/wiki/Landesregierung_von_Mecklenburg-Vorpommern"
+publisher = "Wikipedia"
+
+[mecklenburg-vorpommern-2016]
+parties = ["spd", "cdu"]
+url = "https://de.wikipedia.org/wiki/Landesregierung_von_Mecklenburg-Vorpommern"
+publisher = "Wikipedia"
+
+[mecklenburg-vorpommern-2021]
+parties = ["spd", "linke"]
+url = "https://de.wikipedia.org/wiki/Landesregierung_von_Mecklenburg-Vorpommern"
+publisher = "Wikipedia"
+
+[mecklenburg-vorpommern-2026]
+parties = ["spd", "linke", "gruene"]
+url = "https://politik-mv.de/2026/11/16/die-neue-landesregierung/"
+publisher = "politik-mv.de"
+
+[sachsen-anhalt-2021]
+parties = ["cdu", "spd", "fdp"]
+url = "https://de.wikipedia.org/wiki/Kabinett_Haseloff_III"
+publisher = "Wikipedia"
+
+[sachsen-anhalt-2026]
+parties = ["afd"]
+url = "https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident"
+publisher = "Landtag von Sachsen-Anhalt"

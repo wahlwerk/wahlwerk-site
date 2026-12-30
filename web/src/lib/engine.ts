@@ -3,20 +3,40 @@ import type { Answer, Draft } from './types.ts';
 
 /** Rounds that go on for longer have no end. */
 const PATIENCE = 20_000;
+/** How many answers are kept, so that going back is at once. */
+const KEPT = 80;
+
+type Message = { kind: 'run'; slug: string; votes: string; draft: string } | {
+  kind: 'draw';
+  seats: string;
+  plan: string;
+  left: string;
+};
 
 interface Question {
-  slug: string;
-  draft: Draft;
-  resolve: (answer: Answer | null) => void;
+  key: string;
+  /** The place on the page it is for. A newer question for the same place replaces it. */
+  place: string;
+  message: Message;
+  resolve: (text: string | null) => void;
   reject: (error: Error) => void;
 }
 
-/** Runs one draft at a time. A newer one replaces the one that waits, and the old gets null. */
+/** What a run that was stopped answers. */
+const ENDLESS: Answer = {
+  problems: [],
+  before: {},
+  result: null,
+  error: { kind: 'endless', message: '' }
+};
+
+/** Answers one question after the other. */
 class Engine {
   #folder: string;
   #worker: Worker | null = null;
   #running: Question | null = null;
-  #waiting: Question | null = null;
+  #waiting: Question[] = [];
+  #answers = new Map<string, string>();
   #timer: ReturnType<typeof setTimeout> | undefined;
   #isReady = false;
 
@@ -28,11 +48,43 @@ class Engine {
     return this.#isReady;
   }
 
-  /** The answer for a draft, or null if a newer question took its place. */
-  ask(slug: string, draft: Draft): Promise<Answer | null> {
+  /** Run a draft on an election. Null if a newer question took its place. */
+  async run(place: string, slug: string, draft: Draft): Promise<Answer | null> {
+    const text = await this.#ask(place, {
+      kind: 'run',
+      slug,
+      votes: `${this.#folder}/votes/${slug}.json`,
+      draft: JSON.stringify(draft)
+    });
+    return text === null ? null : (JSON.parse(text) as Answer);
+  }
+
+  /** Draw a chamber in a seating plan. Null if a newer question took its place. */
+  draw(
+    place: string,
+    seats: [party: string | null, seats: number][],
+    plan: string,
+    left: string[]
+  ): Promise<string | null> {
+    return this.#ask(place, {
+      kind: 'draw',
+      seats: JSON.stringify(seats),
+      plan,
+      left: JSON.stringify(left)
+    });
+  }
+
+  #ask(place: string, message: Message): Promise<string | null> {
+    const key = JSON.stringify(message);
     return new Promise((resolve, reject) => {
-      this.#waiting?.resolve(null);
-      this.#waiting = { slug, draft, resolve, reject };
+      const old = this.#waiting.findIndex((question) => question.place === place);
+      if (old >= 0) this.#waiting.splice(old, 1)[0].resolve(null);
+      const known = this.#answers.get(key);
+      if (known !== undefined) {
+        resolve(known);
+        return;
+      }
+      this.#waiting.push({ key, place, message, resolve, reject });
       this.#start();
       this.#next();
     });
@@ -42,34 +94,34 @@ class Engine {
     if (this.#worker) return;
     this.#isReady = false;
     this.#worker = new Worker(`${this.#folder}/python/worker.js`, { type: 'module' });
-    this.#worker.onmessage = ({ data }) => this.#hear(data as Message);
+    this.#worker.onmessage = ({ data }) => this.#hear(data as Reply);
     this.#worker.onerror = (event) => this.#fail(event.message || 'worker');
   }
 
   #next(): void {
-    if (!this.#isReady || this.#running || !this.#waiting) return;
-    this.#running = this.#waiting;
-    this.#waiting = null;
-    const { slug, draft } = this.#running;
-    this.#worker?.postMessage({
-      slug,
-      votes: `${this.#folder}/votes/${slug}.json`,
-      draft: JSON.stringify(draft)
-    });
+    if (!this.#isReady || this.#running) return;
+    const question = this.#waiting.shift();
+    if (!question) return;
+    this.#running = question;
+    this.#worker?.postMessage(question.message);
     this.#timer = setTimeout(() => this.#stop(), PATIENCE);
   }
 
-  #hear(message: Message): void {
-    if (message.kind === 'failed') {
-      this.#fail(message.text);
+  #hear(reply: Reply): void {
+    if (reply.kind === 'failed') {
+      this.#fail(reply.text);
       return;
     }
-    if (message.kind === 'ready') {
+    if (reply.kind === 'ready') {
       this.#isReady = true;
-    } else {
+    } else if (this.#running) {
       clearTimeout(this.#timer);
-      // a newer question is waiting: this answer is out of date
-      this.#running?.resolve(this.#waiting ? null : (JSON.parse(message.text) as Answer));
+      const { key, resolve } = this.#running;
+      this.#answers.set(key, reply.text);
+      if (this.#answers.size > KEPT) {
+        this.#answers.delete(this.#answers.keys().next().value as string);
+      }
+      resolve(reply.text);
       this.#running = null;
     }
     this.#next();
@@ -77,12 +129,7 @@ class Engine {
 
   /** Give up a run that does not end, and start again for the next one. */
   #stop(): void {
-    this.#running?.resolve({
-      problems: [],
-      before: {},
-      result: null,
-      error: { kind: 'endless', message: '' }
-    });
+    this.#running?.resolve(JSON.stringify(ENDLESS));
     this.#running = null;
     this.#worker?.terminate();
     this.#worker = null;
@@ -94,19 +141,20 @@ class Engine {
     this.#worker?.terminate();
     this.#worker = null;
     this.#isReady = false;
-    for (const question of [this.#running, this.#waiting]) question?.reject(new Error(text));
-    this.#running = this.#waiting = null;
+    for (const question of [this.#running, ...this.#waiting]) question?.reject(new Error(text));
+    this.#running = null;
+    this.#waiting = [];
   }
 }
 
-interface Message {
+interface Reply {
   kind: 'ready' | 'answer' | 'failed';
   text: string;
 }
 
 let engine: Engine | null = null;
 
-/** The one engine of the site; it stays loaded from one election to the next. */
+/** The one engine of the site; it stays loaded from one page to the next. */
 export function getEngine(folder: string): Engine {
   engine ??= new Engine(folder);
   return engine;

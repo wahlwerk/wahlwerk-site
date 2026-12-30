@@ -18,13 +18,13 @@ npm run check                                      # types, must report no error
 npm run build                                      # every page as finished HTML in web/build/
 ```
 
-The page to change a law stands at `/elections/berlin-2023/change/`. The checks of the Python
+The page to try laws stands at `/try/`. The checks of the Python
 part run in `web/`:
 
 ```sh
 uv run --project ../../wahlwerk pytest test_data.py   # the seats shown are the published ones
 uv run --project ../../wahlwerk ruff check .
-MYPYPATH=python uv run --project ../../wahlwerk mypy --config-file ../../wahlwerk/pyproject.toml build.py python/workbench.py test_data.py
+MYPYPATH=python uv run --project ../../wahlwerk mypy --config-file ../../wahlwerk/pyproject.toml build.py official.py python/workbench.py test_data.py
 ```
 
 `BASE_FOLDER=wahlwerk-site npm run build` builds it for a folder of a host. The typeface is

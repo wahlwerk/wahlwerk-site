@@ -2,6 +2,12 @@
  "laws": {
   "de.st.lwg.2021": {
    "short": "LWG LSA",
+   "title": "Wahlgesetz des Landes Sachsen-Anhalt (LWG)",
+   "version": "LWG in der Fassung der Bekanntmachung vom 18. Februar 2010 (GVBl. LSA S. 80), zuletzt geändert durch Artikel 2 des Gesetzes vom 19. März 2021 (GVBl. LSA S. 98)",
+   "source": "https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Rechtsgrundlagen/Gesetze_8.WP/2021_Wahlgesetz_LWG.pdf",
+   "from": null,
+   "until": null,
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/st/lwg.2021.md",
    "draft": [
     {
      "phase": "frame",
@@ -145,6 +151,12 @@
   },
   "de.mv.lkwg.2011": {
    "short": "LKWG M-V",
+   "title": "Gesetz über die Wahlen im Land Mecklenburg-Vorpommern (Landes- und Kommunalwahlgesetz - LKWG M-V)",
+   "version": "LKWG M-V vom 16. Dezember 2010 (GVOBl. M-V S. 690), Fassung gültig vom 1. September 2026 bis 31. Dezember 2028, zuletzt geändert durch Artikel 12 des Gesetzes vom 8. Juli 2026 (GVOBl. M-V S. 719, 731)",
+   "source": "https://www.landesrecht-mv.de/bsmv/document/jlr-LKWGMVrahmen",
+   "from": "2011-01-01",
+   "until": null,
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/mv/lkwg.2011.md",
    "draft": [
     {
      "phase": "frame",
@@ -246,6 +258,12 @@
   },
   "de.be.lwahlg.1990": {
    "short": "LWahlG Berlin 1990",
+   "title": "Gesetz über die Wahlen zum Abgeordnetenhaus und zu den Bezirksverordnetenversammlungen (Landeswahlgesetz)",
+   "version": "LWahlG vom 25. September 1987 (GVBl. S. 2370), geändert durch die Gesetze vom 3. September 1990 (GVBl. S. 1881) und vom 6. Oktober 1990 (GVBl. S. 2140), mit der LWO in der Fassung vom 25. September 1990 (GVBl. S. 2079)",
+   "source": "https://pardok.parlament-berlin.de/starweb/adis/citat/VT/11/DruckSachen/d11-1226.pdf",
+   "from": "1990-10-09",
+   "until": "1995-07-02",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/be/lwahlg.1990.md",
    "draft": [
     {
      "phase": "frame",
@@ -396,6 +414,12 @@
   },
   "de.be.lwahlg.1995": {
    "short": "LWahlG Berlin 1995",
+   "title": "Gesetz über die Wahlen zum Abgeordnetenhaus und zu den Bezirksverordnetenversammlungen (Landeswahlgesetz)",
+   "version": "LWahlG vom 25. September 1987 (GVBl. S. 2370) in der bei der Wahl vom 22. Oktober 1995 geltenden Fassung, mit der LWO in der Fassung vom 25. September 1990 (GVBl. S. 2079)",
+   "source": "https://www.wahlrecht.de/wahlpruefung/20030321.htm",
+   "from": "1995-07-03",
+   "until": "1999-01-31",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/be/lwahlg.1995.md",
    "draft": [
     {
      "phase": "frame",
@@ -539,6 +563,12 @@
   },
   "de.be.lwahlg.1999": {
    "short": "LWahlG Berlin 1999",
+   "title": "Gesetz über die Wahlen zum Abgeordnetenhaus und zu den Bezirksverordnetenversammlungen (Landeswahlgesetz)",
+   "version": "LWahlG vom 25. September 1987 (GVBl. S. 2370) in der bei den Wahlen von 1999 und 2001 geltenden Fassung, mit der LWO, geändert durch die Sechste Verordnung vom 1. Februar 1999 (GVBl. S. 64)",
+   "source": "https://www.wahlrecht.de/wahlpruefung/20030321.htm",
+   "from": "1999-02-01",
+   "until": "2006-03-08",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/be/lwahlg.1999.md",
    "draft": [
     {
      "phase": "frame",
@@ -682,6 +712,12 @@
   },
   "de.be.lwahlg.2006": {
    "short": "LWahlG Berlin 2006",
+   "title": "Gesetz über die Wahlen zum Abgeordnetenhaus und zu den Bezirksverordnetenversammlungen (Landeswahlgesetz)",
+   "version": "LWahlG vom 25. September 1987 (GVBl. S. 2370) in der bis zum 29. April 2025 geltenden Fassung, mit der LWO in der Fassung vom 9. März 2006 (GVBl. S. 224)",
+   "source": "https://www.berlin.de/wahlen/wahlen/berliner-wahlen-2023/allgemeine-informationen/rechtsgrundlagen_2023_final.pdf",
+   "from": "2006-03-09",
+   "until": "2025-04-29",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/be/lwahlg.2006.md",
    "draft": [
     {
      "phase": "frame",
@@ -825,6 +861,12 @@
   },
   "de.be.lwahlg.2025": {
    "short": "LWahlG Berlin 2025",
+   "title": "Gesetz über die Wahlen zum Abgeordnetenhaus und zu den Bezirksverordnetenversammlungen (Landeswahlgesetz)",
+   "version": "LWahlG vom 25. September 1987 (GVBl. S. 2370), zuletzt geändert durch Artikel 1 des Gesetzes vom 17. April 2025 (GVBl. S. 210)",
+   "source": "https://gesetze.berlin.de/perma?d=jlr-NNLBE000049D9",
+   "from": "2025-04-30",
+   "until": null,
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/be/lwahlg.2025.md",
    "draft": [
     {
      "phase": "frame",
@@ -3821,5 +3863,444 @@
    "de.be.lwahlg.2006",
    "de.be.lwahlg.2025"
   ]
+ },
+ "families": {
+  "berlin": {
+   "versions": [
+    "de.be.lwahlg.1990",
+    "de.be.lwahlg.1995",
+    "de.be.lwahlg.1999",
+    "de.be.lwahlg.2006",
+    "de.be.lwahlg.2025"
+   ],
+   "rows": [
+    {
+     "phase": "frame",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/frame.0",
+      "de.be.lwahlg.1995/frame.0",
+      "de.be.lwahlg.1999/frame.0",
+      "de.be.lwahlg.2006/frame.0",
+      "de.be.lwahlg.2025/frame.0"
+     ],
+     "differs": true
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/count.0",
+      "de.be.lwahlg.1995/count.0",
+      "de.be.lwahlg.1999/count.0",
+      "de.be.lwahlg.2006/count.0",
+      "de.be.lwahlg.2025/count.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/count.1",
+      "de.be.lwahlg.1995/count.1",
+      "de.be.lwahlg.1999/count.1",
+      "de.be.lwahlg.2006/count.1",
+      "de.be.lwahlg.2025/count.1"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/count.2",
+      "de.be.lwahlg.1995/count.2",
+      "de.be.lwahlg.1999/count.2",
+      "de.be.lwahlg.2006/count.2",
+      null
+     ],
+     "differs": true
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/count.3",
+      null,
+      null,
+      null,
+      null
+     ],
+     "differs": true
+    },
+    {
+     "phase": "qualify",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/qualify.0",
+      "de.be.lwahlg.1995/qualify.0",
+      "de.be.lwahlg.1999/qualify.0",
+      "de.be.lwahlg.2006/qualify.0",
+      "de.be.lwahlg.2025/qualify.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "qualify",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/qualify.1",
+      "de.be.lwahlg.1995/qualify.1",
+      "de.be.lwahlg.1999/qualify.1",
+      "de.be.lwahlg.2006/qualify.1",
+      "de.be.lwahlg.2025/qualify.1"
+     ],
+     "differs": true
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/allocate.0",
+      "de.be.lwahlg.1995/allocate.0",
+      "de.be.lwahlg.1999/allocate.0",
+      "de.be.lwahlg.2006/allocate.0",
+      "de.be.lwahlg.2025/allocate.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/allocate.1",
+      "de.be.lwahlg.1995/allocate.1",
+      "de.be.lwahlg.1999/allocate.1",
+      "de.be.lwahlg.2006/allocate.1",
+      "de.be.lwahlg.2025/allocate.1"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/allocate.2",
+      "de.be.lwahlg.1995/allocate.2",
+      "de.be.lwahlg.1999/allocate.2",
+      "de.be.lwahlg.2006/allocate.2",
+      "de.be.lwahlg.2025/allocate.2"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/allocate.3",
+      "de.be.lwahlg.1995/allocate.3",
+      "de.be.lwahlg.1999/allocate.3",
+      "de.be.lwahlg.2006/allocate.3",
+      "de.be.lwahlg.2025/allocate.3"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/allocate.4",
+      "de.be.lwahlg.1995/allocate.4",
+      "de.be.lwahlg.1999/allocate.4",
+      "de.be.lwahlg.2006/allocate.4",
+      "de.be.lwahlg.2025/allocate.4"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.be.lwahlg.1990/allocate.4.0",
+      "de.be.lwahlg.1995/allocate.4.0",
+      "de.be.lwahlg.1999/allocate.4.0",
+      "de.be.lwahlg.2006/allocate.4.0",
+      "de.be.lwahlg.2025/allocate.4.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.be.lwahlg.1990/allocate.4.1",
+      "de.be.lwahlg.1995/allocate.4.1",
+      "de.be.lwahlg.1999/allocate.4.1",
+      "de.be.lwahlg.2006/allocate.4.1",
+      "de.be.lwahlg.2025/allocate.4.1"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.be.lwahlg.1990/allocate.4.2",
+      "de.be.lwahlg.1995/allocate.4.2",
+      "de.be.lwahlg.1999/allocate.4.2",
+      "de.be.lwahlg.2006/allocate.4.2",
+      "de.be.lwahlg.2025/allocate.4.2"
+     ],
+     "differs": true
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.be.lwahlg.1990/allocate.4.3",
+      "de.be.lwahlg.1995/allocate.4.3",
+      "de.be.lwahlg.1999/allocate.4.3",
+      "de.be.lwahlg.2006/allocate.4.3",
+      "de.be.lwahlg.2025/allocate.4.3"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "form",
+     "inside": false,
+     "steps": [
+      "de.be.lwahlg.1990/form.0",
+      "de.be.lwahlg.1995/form.0",
+      "de.be.lwahlg.1999/form.0",
+      "de.be.lwahlg.2006/form.0",
+      "de.be.lwahlg.2025/form.0"
+     ],
+     "differs": false
+    }
+   ]
+  },
+  "sachsen-anhalt": {
+   "versions": [
+    "de.st.lwg.2021"
+   ],
+   "rows": [
+    {
+     "phase": "frame",
+     "inside": false,
+     "steps": [
+      "de.st.lwg.2021/frame.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      "de.st.lwg.2021/count.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      "de.st.lwg.2021/count.1"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "qualify",
+     "inside": false,
+     "steps": [
+      "de.st.lwg.2021/qualify.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "qualify",
+     "inside": false,
+     "steps": [
+      "de.st.lwg.2021/qualify.1"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.st.lwg.2021/allocate.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.st.lwg.2021/allocate.1"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.st.lwg.2021/allocate.2"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.st.lwg.2021/allocate.3"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.st.lwg.2021/allocate.4"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.st.lwg.2021/allocate.4.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.st.lwg.2021/allocate.4.1"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.st.lwg.2021/allocate.4.2"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.st.lwg.2021/allocate.4.3"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.st.lwg.2021/allocate.4.4"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "form",
+     "inside": false,
+     "steps": [
+      "de.st.lwg.2021/form.0"
+     ],
+     "differs": false
+    }
+   ]
+  },
+  "mecklenburg-vorpommern": {
+   "versions": [
+    "de.mv.lkwg.2011"
+   ],
+   "rows": [
+    {
+     "phase": "frame",
+     "inside": false,
+     "steps": [
+      "de.mv.lkwg.2011/frame.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      "de.mv.lkwg.2011/count.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      "de.mv.lkwg.2011/count.1"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "qualify",
+     "inside": false,
+     "steps": [
+      "de.mv.lkwg.2011/qualify.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "qualify",
+     "inside": false,
+     "steps": [
+      "de.mv.lkwg.2011/qualify.1"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.mv.lkwg.2011/allocate.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.mv.lkwg.2011/allocate.0.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.mv.lkwg.2011/allocate.0.1"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "allocate",
+     "inside": true,
+     "steps": [
+      "de.mv.lkwg.2011/allocate.0.2"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "form",
+     "inside": false,
+     "steps": [
+      "de.mv.lkwg.2011/form.0"
+     ],
+     "differs": false
+    }
+   ]
+  }
  }
 }

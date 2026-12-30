@@ -3,7 +3,8 @@
 This repository is the website of wahlwerk. It explains concepts and shows examples;
 the full reference is in `../wahlwerk/docs`.
 
-- A page shows what a trace of the engine holds. It computes nothing of its own. Where a reader
+- A page shows what a trace of the engine holds. It computes nothing of its own, except
+  sums of chosen seats and differences between two results. Where a reader
   changes a law, the engine itself runs in the page; no rule is written again in TypeScript.
 - `PLAN.md` says what the new site is, and `DESIGN.md` how it looks and behaves. For a new
   page they win over the notes on the current build below. `PLAN.md` was agreed
@@ -20,9 +21,12 @@ web/
   build.py                  runs the engine, writes src/data/ and static/, checks the texts
   python/workbench.py       a law as a draft that can be changed and run; used by build.py and,
                             the same file, by the page in the browser
+  official.py               the published seats of an election, from its bundle
+  governments.toml          the first government after each election, by hand, with its source
   test_data.py              the data against the published seats, and changed laws
   scripts/copy-python.mjs   copies Pyodide from node_modules to static/python/ (ignored by git)
   static/python/            worker.js by hand; wahlwerk.zip (engine and workbench) by build.py
+  static/chambers/          the published chamber of each election; written by build.py only
   static/votes/             one small file of votes per election; written by build.py only
   src/data/elections/       one file per election; written by build.py only, committed
   src/texts/en.json, de.json  every visible text, same keys and same {places} in both
@@ -30,16 +34,23 @@ web/
   src/lib/language.ts       languages, {places} of a text, the form of a provision
   src/lib/elections.ts      reads the data while the pages are written
   src/data/laws.json        every rule of every law, for the page to change a law; by build.py
+  src/data/first.json       the election of the main page under four laws; by build.py
   src/lib/types.ts          the shape of the data
   src/lib/words.ts          titles, dates, and the texts of steps and settings
   src/lib/draft.ts          changes to a law, and the law in the address
+  src/lib/study.svelte.ts   what is chosen on the page to try laws: runs, drawings, undo, address
+  src/lib/seats.ts          how a seat was won, and by what seats are told apart
+  src/lib/outcome.ts        what several runs are compared by
   src/lib/engine.ts         asks the worker, and stops a run that does not end
-  src/lib/components/       ElectionPage: one election, step by step. ChangePage: change its law.
-                            IndexPage: all elections. Seats: a legend. screen.css: their frame
+  src/lib/components/       pages: HomePage, IndexPage (all elections), ElectionPage (one, step by step),
+                            TryPage, LawsPage, LawPage. Parts: Flow (votes, laws, chambers in one
+                            picture), Chamber (seats to choose), Rules, Comparison, Builder (majorities),
+                            SeatFacts, Seats (a legend). screen.css: the frame of one screen
   src/routes/               the addresses; English at the root, German under de/
 ```
 
-- An election is added in `SHOWN` in `build.py` with its title in both text files. A new kind
+- An election is added in `SHOWN` in `build.py` with its title in both text files, and its
+  government in `governments.toml` once there is one. A new kind
   of step needs its text in both; the build names what is missing.
 - After a change to the engine run `build.py`, or the browser keeps the old one; a test says so.
 - Commands are in the README. Before a commit: `build.py`, `test_data.py`, ruff, mypy, `npm run check`, `npm run build`,

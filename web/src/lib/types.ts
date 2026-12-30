@@ -7,6 +7,28 @@ export interface Party {
   colors: [string, string];
   /** Its seats in the chamber that is formed. */
   seats: number;
+  /** Its share of all seats, in per cent. */
+  part: number;
+}
+
+/** How the seats of a party came about, in the order in which they are drawn. */
+export interface Origin {
+  /** The Wahlkreise it won. Votes and lead are null where only the winners are on record. */
+  won: { unit: string; votes: number | null; lead: number | null }[];
+  /** The unit of a list, '' for one of the whole Land, and the seats from it. */
+  lists: [unit: string, seats: number][];
+  /** Seats by votes before any overhang, the overhang, and what was added to level it. */
+  owed: number;
+  overhang: number;
+  levelling: number;
+}
+
+export type MajorityKind = 'half' | 'three_fifths' | 'two_thirds';
+
+export interface Majority {
+  needed: number;
+  /** The groups of parties that reach it and need each of their members. */
+  groups: string[][];
 }
 
 export type Column =
@@ -49,6 +71,36 @@ export interface Result {
   lists: Record<string, Record<string, number>>[];
   /** One drawing per size of the chamber, and the one with the parties. */
   drawings: Record<string, string>;
+  seats: Record<string, Origin>;
+  majorities: Record<MajorityKind, Majority>;
+}
+
+/** What is compared of a run: all of it but the way there. */
+export interface Outcome
+  extends Pick<Result, 'size' | 'parties' | 'independent' | 'seats' | 'majorities'> {
+  /** The share of the votes of each party, in per cent. */
+  shares: Record<string, number>;
+  /** The half circle; null where it lies in a file of its own. */
+  drawing: string | null;
+}
+
+/** An election with its published result, as the page to try laws needs it. */
+export interface Case extends Vote {
+  law: { id: string; short: string };
+  winners: 'counted' | 'given';
+  places: Record<string, string>;
+  source: { publisher: string; url: string };
+  government: Government | null;
+  /** The laws that can be run on it, its own first. */
+  offered: string[];
+  outcome: Outcome;
+}
+
+/** The parties of the first government after an election, and where it was read. */
+export interface Government {
+  parties: string[];
+  url: string;
+  publisher: string;
 }
 
 /** What says which election it is. */
@@ -62,6 +114,9 @@ export interface Vote {
 export interface Election extends Vote, Result {
   law: { id: string; short: string; docs: string };
   source: { publisher: string; url: string; licence: string };
+  /** The seats as they were published. */
+  official: Record<string, number>;
+  government: Government | null;
   /** Whether the winners of the Wahlkreise are worked out or given. */
   winners: 'counted' | 'given';
   /** The names of the units that have lists, empty where there are none. */
@@ -104,6 +159,24 @@ export interface Node {
   writes: string[];
 }
 
+/** A version of a law. */
+export interface LawEntry {
+  short: string;
+  title: string;
+  version: string;
+  source: string;
+  from: string | null;
+  until: string | null;
+  docs: string;
+  draft: Draft;
+}
+
+/** The versions of one law, step beside step. */
+export interface Family {
+  versions: string[];
+  rows: { phase: string; inside: boolean; steps: (string | null)[]; differs: boolean }[];
+}
+
 /** A step in a draft. */
 export interface Entry {
   id: string;
@@ -137,7 +210,21 @@ export interface Answer {
 }
 
 export interface Laws {
-  laws: Record<string, { short: string; draft: Draft }>;
+  laws: Record<string, LawEntry>;
   nodes: Record<string, Node>;
   methods: string[];
+}
+
+/** The election of the main page under several laws, its own first. */
+export interface First {
+  vote: Vote;
+  outcome: Outcome;
+  runs: {
+    law: string;
+    short: string;
+    draft: Draft;
+    size: number;
+    parties: Party[];
+    drawing: string;
+  }[];
 }

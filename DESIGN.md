@@ -104,7 +104,7 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 +--------------------------------------------------------------------+
 | wahlwerk  Elections  Laws  Concepts  ...             Dark  Deutsch |  52 px
 +-----------------+------------------------------+-------------------+
-| Title           | 97 seats   [Chamber | Table] | [Back] [Next]     |
+| Title           |            [Chamber | Table] | [Back] [Next]     |
 | One sentence.   |                              | 18. Name          |
 |                 |                              | What happened     |
 | steps           |        (the picture)         | Provision         |
@@ -119,18 +119,24 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 - **Two views of the same thing lie in the same place**, and a switch above them changes between
   them, like a map and its model. An election has the chamber and the table, and in Berlin the
   seats per Bezirk. The chosen step
-  stays, and so do the switch and the number beside it.
+  stays, and so does the switch.
 - **Only what is needed now is on the screen.** What is needed now and then (what a step writes,
   the way to the docs) is folded under "More".
 - The picture is as large as the window allows, up to 860 px. The page does not scroll. A panel
   that is longer than the window scrolls by itself and keeps the chosen step in sight.
 - Under 1160 px, or in a window lower than 640 px, the right panel moves under the picture and
-  the page scrolls. Under 820 px all stands in one column: number and switch, picture, what the
+  the page scrolls. Under 820 px all stands in one column: switch, picture, what the
   step did, and the list of steps last. Back and Next then lie at the bottom of the screen.
-- **The page to change a law** has the same frame: left the election, the law and all its rules,
-  each with a box to switch it off; in the middle the two chambers at one height, as it was and
-  changed, with one table under both; right the chosen rule with its numbers, and the list of
-  what was changed. On a phone the comparison comes first, then the chosen rule, then the list.
+- **The page to try laws** shows the way from votes to seats as one picture: votes on top, laws in
+  the middle, chambers below, joined by lines. One of a row is joined to all of the next. Above it
+  a switch says what is compared, below it stands one table with seats, shares and what changed,
+  absolute and in per cent. Left are votes and law, with a selector on top that sets both, then
+  changes in one click, then every rule with its numbers in the same row. Right are the chosen
+  seat and, under it, who has a majority.
+- **The published result is what everything is compared with**, and it is called that.
+- On a phone the order is: votes and law, the picture with its table, the rules, the chosen seat
+  and the majority. The picture scrolls in its own box.
+- The main page uses the same picture. The page of a law is a table, one column per version.
 - A concept page has the same frame: its settings left, its drawing in the middle.
 - A page of text only is one column of 680 px.
 - The first screen shows the result. The steps lead back to how it came about.
@@ -162,7 +168,11 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   result stays visible and turns pale when it no longer belongs to the law on the left. A new
   change replaces the waiting one. A run is stopped after 20 seconds, and the page says so.
 - **A law that cannot be run is a result, not an error.** Each step that lacks something says
-  "cannot run" in the list, and on the right which fact is missing and which step would give it.
+  "cannot run" in the list, and under its name which fact is missing and which step would give it.
+- **What is switched off stays in its place**, grey and struck through, so that it can be switched on
+  again where it was.
+- **A seat can be chosen** with a click or the arrow keys. A law gives numbers of overhang and
+  levelling seats, not single seats, and the page says so where it shows them.
 - **Every change can be taken back**: a number with the ↺ beside it, the last change with Undo,
   all of them with "Back to the law". A step of the law is switched off and never deleted.
 
@@ -207,8 +217,11 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 ## 8. Drawings
 
 - They come from `wahlwerk.draw` and are written into the page by `build.py`. The page sets
-  their width and changes nothing in them, except that it may hide their labels where the same
-  number stands beside them.
+  their width. It may hide their labels, except the number of seats in the middle of the chamber,
+  and it may change how a seat looks: filled, hollow, pale or chosen. It never moves a seat.
+- **A chamber has five seating plans**: semicircle, horseshoe, circle, opposing benches and
+  classroom. They come from the engine. On opposing benches the parties that are put together for a
+  majority sit on the left. Every plan takes the same room on the page.
 - The steps of a law are a list of the page, not a picture, because a list can be tapped, read
   aloud and folded on a phone. Its steps and their order are those of `draw_protocol`. The
   drawing itself is what a reader can take along as a file.

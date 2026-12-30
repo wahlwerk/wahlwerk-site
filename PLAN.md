@@ -24,7 +24,8 @@ it uses them.
 | Page | What it shows | Done when |
 | --- | --- | --- |
 | Elections | One election from the votes to the chamber. Each step has its provision, its result and one or two sentences. Any election can be chosen that the engine reproduces: today sixteen. | The seats of every election shown equal the published ones, and the steps are those of its trace. |
-| Change the law | One large view: an election, the law it starts from, and every rule of that law. A number can be changed, a step or a phase switched off, moved or added. The election is run again at once and stands beside the result as it was. | A change gives the seats the same change gives in Python, and a law that cannot be run says which step lacks what, and why. |
+| Main page | One election under four laws in one picture, votes on top, laws in the middle, chambers below. Then the ways on: the elections, the page to try laws, the laws. | A reader who has seen only this picture can say that the law decides about the seats too. |
+| Try a law | Votes and a law are chosen apart or together. Three ways to compare: a changed law beside the published result, several laws on the same votes, one law on several elections. Every seat can be chosen and says how it was won. Parties can be put together to see whether they have a majority; the government that was formed is chosen at first. | A change gives the seats the same change gives in Python, and a law that cannot be run says which step lacks what, and why. |
 | Laws | One page per law: its steps, what the law sets in each, its versions side by side, and the elections held under it. | A law that is added to the engine appears after a build, and the steps in which two versions differ are marked. |
 | Concepts | One page per concept, listed below: the question, one demo, a short text, and the elections and laws in which it matters. | Someone who has never read an electoral law can say, after the page, what the concept does to a result. |
 | Formulas | Each formula with an example in numbers, its source and the laws that use it. | No formula is typed on the site; all come from `wahlwerk.calc`. |
@@ -32,7 +33,7 @@ it uses them.
 | Use it | The last page of that part. How to install the engine, its first ten lines, and where to read on in the docs and the archive. | Someone who has Python gets the seats of a real election with what stands there. |
 | Impressum, tokens | As today. | |
 
-The opening page is an election, not a page about the site.
+The opening page is the way of one election through four laws, not a page about the site.
 
 ### The concepts
 
@@ -75,8 +76,8 @@ accounts, comments, statistics about visitors.
 
 - A reader opens the site, sees a chamber and the steps that led to it, goes back through
   them, and from a step to the law or to the formula.
-- A reader asks "what if": they go from an election to its law, change a rule, and compare. The
-  address holds the changed law, so it can be sent to someone.
+- A reader asks "what if": they go from an election to the page to try laws, change a rule, and
+  compare. The address holds what is chosen, so it can be sent to someone.
 - A changed law that cannot be run keeps the last result on the page, pale, and marks each step
   that lacks something. Undo and "Back to the law" are always there.
 - A reader who does not know a word in an election opens its concept, changes the demo, and
@@ -101,7 +102,9 @@ written by `build.py`:
 | --- | --- | --- |
 | Election | body, day, law, steps with provision, phase, round and the values each one set, the drawings, source and licence | The trace of a run and its bundle |
 | Votes for the page to change a law | The votes added up as far as the laws need them, the lists, the winners where a source gives them | The bundle. The build checks that they give the same result as the archive |
-| Law | id, title, version, dates, source, steps with their settings | `wahlwerk.systems` |
+| Law | id, title, version, dates, source, steps with their settings, and the versions of one law step beside step | `wahlwerk.systems` |
+| Government | The parties of the first government after an election, publisher and address | Written by hand in `web/governments.toml`. The build checks that each party has seats |
+| Published seats | The official seats of each party | The bundle, beside the seats of the run |
 | Concept | id, the settings of its demo, and for each of them the values and the drawing | The engine, run once per setting |
 | Formula | name, LaTeX, text, example, literature | `wahlwerk.calc` |
 | Text | key, one text per language | Written by hand |
@@ -112,8 +115,8 @@ written by `build.py`:
 | --- | --- | --- |
 | 1. One election | Landtag of Sachsen-Anhalt 2021 in both languages, with the frame of the site, the tokens and the texts. Built on 2026-12-30. | The checks at the end of `DESIGN.md`, and nothing imports the first engine. |
 | 2. All elections | The sixteen elections. Berlin comes last, because its seats go down to the Bezirke, 23 or 12 of them, and need a table of their own. Built on 2026-12-30. | A test compares the data files with the published seats (`web/test_data.py`). |
-| 3. Change the law | The page described above, for all sixteen elections and every law that can be run on their votes. Built on 2026-12-30. | The unchanged law gives the published seats in the browser. The tests switch off, move and change steps and compare the result or the reason given. |
-| 4. Laws | The pages of the laws, and two versions side by side. | The page of a law has the steps of `draw_protocol`. |
+| 3. Try a law | The page described above, for all sixteen elections and every law that can be run on their votes, and the main page. Built on 2026-12-30. | The unchanged law gives the published seats in the browser. The tests switch off, move and change steps and compare the result or the reason given. |
+| 4. Laws | The pages of the laws, with their versions side by side. Built on 2026-12-30. | The page of a law has every step of its protocol, and marks what differs from the version before. |
 | 5. Concepts | Threshold, dividing seats, and overhang first, because every election page needs them. Then the others, one at a time. | Each value a demo shows equals a run of the engine with that setting. |
 | 6. Formulas and How wahlwerk works | The rest, then the old pages are taken down, with `frontend/` and the old `build.py`. | No link of the site leads nowhere. |
 

@@ -23,15 +23,75 @@ export function getEntries(draft: Draft): Entry[] {
   return draft.flatMap((part) => part.steps.flatMap((entry) => [entry, ...(entry.block ?? [])]));
 }
 
-/** A law as it runs on an election. Where the first votes are not published, their steps are off. */
-export function getBase(laws: Laws, law: string, winners: 'counted' | 'given'): Draft {
-  const draft = copy(laws.laws[law].draft);
-  if (winners === 'given') {
-    for (const entry of getEntries(draft)) {
-      if (laws.nodes[entry.id].section === 'erststimme') entry.off = true;
-    }
+/** Whether a step works on votes that were not published for an election. */
+export function isGiven(node: Node, winners: 'counted' | 'given'): boolean {
+  return winners === 'given' && node.section === 'erststimme';
+}
+
+/** A draft as it runs on an election: without the steps whose votes were not published. */
+export function prepare(draft: Draft, laws: Laws, winners: 'counted' | 'given'): Draft {
+  const its = copy(draft);
+  for (const entry of getEntries(its)) {
+    if (isGiven(laws.nodes[entry.id], winners)) entry.off = true;
   }
-  return draft;
+  return its;
+}
+
+// ------------------------------------------------------------------
+// Changes in one click
+// ------------------------------------------------------------------
+export const QUICK = ['no_threshold', 'low_threshold', 'no_levelling', 'd_hondt', 'sainte_lague'] as const;
+export type Quick = (typeof QUICK)[number];
+
+/** What a quick change sets, as [key, name of the setting or 'off', value]. */
+function getQuick(draft: Draft, nodes: Laws['nodes'], quick: Quick): [Entry, string, SettingValue][] {
+  const entries = getEntries(draft);
+  if (quick === 'no_threshold' || quick === 'low_threshold') {
+    return entries
+      .filter((its) => nodes[its.id].kind.startsWith('ApplyThreshold'))
+      .map((its) => [its, 'share', quick === 'no_threshold' ? 0 : 3]);
+  }
+  if (quick === 'no_levelling') {
+    // this rule forms the chamber of its first round too, so it stays and may add nothing
+    return entries
+      .filter((its) => its.block)
+      .map((its) =>
+        nodes[its.id].kind === 'RaiseUntilBalanced' ? [its, 'limit', 0] : [its, 'off', true]
+      );
+  }
+  return entries
+    .filter((its) => nodes[its.id].kind === 'ApportionSeats')
+    .map((its) => [its, 'method', quick]);
+}
+
+function getOwn(entry: Entry, nodes: Laws['nodes'], name: string): SettingValue {
+  return nodes[entry.id].settings.find((setting) => setting.name === name)?.value ?? null;
+}
+
+/** Whether a quick change is made: 'law' where the law itself says so already. */
+export function getQuickState(
+  draft: Draft,
+  nodes: Laws['nodes'],
+  quick: Quick
+): 'on' | 'off' | 'law' {
+  const parts = getQuick(draft, nodes, quick);
+  const isSet = parts.every(([entry, name, value]) =>
+    name === 'off' ? entry.off : (entry.set[name] ?? getOwn(entry, nodes, name)) === value
+  );
+  if (!isSet) return 'off';
+  const isLaw = parts.every(([entry, name, value]) =>
+    name === 'off' ? false : getOwn(entry, nodes, name) === value
+  );
+  return isLaw ? 'law' : 'on';
+}
+
+/** Make a quick change, or take it back if it is made. */
+export function toggleQuick(draft: Draft, nodes: Laws['nodes'], quick: Quick): void {
+  const isOn = getQuickState(draft, nodes, quick) === 'on';
+  for (const [entry, name, value] of getQuick(draft, nodes, quick)) {
+    if (name === 'off') entry.off = !isOn;
+    else setValue(draft, nodes, entry.key, name, isOn ? getOwn(entry, nodes, name) : value);
+  }
 }
 
 export function find(draft: Draft, key: string): Place | null {

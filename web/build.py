@@ -15,19 +15,23 @@ import sys
 import zipfile
 from dataclasses import dataclass
 from datetime import date
+from difflib import SequenceMatcher
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import wahlwerk
 from wahlwerk.facts import Fact
 from wahlwerk.io import get_folder, read_bundle, read_winners
+from wahlwerk.io.files import read_toml
 from wahlwerk.rules import ELECTION, MANDATES_UNIT, get_election_inputs, leave_out_section
 from wahlwerk.systems.de import LAWS as REGISTRY
 
 WEB = Path(__file__).parent
-sys.path.insert(0, str(WEB / "python"))
+sys.path[:0] = [str(WEB), str(WEB / "python")]
 
 import workbench  # noqa: E402 -- it lies beside the site, not in a package
+
+from official import get_official  # noqa: E402
 
 ARCHIVE = WEB.parents[1] / "wahlwerk-data"
 DOCS = "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws"
@@ -164,6 +168,26 @@ def get_names() -> dict[str, str]:
     return {party: entry.get("short_name", entry["name"]) for party, entry in parties.items()}
 
 
+def get_government(slug: str, seats: dict[str, int]) -> dict[str, Any] | None:
+    """The first government after an election, or nothing where none is on record.
+
+    Raises
+    ------
+    ValueError
+        If a party of it has no seats.
+    """
+    governments = cast("dict[str, dict[str, Any]]", read_toml(WEB / "governments.toml"))
+    unknown = sorted(governments.keys() - {shown.slug for shown in SHOWN})
+    if unknown:
+        raise ValueError(f"governments.toml: no election {unknown}")
+    if slug not in governments:
+        return None
+    strange = sorted(set(governments[slug]["parties"]) - seats.keys())
+    if strange:
+        raise ValueError(f"governments.toml, {slug}: no seats for {strange}")
+    return governments[slug]
+
+
 def get_places(day: date) -> dict[str, str]:
     """The name of every Bezirk of Berlin on a day, by its id."""
     path = ARCHIVE / "places" / "de" / "de.be.json"
@@ -204,6 +228,9 @@ def build_election(
         "source": {key: bundle.source[key] for key in ("publisher", "url", "licence")},
         "winners": "given" if shown.has_winners else "counted",
         "places": get_places(shown.day) if has_lists else {},
+        # as published, beside our own calculation
+        "official": (official := get_official(shown.body, shown.day)),
+        "government": get_government(shown.slug, official),
         **result,
         "threshold": next(
             place
@@ -242,6 +269,105 @@ def get_offered(
     if election["law"]["id"] not in offered:
         raise ValueError(f"{shown.slug}: its own law does not run on the small file of the votes")
     return offered
+
+
+# ------------------------------------------------------------------
+# Laws
+# ------------------------------------------------------------------
+FAMILIES = {
+    "berlin": tuple(name for name in workbench.LAWS if name.startswith("de.be.")),
+    "sachsen-anhalt": ("de.st.lwg.2021",),
+    "mecklenburg-vorpommern": ("de.mv.lkwg.2011",),
+}
+"""The versions of each law, the oldest first, by the last part of the address of its page."""
+
+
+def describe_law(law_id: str) -> dict[str, Any]:
+    """What a page says about a version of a law."""
+    law, short = workbench.LAWS[law_id]
+    country, land, *rest = law.id.split(".")
+    return {
+        "short": short,
+        "title": law.title,
+        "version": law.version,
+        "source": law.source,
+        "from": law.in_force_from and law.in_force_from.isoformat(),
+        "until": law.in_force_until and law.in_force_until.isoformat(),
+        "docs": f"{DOCS}/{country}/{land}/{'.'.join(rest)}.md",
+        "draft": workbench.get_draft(law_id),
+    }
+
+
+def align_versions(
+    versions: tuple[str, ...], nodes: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """The steps of every version of a law, those that do the same job in one row.
+
+    Each version is laid beside the one before it. Where a step was replaced by another one, the
+    two share a row; where one came or went, the other version has none there.
+    """
+    rows: list[dict[str, Any]] = []
+    phases = [part["phase"] for part in workbench.get_draft(versions[0])]
+    for phase in phases:
+        lines: list[list[str | None]] = []
+        for at, version in enumerate(versions):
+            steps = [name for name in nodes if name.startswith(f"{version}/{phase}.")]
+            before = [next((its for its in reversed(line) if its), "") for line in lines]
+            matcher = SequenceMatcher(
+                None,
+                [(nodes[its]["kind"], its.count("."), nodes[its]["text"]) for its in before],
+                [(nodes[its]["kind"], its.count("."), nodes[its]["text"]) for its in steps],
+                autojunk=False,
+            )
+            merged: list[list[str | None]] = []
+            for _, start, end, first, last in matcher.get_opcodes():
+                old, new = lines[start:end], steps[first:last]
+                for place in range(max(len(old), len(new))):
+                    line = old[place] if place < len(old) else [None] * at
+                    merged.append([*line, new[place] if place < len(new) else None])
+            lines = merged
+        for line in lines:
+            steps_here = [its for its in line if its]
+            look = {
+                json.dumps([nodes[its]["kind"], nodes[its]["text"], nodes[its]["settings"]])
+                for its in steps_here
+            }
+            rows.append(
+                {
+                    "phase": phase,
+                    "inside": steps_here[0].split("/")[1].count(".") > 1,
+                    "steps": line,
+                    "differs": len(look) > 1 or None in line,
+                }
+            )
+    return rows
+
+
+# ------------------------------------------------------------------
+# The first page
+# ------------------------------------------------------------------
+FIRST_SLUG = "berlin-2023"
+FIRST_LAWS = ("de.be.lwahlg.2006", "de.be.lwahlg.1990", "de.st.lwg.2021", "de.mv.lkwg.2011")
+"""The votes of the first page and the laws it runs on them, the one in force first."""
+
+
+def build_first() -> dict[str, Any]:
+    """The same votes under several laws, for the drawing the site opens with."""
+    packed = (WEB / "static" / "votes" / f"{FIRST_SLUG}.json").read_text(encoding="utf-8")
+    runs = []
+    for law_id in FIRST_LAWS:
+        draft = json.dumps(workbench.get_draft(law_id))
+        result = json.loads(workbench.answer(FIRST_SLUG, packed, draft))["result"]
+        runs.append(
+            {
+                "law": law_id,
+                "size": result["size"],
+                "parties": result["parties"],
+                "seats": result["seats"],
+                "drawing": result["drawings"]["formed"],
+            }
+        )
+    return {"slug": FIRST_SLUG, "runs": runs}
 
 
 # ------------------------------------------------------------------
@@ -288,18 +414,29 @@ def main() -> None:
         )
         offered[shown.slug] = get_offered(shown, election, packed, texts)
         write_json(WEB / "src" / "data" / "elections" / f"{shown.slug}.json", election)
+        chamber = WEB / "static" / "chambers" / f"{shown.slug}.svg"
+        chamber.parent.mkdir(parents=True, exist_ok=True)
+        chamber.write_text(election["drawings"]["formed"], encoding="utf-8", newline="\n")
         print(
             f"{shown.slug}: {election['size']} seats, {len(election['steps'])} steps, "
             f"{len(offered[shown.slug])} laws, votes {len(packed) // 1000} kB"
         )
-    laws = {
-        law_id: {"short": short, "draft": workbench.get_draft(law_id)}
-        for law_id, (_, short) in workbench.LAWS.items()
+    laws = {law_id: describe_law(law_id) for law_id in workbench.LAWS}
+    families = {
+        slug: {"versions": versions, "rows": align_versions(versions, nodes)}
+        for slug, versions in FAMILIES.items()
     }
     write_json(
         WEB / "src" / "data" / "laws.json",
-        {"laws": laws, "nodes": nodes, "methods": list(workbench.METHODS), "offered": offered},
+        {
+            "laws": laws,
+            "nodes": nodes,
+            "methods": list(workbench.METHODS),
+            "offered": offered,
+            "families": families,
+        },
     )
+    write_json(WEB / "src" / "data" / "first.json", build_first())
     write_engine(WEB / "static" / "python" / "wahlwerk.zip")
 
 

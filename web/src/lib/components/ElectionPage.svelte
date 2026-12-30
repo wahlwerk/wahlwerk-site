@@ -5,6 +5,10 @@
   import { cite, fill, TEXTS, type Language } from '#lib/language.ts';
   import type { Column, Election } from '#lib/types.ts';
   import { getPhase, getProvision, getStepText, getStepTitle, getTitle } from '#lib/words.ts';
+  import { toOutcome } from '#lib/outcome.ts';
+  import type { Pick } from '#lib/seats.ts';
+  import Chamber from './Chamber.svelte';
+  import SeatFacts from './SeatFacts.svelte';
   import Seats from './Seats.svelte';
   import './screen.css';
 
@@ -28,6 +32,12 @@
   const step = $derived(steps[at]);
   // the views of the same state
   let view = $state<'chamber' | 'numbers' | 'lists'>('chamber');
+  let picked = $state<Pick | null>(null);
+  const outcome = $derived(toOutcome(election));
+  const provisions = $derived({
+    won: getProvisionOf('ElectOnePerUnit'),
+    list: getProvisionOf('DeductUnitSeats')
+  });
   let list: HTMLOListElement;
   let panel: HTMLElement;
 
@@ -53,6 +63,11 @@
   );
   function getSeats(party: string, unit: string): number | undefined {
     return table?.[party]?.[unit];
+  }
+
+  function getProvisionOf(kind: string): string {
+    const entry = steps.find((its) => its.kind.startsWith(kind));
+    return entry ? getProvision(entry.provision, election.law.short, language) : '';
   }
 
   /** Choose the step the address names, `#step-8`; any other address keeps what is shown. */
@@ -123,7 +138,11 @@
 
   <section class="state">
     <div class="top">
-      <p class="size"><output>{at === last ? election.size : (step.size ?? '')}</output> {texts.page.seats}</p>
+      <!-- in the chamber the number stands in the drawing -->
+      <p class={{ size: true, hidden: view === 'chamber' }}>
+        <output>{at === last ? election.size : (step.size ?? '')}</output>
+        {texts.page.seats}
+      </p>
       <div class="views" role="group" aria-label={texts.page.views}>
         <button onclick={() => (view = 'chamber')} aria-pressed={view === 'chamber'}>
           {texts.page.chamber}
@@ -140,8 +159,14 @@
     </div>
 
     <div class={{ view: true, off: view !== 'chamber' }}>
-      <!-- eslint-disable-next-line svelte/no-at-html-tags -- drawn by the engine -->
-      <div class="drawing" style:--shape={shape}>{@html election.drawings[at === last ? 'formed' : (step.size ?? '')]}</div>
+      <div class="drawing" style:--shape={shape}>
+        <Chamber
+          drawing={election.drawings[at === last ? 'formed' : (step.size ?? '')]}
+          label={texts.page.chamber}
+          picked={at === last ? picked : null}
+          pick={at === last ? (seat) => (picked = seat) : undefined}
+        />
+      </div>
       <div class="stack key">
         <p class={{ hidden: at === last }} aria-hidden={at === last}>{texts.page.open}</p>
         <div class={{ hidden: at !== last }} aria-hidden={at !== last}>
@@ -163,6 +188,7 @@
           <tr>
             <th scope="col">{texts.columns.party}</th>
             {#each COLUMNS as column (column)}<th scope="col">{texts.columns[column]}</th>{/each}
+            <th scope="col">{texts.page.official}</th>
           </tr>
         </thead>
         <tbody>
@@ -185,6 +211,7 @@
                   </td>
                 {/if}
               {/each}
+              <td>{party ? (election.official[party.id] ?? 0) : election.independent}</td>
             </tr>
           {/each}
         </tbody>
@@ -264,6 +291,14 @@
         </div>
       {/each}
     </div>
+    <SeatFacts
+      pick={picked}
+      {outcome}
+      name={texts.page.final}
+      places={election.places}
+      {provisions}
+      {language}
+    />
     <p class="more"><a href={change}>{texts.page.change}</a></p>
     <details>
       <summary>{texts.page.details}</summary>

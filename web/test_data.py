@@ -8,45 +8,23 @@ this one, so that they are typed in once.
 
 from __future__ import annotations
 
-import importlib.util
 import json
 import sys
 from datetime import date
 from pathlib import Path
-from types import ModuleType
 from typing import Any
 
 import pytest
 
 WEB = Path(__file__).parent
-GOLDEN = WEB.parents[1] / "wahlwerk" / "tests" / "golden" / "de"
-sys.path.insert(0, str(WEB / "python"))
+sys.path[:0] = [str(WEB), str(WEB / "python")]
 
 import workbench  # noqa: E402
 
+from official import BERLIN, LANDTAG, get_official  # noqa: E402
+
 FILES = sorted((WEB / "src" / "data" / "elections").glob("*.json"))
 LAWS = json.loads((WEB / "src" / "data" / "laws.json").read_text(encoding="utf-8"))
-
-
-def load(path: Path) -> ModuleType:
-    """A golden test as a module, for the seats that stand in it."""
-    spec = importlib.util.spec_from_file_location(path.stem, path)
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[path.stem] = module
-    spec.loader.exec_module(module)
-    return module
-
-
-BERLIN, LANDTAG = load(GOLDEN / "be" / "test_abgeordnetenhaus.py"), load(GOLDEN / "test_landtag.py")
-
-
-def get_published(body: str, day: date) -> dict[str, int]:
-    """The published seats per party."""
-    if body == BERLIN.BODY:
-        return dict(BERLIN.PUBLISHED[day].seats)
-    seats, _ = LANDTAG.published(body, LANDTAG.folder(body, day))
-    return {party: sum(both) for party, both in seats.items()}
 
 
 def ask(slug: str, draft: list[dict[str, Any]]) -> dict[str, Any]:
@@ -82,7 +60,11 @@ def read(path: Path) -> dict[str, Any]:
 def test_seats_equal_the_published_result(path: Path) -> None:
     election = read(path)
     seats = {party["id"]: party["seats"] for party in election["parties"]}
-    assert seats == get_published(election["body"], date.fromisoformat(election["day"]))
+    assert (
+        seats
+        == election["official"]
+        == get_official(election["body"], date.fromisoformat(election["day"]))
+    )
     assert election["size"] == sum(seats.values())
 
 
@@ -157,3 +139,69 @@ def test_every_law_is_offered_where_it_runs() -> None:
     for path in FILES:
         election = read(path)
         assert LAWS["offered"][election["slug"]][0] == election["law"]["id"]
+
+
+def get_entries(draft: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Every step of a draft, those inside a loop included."""
+    steps = [entry for part in draft for entry in part["steps"]]
+    return [inner for entry in steps for inner in (entry, *(entry["block"] or ()))]
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
+def test_the_quick_changes_run_on_every_election(path: Path) -> None:
+    """The page offers them as one click, so none of them may lead to a law that cannot run."""
+    election = read(path)
+    for change in ("none", "low", "level", "d_hondt", "sainte_lague"):
+        missing = "erststimme" if election["winners"] == "given" else None
+        draft = workbench.get_draft(election["law"]["id"], missing)
+        for entry in get_entries(draft):
+            kind = workbench.NODES[entry["id"]].name
+            if kind.startswith("ApplyThreshold") and change in ("none", "low"):
+                entry["set"] = {"share": 0 if change == "none" else 3}
+            elif kind == "RaiseUntilBalanced" and change == "level":
+                entry["set"] = {"limit": 0}
+            elif entry["block"] and change == "level":
+                entry["off"] = True
+            elif kind == "ApportionSeats" and change in workbench.METHODS:
+                entry["set"] = {"method": change}
+        reply = ask(election["slug"], draft)
+        assert reply["result"], (change, reply["problems"], reply["error"])
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
+def test_every_seat_is_accounted_for(path: Path) -> None:
+    election = read(path)
+    for party in election["parties"]:
+        its = election["seats"][party["id"]]
+        lists = sum(count for _, count in its["lists"])
+        assert len(its["won"]) + lists == party["seats"]
+        assert its["owed"] + its["overhang"] + its["levelling"] == party["seats"]
+        assert all(winner["lead"] is None or winner["lead"] >= 0 for winner in its["won"])
+
+
+@pytest.mark.parametrize(
+    "day", [day for day, its in BERLIN.PUBLISHED.items() if its.overhang], ids=str
+)
+def test_overhang_and_levelling_equal_the_published_result(day: date) -> None:
+    seats = read(WEB / "src" / "data" / "elections" / f"berlin-{day.year}.json")["seats"]
+    for kind in ("overhang", "levelling"):
+        shown = {party: its[kind] for party, its in seats.items() if its[kind]}
+        assert shown == getattr(BERLIN.PUBLISHED[day], kind)
+
+
+def test_a_majority_can_be_formed_from_the_seats() -> None:
+    election = read(WEB / "src" / "data" / "elections" / "berlin-2023.json")
+    half = election["majorities"]["half"]
+    assert half["needed"] == 80
+    assert ["cdu", "spd"] in half["groups"]
+    # two thirds are reached with exactly two thirds: 106 of 159
+    assert election["majorities"]["two_thirds"]["needed"] == 106
+
+
+@pytest.mark.parametrize(
+    "plan", ["semicircle", "horseshoe", "circle", "opposing_benches", "classroom"]
+)
+def test_a_chamber_is_drawn_in_every_plan(plan: str) -> None:
+    seats = [["cdu", 40], ["spd", 30], [None, 1]]
+    drawing = workbench.draw(json.dumps(seats), plan, '["cdu"]')
+    assert drawing.count("<circle") == 71
