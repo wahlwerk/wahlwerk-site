@@ -58,7 +58,7 @@
     isFaint?: boolean;
     /** Whether two chambers stand left and right of what tells them apart. */
     isMirrored?: boolean;
-    pick?: (key: string, pick: Pick) => void;
+    pick?: (key: string, pick: Pick | null) => void;
     /** What says how the chambers are drawn, above the box that scrolls. */
     controls?: Snippet;
     /** The table under the chambers. */
@@ -173,6 +173,7 @@
 <style>
   .flow {
     overflow-x: auto;
+    container-type: inline-size;
     /* half a gap on each side, so that a line meets the middle of its card; and room for the
        ring of a focused chamber */
     padding: 3px 8px;

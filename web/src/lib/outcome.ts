@@ -50,13 +50,13 @@ export interface Layout {
 /** Two chambers can stand left and right of the names; otherwise the names come first. */
 export function getLayout(number: number, isMirrored: boolean): Layout {
   if (isMirrored) {
-    const [each, names] = [28, 44];
+    const [each, names] = [34, 32];
     return {
       ...{ isMirrored, each, names, places: [1, 3], middles: [each / 2, 100 - each / 2] },
       ...{ template: `${each}% ${names}% ${each}%`, all: '1 / -1', middle: 50, least: 590 }
     };
   }
-  const names = 19;
+  const names = number > 3 ? 16 : 19;
   const each = (100 - names) / number;
   const chambers = Array.from({ length: number }, (_, at) => at);
   return {

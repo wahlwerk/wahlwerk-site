@@ -13,6 +13,9 @@ export const COLORS = {
   law: ['#7d5806', '#e0b54a'],
   'law-soft': ['#f3e7c4', '#3a3222'],
   stop: ['#a3261c', '#f08a7c'],
+  // more and less than before; told apart by those who do not see red and green as well
+  gain: ['#0b6b5e', '#5ccbb6'],
+  loss: ['#a8401a', '#f2a07a'],
   line: ['#dcd9d0', '#34363d'],
   control: ['#85888f', '#7e818a'],
   // groups of seats, where they are not in the colours of their parties

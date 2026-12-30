@@ -415,8 +415,8 @@
       isFaint={told === 'together'}
       pick={hasSeats
         ? (at, pick) => {
-            picked = { key: at, pick };
-            side = 'seat';
+            picked = pick && { key: at, pick };
+            if (pick) side = 'seat';
           }
         : undefined}
     >

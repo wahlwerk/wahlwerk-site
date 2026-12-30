@@ -1,6 +1,6 @@
-<!-- The numbers of the chambers above it, each under its own chamber: seats, their share, and what
-     differs from the published result, absolute and in per cent. Two chambers have the parties and
-     the difference between them; of three or four the parties come first. -->
+<!-- The numbers of the chambers above it, each under its own chamber: seats and their share, and in
+     brackets behind each what differs from the published result. Two chambers have the parties
+     between them; of three or four the parties come first. -->
 <script lang="ts">
   import { TEXTS, type Language } from '#lib/language.ts';
   import { getLayout, getParties } from '#lib/outcome.ts';
@@ -99,65 +99,66 @@
     }))
   );
 
-  /** What stands under a chamber. With more of them there is room for less. */
-  type Field = 'official' | 'seats' | 'part' | 'change' | 'relative';
-  function getFields({ official }: Chamber): Field[] {
-    const isRoomy = chambers.length < (hasOwn ? 3 : 4);
-    if (isMirrored || !official) return ['seats', 'part'];
-    if (hasOwn && chambers.length === 4) return ['official', 'seats', 'change'];
-    return [
-      ...(hasOwn ? (['official'] as const) : []),
-      ...(['seats', 'part', 'change'] as const),
-      ...(isRoomy ? (['relative'] as const) : [])
-    ];
-  }
-  const heads = $derived<Record<Field, string>>({
-    official: texts.official,
-    seats: hasOwn ? texts.this_law : texts.seats,
-    part: '%',
-    change: '±',
-    relative: '± %'
-  });
+  /** What stands under every chamber, each with its change behind it. */
+  const FIELDS = ['seats', 'part'] as const;
+  type Field = (typeof FIELDS)[number];
+  const heads = $derived<Record<Field, string>>({ seats: texts.seats, part: '%' });
 
-  function sign(value: number, text: string): string {
-    return value > 0 ? `+${text}` : value < 0 ? `−${text}` : text;
+  /** The chamber that the others are held against, where they share one. */
+  const base = $derived(chambers.find(({ official }) => !official) ?? null);
+  /** The seats of a row in the published result; null where nothing is held against it. */
+  function getBefore(row: Row, chamber: Chamber): number | null {
+    if (!chamber.official) return null;
+    // the groups of a published result are counted where its chamber is drawn
+    return row.group ? base && row.get(base, false) : row.get(chamber, true);
   }
-  function getChange(before: number | null, after: number | null): string {
-    if (before === null || after === null) return '–';
-    return sign(after - before, String(Math.abs(after - before)));
+  function getSize(row: Row, chamber: Chamber): number {
+    return (row.group ? base?.outcome : chamber.official)?.size ?? 0;
   }
-  function getRelative(before: number | null, after: number | null): string {
-    if (before === null || after === null) return '–';
-    if (before === after) return tenth.format(0);
-    if (!before) return texts.new;
-    const change = (100 * (after - before)) / before;
-    return sign(change, tenth.format(Math.abs(change)));
-  }
-  function getField(field: Field, row: Row, chamber: Chamber): string {
+  function getValue(field: Field, row: Row, chamber: Chamber): string {
     const seats = row.get(chamber, false);
-    const before = row.get(chamber, true);
-    if (field === 'official') return before === null ? '–' : String(before);
-    if (field === 'change') return getChange(before, seats);
-    if (field === 'relative') return getRelative(before, seats);
     if (seats === null || !chamber.outcome) return '–';
     return field === 'seats' ? String(seats) : tenth.format((100 * seats) / chamber.outcome.size);
   }
-  function isNew(field: Field, row: Row, chamber: Chamber): boolean {
-    const [before, seats] = [row.get(chamber, true), row.get(chamber, false)];
-    const isChange = field === 'change' || field === 'relative';
-    return isChange && before !== null && seats !== null && before !== seats;
+  /** What is different, in seats or in points of the share, as it is written. */
+  function getChange(field: Field, row: Row, chamber: Chamber): string {
+    const [before, seats] = [getBefore(row, chamber), row.get(chamber, false)];
+    if (before === null || seats === null || !chamber.outcome) return '';
+    const change =
+      field === 'seats'
+        ? seats - before
+        : (100 * seats) / chamber.outcome.size - (100 * before) / getSize(row, chamber);
+    const text = field === 'seats' ? String(Math.abs(change)) : tenth.format(Math.abs(change));
+    // what rounds to nothing has no sign
+    if (!/[1-9]/.test(text)) return `(${text})`;
+    return `(${change > 0 ? '+' : '−'}${text})`;
+  }
+  /** The room of the longest change of a kind, in widths of a digit. It is kept in every row and
+      every chamber, so that all stand in line. */
+  function getRoom(field: Field): number {
+    const width = (sign: string): number => ('()'.includes(sign) ? 0.65 : '.,'.includes(sign) ? 0.55 : 1);
+    const all = [...rows, ...signs].flatMap((row) =>
+      chambers.map((chamber) => getChange(field, row, chamber))
+    );
+    return Math.max(...all.map((text) => [...text].reduce((sum, sign) => sum + width(sign), 0)));
+  }
+  const rooms = $derived<Record<Field, number>>({ seats: getRoom('seats'), part: getRoom('part') });
+  /** The published result has no change. Its share keeps the room, so that its two numbers stand
+      as close together as in the other chambers. */
+  function hasRoom(field: Field, chamber: Chamber): boolean {
+    return rooms[field] > 0 && (chamber.official !== null || field === 'part');
   }
 </script>
 
 {#snippet numbers(row: Row, chamber: Chamber)}
-  {#each getFields(chamber) as field, at (field)}
-    <td
-      class={{
-        first: at === 0,
-        quiet: field === 'part',
-        new: isNew(field, row, chamber),
-        old: chamber.isOld && field !== 'official'
-      }}>{getField(field, row, chamber)}</td
+  {#each FIELDS as field, at (field)}
+    {const change = $derived(getChange(field, row, chamber))}
+    <td class={{ first: at === 0, last: at === 1, old: chamber.isOld }}
+      ><span class={{ quiet: field === 'part' }}>{getValue(field, row, chamber)}</span
+      >{#if hasRoom(field, chamber)}<span
+          class={{ change: true, gain: change.includes('+'), loss: change.includes('−') }}
+          style:width={`${rooms[field]}ch`}>{change}</span
+        >{/if}</td
     >
   {/each}
 {/snippet}
@@ -179,14 +180,9 @@
   <tr class={{ all: row.isAll }}>
     {#if isMirrored}
       {const [left, right] = $derived(chambers)}
-      {const before = $derived(row.get(left, false))}
-      {const after = $derived(row.get(right, false))}
-      {const isOther = $derived(before !== null && after !== null && before !== after)}
       {@render numbers(row, left)}
       {@render name(row)}
       <td>{row.share === undefined ? '' : tenth.format(row.share)}</td>
-      <td class={{ new: isOther, old: right.isOld }}>{getChange(before, after)}</td>
-      <td class={{ new: isOther, old: right.isOld }}>{getRelative(before, after)}</td>
       {@render numbers(row, right)}
     {:else}
       {@render name(row)}
@@ -195,28 +191,31 @@
   </tr>
 {/snippet}
 
-{#snippet columns(chamber: Chamber)}
-  {const fields = $derived(getFields(chamber))}
-  {#each fields as field (field)}<col style:width={`${layout.each / fields.length}%`} />{/each}
+{#snippet columns()}
+  <!-- the share takes what it needs and the seats the rest, so that the two stand close together -->
+  <col /><col style:width={`calc(${rooms.part}ch * var(--smaller) + 4.8ch + 14px)`} />
 {/snippet}
 {#snippet head(chamber: Chamber)}
-  {#each getFields(chamber) as field, at (field)}
-    <th scope="col" class={{ first: at === 0 }}
-      ><span class="unseen">{chamber.name}: </span>{heads[field]}</th
+  {#each FIELDS as field, at (field)}
+    <th scope="col" class={{ first: at === 0, last: at === 1 }}
+      ><span class="unseen">{chamber.name}: </span>{heads[field]}{#if hasRoom(field, chamber)}<span
+          class="change"
+          style:width={`${rooms[field]}ch`}
+          >{chamber.official ? '(±)' : ''}</span
+        >{/if}</th
     >
   {/each}
 {/snippet}
 
-<table class={{ under: true, mirrored: isMirrored }} aria-label={texts.table}>
+<table class={{ under: true, mirrored: isMirrored, many: chambers.length > 3 }} aria-label={texts.table}>
   <colgroup>
     {#if isMirrored}
-      {@render columns(chambers[0])}
-      <col style:width="22%" /><col style:width="8%" /><col style:width="6%" />
-      <col style:width="8%" />
-      {@render columns(chambers[1])}
+      {@render columns()}
+      <col style:width={`${layout.names * 0.66}%`} /><col style:width={`${layout.names * 0.34}%`} />
+      {@render columns()}
     {:else}
       <col style:width={`${layout.names}%`} />
-      {#each chambers as chamber (chamber.key)}{@render columns(chamber)}{/each}
+      {#each chambers as chamber (chamber.key)}{@render columns()}{/each}
     {/if}
   </colgroup>
   <thead>
@@ -225,8 +224,6 @@
         {@render head(chambers[0])}
         <th scope="col" class="names">{words.columns.party}</th>
         <th scope="col">{texts.votes}</th>
-        <th scope="col">±</th>
-        <th scope="col">± %</th>
         {@render head(chambers[1])}
       {:else}
         <th scope="col" class="names">{words.columns.party}</th>
@@ -243,9 +240,13 @@
     </tbody>
   {/if}
 </table>
+{#if chambers.some(({ official }) => official)}
+  <p>{hasOwn ? texts.note_own : texts.note}</p>
+{/if}
 
 <style>
   .under.under {
+    --smaller: 0.875; /* a change against the number before it */
     position: relative; /* holds the hidden words of its head */
     table-layout: fixed;
     width: 100%;
@@ -268,8 +269,32 @@
     vertical-align: bottom;
     padding-bottom: 6px;
   }
-  .under.under tbody tr {
-    border-top: 1px solid var(--line);
+  /* The line over a row is drawn by its cells. It stops between two chambers, and so does the
+     gap there that is wider than the one between the seats and their share. */
+  .under.under tbody :is(td, th) {
+    --from: 0px;
+    --to: 0px;
+    border: 0;
+    background: linear-gradient(var(--rule, var(--line)) 0 0) no-repeat var(--from) 0 /
+      calc(100% - var(--from) - var(--to)) 1px;
+  }
+  .under.under tbody .first {
+    --from: 8px;
+  }
+  .under.under tbody .last {
+    --to: 8px;
+  }
+  .under.under.under tr:nth-child(n) {
+    border: 0;
+  }
+  .under.under tr > :is(.first, .last) {
+    white-space: nowrap;
+  }
+  .under.under tr > .first {
+    padding: 4px 0 4px 8px;
+  }
+  .under.under tr > .last {
+    padding: 4px 8px 4px 3px;
   }
   .under.under.under :is(.names, tbody th) {
     text-align: left;
@@ -288,15 +313,11 @@
   .called > :global(:first-child:not(:only-child)) {
     flex: none;
   }
-  /* the numbers of a chamber stand under its middle */
-  .under.under.mirrored tr > :is(:nth-child(2), :last-child) {
-    padding-right: 48px;
-  }
-  .under.under.mirrored tr > :is(:first-child, :nth-last-child(2)) {
-    padding-right: 20px;
-  }
   .under.under.under.mirrored :is(.names, tbody th) {
-    padding-left: 12px;
+    padding-left: 8px;
+  }
+  .under.under.mirrored tbody th {
+    --from: 8px;
   }
   .dot {
     display: inline-block;
@@ -309,15 +330,34 @@
   .quiet {
     color: var(--muted);
   }
-  .new {
-    background: var(--law-soft);
-    color: var(--ink);
+  /* as wide in every row, so that the changes stand in line and the numbers before them too */
+  .change {
+    display: inline-block;
+    margin-left: 3px;
+    font-size: var(--size-small);
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+  .change.gain {
+    color: var(--gain);
+  }
+  .change.loss {
+    color: var(--loss);
+  }
+  p {
+    margin: 8px 0 0;
+    font-size: var(--size-small);
+    color: var(--muted);
   }
   .under.under .all > :nth-child(n) {
     font-weight: 600;
   }
+  .under.under .all > .last {
+    font-weight: 400;
+  }
   .groups tr:first-child {
-    border-top: 1px solid var(--control);
+    --rule: var(--control);
   }
   .old {
     opacity: 0.45;
@@ -329,12 +369,19 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
+  /* four chambers in a narrow picture */
+  @container (max-width: 860px) {
+    .under.under.many {
+      --smaller: 1;
+      font-size: var(--size-small);
+    }
+  }
   /* the names stay while the numbers scroll by */
   @media (max-width: 820px) {
     .under:not(.mirrored) :is(.names, tbody th) {
       position: sticky;
       left: -8px;
-      background: var(--paper);
+      background-color: var(--paper);
     }
   }
 </style>

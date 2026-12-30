@@ -20,6 +20,7 @@ WEB = Path(__file__).parent
 sys.path[:0] = [str(WEB), str(WEB / "python")]
 
 import workbench  # noqa: E402
+from wahlwerk.model import Mandate  # noqa: E402
 
 from official import BERLIN, COMMONS, LANDTAG, get_official  # noqa: E402
 
@@ -304,3 +305,19 @@ def test_overhang_stands_beyond_the_size_until_it_is_levelled() -> None:
     steps = read(WEB / "src" / "data" / "elections" / "sachsen-anhalt-2021.json")["steps"]
     first = next(step for step in steps if "overhang" in step["changed"])
     assert (first["size"], sum(seats for _, seats, _ in first["seats"])) == (83, 89)
+
+
+def test_a_value_is_written_as_the_code_that_makes_it() -> None:
+    mandate = Mandate("ewk-1", "spd", won_in="1")
+    assert workbench.write_value(mandate) == repr(mandate)
+    assert workbench.write_value({"b10": 1, None: 3, "b9": 2}) == "{'b9': 2, 'b10': 1, None: 3}"
+    assert workbench.write_value((1,)) == "(1,)"
+    long = workbench.write_value({str(number): number for number in range(20)})
+    assert long.startswith("{\n    '0': 0,\n    '1': 1,") and long.endswith("...  # 8 more\n}")
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
+def test_every_fact_a_step_wrote_is_there_to_be_read(path: Path) -> None:
+    for step in json.loads(path.read_text(encoding="utf-8"))["steps"]:
+        assert list(step["facts"]) == step["writes"]
+        assert step["entry"].startswith("Entry(")

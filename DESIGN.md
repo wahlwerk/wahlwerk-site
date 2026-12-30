@@ -52,6 +52,8 @@ Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre
 | `law` | `#7d5806` | `#e0b54a` | A provision | 5.9, 6.4, 5.2 | 9.4, 8.5, 6.6 |
 | `law-soft` | `#f3e7c4` | `#3a3222` | The ground of the chosen step and of what it has set | | |
 | `stop` | `#a3261c` | `#f08a7c` | A step or a law that cannot be run, a number that does not fit; always with words | 6.8, 7.4, 6.0 | 7.4, 6.8, 5.2 |
+| `gain` | `#0b6b5e` | `#5ccbb6` | A number that is more than in the published result; always with its sign | 5.9, 6.4, never | 9.2, 8.4, never |
+| `loss` | `#a8401a` | `#f2a07a` | A number that is less; always with its sign | 5.6, 6.2, never | 8.7, 7.9, never |
 | `line` | `#dcd9d0` | `#34363d` | A hairline that only separates | not needed | not needed |
 | `control` | `#85888f` | `#7e818a` | The border of a button or a field | 3.3, 3.5, never | 4.6, 4.2, 3.3 |
 
@@ -134,11 +136,12 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   the middle, chambers below, joined by lines. One of a row is joined to all of the next. Above it
   a switch says what is compared.
 - **The numbers of a chamber stand under that chamber**, in one table whose columns are those of the
-  picture: seats, share and what changed, absolute and in per cent. Two chambers stand left and
-  right, and between them are the parties, their votes and the change. With three or four the
-  parties come first.
-- **At most four stand beside each other.** The more there are, the fewer columns each one has:
-  with four the change in per cent is left out, and for other elections the share as well.
+  picture: seats and share, and behind each in brackets its change against the published result, in
+  seats and in percentage points. More is `gain`, less is `loss`, and the sign says it too. The
+  brackets stand in line. Seats and share stand close together; between two chambers the gap is wider
+  and the lines of the rows stop. Two chambers stand left and right, and between them are the parties and
+  their votes. With three or four the parties come first.
+- **At most four stand beside each other.** Each has the same two columns, however many there are.
 - On this page the left has votes and law, with a selector on top that sets both, then
   changes in one click, then every rule with its numbers. The right has who has a majority, or the
   chosen seat.
@@ -156,6 +159,9 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   text and the table keep room for their largest content. This is measured: the first page was
   stepped through in both languages and both views at 1920, 1440, 1300, 1100 and 390 px, and no
   element changed its position.
+- **Under the tables stands the data itself**: every object the engine holds after the chosen step,
+  with its type, its size and the step that set it, and the chosen one written as Python. All are listed
+  from the start, and the one that is chosen stays chosen from step to step.
 - **A step is chosen** by a click, with the arrow keys in the list, or with Back and Next. The
   address follows (`#step-8`), so a step can be sent to someone.
 - **What the chosen step has set is marked** in the list and in the table with the same
@@ -191,14 +197,16 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   is on it, and always on a touch screen. The arrow keys move it too. It stays inside its phase
   or its loop, because a rule of another phase has not the numbers it needs.
 - **A seat can be chosen** with a click or the arrow keys. Only a seat shows the hand of a link and
-  only a seat takes the click of a mouse; a finger takes the nearest one. A seat won in a Wahlkreis
+  only a seat takes the click of a mouse; a finger takes the nearest one. A click beside it, on a
+  free place of the page, or Esc lets go of it. A seat won in a Wahlkreis
   shows its votes, share and lead there, and below them everyone else who stood.
 - **Seats are told apart** by party, by majority or minority, by Wahlkreis or list, by absolute or
   relative win, by close wins (a lead under 5 points) and by overhang. The groups are filled, hollow
   and pale in the colours of the parties, or have three colours of their own (`seat-first`,
   `seat-second`, `seat-third`). The key names each group, and its seats are counted.
 - **A majority is half, 3/5, 2/3 or a number that is typed in.** The parties put together sit on the
-  left in every plan, and a line crosses the chamber behind the last seat that is needed. With no
+  left in every plan, and a line crosses the chamber behind the last seat that is needed. It runs through the gaps and is thinner
+  than they are, so of every seat it is plain on which side it is. With no
   party chosen, the parties sit as they are and there is no line.
 - **A chamber is drawn as seats or as shapes**, one shape per party with its number. A shape has no
   seats, so none can be chosen or told apart there. A number that has no room is left out; it

@@ -10,9 +10,10 @@ switched off, get other settings, stand elsewhere in its phase, or come from ano
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
-from dataclasses import dataclass, fields, replace
+from dataclasses import dataclass, fields, is_dataclass, replace
 from fractions import Fraction
 from typing import Any, cast
 
@@ -70,6 +71,7 @@ __all__ = [
     "get_result",
     "pack_votes",
     "unpack_votes",
+    "write_value",
 ]
 
 INPUTS = (*ELECTION_INPUTS, LISTS)
@@ -653,6 +655,86 @@ def _get_colors(parties: Sequence[str]) -> dict[str, tuple[str, str]]:
     return colors
 
 
+LONGEST = 12
+"""So many entries of a collection are written out; of the others only the number is said."""
+
+WIDTH_CODE = 84
+"""Characters in a line of a value written as code."""
+
+
+def _get_order(item: tuple[object, object]) -> tuple[bool, list[tuple[bool, int, str]]]:
+    """Where an entry of a mapping stands: by its key, numbers in it by size, ``None`` last."""
+    parts = re.findall(r"\d+|\D+", str(item[0]))
+    return item[0] is None, [
+        (not its.isdigit(), int(its) if its.isdigit() else 0, its) for its in parts
+    ]
+
+
+def write_value(value: object, *, room: int = WIDTH_CODE) -> str:
+    """A value as the code that makes it: on one line where it fits, else a line per part.
+
+    A long collection is cut, and a comment says how many entries are missing. A mapping has no
+    order that means something, so it is written by its keys.
+    """
+    rest = 0
+    if is_dataclass(value) and not isinstance(value, type):
+        begin, end = f"{type(value).__name__}(", ")"
+        pairs = [(f"{its.name}=", getattr(value, its.name)) for its in fields(value) if its.repr]
+    elif isinstance(value, Mapping):
+        begin, end = "{", "}"
+        pairs = [
+            (f"{key!r}: ", its) for key, its in sorted(value.items(), key=_get_order)[:LONGEST]
+        ]
+        rest = len(value) - len(pairs)
+    elif isinstance(value, (tuple, list)):
+        begin, end = ("(", ",)" if len(value) == 1 else ")") if isinstance(value, tuple) else "[]"
+        pairs = [("", its) for its in value[:LONGEST]]
+        rest = len(value) - len(pairs)
+    else:
+        return repr(value)
+    parts = [name + write_value(its, room=room - 4 - len(name)) for name, its in pairs]
+    line = begin + ", ".join(parts) + end
+    if not rest and len(line) <= room and "\n" not in line:
+        return line
+    lines = [f"{part}," for part in parts] + ([f"...  # {rest} more"] if rest else [])
+    inside = "\n".join(lines).replace("\n", "\n    ")
+    return f"{begin}\n    {inside}\n{end[-1]}"
+
+
+def _get_type(values: Iterable[object]) -> str:
+    """The type that all these values share, with that of what they hold."""
+    kinds: dict[type, list[object]] = {}
+    for value in values:
+        kinds.setdefault(type(value), []).append(value)
+    names = []
+    for kind, its in kinds.items():
+        if issubclass(kind, Mapping):
+            keys = [key for value in its for key in cast("Mapping[object, object]", value)]
+            held = [
+                part for value in its for part in cast("Mapping[object, object]", value).values()
+            ]
+            names.append(f"dict[{_get_type(keys)}, {_get_type(held)}]" if keys else "dict")
+        elif issubclass(kind, tuple):
+            held = [part for value in its for part in cast("tuple[object, ...]", value)]
+            names.append(f"tuple[{_get_type(held)}, ...]" if held else "tuple")
+        else:
+            names.append("None" if kind is type(None) else kind.__name__)
+    # None last, as it is written in Python
+    return " | ".join(sorted(names, key=lambda name: (name == "None", name)))
+
+
+def _describe_facts(writes: Mapping[str, object]) -> dict[str, dict[str, Any]]:
+    """Each fact a step wrote: its type, how many entries it has, and the value as code."""
+    return {
+        fact: {
+            "type": _get_type([value]),
+            "entries": len(value) if isinstance(value, (tuple, Mapping)) else None,
+            "code": write_value(value),
+        }
+        for fact, value in writes.items()
+    }
+
+
 class _Filling:
     """The chamber while it fills: the seats of each party so far, and those that are given.
 
@@ -826,6 +908,9 @@ def _get_steps(
                 "rows": {party: dict(row) for party, row in table.items()},
                 "values": {"size": size, **values},
                 "writes": list(entry.writes),
+                # the step and its facts as the engine holds them
+                "entry": write_value(entry),
+                "facts": _describe_facts(entry.writes),
                 "lists": len(lists) - 1 if lists else None,
             }
         )

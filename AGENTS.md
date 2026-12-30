@@ -50,7 +50,7 @@ web/
                             any law that runs on its votes),
                             TryPage, LawsPage, LawPage. Parts: Flow (votes, laws, chambers in one
                             picture), Chamber (seats to choose), Rules, Comparison, Builder (majorities),
-                            SeatFacts, SeatLook (by what seats are told apart), Swatch, Seats (a legend). screen.css: the frame of one screen
+                            SeatFacts, StepData (what the engine holds after a step), SeatLook (by what seats are told apart), Swatch, Seats (a legend). screen.css: the frame of one screen
   src/routes/               the addresses; English at the root, German under de/
 ```
 

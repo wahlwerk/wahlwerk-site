@@ -179,10 +179,10 @@
     </g>
   </g>
   <g id="layer-dimension" inkscape:groupmode="layer" inkscape:label="dimension">
-    <polyline class="dimension" points="222.56,151.76 226.34,21.74" />
+    <polyline class="dimension" points="222.09,151.75 222.65,128.27 222.48,128.26 222.88,110.2 229.28,110.5 230.58,92.48 221.67,92.11 221.88,74.05 221.89,74.05 222.09,55.98 222.07,55.98 222.27,37.92 222.23,37.92 222.41,21.66" />
   </g>
   <g id="layer-labels" inkscape:groupmode="layer" inkscape:label="labels">
-    <text class="label faint" x="226.34" y="15.74" text-anchor="middle">majority 75</text>
+    <text class="label faint" x="222.41" y="15.66" text-anchor="middle">majority 75</text>
     <text class="label strong name total" x="220" y="225.64" text-anchor="middle" style="font-size:57px">149</text>
     <text class="label faint" x="220" y="237.64" text-anchor="middle">seats</text>
   </g>

@@ -31,6 +31,7 @@
   import Chamber from './Chamber.svelte';
   import SeatFacts from './SeatFacts.svelte';
   import SeatLook from './SeatLook.svelte';
+  import StepData from './StepData.svelte';
   import Seats from './Seats.svelte';
   import './screen.css';
 
@@ -352,7 +353,7 @@
             pick={hasSeats
               ? (seat) => {
                   picked = seat;
-                  side = 'seat';
+                  if (seat) side = 'seat';
                 }
               : undefined}
           />
@@ -448,6 +449,8 @@
           </table>
         </div>
       {/if}
+
+      <StepData {steps} {at} {language} />
     </div>
 
     <p class="source">
@@ -523,8 +526,6 @@
     <details>
       <summary>{texts.page.details}</summary>
       <p><a href={law.docs}>{texts.page.docs}</a></p>
-      <p class="label">{texts.page.writes}</p>
-      <p class="facts">{step.writes.join(', ')}</p>
     </details>
     {/if}
   </aside>

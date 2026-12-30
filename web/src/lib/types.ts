@@ -70,6 +70,14 @@ export type StepSeats = [party: string | null, seats: number, given: number];
 /** What is known of a party after a step. A column that is missing is not known yet. */
 export type Row = Partial<Record<Column, number>>;
 
+/** A fact as the engine holds it. */
+export interface FactValue {
+  type: string;
+  /** How many entries a collection has. */
+  entries: number | null;
+  code: string;
+}
+
 export interface StepEntry {
   /** The key of its texts. */
   text: string;
@@ -87,6 +95,9 @@ export interface StepEntry {
   /** Numbers and names for the places in its text. */
   values: Record<string, number | string | null>;
   writes: string[];
+  /** The entry of the trace as code, with all it wrote. */
+  entry: string;
+  facts: Record<string, FactValue>;
   /** Which table of the lists stands after it. */
   lists: number | null;
 }

@@ -29,7 +29,8 @@
     picked?: Pick | null;
     /** Whether something is known of a seat, so that it can be chosen. */
     can?: (pick: Pick) => boolean;
-    pick?: (pick: Pick) => void;
+    /** Takes the chosen seat, or null when it is let go. */
+    pick?: (pick: Pick | null) => void;
   } = $props();
 
   let box = $state<HTMLElement>();
@@ -63,6 +64,9 @@
   });
   $effect(() => {
     void drawing; // a new drawing has new seats
+    // the gap between two seats is half as wide as a seat's radius, and the line lies in it
+    const radius = box?.querySelector('circle')?.r.baseVal.value;
+    if (radius) box?.style.setProperty('--line-width', `${Math.min(4, 0.4 * radius)}px`);
     for (const { circle, party, number, all } of getSeats()) {
       const its = group({ party, number }, all);
       circle.classList.toggle('hollow', !isTwoTone && its === 'second' && !isFaint);
@@ -79,11 +83,15 @@
     }
   });
 
-  /** The seat under the mouse, or the next one where a finger is wider than a seat. */
+  /** The seat under the mouse, or the next one where a finger is wider than a seat. Beside the
+      seats a click lets go of the chosen one. */
   function choose(event: MouseEvent): void {
     if (!pick) return;
     const isMouse = (event as PointerEvent).pointerType === 'mouse';
-    if (isMouse && !(event.target as Element).closest('circle')) return;
+    if (isMouse && !(event.target as Element).closest('circle')) {
+      if (picked) pick(null);
+      return;
+    }
     let best: ReturnType<typeof getSeats>[number] | null = null;
     let least = Infinity;
     for (const seat of getSeats()) {
@@ -95,8 +103,18 @@
       }
     }
     if (best && can(best)) pick({ party: best.party, number: best.number });
+    else if (picked) pick(null);
+  }
+  /** A click on a free place of the page lets go too. What can be used, what stands on the right
+      about the seat, and text that is being marked keep it. */
+  function leave(event: MouseEvent): void {
+    if (!picked || !pick || !(event.target instanceof Element)) return;
+    if (event.target.closest('.chamber, aside, a, button, input, select, label, summary')) return;
+    if (getSelection()?.isCollapsed === false) return;
+    pick(null);
   }
   function step(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && picked) pick?.(null);
     const by = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!by || !pick) return;
     event.preventDefault();
@@ -111,6 +129,8 @@
     pick({ party: next.party, number: next.number });
   }
 </script>
+
+<svelte:window onclick={leave} />
 
 {#if pick}
   <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
@@ -149,13 +169,14 @@
   }
   .chamber :global(.dimension) {
     stroke: var(--ink) !important;
-    stroke-width: 4px !important;
-    /* seen on the seats of every party, the black ones too */
-    filter: drop-shadow(0 0 1px var(--paper)) drop-shadow(0 0 1px var(--paper));
+    stroke-width: var(--line-width, 2px) !important;
+    stroke-linejoin: round;
   }
   /* the number of a shape stays readable where the line runs behind it */
   .chamber :global(svg:has(.count) .dimension) {
     stroke-width: 2px !important;
+    /* seen on the shape of every party, the black ones too */
+    filter: drop-shadow(0 0 1px var(--paper)) drop-shadow(0 0 1px var(--paper));
   }
   .chamber :global(title) {
     pointer-events: none;

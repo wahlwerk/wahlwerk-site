@@ -54,7 +54,16 @@
     "now": "Nach diesem Schritt",
     "end": "Ergebnis",
     "equal": "Die Sitze entsprechen dem amtlichen Ergebnis.",
-    "state_shape": "Jede Fläche ist eine Partei mit den Sitzen, die vergeben sind oder ihr zustehen. Grau ist noch offen."
+    "state_shape": "Jede Fläche ist eine Partei mit den Sitzen, die vergeben sind oder ihr zustehen. Grau ist noch offen.",
+    "data": "Die Daten dahinter",
+    "data_note": "Das sind die Objekte des Rechenwerks nach dem gewählten Schritt. Wähle eines, und es bleibt gewählt, während du durch die Schritte gehst. Lange sind gekürzt, und ein Kommentar sagt, wie viele Einträge fehlen.",
+    "data_entry": "dieser Schritt",
+    "data_fact": "Objekt",
+    "data_type": "Typ",
+    "data_value": "Wert",
+    "data_step": "gesetzt in Schritt",
+    "data_entries": "{number} Einträge",
+    "data_open": "Das hat noch kein Schritt geschrieben."
   },
   "phases": {
     "frame": "Rahmen",
@@ -541,12 +550,10 @@
     "table": "Sitze nebeneinander",
     "votes": "Stimmen / %",
     "seats": "Sitze",
-    "official": "amtlich",
-    "this_law": "hier",
-    "change": "Änderung",
     "all": "alle Sitze",
-    "new": "neu",
-    "groups": "Gruppen von Sitzen"
+    "groups": "Gruppen von Sitzen",
+    "note": "In Klammern steht die Änderung gegenüber dem amtlichen Ergebnis, in Sitzen und in Prozentpunkten.",
+    "note_own": "In Klammern steht die Änderung gegenüber dem amtlichen Ergebnis derselben Wahl, in Sitzen und in Prozentpunkten."
   },
   "builder": {
     "title": "Wer hat eine Mehrheit?",

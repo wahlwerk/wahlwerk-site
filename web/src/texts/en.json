@@ -54,7 +54,16 @@
     "now": "After this step",
     "end": "Result",
     "equal": "The seats equal the official result.",
-    "state_shape": "Each area is a party with the seats given and owed to it. Grey is still open."
+    "state_shape": "Each area is a party with the seats given and owed to it. Grey is still open.",
+    "data": "The data behind it",
+    "data_note": "These are the objects of the engine after the chosen step. Choose one, and it stays chosen while you go through the steps. Long ones are cut, and a comment says how many entries are missing.",
+    "data_entry": "this step",
+    "data_fact": "object",
+    "data_type": "type",
+    "data_value": "value",
+    "data_step": "set in step",
+    "data_entries": "{number} entries",
+    "data_open": "Nothing has written this yet."
   },
   "phases": {
     "frame": "Frame",
@@ -541,12 +550,10 @@
     "table": "Seats side by side",
     "votes": "votes / %",
     "seats": "seats",
-    "official": "official",
-    "this_law": "this law",
-    "change": "change",
     "all": "all seats",
-    "new": "new",
-    "groups": "Groups of seats"
+    "groups": "Groups of seats",
+    "note": "In brackets stands the change against the official result, in seats and in percentage points.",
+    "note_own": "In brackets stands the change against the official result of the same election, in seats and in percentage points."
   },
   "builder": {
     "title": "Who has a majority?",

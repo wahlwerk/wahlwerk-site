@@ -275,7 +275,7 @@
     </g>
   </g>
   <g id="layer-dimension" inkscape:groupmode="layer" inkscape:label="dimension">
-    <polyline class="dimension" points="220,151.99 220,21.83" />
+    <polyline class="dimension" points="227.62,152.32 229.41,131.77 227.74,131.63 228.87,115.8 224.44,115.56 220,115.48 220,99.61 227.86,99.83 228.75,83.98 220,83.74 220,67.86 212.06,68.05 211.32,52.19 211.81,52.17 211.11,36.31 220,36.11 220,21.83" />
   </g>
   <g id="layer-labels" inkscape:groupmode="layer" inkscape:label="labels">
     <text class="label faint" x="220" y="15.83" text-anchor="middle">majority 121</text>
