@@ -149,6 +149,11 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 - On a phone the order is: votes and law, the picture with its table, the rules, the chosen seat
   and the majority. The picture scrolls in its own box.
 - The main page uses the same picture. The page of a law is a table, one column per version.
+- **The page of the archive** has its switches on top, then a timeline, then the same elections as a
+  table. A row of the timeline is a parliament: a filled dot is an election whose seats are worked out,
+  a ring one with its votes only, the ochre bar under the line the law in force, a short line above a
+  vote in the chamber. In the table a dot says on record and a dash not on record. An election that is
+  pointed at in one of the two is marked in the other.
 - A concept page has the same frame: its settings left, its drawing in the middle.
 - A page of text only is one column of 680 px.
 - The first screen shows the result. The steps lead back to how it came about.

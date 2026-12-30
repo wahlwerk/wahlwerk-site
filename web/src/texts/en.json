@@ -6,7 +6,8 @@
     "dark": "Dark",
     "light": "Light",
     "laws": "Laws",
-    "try": "Try it"
+    "try": "Try it",
+    "archive": "Archive"
   },
   "error": {
     "title": "There is no page at this address",
@@ -112,7 +113,8 @@
     "de.st.landtag": "Landtag of Sachsen-Anhalt",
     "de.mv.landtag": "Landtag of Mecklenburg-Vorpommern",
     "de.be.abgeordnetenhaus": "Abgeordnetenhaus of Berlin",
-    "uk.union.commons": "House of Commons"
+    "uk.union.commons": "House of Commons",
+    "de.bund.bundestag": "Bundestag"
   },
   "lands": {
     "sachsen-anhalt": "Sachsen-Anhalt",
@@ -128,7 +130,8 @@
     "de.be": "Berlin",
     "de.mv": "Mecklenburg-Vorpommern",
     "de.st": "Sachsen-Anhalt",
-    "uk.union": "Whole country"
+    "uk.union": "Whole country",
+    "de.bund": "Whole country"
   },
   "index": {
     "title": "Elections",
@@ -747,5 +750,43 @@
       "stadthaelfte": "half of the city",
       "land": "Land"
     }
+  },
+  "archive": {
+    "title": "Archive",
+    "lead": "{count} elections are in the archive. For {worked} of them the seats are worked out from the votes and equal the published result.",
+    "filters": "What is shown",
+    "countries": "Countries",
+    "levels": "Levels",
+    "level": {
+      "whole": "Whole country",
+      "part": "Part of a country"
+    },
+    "with": "Only elections with",
+    "since": "Years from",
+    "timeline": "Timeline",
+    "caption": "Each row is a parliament. A filled dot is an election whose seats are worked out, a ring is one with its votes only. The bar under the line is the law in force, dashed where its first day is not on record. A short line above is a vote in the chamber.",
+    "point": "Point at a mark to read what it is.",
+    "election": "{title}. On record: {list}.",
+    "division": "{day}: {matter}. {subject}",
+    "votes": "Votes",
+    "aspects": {
+      "law": "Law",
+      "published": "Published seats",
+      "worked": "Seats worked out",
+      "members": "Members",
+      "head": "Head of government",
+      "divisions": "Votes in the chamber"
+    },
+    "table": "Elections",
+    "election_head": "Election",
+    "yes": "on record",
+    "no": "not on record",
+    "none": "No election has all of this.",
+    "notes": "Law: wahlwerk has the law that was in force on the day. Published seats: the official seats are on record. Seats worked out: the site runs the law on the votes, and the seats equal the published ones. Members: who held each seat during the term. Head of government: the vote in which the chamber elected one."
+  },
+  "matters": {
+    "election-of-head-of-government": "Election of the head of government",
+    "amendment-of-constitution": "Amendment of the constitution",
+    "motion": "Motion"
   }
 }

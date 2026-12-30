@@ -27,6 +27,7 @@ it uses them.
 | Main page | One election under four laws in one picture, votes on top, laws in the middle, chambers below. Then the ways on: the elections, the page to try laws, the laws. | A reader who has seen only this picture can say that the law decides about the seats too. |
 | Try a law | Votes and a law are chosen apart or together. Three ways to compare: a changed law beside the published result, several laws on the same votes, one law on several elections. Every seat can be chosen and says how it was won. Parties can be put together to see whether they have a majority; the government that was formed is chosen at first. | A change gives the seats the same change gives in Python, and a law that cannot be run says which step lacks what, and why. |
 | Laws | One page per law: its steps, what the law sets in each, its versions side by side, and the elections held under it. | A law that is added to the engine appears after a build, and the steps in which two versions differ are marked. |
+| Archive | Every election of the archive and what is on record for it: the votes, the law, the published seats, the seats worked out, the members, the votes in the chamber. Once as a timeline and once as a table, with the same switches for country, level, years and what is on record. | An election that is added to the archive appears after a build, and the timeline and the table show the same elections. |
 | Concepts | One page per concept, listed below: the question, one demo, a short text, and the elections and laws in which it matters. | Someone who has never read an electoral law can say, after the page, what the concept does to a result. |
 | Formulas | Each formula with an example in numbers, its source and the laws that use it. | No formula is typed on the site; all come from `wahlwerk.calc`. |
 | How wahlwerk works | The way from the published file to the chamber in one drawing, then each part of it: the record of an election, a law as a list of steps, the trace. | Each part links to the page where it can be seen at work. |
@@ -105,6 +106,7 @@ written by `build.py`:
 | Law | id, title, version, dates, source, steps with their settings, and the versions of one law step beside step | `wahlwerk.systems` |
 | Government | The parties of the first government after an election, publisher and address | Written by hand in `web/governments.toml`. The build checks that each party has seats |
 | Published seats | The official seats of each party | The bundle, beside the seats of the run |
+| On record | Per election of the archive: body, day, its page, the law in force, the source of the votes, whether the published seats and the members are there, and the votes in the chamber it formed. Per law of an election: the first and the last day in force | The folders of the archive and the laws of the engine, read by `web/archive.py` |
 | Concept | id, the settings of its demo, and for each of them the values and the drawing | The engine, run once per setting |
 | Formula | name, LaTeX, text, example, literature | `wahlwerk.calc` |
 | Text | key, one text per language | Written by hand |

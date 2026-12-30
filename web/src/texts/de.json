@@ -6,7 +6,8 @@
     "dark": "Dunkel",
     "light": "Hell",
     "laws": "Gesetze",
-    "try": "Ausprobieren"
+    "try": "Ausprobieren",
+    "archive": "Archiv"
   },
   "error": {
     "title": "Unter dieser Adresse gibt es keine Seite",
@@ -112,7 +113,8 @@
     "de.st.landtag": "Landtag von Sachsen-Anhalt",
     "de.mv.landtag": "Landtag von Mecklenburg-Vorpommern",
     "de.be.abgeordnetenhaus": "Abgeordnetenhaus von Berlin",
-    "uk.union.commons": "House of Commons"
+    "uk.union.commons": "House of Commons",
+    "de.bund.bundestag": "Bundestag"
   },
   "lands": {
     "sachsen-anhalt": "Sachsen-Anhalt",
@@ -128,7 +130,8 @@
     "de.be": "Berlin",
     "de.mv": "Mecklenburg-Vorpommern",
     "de.st": "Sachsen-Anhalt",
-    "uk.union": "Gesamtstaat"
+    "uk.union": "Gesamtstaat",
+    "de.bund": "Gesamtstaat"
   },
   "index": {
     "title": "Wahlen",
@@ -747,5 +750,43 @@
       "stadthaelfte": "eine Stadthälfte",
       "land": "ein Land"
     }
+  },
+  "archive": {
+    "title": "Archiv",
+    "lead": "{count} Wahlen liegen im Archiv. Für {worked} davon werden die Sitze aus den Stimmen berechnet und entsprechen dem amtlichen Ergebnis.",
+    "filters": "Was gezeigt wird",
+    "countries": "Länder",
+    "levels": "Ebenen",
+    "level": {
+      "whole": "Gesamtstaat",
+      "part": "Teil eines Landes"
+    },
+    "with": "Nur Wahlen mit",
+    "since": "Jahre ab",
+    "timeline": "Zeitleiste",
+    "caption": "Jede Zeile ist ein Parlament. Ein gefüllter Punkt ist eine Wahl, deren Sitze berechnet werden, ein Ring eine Wahl, von der nur die Stimmen vorliegen. Der Balken unter der Linie ist das geltende Gesetz, gestrichelt, wo sein erster Tag nicht bekannt ist. Ein kurzer Strich darüber ist eine Abstimmung im Parlament.",
+    "point": "Zeig auf ein Zeichen, um zu lesen, was es ist.",
+    "election": "{title}. Vorhanden: {list}.",
+    "division": "{day}: {matter}. {subject}",
+    "votes": "Stimmen",
+    "aspects": {
+      "law": "Gesetz",
+      "published": "Amtliche Sitze",
+      "worked": "Sitze berechnet",
+      "members": "Mitglieder",
+      "head": "Regierungsspitze",
+      "divisions": "Abstimmungen im Parlament"
+    },
+    "table": "Wahlen",
+    "election_head": "Wahl",
+    "yes": "vorhanden",
+    "no": "nicht vorhanden",
+    "none": "Keine Wahl hat all das.",
+    "notes": "Gesetz: Das Gesetz, das am Wahltag galt, ist in wahlwerk umgesetzt. Amtliche Sitze: Die amtliche Sitzverteilung liegt vor. Sitze berechnet: Die Seite wendet das Gesetz auf die Stimmen an, und die Sitze entsprechen den amtlichen. Mitglieder: Wer in der Wahlperiode welchen Sitz hatte. Regierungsspitze: Die Abstimmung, in der das Parlament sie gewählt hat."
+  },
+  "matters": {
+    "election-of-head-of-government": "Wahl der Regierungsspitze",
+    "amendment-of-constitution": "Änderung der Verfassung",
+    "motion": "Antrag"
   }
 }

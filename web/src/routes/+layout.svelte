@@ -18,7 +18,7 @@
     return resolve(id as '/laws/[law]', page.params as { law: string });
   });
   const links = $derived(
-    (['elections', 'laws', 'try'] as const).map((name) => ({
+    (['elections', 'laws', 'try', 'archive'] as const).map((name) => ({
       name,
       to: language === 'de' ? resolve(`/de/${name}`) : resolve(`/${name}`)
     }))

@@ -1,0 +1,897 @@
+{
+ "elections": [
+  {
+   "body": "de.be.abgeordnetenhaus",
+   "day": "2026-09-20",
+   "slug": "berlin-2026",
+   "law": {
+    "id": "de.be.lwahlg.2025",
+    "short": "LWahlG Berlin 2025"
+   },
+   "source": {
+    "publisher": "Amt für Statistik Berlin-Brandenburg / Der Landeswahlleiter für Berlin",
+    "url": "https://www.wahlen-berlin.de/wahlen/BE2026/Afspraes/AGH/DL/DL_BE_AGHBVV2026.xlsx"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.be.abgeordnetenhaus",
+   "day": "2023-02-12",
+   "slug": "berlin-2023",
+   "law": {
+    "id": "de.be.lwahlg.2006",
+    "short": "LWahlG Berlin 2006"
+   },
+   "source": {
+    "publisher": "Amt für Statistik Berlin-Brandenburg",
+    "url": "https://download.statistik-berlin-brandenburg.de/c6fffa8361dd1404/a8cc1bc593d9/DL_BE_AGHBVV2023.xlsx"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.be.abgeordnetenhaus",
+   "day": "2021-09-26",
+   "slug": "berlin-2021",
+   "law": {
+    "id": "de.be.lwahlg.2006",
+    "short": "LWahlG Berlin 2006"
+   },
+   "source": {
+    "publisher": "Amt für Statistik Berlin-Brandenburg",
+    "url": "https://download.statistik-berlin-brandenburg.de/641b9780548f801f/c1f241717b0f/DL_BE_AGHBVV2021.xlsx"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.be.abgeordnetenhaus",
+   "day": "2016-09-18",
+   "slug": "berlin-2016",
+   "law": {
+    "id": "de.be.lwahlg.2006",
+    "short": "LWahlG Berlin 2006"
+   },
+   "source": {
+    "publisher": "Amt für Statistik Berlin-Brandenburg",
+    "url": "https://download.statistik-berlin-brandenburg.de/9a30c44fd09550bd/08c09bad46f6/DL_BE_EE_WB_AH2016.xlsx"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.be.abgeordnetenhaus",
+   "day": "2011-09-18",
+   "slug": "berlin-2011",
+   "law": {
+    "id": "de.be.lwahlg.2006",
+    "short": "LWahlG Berlin 2006"
+   },
+   "source": {
+    "publisher": "Amt für Statistik Berlin-Brandenburg",
+    "url": "https://download.statistik-berlin-brandenburg.de/d9502c352fcd146a/fbe7434dddd2/DL_BE_AB2011.xlsx"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.be.abgeordnetenhaus",
+   "day": "2006-09-17",
+   "slug": "berlin-2006",
+   "law": {
+    "id": "de.be.lwahlg.2006",
+    "short": "LWahlG Berlin 2006"
+   },
+   "source": {
+    "publisher": "Amt für Statistik Berlin-Brandenburg",
+    "url": "https://download.statistik-berlin-brandenburg.de/f0eff065eb995701/7b6b51288e80/DL_BE_AB2006.xlsx"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.be.abgeordnetenhaus",
+   "day": "2001-10-21",
+   "slug": "berlin-2001",
+   "law": {
+    "id": "de.be.lwahlg.1999",
+    "short": "LWahlG Berlin 1999"
+   },
+   "source": {
+    "publisher": "Amt für Statistik Berlin-Brandenburg",
+    "url": "https://download.statistik-berlin-brandenburg.de/908b142cb62c39f7/c0729b1457ec/DL_BE_AB2001.xlsx"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.be.abgeordnetenhaus",
+   "day": "1999-10-10",
+   "slug": "berlin-1999",
+   "law": {
+    "id": "de.be.lwahlg.1999",
+    "short": "LWahlG Berlin 1999"
+   },
+   "source": {
+    "publisher": "Amt für Statistik Berlin-Brandenburg",
+    "url": "https://download.statistik-berlin-brandenburg.de/df9a67896a79bebc/f62e32379f1e/DL_BE_AB1999.xlsx"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.be.abgeordnetenhaus",
+   "day": "1995-10-22",
+   "slug": "berlin-1995",
+   "law": {
+    "id": "de.be.lwahlg.1995",
+    "short": "LWahlG Berlin 1995"
+   },
+   "source": {
+    "publisher": "Amt für Statistik Berlin-Brandenburg",
+    "url": "https://download.statistik-berlin-brandenburg.de/c863dafb3cdb1d3d/1b1c0437df75/DL_BE_AB1995.xlsx"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.be.abgeordnetenhaus",
+   "day": "1990-12-02",
+   "slug": "berlin-1990",
+   "law": {
+    "id": "de.be.lwahlg.1990",
+    "short": "LWahlG Berlin 1990"
+   },
+   "source": {
+    "publisher": "Amt für Statistik Berlin-Brandenburg",
+    "url": "https://download.statistik-berlin-brandenburg.de/76fda02de8ccb9ca/691826c8aa39/DL_BE_AH1990.xlsx"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "2025-02-23",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "2025-05-06",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Friedrich Merz"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "2024-02-11",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "2021-09-26",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": false,
+   "members": false,
+   "divisions": [
+    {
+     "day": "2021-12-08",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Olaf Scholz"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "2017-09-24",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "2018-03-14",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Angela Merkel"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "2013-09-22",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "2013-12-17",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Angela Merkel"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "2009-09-27",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "2009-10-28",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Angela Merkel"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "2005-09-18",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "2005-11-22",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Angela Merkel"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "2002-09-22",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "2002-10-22",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Gerhard Schröder"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1998-09-27",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1998-10-27",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Gerhard Schröder"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1994-10-16",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1994-11-15",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Helmut Kohl"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1990-12-02",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1991-01-17",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Helmut Kohl"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1987-01-25",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1987-03-11",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Helmut Kohl"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1983-03-06",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1983-03-29",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Helmut Kohl"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1980-10-05",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1980-11-05",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Helmut Schmidt"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1976-10-03",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1976-12-15",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Helmut Schmidt"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1972-11-19",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1972-12-14",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Willy Brandt"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1969-09-28",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1969-10-21",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Willy Brandt"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1965-09-19",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1965-10-20",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Prof. Dr. Ludwig Erhard"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1961-09-17",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1961-11-07",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Dr. Konrad Adenauer"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1957-09-15",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1957-10-22",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Dr. Konrad Adenauer"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1953-09-06",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1953-10-09",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Dr. Konrad Adenauer"
+    }
+   ]
+  },
+  {
+   "body": "de.bund.bundestag",
+   "day": "1949-08-14",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Die Bundeswahlleiterin",
+    "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "1949-09-15",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Bundeskanzlers: Dr. Konrad Adenauer"
+    }
+   ]
+  },
+  {
+   "body": "de.mv.landtag",
+   "day": "2026-09-20",
+   "slug": "mecklenburg-vorpommern-2026",
+   "law": {
+    "id": "de.mv.lkwg.2011",
+    "short": "LKWG M-V"
+   },
+   "source": {
+    "publisher": "Der Landeswahlleiter Mecklenburg-Vorpommern",
+    "url": "https://wahlen.mvnet.de/dateien/ergebnisse.2026/landtagswahl/csv/l_wahlbezirke.csv"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.mv.landtag",
+   "day": "2021-09-26",
+   "slug": "mecklenburg-vorpommern-2021",
+   "law": {
+    "id": "de.mv.lkwg.2011",
+    "short": "LKWG M-V"
+   },
+   "source": {
+    "publisher": "Die Landeswahlleiterin Mecklenburg-Vorpommern",
+    "url": "https://www.laiv-mv.de/static/LAIV/Wahlen/2-Landtagswahlen/2021/Ergebnisse/l_wahlbezirke.csv"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.mv.landtag",
+   "day": "2016-09-04",
+   "slug": "mecklenburg-vorpommern-2016",
+   "law": {
+    "id": "de.mv.lkwg.2011",
+    "short": "LKWG M-V"
+   },
+   "source": {
+    "publisher": "Landesamt für innere Verwaltung Mecklenburg-Vorpommern",
+    "url": "https://www.laiv-mv.de/static/LAIV/Wahlen/2-Landtagswahlen/2016/Ergebnisseite/L_Wahlbezirke.csv"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.mv.landtag",
+   "day": "2011-09-04",
+   "slug": "mecklenburg-vorpommern-2011",
+   "law": {
+    "id": "de.mv.lkwg.2011",
+    "short": "LKWG M-V"
+   },
+   "source": {
+    "publisher": "Landesamt für innere Verwaltung Mecklenburg-Vorpommern",
+    "url": "https://www.laiv-mv.de/static/LAIV/Wahlen/2-Landtagswahlen/2011/Ergebnisse/L_Wahlbezirke.csv"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.mv.landtag",
+   "day": "2006-09-17",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Landesamt für innere Verwaltung Mecklenburg-Vorpommern",
+    "url": "https://www.laiv-mv.de/static/LAIV/Wahlen/2-Landtagswahlen/2006/Ergebnisse/L_Wahlbezirke.csv"
+   },
+   "published": false,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.mv.landtag",
+   "day": "2002-09-22",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Landesamt für innere Verwaltung Mecklenburg-Vorpommern",
+    "url": "https://www.laiv-mv.de/static/LAIV/Wahlen/Dateien/Dokumente/Landtagswahlen/Ergebnisseite/LW%202002%20L_Wahlbezirke.csv"
+   },
+   "published": false,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.mv.landtag",
+   "day": "1998-09-27",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Der Landeswahlleiter des Landes Mecklenburg-Vorpommern",
+    "url": "https://wahlen.mvnet.de/dateien/1998_land/L_WK_01.htm"
+   },
+   "published": false,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.mv.landtag",
+   "day": "1994-10-16",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Der Landeswahlleiter des Landes Mecklenburg-Vorpommern",
+    "url": "https://www.laiv-mv.de/static/LAIV/Wahlen/Dateien/Dokumente/Landtagswahlen/Ergebnisseite/LW%201994%20Endg%C3%BCltiges%20Ergebnis%20nach%20Wahlbezirken.xls"
+   },
+   "published": false,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.mv.landtag",
+   "day": "1990-10-14",
+   "slug": null,
+   "law": null,
+   "source": {
+    "publisher": "Landesamt für innere Verwaltung Mecklenburg-Vorpommern",
+    "url": "https://www.laiv-mv.de/static/LAIV/Wahlen/Dateien/Dokumente/Landtagswahlen/Ergebnisseite/LW%201990%20Endg%C3%BCltiges%20Ergebnis%20nach%20Gemeinden.xls"
+   },
+   "published": false,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "de.st.landtag",
+   "day": "2026-09-06",
+   "slug": "sachsen-anhalt-2026",
+   "law": {
+    "id": "de.st.lwg.2021",
+    "short": "LWG LSA"
+   },
+   "source": {
+    "publisher": "Statistisches Landesamt Sachsen-Anhalt",
+    "url": "https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt26/downloads/Ergebnisse_LT_2026.xlsx"
+   },
+   "published": true,
+   "members": false,
+   "divisions": [
+    {
+     "day": "2026-12-08",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Ministerpräsidenten"
+    }
+   ]
+  },
+  {
+   "body": "de.st.landtag",
+   "day": "2021-06-06",
+   "slug": "sachsen-anhalt-2021",
+   "law": {
+    "id": "de.st.lwg.2021",
+    "short": "LWG LSA"
+   },
+   "source": {
+    "publisher": "Statistisches Landesamt Sachsen-Anhalt",
+    "url": "https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt21/erg/csv/LT2021_WBZ.xlsx"
+   },
+   "published": true,
+   "members": true,
+   "divisions": [
+    {
+     "day": "2021-09-16",
+     "matter": "election-of-head-of-government",
+     "subject": "Wahl des Ministerpräsidenten: Dr. Reiner Haseloff"
+    },
+    {
+     "day": "2026-04-23",
+     "matter": "amendment-of-constitution",
+     "subject": "Gesetz zur Parlamentsreform 2026 (Drs. 8/6871 neu)"
+    },
+    {
+     "day": "2026-05-20",
+     "matter": "motion",
+     "subject": "Änderungsantrag BÜNDNIS 90/DIE GRÜNEN (Drs. 8/7001)"
+    }
+   ]
+  },
+  {
+   "body": "uk.union.commons",
+   "day": "2024-07-04",
+   "slug": "united-kingdom-2024",
+   "law": {
+    "id": "uk.union.rpa.2010",
+    "short": "RPA 1983"
+   },
+   "source": {
+    "publisher": "House of Commons Library",
+    "url": "https://electionresults.parliament.uk/general-elections/6/candidacies.csv"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "uk.union.commons",
+   "day": "2019-12-12",
+   "slug": "united-kingdom-2019",
+   "law": {
+    "id": "uk.union.rpa.2010",
+    "short": "RPA 1983"
+   },
+   "source": {
+    "publisher": "House of Commons Library",
+    "url": "https://electionresults.parliament.uk/general-elections/4/candidacies.csv"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "uk.union.commons",
+   "day": "2017-06-08",
+   "slug": "united-kingdom-2017",
+   "law": {
+    "id": "uk.union.rpa.2010",
+    "short": "RPA 1983"
+   },
+   "source": {
+    "publisher": "House of Commons Library",
+    "url": "https://electionresults.parliament.uk/general-elections/3/candidacies.csv"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "uk.union.commons",
+   "day": "2015-05-07",
+   "slug": "united-kingdom-2015",
+   "law": {
+    "id": "uk.union.rpa.2010",
+    "short": "RPA 1983"
+   },
+   "source": {
+    "publisher": "House of Commons Library",
+    "url": "https://electionresults.parliament.uk/general-elections/2/candidacies.csv"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  },
+  {
+   "body": "uk.union.commons",
+   "day": "2010-05-06",
+   "slug": "united-kingdom-2010",
+   "law": {
+    "id": "uk.union.rpa.2010",
+    "short": "RPA 1983"
+   },
+   "source": {
+    "publisher": "House of Commons Library",
+    "url": "https://electionresults.parliament.uk/general-elections/1/candidacies.csv"
+   },
+   "published": true,
+   "members": false,
+   "divisions": []
+  }
+ ],
+ "laws": [
+  {
+   "id": "de.be.lwahlg.1990",
+   "short": "LWahlG Berlin 1990",
+   "body": "de.be.abgeordnetenhaus",
+   "from": "1990-10-09",
+   "until": "1995-07-02"
+  },
+  {
+   "id": "de.be.lwahlg.1995",
+   "short": "LWahlG Berlin 1995",
+   "body": "de.be.abgeordnetenhaus",
+   "from": "1995-07-03",
+   "until": "1999-01-31"
+  },
+  {
+   "id": "de.be.lwahlg.1999",
+   "short": "LWahlG Berlin 1999",
+   "body": "de.be.abgeordnetenhaus",
+   "from": "1999-02-01",
+   "until": "2006-03-08"
+  },
+  {
+   "id": "de.be.lwahlg.2006",
+   "short": "LWahlG Berlin 2006",
+   "body": "de.be.abgeordnetenhaus",
+   "from": "2006-03-09",
+   "until": "2025-04-29"
+  },
+  {
+   "id": "de.be.lwahlg.2025",
+   "short": "LWahlG Berlin 2025",
+   "body": "de.be.abgeordnetenhaus",
+   "from": "2025-04-30",
+   "until": null
+  },
+  {
+   "id": "de.mv.lkwg.2011",
+   "short": "LKWG M-V",
+   "body": "de.mv.landtag",
+   "from": "2011-01-01",
+   "until": null
+  },
+  {
+   "id": "de.st.lwg.2021",
+   "short": "LWG LSA",
+   "body": "de.st.landtag",
+   "from": null,
+   "until": null
+  },
+  {
+   "id": "uk.union.rpa.2010",
+   "short": "RPA 1983",
+   "body": "uk.union.commons",
+   "from": "2010-04-13",
+   "until": null
+  }
+ ]
+}

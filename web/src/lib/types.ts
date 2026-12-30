@@ -296,3 +296,45 @@ export interface First {
     drawing: string;
   }[];
 }
+
+/** A vote in a chamber, as far as the page of the archive names it. */
+export interface DivisionEntry {
+  day: string;
+  /** What was decided, as the key of its law: `election-of-head-of-government`. */
+  matter: string;
+  /** Its subject in the words of the chamber. */
+  subject: string;
+}
+
+/** An election of the archive with what is on record for it. Its votes always are. */
+export interface ArchiveEntry {
+  body: string;
+  day: string;
+  /** Its page, where the site works out its seats and they equal the published ones. */
+  slug: string | null;
+  /** The law of the engine that was in force on its day. */
+  law: { id: string; short: string } | null;
+  source: { publisher: string; url: string };
+  /** Whether the published seats are on record. */
+  published: boolean;
+  /** Whether it is on record who held each seat during the term. */
+  members: boolean;
+  /** The votes of the chamber it formed. */
+  divisions: DivisionEntry[];
+}
+
+/** A law an election is held under, and when it was in force. A day of `null` is not on record. */
+export interface LawSpan {
+  id: string;
+  short: string;
+  body: string;
+  from: string | null;
+  until: string | null;
+  /** The last part of the address of its page, where it has one. */
+  page: string | null;
+}
+
+export interface Archive {
+  elections: ArchiveEntry[];
+  laws: LawSpan[];
+}

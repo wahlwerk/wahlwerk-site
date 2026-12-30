@@ -21,7 +21,9 @@ sys.path[:0] = [str(WEB), str(WEB / "python")]
 
 import workbench  # noqa: E402
 from wahlwerk.model import Mandate  # noqa: E402
+from wahlwerk.systems import de  # noqa: E402
 
+from archive import take_stock  # noqa: E402
 from official import BERLIN, COMMONS, LANDTAG, get_official  # noqa: E402
 
 FILES = sorted((WEB / "src" / "data" / "elections").glob("*.json"))
@@ -397,3 +399,43 @@ def test_every_fact_a_step_wrote_is_there_to_be_read(path: Path) -> None:
     for step in json.loads(path.read_text(encoding="utf-8"))["steps"]:
         assert list(step["facts"]) == step["writes"]
         assert step["entry"].startswith("Entry(")
+
+
+STOCK = json.loads((WEB / "src" / "data" / "archive.json").read_text(encoding="utf-8"))
+
+
+def test_the_archive_page_has_every_election_of_the_archive() -> None:
+    folders = list((WEB.parents[1] / "wahlwerk-data" / "elections").rglob("election.toml"))
+    assert len(STOCK["elections"]) == len(folders)
+    worked = [its for its in STOCK["elections"] if its["slug"]]
+    assert {its["slug"] for its in worked} == {path.stem for path in FILES}
+    # what is worked out has a law and the seats to compare with
+    assert all(its["law"] and its["published"] for its in worked)
+
+
+def write_record(folder: Path, name: str, text: str) -> None:
+    """A record of an archive that is made up for a test."""
+    folder.mkdir(parents=True)
+    (folder / name).write_text(text, encoding="utf-8")
+
+
+def test_a_vote_in_the_chamber_belongs_to_the_last_election_before_it(tmp_path: Path) -> None:
+    body = de.LWG_2021.body
+    for day in ("2021-06-06", "2026-09-06"):
+        write_record(
+            tmp_path / "elections" / day,
+            "election.toml",
+            f'body = "{body}"\ndate = {day}\n[source]\npublisher = "nobody"\nurl = "none"\n',
+        )
+    vote = 'body = "{}"\ndate = {}\nmatter = "motion"\nsubject = "made up"\n'
+    write_record(tmp_path / "divisions" / "one", "division.toml", vote.format(body, "2026-05-20"))
+    names = {law.id: "its law" for law in de.LAWS}
+    first, second = take_stock(tmp_path, de.LAWS, names, {})["elections"]
+    assert (first["day"], first["divisions"]) == ("2026-09-06", [])
+    assert [its["day"] for its in second["divisions"]] == ["2026-05-20"]
+    assert first["law"] == {"id": de.LWG_2021.id, "short": "its law"}
+    assert not first["published"] and first["slug"] is None
+
+    write_record(tmp_path / "divisions" / "two", "division.toml", vote.format(body, "2020-01-01"))
+    with pytest.raises(ValueError, match="older than every election"):
+        take_stock(tmp_path, de.LAWS, names, {})

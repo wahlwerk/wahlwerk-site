@@ -22,6 +22,7 @@ web/
   python/workbench.py       a law as a draft that can be changed and run; used by build.py and,
                             the same file, by the page in the browser
   official.py               the published seats of an election, from its bundle
+  archive.py                what is on record for each election of the archive; runs nothing
   governments.toml          the first government after each election, by hand, with its source
   test_data.py              the data against the published seats, and changed laws
   scripts/copy-python.mjs   copies Pyodide from node_modules to static/python/ (ignored by git)
@@ -31,6 +32,7 @@ web/
   static/votes/             one small file of votes per election; written by build.py only
   static/districts/         the first votes of every Wahlkreis, read when a seat is chosen; by build.py only
   src/data/elections/       one file per election; written by build.py only, committed
+  src/data/archive.json     every election of the archive and what is on record for it; by build.py
   src/texts/en.json, de.json  every visible text, same keys and same {places} in both
   src/lib/tokens.ts         every colour, size and face
   src/lib/language.ts       languages, {places} of a text, the form of a provision
@@ -44,6 +46,7 @@ web/
   src/lib/walk.svelte.ts    what is chosen on the page of an election: law, step, and the drawing after it
   src/lib/seats.ts          how a seat was won, by what seats are told apart, how many a majority needs
   src/lib/regions.ts        elections and laws by country, then the whole country and its parts
+  src/lib/archive.ts        what the page of the archive chooses by: country, level, years, what is on record
   src/lib/point.ts          pointing at a party leaves only that party strong, on the whole page;
                             a part takes part by data-party (one) or data-names (several)
   src/lib/motion.ts         seats that go to their new places
@@ -51,7 +54,8 @@ web/
   src/lib/engine.ts         asks the worker, and stops a run that does not end
   src/lib/components/       pages: HomePage, IndexPage (all elections), ElectionPage (one, step by step, under
                             any law that runs on its votes),
-                            TryPage, LawsPage, LawPage. Parts: Flow (votes, laws, chambers in one
+                            TryPage, LawsPage, LawPage, ArchivePage (what is on record, as a timeline and a
+                            table). Parts: Timeline (elections, laws and votes in the chamber on a line of years), Flow (votes, laws, chambers in one
                             picture), Chamber (seats to choose), Rules, Comparison, Builder (majorities),
                             SeatFacts, StepData (what the engine holds after a step), SeatLook (by what seats are told apart), Swatch, Seats (a legend). screen.css: the frame of one screen
   src/routes/               the addresses; English at the root, German under de/

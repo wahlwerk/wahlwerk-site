@@ -38,6 +38,7 @@ sys.path[:0] = [str(WEB), str(WEB / "python")]
 
 import workbench  # noqa: E402 -- it lies beside the site, not in a package
 
+from archive import take_stock  # noqa: E402
 from official import get_official  # noqa: E402
 
 ARCHIVE = WEB.parents[1] / "wahlwerk-data"
@@ -165,6 +166,29 @@ def check_nodes(nodes: dict[str, dict[str, Any]], texts: dict[str, dict[str, Any
         "settings": {its["name"] for node in nodes.values() for its in node["settings"]},
         "facts": {fact for node in nodes.values() for fact in (*node["reads"], *node["writes"])},
         "methods": set(workbench.METHODS),
+    }
+    for language, words in texts.items():
+        for part, names in asked.items():
+            missing = sorted(names - words[part].keys())
+            if missing:
+                raise ValueError(f"{language}: no {part} for {missing}")
+
+
+def check_stock(stock: dict[str, Any], texts: dict[str, dict[str, Any]]) -> None:
+    """Every body of the archive has its name, and every kind of vote in a chamber its word.
+
+    Raises
+    ------
+    ValueError
+        If one of them has none.
+    """
+    asked = {
+        "bodies": {election["body"] for election in stock["elections"]},
+        "matters": {
+            division["matter"]
+            for election in stock["elections"]
+            for division in election["divisions"]
+        },
     }
     for language, words in texts.items():
         for part, names in asked.items():
@@ -553,6 +577,14 @@ def main() -> None:
         },
     )
     write_json(WEB / "src" / "data" / "first.json", build_first())
+    stock = take_stock(
+        ARCHIVE,
+        REGISTRY,
+        {law_id: short for law_id, (_, short) in workbench.LAWS.items()},
+        {(shown.body, shown.day): shown.slug for shown in SHOWN},
+    )
+    check_stock(stock, texts)
+    write_json(WEB / "src" / "data" / "archive.json", stock)
     write_engine(WEB / "static" / "python" / "wahlwerk.zip")
 
 

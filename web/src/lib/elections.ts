@@ -1,9 +1,21 @@
 /** The elections and laws on record. Read while the pages are written, not in the browser. */
 import { error } from '@sveltejs/kit';
+import stock from '#data/archive.json';
 import first from '#data/first.json';
 import data from '#data/laws.json';
 import { toOutcome } from './outcome.ts';
-import type { Case, Choice, Election, Family, First, LawEntry, Laws, Listed, Party } from './types.ts';
+import type {
+  Archive,
+  Case,
+  Choice,
+  Election,
+  Family,
+  First,
+  LawEntry,
+  Laws,
+  Listed,
+  Party
+} from './types.ts';
 
 const files = import.meta.glob<Election>('../data/elections/*.json', {
   eager: true,
@@ -73,6 +85,18 @@ export function getFamilies(): { slug: string; id: string; versions: LawEntry[] 
     id: versions[0],
     versions: versions.map((id) => LAWS.laws[id])
   }));
+}
+
+/** What the page of the archive shows: every election on record, and the laws with their pages. */
+export function getArchive(): Archive {
+  const pages = Object.entries(FAMILIES);
+  return {
+    elections: stock.elections,
+    laws: stock.laws.map((law) => ({
+      ...law,
+      page: pages.find(([, { versions }]) => versions.includes(law.id))?.[0] ?? null
+    }))
+  };
 }
 
 /** What the main page shows: one election under several laws. */

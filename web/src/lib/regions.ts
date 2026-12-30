@@ -4,6 +4,11 @@ import { TEXTS, type Language } from './language.ts';
 /** The second part of an id where it means a whole country. */
 const WHOLE = ['union', 'bund'];
 
+/** Whether an id, such as that of a body, belongs to a whole country and not to a part of it. */
+export function isWhole(key: string): boolean {
+  return WHOLE.includes(key.split('.')[1]);
+}
+
 export interface Region<Item> {
   /** The country and its part, as in the id of a body or a law: `de.st`. */
   key: string;
@@ -32,7 +37,6 @@ export function groupByRegion<Item>(
 ): Country<Item>[] {
   const { countries, regions } = TEXTS[language];
   const compare = (one: string, other: string): number => one.localeCompare(other, language);
-  const isWhole = (key: string): boolean => WHOLE.includes(key.split('.')[1]);
 
   const groups = new Map<string, Item[]>();
   for (const item of items) {

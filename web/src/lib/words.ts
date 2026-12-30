@@ -19,7 +19,7 @@ export function getDay(day: string, language: Language): string {
   return text.replace(' ', '\u00a0');
 }
 
-export function getTitle(vote: Vote, language: Language): string {
+export function getTitle(vote: Pick<Vote, 'body' | 'day'>, language: Language): string {
   return `${look(TEXTS[language].bodies, vote.body)}, ${getDay(vote.day, language)}`;
 }
 
