@@ -14,7 +14,11 @@ export const COLORS = {
   'law-soft': ['#f3e7c4', '#3a3222'],
   stop: ['#a3261c', '#f08a7c'],
   line: ['#dcd9d0', '#34363d'],
-  control: ['#85888f', '#7e818a']
+  control: ['#85888f', '#7e818a'],
+  // groups of seats, where they are not in the colours of their parties
+  'seat-first': ['#1f5fa8', '#6aa9ee'],
+  'seat-second': ['#e0912f', '#f0b45c'],
+  'seat-third': ['#c9c6bd', '#4a4d55']
 } as const satisfies Record<string, readonly [string, string]>;
 
 /** Font sizes. Nothing on the site is smaller than the last one. */

@@ -1,18 +1,25 @@
 <!-- A chamber drawn by the engine, whose seats can be chosen with the pointer or the arrow keys.
      The page changes how a seat looks, never where it stands. -->
 <script lang="ts">
-  import type { Look, Pick } from '#lib/seats.ts';
+  import type { Group, Pick } from '#lib/seats.ts';
 
   let {
     drawing,
     label,
-    look = () => 'full',
+    group = () => 'first',
+    isTwoTone = false,
+    isFaint = false,
     picked = null,
     pick
   }: {
     drawing: string;
     label: string;
-    look?: (party: string | null, number: number, all: number) => Look;
+    /** The group of a seat; it says how the seat looks. */
+    group?: (pick: Pick, all: number) => Group;
+    /** Whether the groups have colours of their own in place of those of the parties. */
+    isTwoTone?: boolean;
+    /** Whether the second group only steps back. */
+    isFaint?: boolean;
     picked?: Pick | null;
     pick?: (pick: Pick) => void;
   } = $props();
@@ -36,19 +43,25 @@
   $effect(() => {
     void drawing; // a new drawing has new seats
     for (const { circle, party, number, all } of getSeats()) {
-      const kind = look(party, number, all);
-      circle.classList.toggle('hollow', kind === 'hollow');
-      circle.classList.toggle('pale', kind === 'pale');
-      circle.style.setProperty('--own', `var(--ww-party-${party ?? 'unrecorded'})`);
+      const its = group({ party, number }, all);
+      circle.classList.toggle('hollow', !isTwoTone && its === 'second' && !isFaint);
+      circle.classList.toggle('pale', !isTwoTone && (its === 'third' || (its === 'second' && isFaint)));
+      circle.classList.toggle('toned', isTwoTone);
+      circle.style.setProperty(
+        '--own',
+        isTwoTone ? `var(--seat-${its})` : `var(--ww-party-${party ?? 'unrecorded'})`
+      );
       const isPicked = picked?.party === party && picked.number === number;
       circle.classList.toggle('picked', isPicked);
       if (isPicked) circle.parentElement?.append(circle); // over its neighbours
     }
   });
 
-  /** The seat under the pointer, or the next one where a finger is wider than a seat. */
+  /** The seat under the mouse, or the next one where a finger is wider than a seat. */
   function choose(event: MouseEvent): void {
     if (!pick) return;
+    const isMouse = (event as PointerEvent).pointerType === 'mouse';
+    if (isMouse && !(event.target as Element).closest('circle')) return;
     let best: ReturnType<typeof getSeats>[number] | null = null;
     let least = Infinity;
     for (const seat of getSeats()) {
@@ -94,8 +107,13 @@
     display: flex;
     justify-content: center;
   }
-  .can {
+  /* only a seat can be clicked, so only a seat says so */
+  .can :global(g[id^='party-'] circle) {
     cursor: pointer;
+  }
+  .can :global(g[id^='party-'] circle:hover) {
+    stroke: var(--ink) !important;
+    stroke-width: 2px !important;
   }
   .chamber :global(svg) {
     display: block;
@@ -113,6 +131,9 @@
     fill: var(--paper);
     stroke: var(--own) !important;
     stroke-width: 2px !important;
+  }
+  .chamber :global(circle.toned) {
+    fill: var(--own) !important;
   }
   .chamber :global(circle.pale) {
     opacity: 0.2;

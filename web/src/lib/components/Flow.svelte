@@ -1,7 +1,7 @@
 <!-- The way from votes to seats as one picture: the votes on top, the laws they go through, and the
      chambers they lead to. One of a row is joined to all of the next. -->
 <script lang="ts" module>
-  import type { Look, Pick } from '#lib/seats.ts';
+  import type { Group, Pick } from '#lib/seats.ts';
   import type { Outcome } from '#lib/types.ts';
 
   export interface VotesCard {
@@ -24,7 +24,9 @@
     isOld: boolean;
     svg: string | null;
     label: string;
-    look?: (party: string | null, number: number, all: number) => Look;
+    group?: (pick: Pick, all: number) => Group;
+    /** The seats of each group; empty while the seats show their party. */
+    counts?: [Group, number][];
     picked?: Pick | null;
   }
 </script>
@@ -32,18 +34,23 @@
 <script lang="ts">
   import { TEXTS, type Language } from '#lib/language.ts';
   import Chamber from './Chamber.svelte';
+  import Swatch from './Swatch.svelte';
 
   let {
     votes,
     laws,
     chambers,
     language,
+    isTwoTone = false,
+    isFaint = false,
     pick
   }: {
     votes: VotesCard[];
     laws: LawCard[];
     chambers: ChamberCard[];
     language: Language;
+    isTwoTone?: boolean;
+    isFaint?: boolean;
     pick?: (key: string, pick: Pick) => void;
   } = $props();
 
@@ -125,7 +132,9 @@
               <Chamber
                 drawing={card.svg}
                 label={card.label}
-                look={card.look}
+                group={card.group}
+                {isTwoTone}
+                {isFaint}
                 picked={card.picked}
                 pick={pick && ((its) => pick(card.key, its))}
               />
@@ -133,6 +142,13 @@
           </div>
           <p class="name">{card.name}</p>
           <p class={{ note: true, trouble: card.isTrouble }}>{card.note}</p>
+          {#if card.counts}
+            <p class="counts">
+              {#each card.counts as [its, number] (its)}
+                <span><Swatch group={its} {isTwoTone} {isFaint} />{number}</span>
+              {/each}
+            </p>
+          {/if}
         </div>
       {/each}
     </div>
@@ -174,6 +190,20 @@
     color: var(--muted);
     text-align: center;
     min-height: 1.3em;
+  }
+  .counts {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    height: 24px;
+    margin: 0;
+    font-size: var(--size-small);
+    font-variant-numeric: tabular-nums;
+  }
+  .counts span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
   .note.trouble {
     color: var(--stop);

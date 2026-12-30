@@ -416,12 +416,10 @@ def get_result(
     steps, lists = _get_steps(protocol, trace, parties, names)
     # a chamber of the size of each round, without parties until the last step
     drawings = {
-        str(size): str(draw_chamber({None: size}, width=WIDTH_DRAWING, has_chair=True))
+        str(size): str(draw_chamber({None: size}, width=WIDTH_DRAWING))
         for size in sorted({step["size"] for step in steps if step["size"]})
     }
-    drawings["formed"] = str(
-        draw_chamber(chamber, colors=colors, width=WIDTH_DRAWING, has_chair=True)
-    )
+    drawings["formed"] = str(draw_chamber(chamber, colors=colors, width=WIDTH_DRAWING))
     return {
         "size": sum(seats.values()),
         "parties": [
@@ -463,13 +461,18 @@ def _get_seats(
     for winner in winners:
         if winner.party is None:
             continue
-        votes = lead = None
+        its: dict[str, Any] = {"unit": winner.unit, "votes": None, "lead": None}
+        its |= {"share": None, "margin": None, "has_majority": None}
         if table is not None and "mandates_unit" not in {fact.name for fact in inputs}:
             row = cast(Counts, table).rows[winner.unit]
             votes = row[winner.option]
             others = [count for option, count in row.items() if option != winner.option]
             lead = votes - max(others, default=0)
-        won[winner.party].append({"unit": winner.unit, "votes": votes, "lead": lead})
+            whole = votes + sum(others)
+            its |= {"votes": votes, "lead": lead, "has_majority": 2 * votes > whole}
+            # of all valid votes for persons there, in per cent
+            its |= {"share": _get_part(votes, whole), "margin": _get_part(lead, whole)}
+        won[winner.party].append(its)
     listed = cast("dict[str, int]", state["seats_list"])
     per_list = cast(
         "dict[str, dict[str | None, int]]",
@@ -493,6 +496,42 @@ def _get_seats(
             "levelling": seats[party] - first - over.get(party, 0),
         }
     return found
+
+
+def _get_part(count: int, whole: int) -> float:
+    """A part in per cent, rounded for the eye."""
+    return float(round(100 * Fraction(count, whole), 1))
+
+
+def get_districts(
+    protocol: Sequence[Step | Phase], inputs: Mapping[Fact, object], names: Mapping[str, str]
+) -> dict[str, Any]:
+    """The votes for persons in every Wahlkreis, the most first, with their share in per cent.
+
+    They do not depend on the law, so the page reads them once per election. A person without a
+    party has no name in ``names``.
+    """
+    trace = run_protocol(protocol, inputs)
+    state = trace.get_state(len(trace.entries) - 1)
+    table = cast(Counts, next(state[name] for name in state if name.startswith("erststimme per")))
+    units: dict[str, Any] = {}
+    for unit, row in table.rows.items():
+        if INVALID in row:
+            raise ValueError(f"{unit}: invalid votes among the candidates")
+        whole = sum(row.values())
+        ranked = sorted(row.items(), key=lambda its: (-its[1], str(its[0])))
+        units[unit] = {
+            "valid": whole,
+            "rows": [[option, count, _get_part(count, whole)] for option, count in ranked if count],
+        }
+    options = sorted({str(option) for row in table.rows.values() for option in row if row[option]})
+    return {
+        "names": {option: names[option] for option in options if option in names},
+        "colors": {
+            option: list(PARTY_COLORS[option]) for option in options if option in PARTY_COLORS
+        },
+        "units": units,
+    }
 
 
 def get_majorities(seats: Mapping[str, int], size: int) -> dict[str, dict[str, Any]]:
@@ -525,7 +564,6 @@ def draw(seats: str, plan: str, left: str) -> str:
             width=WIDTH_DRAWING,
             plan=plan,
             side_left=json.loads(left) if plan == "opposing_benches" else (),
-            has_chair=True,
         )
     )
 

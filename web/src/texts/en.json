@@ -360,19 +360,6 @@
     "trouble_endless": "The rounds do not end",
     "trouble_stopped": "The run stopped",
     "chamber": "{name}: {seats}. The arrow keys go from seat to seat.",
-    "shown": "Tell the seats apart by",
-    "shown_names": {
-      "party": "Party",
-      "origin": "Wahlkreis or list",
-      "extra": "Overhang",
-      "together": "Majority"
-    },
-    "key": {
-      "party": "Each dot is a seat. Click one to see how it was won.",
-      "origin": "Filled seats were won in a Wahlkreis, hollow ones come from a list.",
-      "extra": "Filled seats are overhang, hollow ones level it. The law gives their number, not which seats they are.",
-      "together": "The parties chosen for the majority are filled, all others are pale."
-    },
     "key_benches": "The parties chosen for the majority sit on the left.",
     "plan": "Seating",
     "plans": {
@@ -428,16 +415,30 @@
   "seat": {
     "title": "The chosen seat",
     "number": "seat {number} of {all}",
-    "from_list_of": "Filled from the list in {place}.",
-    "from_list": "Filled from the list of the party.",
+    "from_list_of": "From the list in {place}: seat {number} of {all} on it.",
+    "from_list": "From the list of the party: seat {number} of {all} on it.",
     "won_of": "Won in Wahlkreis {number} of {place}.",
     "won": "Won in Wahlkreis {number}.",
     "no_votes": "The votes for candidates were not published.",
-    "votes": "{votes} votes, {lead} more than the next.",
+    "votes": "{votes} votes, {share} % of the valid ones there.",
+    "lead": "That is {lead} votes or {margin} points more than the next.",
+    "absolute": "More than half voted for the winner (absolute majority).",
+    "relative": "Less than half voted for the winner (relative majority).",
+    "district": "Everyone in this Wahlkreis",
+    "candidate": "candidate of",
+    "vote": "votes",
+    "alone": "without a party",
+    "valid": "all valid votes",
+    "loading": "The votes are loading ...",
+    "failed": "The votes of this Wahlkreis could not be loaded.",
+    "of_party": "All seats of {party}",
+    "share": "Share of the second votes",
     "owed": "Seats by votes",
     "overhang": "Overhang",
     "levelling": "Levelling seats",
-    "all": "All seats of the party",
+    "all": "All seats",
+    "of_wahlkreise": "of these won in Wahlkreise",
+    "of_lists": "of these from lists",
     "independent": "A member without a party.",
     "none": "Click a seat to see whose it is and how it was won."
   },
@@ -476,5 +477,49 @@
       "sachsen-anhalt": "Electoral law of Sachsen-Anhalt",
       "mecklenburg-vorpommern": "Electoral law of Mecklenburg-Vorpommern"
     }
+  },
+  "look": {
+    "title": "Tell the seats apart by",
+    "names": {
+      "party": "Party",
+      "together": "Majority or minority",
+      "origin": "Wahlkreis or list",
+      "win": "Absolute or relative win",
+      "close": "Close wins",
+      "extra": "Overhang"
+    },
+    "party": "Each dot is a seat in the colour of its party. Click one to see how it was won.",
+    "two_tone": "Own colours for the groups",
+    "groups": {
+      "together": {
+        "first": "parties chosen for the majority",
+        "second": "all others"
+      },
+      "origin": {
+        "first": "won in a Wahlkreis",
+        "second": "from a list"
+      },
+      "win": {
+        "first": "won with more than half",
+        "second": "won with less than half",
+        "third": "from a list, or votes not published"
+      },
+      "close": {
+        "first": "won by less than 5 points",
+        "second": "won more clearly",
+        "third": "from a list, or votes not published"
+      },
+      "extra": {
+        "first": "overhang",
+        "second": "levelling",
+        "third": "by votes"
+      }
+    },
+    "extra_note": "The law gives the number of overhang and levelling seats, not which seats they are."
+  },
+  "side": {
+    "title": "Right side",
+    "seat": "Seat",
+    "majority": "Majority"
   }
 }

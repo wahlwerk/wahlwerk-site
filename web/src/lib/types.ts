@@ -11,10 +11,28 @@ export interface Party {
   part: number;
 }
 
+/** A Wahlkreis that was won. All but the unit is null where only the winners are on record. */
+export interface Won {
+  unit: string;
+  votes: number | null;
+  lead: number | null;
+  /** Votes and lead in per cent of the valid votes there. */
+  share: number | null;
+  margin: number | null;
+  /** Whether more than half voted for the winner. */
+  has_majority: boolean | null;
+}
+
+/** The votes for persons in every Wahlkreis of an election. */
+export interface Districts {
+  names: Record<string, string>;
+  colors: Record<string, [string, string]>;
+  units: Record<string, { valid: number; rows: [option: string, votes: number, share: number][] }>;
+}
+
 /** How the seats of a party came about, in the order in which they are drawn. */
 export interface Origin {
-  /** The Wahlkreise it won. Votes and lead are null where only the winners are on record. */
-  won: { unit: string; votes: number | null; lead: number | null }[];
+  won: Won[];
   /** The unit of a list, '' for one of the whole Land, and the seats from it. */
   lists: [unit: string, seats: number][];
   /** Seats by votes before any overhang, the overhang, and what was added to level it. */

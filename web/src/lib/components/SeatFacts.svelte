@@ -1,13 +1,16 @@
-<!-- The chosen seat: whose it is, how it was won, and how many seats its party has and why. -->
+<!-- The chosen seat: whose it is, how it was won, the votes of everyone else in that Wahlkreis, and
+     how many seats its party has and why. -->
 <script lang="ts">
   import { fill, TEXTS, type Language } from '#lib/language.ts';
-  import { getSource, type Pick } from '#lib/seats.ts';
+  import { getDistricts, getSource, type Pick } from '#lib/seats.ts';
   import type { Outcome } from '#lib/types.ts';
 
   let {
     pick,
     outcome,
     name,
+    slug,
+    folder,
     places,
     provisions,
     language
@@ -16,6 +19,9 @@
     outcome: Outcome | null;
     /** The chamber it was chosen in. */
     name: string;
+    /** The election, whose votes in the Wahlkreise lie in a file of their own. */
+    slug: string;
+    folder: string;
     places: Record<string, string>;
     /** Where the law speaks of a seat of a Wahlkreis and of one from a list. */
     provisions: { won: string; list: string };
@@ -24,21 +30,39 @@
 
   const texts = $derived(TEXTS[language].seat);
   const whole = $derived(new Intl.NumberFormat(language));
+  const tenth = $derived(
+    new Intl.NumberFormat(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+  );
   const party = $derived(outcome?.parties.find((its) => its.id === pick?.party) ?? null);
   const origin = $derived(party && outcome ? outcome.seats[party.id] : null);
   const source = $derived(origin && pick ? getSource(origin, pick.number) : null);
-  const text = $derived.by(() => {
+  const won = $derived(source && 'won' in source ? source.won : null);
+
+  const where = $derived.by(() => {
     if (!source) return '';
     if ('list' in source) {
+      const values = { number: String(source.number), all: String(source.all) };
       const place = places[source.list];
-      return place ? fill(texts.from_list_of, { place }) : texts.from_list;
+      return place
+        ? fill(texts.from_list_of, { ...values, place })
+        : fill(texts.from_list, values);
     }
-    const { unit, votes, lead } = source.won;
-    const parts = unit.split('.wk.');
-    const values = { number: String(Number(parts[1])), place: places[parts[0]] ?? '' };
-    const where = fill(values.place ? texts.won_of : texts.won, values);
-    if (votes === null || lead === null) return `${where} ${texts.no_votes}`;
-    return `${where} ${fill(texts.votes, { votes: whole.format(votes), lead: whole.format(lead) })}`;
+    const [region, number] = source.won.unit.split('.wk.');
+    const values = { number: String(Number(number)), place: places[region] ?? '' };
+    return fill(values.place ? texts.won_of : texts.won, values);
+  });
+  const facts = $derived.by(() => {
+    if (!party || !origin || !outcome) return [];
+    const share = outcome.shares[party.id];
+    return [
+      { name: texts.share, value: share === undefined ? '–' : `${tenth.format(share)} %` },
+      { name: texts.owed, value: String(origin.owed) },
+      { name: texts.overhang, value: String(origin.overhang) },
+      { name: texts.levelling, value: String(origin.levelling) },
+      { name: texts.all, value: String(party.seats) },
+      { name: texts.of_wahlkreise, value: String(origin.won.length) },
+      { name: texts.of_lists, value: String(party.seats - origin.won.length) }
+    ];
   });
 </script>
 
@@ -52,15 +76,65 @@
         all: String(party.seats)
       })}
     </p>
-    <p class="in">{name}</p>
-    <p>{text}</p>
-    <p class="law">{source && 'won' in source ? provisions.won : provisions.list}</p>
+    <p class="quiet">{name}</p>
+    <p>{where}</p>
+    {#if won && won.votes !== null && won.lead !== null && won.share !== null && won.margin !== null}
+      <p>
+        {fill(texts.votes, { votes: whole.format(won.votes), share: tenth.format(won.share) })}
+        {fill(texts.lead, { lead: whole.format(won.lead), margin: tenth.format(won.margin) })}
+        {won.has_majority ? texts.absolute : texts.relative}
+      </p>
+    {:else if won}
+      <p>{texts.no_votes}</p>
+    {/if}
+    <p class="law">{won ? provisions.won : provisions.list}</p>
+
+    {#if won && won.votes !== null}
+      <h3>{texts.district}</h3>
+      {#await getDistricts(folder, slug)}
+        <p class="quiet">{texts.loading}</p>
+      {:then districts}
+        {const unit = $derived(districts.units[won.unit])}
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{texts.candidate}</th>
+              <th scope="col">{texts.vote}</th>
+              <th scope="col">%</th>
+            </tr>
+          </thead>
+          <tbody>
+            {#each unit.rows as [option, votes, share], at (option)}
+              {const colors = $derived(districts.colors[option])}
+              <tr class={{ first: at === 0 }}>
+                <th scope="row">
+                  <span
+                    class="dot"
+                    style={colors && `background:light-dark(${colors[0]},${colors[1]})`}
+                  ></span>{districts.names[option] ?? texts.alone}
+                </th>
+                <td>{whole.format(votes)}</td>
+                <td>{tenth.format(share)}</td>
+              </tr>
+            {/each}
+            <tr class="all">
+              <th scope="row">{texts.valid}</th>
+              <td>{whole.format(unit.valid)}</td>
+              <td>{tenth.format(100)}</td>
+            </tr>
+          </tbody>
+        </table>
+      {:catch}
+        <p class="bad">{texts.failed}</p>
+      {/await}
+    {/if}
+
+    <h3>{fill(texts.of_party, { party: party.name })}</h3>
     <table>
       <tbody>
-        <tr><th scope="row">{texts.owed}</th><td>{origin.owed}</td></tr>
-        <tr><th scope="row">{texts.overhang}</th><td>{origin.overhang}</td></tr>
-        <tr><th scope="row">{texts.levelling}</th><td>{origin.levelling}</td></tr>
-        <tr><th scope="row">{texts.all}</th><td>{party.seats}</td></tr>
+        {#each facts as fact (fact.name)}
+          <tr><th scope="row">{fact.name}</th><td>{fact.value}</td></tr>
+        {/each}
       </tbody>
     </table>
   {:else if pick && outcome}
@@ -71,41 +145,45 @@
 </section>
 
 <style>
-  section {
-    /* the room of the longest answer, so that the first click moves nothing below */
-    min-height: 410px;
-  }
   p {
-    margin: 0 0 4px;
+    margin: 0 0 6px;
   }
-  b {
+  b,
+  .first > *,
+  .all > * {
     font-weight: 600;
   }
-  .in,
+  h3 {
+    margin: 20px 0 4px;
+    font-size: var(--size-list);
+    font-weight: 600;
+  }
   .quiet {
     font-size: var(--size-small);
     color: var(--muted);
   }
-  .in {
-    margin-bottom: 8px;
-  }
   .law {
     color: var(--law);
   }
-  table {
-    margin: 12px 0 8px;
+  .bad {
+    color: var(--stop);
   }
-  td {
-    padding: 2px 0;
+  /* narrower and denser than the big tables of the screen */
+  section table thead th:nth-child(n) {
+    min-width: 0;
+    padding: 0 0 4px 8px;
   }
-  th {
-    padding: 2px 0;
+  section table thead th:first-child {
+    padding-left: 0;
+  }
+  section table tbody td {
+    padding: 4px 0 4px 8px;
+    vertical-align: baseline;
+  }
+  section table tbody th {
+    padding: 4px 0;
     line-height: 1.3;
     white-space: normal;
-  }
-  @media (max-width: 1160px) {
-    section {
-      min-height: 0;
-    }
+    overflow-wrap: anywhere;
   }
 </style>

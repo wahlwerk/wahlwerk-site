@@ -28,6 +28,7 @@ web/
   static/python/            worker.js by hand; wahlwerk.zip (engine and workbench) by build.py
   static/chambers/          the published chamber of each election; written by build.py only
   static/votes/             one small file of votes per election; written by build.py only
+  static/districts/         the first votes of every Wahlkreis, read when a seat is chosen; by build.py only
   src/data/elections/       one file per election; written by build.py only, committed
   src/texts/en.json, de.json  every visible text, same keys and same {places} in both
   src/lib/tokens.ts         every colour, size and face
@@ -45,7 +46,7 @@ web/
   src/lib/components/       pages: HomePage, IndexPage (all elections), ElectionPage (one, step by step),
                             TryPage, LawsPage, LawPage. Parts: Flow (votes, laws, chambers in one
                             picture), Chamber (seats to choose), Rules, Comparison, Builder (majorities),
-                            SeatFacts, Seats (a legend). screen.css: the frame of one screen
+                            SeatFacts, SeatLook (by what seats are told apart), Swatch, Seats (a legend). screen.css: the frame of one screen
   src/routes/               the addresses; English at the root, German under de/
 ```
 

@@ -171,8 +171,16 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   "cannot run" in the list, and under its name which fact is missing and which step would give it.
 - **What is switched off stays in its place**, grey and struck through, so that it can be switched on
   again where it was.
-- **A seat can be chosen** with a click or the arrow keys. A law gives numbers of overhang and
-  levelling seats, not single seats, and the page says so where it shows them.
+- **A seat can be chosen** with a click or the arrow keys. Only a seat shows the hand of a link and
+  only a seat takes the click of a mouse; a finger takes the nearest one. A seat won in a Wahlkreis
+  shows its votes, share and lead there, and below them everyone else who stood.
+- **Seats are told apart** by party, by majority or minority, by Wahlkreis or list, by absolute or
+  relative win, by close wins (a lead under 5 points) and by overhang. The groups are filled, hollow
+  and pale in the colours of the parties, or have three colours of their own (`seat-first`,
+  `seat-second`, `seat-third`). The key names each group, and its seats are counted.
+- A law gives numbers of overhang and levelling seats, not single seats, and the page says so where
+  it shows them.
+- The seats of the chair are not drawn: nobody is elected to them by the law shown.
 - **Every change can be taken back**: a number with the ↺ beside it, the last change with Undo,
   all of them with "Back to the law". A step of the law is switched off and never deleted.
 

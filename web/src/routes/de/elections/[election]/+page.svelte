@@ -9,5 +9,6 @@
 <ElectionPage
   election={data.election}
   language="de"
+  folder={resolve('/').replace(/\/$/, '')}
   change={`${resolve('/de/try')}#change/${data.election.slug}`}
 />

@@ -360,19 +360,6 @@
     "trouble_endless": "Die Runden enden nicht",
     "trouble_stopped": "Lauf abgebrochen",
     "chamber": "{name}: {seats}. Die Pfeiltasten gehen von Sitz zu Sitz.",
-    "shown": "Sitze unterscheiden nach",
-    "shown_names": {
-      "party": "Partei",
-      "origin": "Wahlkreis oder Liste",
-      "extra": "Überhang",
-      "together": "Mehrheit"
-    },
-    "key": {
-      "party": "Jeder Punkt ist ein Sitz. Ein Klick zeigt, wie er gewonnen wurde.",
-      "origin": "Gefüllte Sitze wurden im Wahlkreis gewonnen, hohle kommen von einer Liste.",
-      "extra": "Gefüllte Sitze sind Überhang, hohle gleichen ihn aus. Das Gesetz bestimmt ihre Zahl, nicht die einzelnen Sitze.",
-      "together": "Die für die Mehrheit gewählten Parteien sind gefüllt, alle anderen blass."
-    },
     "key_benches": "Die für die Mehrheit gewählten Parteien sitzen links.",
     "plan": "Sitzordnung",
     "plans": {
@@ -428,16 +415,30 @@
   "seat": {
     "title": "Der gewählte Sitz",
     "number": "Sitz {number} von {all}",
-    "from_list_of": "Besetzt von der Liste in {place}.",
-    "from_list": "Besetzt von der Liste der Partei.",
+    "from_list_of": "Von der Liste in {place}: Sitz {number} von {all} daraus.",
+    "from_list": "Von der Liste der Partei: Sitz {number} von {all} daraus.",
     "won_of": "Gewonnen im Wahlkreis {number} in {place}.",
     "won": "Gewonnen im Wahlkreis {number}.",
     "no_votes": "Die Erststimmen wurden nicht veröffentlicht.",
-    "votes": "{votes} Stimmen, {lead} mehr als der nächste Platz.",
+    "votes": "{votes} Stimmen, {share} % der dort abgegebenen gültigen.",
+    "lead": "Das sind {lead} Stimmen oder {margin} Punkte mehr als der nächste Platz.",
+    "absolute": "Mehr als die Hälfte stimmte für den ersten Platz (absolute Mehrheit).",
+    "relative": "Weniger als die Hälfte stimmte für den ersten Platz (relative Mehrheit).",
+    "district": "Alle in diesem Wahlkreis",
+    "candidate": "Bewerbung für",
+    "vote": "Stimmen",
+    "alone": "ohne Partei",
+    "valid": "alle gültigen Stimmen",
+    "loading": "Die Stimmen werden geladen ...",
+    "failed": "Die Stimmen dieses Wahlkreises konnten nicht geladen werden.",
+    "of_party": "Alle Sitze: {party}",
+    "share": "Anteil der Zweitstimmen",
     "owed": "Sitze nach Stimmen",
     "overhang": "Überhang",
     "levelling": "Ausgleich",
-    "all": "Alle Sitze der Partei",
+    "all": "Alle Sitze",
+    "of_wahlkreise": "davon in Wahlkreisen gewonnen",
+    "of_lists": "davon von Listen",
     "independent": "Ein Mitglied ohne Partei.",
     "none": "Klicke einen Sitz an, um zu sehen, wem er gehört und wie er gewonnen wurde."
   },
@@ -476,5 +477,49 @@
       "sachsen-anhalt": "Wahlgesetz von Sachsen-Anhalt",
       "mecklenburg-vorpommern": "Wahlgesetz von Mecklenburg-Vorpommern"
     }
+  },
+  "look": {
+    "title": "Sitze unterscheiden nach",
+    "names": {
+      "party": "Partei",
+      "together": "Mehrheit oder Minderheit",
+      "origin": "Wahlkreis oder Liste",
+      "win": "Absolut oder relativ gewonnen",
+      "close": "Knappe Siege",
+      "extra": "Überhang"
+    },
+    "party": "Jeder Punkt ist ein Sitz in der Farbe seiner Partei. Ein Klick zeigt, wie er gewonnen wurde.",
+    "two_tone": "Eigene Farben für die Gruppen",
+    "groups": {
+      "together": {
+        "first": "für die Mehrheit gewählte Parteien",
+        "second": "alle anderen"
+      },
+      "origin": {
+        "first": "im Wahlkreis gewonnen",
+        "second": "von einer Liste"
+      },
+      "win": {
+        "first": "mit mehr als der Hälfte gewonnen",
+        "second": "mit weniger als der Hälfte gewonnen",
+        "third": "von einer Liste, oder Stimmen nicht veröffentlicht"
+      },
+      "close": {
+        "first": "mit weniger als 5 Punkten Vorsprung",
+        "second": "deutlicher gewonnen",
+        "third": "von einer Liste, oder Stimmen nicht veröffentlicht"
+      },
+      "extra": {
+        "first": "Überhang",
+        "second": "Ausgleich",
+        "third": "nach Stimmen"
+      }
+    },
+    "extra_note": "Das Gesetz bestimmt die Zahl der Überhang- und Ausgleichssitze, nicht die einzelnen Sitze."
+  },
+  "side": {
+    "title": "Rechte Seite",
+    "seat": "Sitz",
+    "majority": "Mehrheit"
   }
 }

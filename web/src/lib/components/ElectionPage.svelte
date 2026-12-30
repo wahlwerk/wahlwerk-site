@@ -2,21 +2,24 @@
      table. The steps are left, and right is only what the chosen step did. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
+  import { goto } from '$app/navigation';
   import { cite, fill, TEXTS, type Language } from '#lib/language.ts';
   import type { Column, Election } from '#lib/types.ts';
   import { getPhase, getProvision, getStepText, getStepTitle, getTitle } from '#lib/words.ts';
   import { toOutcome } from '#lib/outcome.ts';
-  import type { Pick } from '#lib/seats.ts';
+  import { countGroups, getGroup, type Pick, type Shown } from '#lib/seats.ts';
   import Chamber from './Chamber.svelte';
   import SeatFacts from './SeatFacts.svelte';
+  import SeatLook from './SeatLook.svelte';
   import Seats from './Seats.svelte';
   import './screen.css';
 
   let {
     election,
     language,
+    folder,
     change
-  }: { election: Election; language: Language; change: string } = $props();
+  }: { election: Election; language: Language; folder: string; change: string } = $props();
 
   const COLUMNS: Column[] = ['votes', 'share', 'won', 'entitlement', 'seats_list', 'overhang'];
 
@@ -33,6 +36,9 @@
   // the views of the same state
   let view = $state<'chamber' | 'numbers' | 'lists'>('chamber');
   let picked = $state<Pick | null>(null);
+  let shown = $state<Shown>('party');
+  let isTwoTone = $state(false);
+  const together = $derived(election.government?.parties ?? []);
   const outcome = $derived(toOutcome(election));
   const provisions = $derived({
     won: getProvisionOf('ElectOnePerUnit'),
@@ -80,7 +86,7 @@
   }
   function choose(place: number): void {
     chosen = Math.max(0, Math.min(last, place));
-    history.replaceState(history.state, '', `#step-${chosen + 1}`);
+    void goto(`#step-${chosen + 1}`, { shallow: true, replace: true });
     show(chosen);
   }
   /** Bring a step into sight where the list scrolls by itself. The page never scrolls. */
@@ -163,6 +169,10 @@
         <Chamber
           drawing={election.drawings[at === last ? 'formed' : (step.size ?? '')]}
           label={texts.page.chamber}
+          group={(seat, all) =>
+            at === last ? getGroup(shown, outcome, together, seat, all) : 'first'}
+          isTwoTone={isTwoTone && shown !== 'party' && at === last}
+          isFaint={shown === 'together'}
           picked={at === last ? picked : null}
           pick={at === last ? (seat) => (picked = seat) : undefined}
         />
@@ -171,6 +181,15 @@
         <p class={{ hidden: at === last }} aria-hidden={at === last}>{texts.page.open}</p>
         <div class={{ hidden: at !== last }} aria-hidden={at !== last}>
           <Seats result={election} {language} />
+          <div class="tell">
+            <SeatLook
+              bind:shown
+              bind:isTwoTone
+              options={['party', 'origin', 'win', 'close', 'extra']}
+              count={(name) => countGroups(name, outcome, together)}
+              {language}
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -291,14 +310,6 @@
         </div>
       {/each}
     </div>
-    <SeatFacts
-      pick={picked}
-      {outcome}
-      name={texts.page.final}
-      places={election.places}
-      {provisions}
-      {language}
-    />
     <p class="more"><a href={change}>{texts.page.change}</a></p>
     <details>
       <summary>{texts.page.details}</summary>
@@ -306,5 +317,33 @@
       <p class="label">{texts.page.writes}</p>
       <p class="facts">{step.writes.join(', ')}</p>
     </details>
+    <div class="fact">
+      <SeatFacts
+        pick={picked}
+        {outcome}
+        name={texts.page.final}
+        slug={election.slug}
+        {folder}
+        places={election.places}
+        {provisions}
+        {language}
+      />
+    </div>
   </aside>
 </main>
+
+<style>
+  .tell {
+    margin-top: 16px;
+    text-align: center;
+  }
+  .tell :global(.toggles),
+  .tell :global(.groups) {
+    justify-content: center;
+  }
+  .fact {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+</style>

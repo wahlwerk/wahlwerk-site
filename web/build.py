@@ -417,6 +417,13 @@ def main() -> None:
         chamber = WEB / "static" / "chambers" / f"{shown.slug}.svg"
         chamber.parent.mkdir(parents=True, exist_ok=True)
         chamber.write_text(election["drawings"]["formed"], encoding="utf-8", newline="\n")
+        if not shown.has_winners:
+            law = REGISTRY.get_in_force(shown.body, shown.day, matter=ELECTION)
+            write_json(
+                WEB / "static" / "districts" / f"{shown.slug}.json",
+                workbench.get_districts(law.protocol, inputs, names),
+                indent=None,
+            )
         print(
             f"{shown.slug}: {election['size']} seats, {len(election['steps'])} steps, "
             f"{len(offered[shown.slug])} laws, votes {len(packed) // 1000} kB"

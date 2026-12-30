@@ -179,6 +179,23 @@ def test_every_seat_is_accounted_for(path: Path) -> None:
         assert all(winner["lead"] is None or winner["lead"] >= 0 for winner in its["won"])
 
 
+@pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
+def test_a_won_seat_is_that_of_the_first_in_its_wahlkreis(path: Path) -> None:
+    election = read(path)
+    file = WEB / "static" / "districts" / path.name
+    assert file.exists() == (election["winners"] == "counted")
+    if not file.exists():
+        return
+    units = read(file)["units"]
+    for party, its in election["seats"].items():
+        for won in its["won"]:
+            rows, valid = units[won["unit"]]["rows"], units[won["unit"]]["valid"]
+            assert rows[0] == [party, won["votes"], won["share"]]
+            assert won["lead"] == rows[0][1] - rows[1][1]
+            assert won["has_majority"] == (2 * won["votes"] > valid)
+            assert sum(row[1] for row in rows) == valid
+
+
 @pytest.mark.parametrize(
     "day", [day for day, its in BERLIN.PUBLISHED.items() if its.overhang], ids=str
 )

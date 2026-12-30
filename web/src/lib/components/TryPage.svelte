@@ -3,9 +3,19 @@
      majority. The engine itself runs in the browser; nothing on this page works out a seat. -->
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
   import { cite, fill, TEXTS, type Language } from '#lib/language.ts';
   import { getEntries, getQuickState, isGiven, QUICK, toggleQuick, type Change } from '#lib/draft.ts';
-  import { getLook, PLANS, SHOWN, type Pick, type Plan, type Shown } from '#lib/seats.ts';
+  import {
+    countGroups,
+    getGroup,
+    GROUPS,
+    PLANS,
+    type Group,
+    type Pick,
+    type Plan,
+    type Shown
+  } from '#lib/seats.ts';
   import { MINE, MODES, Study, type Column } from '#lib/study.svelte.ts';
   import type { Case, Laws, MajorityKind } from '#lib/types.ts';
   import { getDay, getSetting, getStepTitle, getTitle, getValue } from '#lib/words.ts';
@@ -14,6 +24,7 @@
   import Flow from './Flow.svelte';
   import Rules from './Rules.svelte';
   import SeatFacts from './SeatFacts.svelte';
+  import SeatLook from './SeatLook.svelte';
   import './screen.css';
 
   let {
@@ -35,6 +46,8 @@
   // svelte-ignore state_referenced_locally -- the elections and laws on record do not change
   const study = new Study(cases, laws, folder);
   let shown = $state<Shown>('party');
+  let isTwoTone = $state(false);
+  let side = $state<'seat' | 'majority'>('majority');
   let plan = $state<Plan>('semicircle');
   let kind = $state<MajorityKind>('half');
   // the government of the election, until the reader chooses parties
@@ -69,6 +82,13 @@
     if (trouble) return texts[`trouble_${trouble}`];
     if (study.mode === 'votes') return getLand(study.getCase(column.slug).land);
     return study.mode === 'laws' && column.isOfficial ? texts.in_force : '';
+  }
+  /** How many seats each group has, in the order of the key. */
+  function getCounts(column: Column): [Group, number][] {
+    const { outcome } = study.show(column);
+    if (shown === 'party' || !outcome) return [];
+    const counts = countGroups(shown, outcome, together);
+    return GROUPS[shown].map((group) => [group, counts[group]]);
   }
 
   // ------------------------------------------------------------------
@@ -114,6 +134,7 @@
         key: column.key,
         name: getName(column),
         note: getNote(column),
+        counts: getCounts(column),
         isTrouble: study.getTrouble(column) !== null,
         isOld,
         svg: drawing?.svg ?? null,
@@ -121,8 +142,8 @@
           name: getName(column),
           seats: outcome?.parties.map((its) => `${its.name} ${its.seats}`).join(', ') ?? ''
         }),
-        look: (party: string | null, number: number, all: number) =>
-          drawing ? getLook(shown, drawing.outcome, together, party, number, all) : 'full',
+        group: (pick: Pick, all: number) =>
+          drawing ? getGroup(shown, drawing.outcome, together, pick, all) : ('first' as const),
         picked: picked?.key === column.key ? picked.pick : null
       };
     })
@@ -169,10 +190,6 @@
       ? texts.caption_same
       : texts.caption_other;
   });
-  const key = $derived(
-    plan === 'opposing_benches' ? `${texts.key[shown]} ${texts.key_benches}` : texts.key[shown]
-  );
-
   // ------------------------------------------------------------------
   // Running, drawing, and the address
   // ------------------------------------------------------------------
@@ -191,7 +208,7 @@
   });
   $effect(() => {
     const { address } = study;
-    if (isMounted && study.past.length) history.replaceState(history.state, '', `#${address}`);
+    if (isMounted && study.past.length) void goto(`#${address}`, { shallow: true, replace: true });
   });
   $effect(() => {
     // a seat of another election is not the chosen one
@@ -371,25 +388,24 @@
       laws={lawCards}
       {chambers}
       {language}
-      pick={(at, pick) => (picked = { key: at, pick })}
+      isTwoTone={isTwoTone && shown !== 'party'}
+      isFaint={shown === 'together'}
+      pick={(at, pick) => {
+        picked = { key: at, pick };
+        side = 'seat';
+      }}
     />
 
     <div class="look">
-      <div class="toggles" role="group" aria-label={texts.shown}>
-        {#each SHOWN as name (name)}
-          <button aria-pressed={shown === name} onclick={() => (shown = name)}
-            >{texts.shown_names[name]}</button
-          >
-        {/each}
-      </div>
+      <SeatLook bind:shown bind:isTwoTone {language} />
       <label class="plan"
         >{texts.plan}
         <select bind:value={plan}>
           {#each PLANS as name (name)}<option value={name}>{texts.plans[name]}</option>{/each}
-        </select></label
+        </select>
+        <span>{plan === 'opposing_benches' ? texts.key_benches : ''}</span></label
       >
     </div>
-    <p class="key">{key}</p>
 
     <Comparison chambers={compared} form={study.mode} {language} />
     <p class="caption">{caption}</p>
@@ -408,21 +424,32 @@
   </section>
 
   <aside>
-    <SeatFacts
-      pick={picked?.pick ?? null}
-      outcome={pickedColumn ? study.show(pickedColumn).outcome : null}
-      name={pickedColumn ? getName(pickedColumn) : ''}
-      places={pickedColumn ? study.getCase(pickedColumn.slug).places : {}}
-      {provisions}
-      {language}
-    />
-    <Builder
-      chambers={compared}
-      bind:together
-      bind:kind
-      government={study.case.government}
-      {language}
-    />
+    <div class="modes side" role="group" aria-label={words.side.title}>
+      <button aria-pressed={side === 'majority'} onclick={() => (side = 'majority')}
+        >{words.side.majority}</button
+      >
+      <button aria-pressed={side === 'seat'} onclick={() => (side = 'seat')}>{words.side.seat}</button>
+    </div>
+    {#if side === 'seat'}
+      <SeatFacts
+        pick={picked?.pick ?? null}
+        outcome={pickedColumn ? study.show(pickedColumn).outcome : null}
+        name={pickedColumn ? getName(pickedColumn) : ''}
+        slug={pickedColumn?.slug ?? study.slug}
+        {folder}
+        places={pickedColumn ? study.getCase(pickedColumn.slug).places : {}}
+        {provisions}
+        {language}
+      />
+    {:else}
+      <Builder
+        chambers={compared}
+        bind:together
+        bind:kind
+        government={study.case.government}
+        {language}
+      />
+    {/if}
   </aside>
 </main>
 
@@ -498,8 +525,7 @@
     white-space: nowrap;
   }
   .quick button[aria-pressed='true'],
-  .modes button[aria-pressed='true'],
-  .toggles button[aria-pressed='true'] {
+  .modes button[aria-pressed='true'] {
     background: var(--ink);
     color: var(--paper);
   }
@@ -510,8 +536,7 @@
     cursor: default;
   }
 
-  .modes,
-  .toggles {
+  .modes {
     display: flex;
     border: 1px solid var(--control);
     border-radius: 4px;
@@ -524,12 +549,8 @@
     white-space: nowrap;
     font-size: var(--size-list);
   }
-  .toggles button {
-    height: 36px;
-    padding: 0 12px;
-    text-align: center;
-    white-space: nowrap;
-    font-size: var(--size-small);
+  .side {
+    margin-bottom: 20px;
   }
   .line {
     display: grid;
@@ -562,14 +583,10 @@
     cursor: default;
   }
   .look {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px 16px;
     margin-top: 16px;
   }
   .plan {
+    margin: 4px 0 20px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -580,16 +597,9 @@
     width: auto;
     font-size: var(--size-small);
   }
-  .key,
   .caption {
     font-size: var(--size-small);
     color: var(--muted);
-  }
-  .key {
-    margin: 8px 0 20px;
-    min-height: 1.5em;
-  }
-  .caption {
     margin: 12px 0 0;
   }
   .stage h2 {
@@ -599,11 +609,6 @@
     margin: 0;
     padding-left: 20px;
     font-size: var(--size-list);
-  }
-  aside > :global(section + section) {
-    border-top: 1px solid var(--line);
-    padding-top: 16px;
-    margin-top: 16px;
   }
 
   @media (max-width: 1160px), (max-height: 640px) {
@@ -626,29 +631,25 @@
       order: 2;
       margin-top: 32px;
     }
-    .try aside > :global(section) {
-      order: 3;
-      margin-top: 24px;
+    .try aside > :global(*) {
+      order: 1;
+    }
+    .side {
+      flex-direction: row !important;
+      margin-top: 32px;
+    }
+    .plan {
+      flex-wrap: wrap;
     }
     .modes {
       flex-direction: column;
     }
     .modes button,
-    .toggles button,
     .quick button,
     .acts button,
     select,
     .check {
       min-height: 44px;
-    }
-    .toggles {
-      flex: 1 0 100%;
-    }
-    .toggles button {
-      flex: 1;
-      padding: 0 4px;
-      white-space: normal;
-      line-height: 1.2;
     }
     .line {
       grid-template-columns: 1fr;
