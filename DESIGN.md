@@ -223,7 +223,8 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   `seat-second`, `seat-third`). The key names each group, and its seats are counted.
 - **By majority, the parties keep their colours.** The seats of the minority are smaller (0.7) and
   greyer, and those of the majority stand on one ground with a shadow, a little off the paper in
-  both themes. Size and ground say it without the colour.
+  both themes. The ground is one shape with a smooth outline that follows the seats, also around
+  the bend of a semicircle. Size and ground say it without the colour.
 - **A majority is half, 3/5, 2/3 or a number that is typed in.** The parties put together sit on the
   left in every plan, and a line crosses the chamber behind the last seat that is needed. It runs through the gaps and is thinner
   than they are, so of every seat it is plain on which side it is. With no

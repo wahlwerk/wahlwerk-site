@@ -37,27 +37,50 @@
   let box = $state<HTMLElement>();
 
   /** How far the ground of a group reaches around a seat, in radii of the seat. Two seats stand
-   *  2.5 radii apart, so the grounds of neighbours meet and make one shape. */
-  const REACH = 1.6;
+   *  2.5 radii apart, so the grounds of neighbours overlap. */
+  const REACH = 1.85;
+  /** How far the edge of the ground is smoothed, in radii of a seat: the dents between two
+   *  neighbours fill up, and a gap as wide as a seat stays open. */
+  const SMOOTH = 1.1;
+  const SVG = 'http://www.w3.org/2000/svg';
+  let count = 0;
 
-  /** One shape under some seats of the drawing. It replaces the one before. */
+  /** An element of a drawing with its attributes. */
+  function make(name: string, attributes: Record<string, string>): SVGElement {
+    const element = document.createElementNS(SVG, name);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    return element;
+  }
+
+  /** One shape under some seats of the drawing, with a smooth outline. It replaces the one before.
+   *  A disc lies under every seat; blurred and cut off at half its strength, the discs of
+   *  neighbours run into one shape that follows the seats, also around a bend. */
   function layGround(seats: SVGCircleElement[]): void {
-    box?.querySelector('path.ground')?.remove();
+    box?.querySelector('g.ground')?.remove();
     const first = box?.querySelector('g[id^="party-"]');
     if (!seats.length || !first) return;
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('class', 'ground');
-    path.setAttribute(
-      'd',
-      seats
+    const radius = seats[0].r.baseVal.value;
+    const id = `ground-${(count += 1)}`;
+    const filter = make('filter', { id, x: '-20%', y: '-20%', width: '140%', height: '140%' });
+    filter.append(
+      make('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: String(radius * SMOOTH) }),
+      // the colour stays; only where the blur is at least half as strong is there ground
+      make('feColorMatrix', { values: '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -15' }),
+      make('feDropShadow', { dx: '0', dy: String(radius * 0.15), stdDeviation: String(radius * 0.35) })
+    );
+    const discs = make('path', {
+      filter: `url(#${id})`,
+      d: seats
         .map((seat) => {
           const [x, y] = [seat.cx.baseVal.value, seat.cy.baseVal.value];
           const reach = seat.r.baseVal.value * REACH;
           return `M${x - reach},${y}a${reach},${reach} 0 1,0 ${2 * reach},0a${reach},${reach} 0 1,0 ${-2 * reach},0`;
         })
         .join('')
-    );
-    first.before(path);
+    });
+    const ground = make('g', { class: 'ground' });
+    ground.append(filter, discs);
+    first.before(ground);
   }
 
   /** Every seat of the drawing in its order, with its party and its number in it. */
@@ -231,11 +254,16 @@
     transform: scale(0.7);
   }
   /* what the others stand on: one shape, lifted off the page by its shadow */
-  .chamber :global(path.ground) {
+  .chamber :global(g.ground) {
+    pointer-events: none;
+  }
+  .chamber :global(g.ground path) {
     /* a little off the paper in both themes: darker on light, lighter on dark */
     fill: color-mix(in srgb, var(--surface) 90%, var(--ink));
-    filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--ink) 40%, transparent));
-    pointer-events: none;
+  }
+  .chamber :global(g.ground feDropShadow) {
+    flood-color: var(--ink);
+    flood-opacity: 0.4;
   }
   .chamber :global(circle.picked) {
     opacity: 1;
