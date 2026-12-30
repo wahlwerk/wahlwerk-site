@@ -71,6 +71,15 @@
   li.in button {
     padding-left: 16px;
   }
+  /* a round of a loop: one line that opens when a step of it is chosen */
+  li button.fold {
+    color: var(--muted);
+  }
+  .total {
+    font-size: var(--size-small);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
   .number {
     font-size: var(--size-small);
     color: var(--muted);

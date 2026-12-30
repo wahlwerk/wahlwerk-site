@@ -312,7 +312,7 @@ export interface ArchiveEntry {
   day: string;
   /** Its page, where the site works out its seats and they equal the published ones. */
   slug: string | null;
-  /** The law of the engine that was in force on its day. */
+  /** The law of the engine that was in force on its day, by its short name or else its title. */
   law: { id: string; short: string } | null;
   source: { publisher: string; url: string };
   /** Whether the published seats are on record. */

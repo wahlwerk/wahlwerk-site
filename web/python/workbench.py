@@ -800,6 +800,9 @@ class _Filling:
     A party is owed seats by its votes before they are filled, and keeps a seat it has won even
     where it is owed fewer. So its seats are the larger of the two, and what is given of them are
     the seats won and those from a list.
+
+    A seat of the chamber that no party is owed yet is open. So a chamber that gains a seat shows
+    it empty until the seats are divided again, under whatever law raised it.
     """
 
     def __init__(self, parties: Sequence[str]) -> None:
@@ -808,6 +811,7 @@ class _Filling:
         self.given = dict.fromkeys(parties, 0)
         self.independent = 0
         self._won = dict.fromkeys(parties, 0)
+        self._owed: dict[str, int] | None = None  # not known before the seats are divided
 
     def set_winners(self, winners: Sequence[UnitResult]) -> None:
         """Give the seats won in a unit."""
@@ -818,6 +822,7 @@ class _Filling:
 
     def set_owed(self, owed: Mapping[str, int]) -> None:
         """Set aside the seats owed by votes. What was given beyond them is open again."""
+        self._owed = {party: owed.get(party, 0) for party in self.parties}
         self.seats = {party: max(self._won[party], owed.get(party, 0)) for party in self.parties}
         self.given = {party: min(self.given[party], self.seats[party]) for party in self.parties}
 
@@ -835,7 +840,9 @@ class _Filling:
         rows: list[list[Any]] = [
             [party, self.seats[party], self.given[party]] for party in self.parties
         ]
-        others = max(self.independent, (size or 0) - sum(self.seats.values()))
+        # of the size, the seats that are owed to a party; before that, those that are held
+        taken = sum((self.seats if self._owed is None else self._owed).values())
+        others = max(self.independent, (size or 0) - taken)
         return [*rows, [None, others, self.independent]]
 
 

@@ -20,7 +20,8 @@
   class={{
     open: isOpen,
     hollow: !isTwoTone && group === 'second' && !isFaint,
-    pale: !isTwoTone && (group === 'third' || (group === 'second' && isFaint))
+    pale: !isTwoTone && group === 'third',
+    back: group === 'second' && isFaint
   }}
   style={isTwoTone ? `background:var(--seat-${group})` : ''}
 ></i>
@@ -43,5 +44,12 @@
   }
   .pale {
     opacity: 0.25;
+  }
+  /* as a seat that steps back: smaller and greyer */
+  .back {
+    transform: scale(0.7);
+  }
+  .back:not([style]) {
+    background: color-mix(in srgb, var(--ink) 45%, var(--control));
   }
 </style>

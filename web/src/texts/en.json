@@ -19,6 +19,7 @@
   "page": {
     "steps": "Steps of the law",
     "round": "round",
+    "round_size": "size {size}",
     "seats": "seats",
     "table": "Votes and seats of each party",
     "caption": "The table shows what is known after the chosen step. Marked are the numbers this step has set.",
@@ -640,6 +641,8 @@
     "all": "All seats",
     "of_lists": "of these from lists",
     "independent": "A member without a party.",
+    "open": "After this step the seat is not given to a party yet.",
+    "not_yet": "After this step only the party of this seat is known.",
     "none": "Click a seat to see whose it is and how it was won.",
     "chamber": "Chamber",
     "of_party_list": "of the party",

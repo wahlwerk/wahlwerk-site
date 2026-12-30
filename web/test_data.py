@@ -385,6 +385,18 @@ def test_overhang_stands_beyond_the_size_until_it_is_levelled() -> None:
     assert (first["size"], sum(seats for _, seats, _ in first["seats"])) == (83, 89)
 
 
+def test_a_seat_that_a_larger_chamber_adds_is_open_until_it_is_shared_out() -> None:
+    steps = read(WEB / "src" / "data" / "elections" / "mecklenburg-vorpommern-2021.json")["steps"]
+    raised = [place for place, step in enumerate(steps) if step["text"] == "RaiseUntilBalanced"]
+    assert raised
+    for place in raised:
+        before, after = steps[place - 1], steps[place]
+        assert after["size"] == before["size"] + 1
+        # the seats of the parties stay, and the new one belongs to none of them yet
+        assert after["seats"][:-1] == before["seats"][:-1]
+        assert after["seats"][-1] == [None, before["seats"][-1][1] + 1, before["seats"][-1][2]]
+
+
 def test_a_value_is_written_as_the_code_that_makes_it() -> None:
     mandate = Mandate("ewk-1", "spd", won_in="1")
     assert workbench.write_value(mandate) == repr(mandate)
@@ -429,7 +441,7 @@ def test_a_vote_in_the_chamber_belongs_to_the_last_election_before_it(tmp_path: 
         )
     vote = 'body = "{}"\ndate = {}\nmatter = "motion"\nsubject = "made up"\n'
     write_record(tmp_path / "divisions" / "one", "division.toml", vote.format(body, "2026-05-20"))
-    names = {law.id: "its law" for law in de.LAWS}
+    names = {de.LWG_2021.id: "its law"}  # every other law goes by its title
     first, second = take_stock(tmp_path, de.LAWS, names, {})["elections"]
     assert (first["day"], first["divisions"]) == ("2026-09-06", [])
     assert [its["day"] for its in second["divisions"]] == ["2026-05-20"]

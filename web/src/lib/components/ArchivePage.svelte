@@ -211,7 +211,7 @@
                     >{@render mark(true)}</a
                   >
                 </td>
-                <td>
+                <td class="law">
                   {#if entry.law}{entry.law.short}{:else}{@render mark(false)}{/if}
                 </td>
                 {#each ['published', 'worked', 'members', 'head'] as const as aspect (aspect)}
@@ -310,6 +310,11 @@
     font-size: var(--size-small);
     color: var(--muted);
     vertical-align: bottom;
+  }
+  /* a law that goes by its title may take two lines */
+  td.law {
+    max-width: 320px;
+    white-space: normal;
   }
   .count {
     text-align: right;

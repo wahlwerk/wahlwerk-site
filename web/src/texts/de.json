@@ -19,6 +19,7 @@
   "page": {
     "steps": "Schritte des Gesetzes",
     "round": "Runde",
+    "round_size": "Größe {size}",
     "seats": "Sitze",
     "table": "Stimmen und Sitze jeder Partei",
     "caption": "Die Tabelle zeigt, was nach dem gewählten Schritt feststeht. Markiert sind die Zahlen, die dieser Schritt gesetzt hat.",
@@ -640,6 +641,8 @@
     "all": "Alle Sitze",
     "of_lists": "davon von Listen",
     "independent": "Ein Mitglied ohne Partei.",
+    "open": "Nach diesem Schritt ist der Sitz noch keiner Partei zugeteilt.",
+    "not_yet": "Nach diesem Schritt ist von diesem Sitz nur die Partei bekannt.",
     "none": "Klicke einen Sitz an, um zu sehen, wem er gehört und wie er gewonnen wurde.",
     "chamber": "Parlament",
     "of_party_list": "der Partei",

@@ -8,6 +8,7 @@
 
   let {
     pick,
+    isKnown = true,
     outcome,
     name,
     slug,
@@ -18,6 +19,8 @@
     language
   }: {
     pick: Pick | null;
+    /** Whether the chamber it was chosen in knows already how the seat is filled. */
+    isKnown?: boolean;
     outcome: Outcome | null;
     /** The chamber it was chosen in. */
     name: string;
@@ -105,7 +108,15 @@
 
 <section aria-live="polite">
   <h2>{texts.title}</h2>
-  {#if party && origin && pick}
+  {#if pick && !isKnown}
+    {#if party}
+      <p class="who">
+        <span class="dot" style={`background:light-dark(${party.colors[0]},${party.colors[1]})`}
+        ></span><b>{party.name}</b>
+      </p>
+    {/if}
+    <p>{party ? texts.not_yet : texts.open}</p>
+  {:else if party && origin && pick}
     <p class="who">
       <span class="dot" style={`background:light-dark(${party.colors[0]},${party.colors[1]})`}
       ></span><b>{party.name}</b>

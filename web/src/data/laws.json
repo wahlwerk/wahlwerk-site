@@ -1881,14 +1881,20 @@
      "kind": "whole",
      "value": 1,
      "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": true,
+     "optional": false
     }
    ],
    "same": "de.be.lwahlg.1990/qualify.1",
    "reads": [
     "zweitstimme per bezirk and party",
     "zweitstimme per stadthaelfte and party",
-    "zweitstimme cast per stadthaelfte",
-    "mandates_unit"
+    "mandates_unit",
+    "zweitstimme cast per stadthaelfte"
    ],
    "writes": [
     "zweitstimme per bezirk and eligible party"

@@ -171,7 +171,14 @@
     const its = picture.seats.find(([party]) => party === pick.party);
     return its && pick.number <= its[2] ? 'first' : 'second';
   }
-  /** On the way a seat is known as soon as it is won in a unit, and in the end every seat. */
+  /** The chosen seat, where the chamber that is drawn has it. */
+  const chosen = $derived(
+    picked && picture.seats.some(([party, seats]) => party === picked?.party && picked.number <= seats)
+      ? picked
+      : null
+  );
+  /** On the way a seat is known as soon as it is won in a unit, and in the end every seat. Every
+   *  seat can be chosen; of one that is not known the page says so. */
   function isKnown(pick: Pick): boolean {
     if (picture.isLast) return true;
     const won = pick.party === null ? 0 : (result.seats[pick.party]?.won.length ?? 0);
@@ -209,6 +216,27 @@
     new Intl.NumberFormat(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   );
   const hasRounds = $derived(steps.some((entry) => (entry.round ?? 0) > 1));
+  /** The rounds of a loop, each from its first step to its last, with the size it divides. The
+   *  chamber can have more seats than that, by the overhang that is left. */
+  const rounds = $derived.by(() => {
+    const found: { first: number; last: number; size: number | null }[] = [];
+    if (!hasRounds) return found;
+    steps.forEach((entry, place) => {
+      if (entry.round === null) return;
+      const before = steps[place - 1];
+      if (before?.round === entry.round && before.phase === entry.phase) {
+        Object.assign(found[found.length - 1], { last: place, size: entry.size });
+      } else {
+        found.push({ first: place, last: place, size: entry.size });
+      }
+    });
+    return found;
+  });
+  /** The round a step belongs to. Only that of the chosen step lists its steps. */
+  function getRound(place: number): (typeof rounds)[number] | undefined {
+    return rounds.find(({ first, last }) => first <= place && place <= last);
+  }
+  const open = $derived(getRound(at));
   const places = $derived(
     result.lists.some((its) => Object.values(its).some((units) => Object.keys(units).some(Boolean)))
       ? Object.entries(election.places)
@@ -238,12 +266,13 @@
 
   function follow(): void {
     walk.follow(location.hash.slice(1));
-    void tick().then(() => show(walk.at));
+    void tick().then(show);
   }
   function choose(place: number): void {
     walk.setStep(place);
     void goto(`#${walk.address}`, { shallow: true, replace: true });
-    show(walk.at);
+    // its round opens first
+    void tick().then(show);
   }
   function setLaw(id: string): void {
     picked = null;
@@ -255,11 +284,12 @@
     const isKept = !walk.isOwn && its?.offered.includes(walk.law);
     void goto(`${all}/${slug}/${isKept ? `#${walk.law}` : ''}`);
   }
-  /** Bring a step into sight where the list scrolls by itself. The page never scrolls. */
-  function show(place: number): void {
-    if (getComputedStyle(panel).overflowY !== 'auto') return;
+  /** Bring the chosen step into sight where the list scrolls by itself. The page never scrolls. */
+  function show(): void {
+    const chosen = list.querySelector('button[aria-current]');
+    if (!chosen || getComputedStyle(panel).overflowY !== 'auto') return;
     const box = panel.getBoundingClientRect();
-    const row = list.querySelectorAll('button')[place].getBoundingClientRect();
+    const row = chosen.getBoundingClientRect();
     if (row.top < box.top) panel.scrollTop -= box.top - row.top + 8;
     if (row.bottom > box.bottom) panel.scrollTop += row.bottom - box.bottom + 8;
   }
@@ -269,7 +299,7 @@
     event.preventDefault();
     choose(at + by);
     await tick();
-    list.querySelectorAll('button')[at].focus({ preventScroll: true });
+    list.querySelector<HTMLElement>('button[aria-current]')?.focus({ preventScroll: true });
   }
   onMount(() => {
     follow();
@@ -342,23 +372,39 @@
     <ol bind:this={list} onkeydown={move}>
       {#each steps as entry, place (place)}
         {const before = $derived(steps[place - 1])}
-        <li class={{ phase: entry.phase !== before?.phase, in: entry.round !== null }}>
-          {#if entry.phase !== before?.phase}<span class="name">{getPhase(entry.phase, language)}</span>{/if}
-          {#if entry.left_out}
-            <span class="round"
-              >{fill(texts.page.left_out, { number: whole.format(entry.left_out) })}</span
-            >
-          {/if}
-          {#if entry.round !== null && entry.round !== before?.round && hasRounds}
-            <span class="round">{texts.page.round} {entry.round}</span>
-          {/if}
-          <button onclick={() => choose(place)} aria-current={place === at ? 'step' : undefined}>
-            <span class="number">{place + 1}</span><span class="title"
-              >{getStepTitle(entry.text, language)}</span
-            >
-            <span class="provision">{cite(entry.provision ?? '', language)}</span>
-          </button>
-        </li>
+        {const round = $derived(getRound(place))}
+        {const isListed = $derived(!round || round === open)}
+        {#if isListed || round?.first === place || entry.phase !== before?.phase}
+          <li class={{ phase: entry.phase !== before?.phase, in: entry.round !== null }}>
+            {#if entry.phase !== before?.phase}<span class="name">{getPhase(entry.phase, language)}</span>{/if}
+            {#if entry.left_out && round?.first === place}
+              <span class="round"
+                >{fill(texts.page.left_out, { number: whole.format(entry.left_out) })}</span
+              >
+            {/if}
+            {#if round?.first === place}
+              <!-- a round is one line; it leads to the chamber after it -->
+              <button class="fold" aria-expanded={round === open} onclick={() => choose(round.last)}>
+                <span class="number" aria-hidden="true">{round === open ? '−' : '+'}</span><span
+                  class="title">{texts.page.round} {entry.round}</span
+                >
+                {#if round.size !== null}
+                  <span class="total"
+                    >{fill(texts.page.round_size, { size: whole.format(round.size) })}</span
+                  >
+                {/if}
+              </button>
+            {/if}
+            {#if isListed}
+              <button onclick={() => choose(place)} aria-current={place === at ? 'step' : undefined}>
+                <span class="number">{place + 1}</span><span class="title"
+                  >{getStepTitle(entry.text, language)}</span
+                >
+                <span class="provision">{cite(entry.provision ?? '', language)}</span>
+              </button>
+            {/if}
+          </li>
+        {/if}
       {/each}
     </ol>
   </section>
@@ -384,8 +430,7 @@
             group={getLook}
             isTwoTone={isTwoTone && shown !== 'party' && picture.isLast}
             isFaint={shown === 'together' && picture.isLast}
-            {picked}
-            can={isKnown}
+            picked={chosen}
             pick={hasSeats
               ? (seat) => {
                   picked = seat;
@@ -531,7 +576,8 @@
       />
     {:else if side === 'seat'}
       <SeatFacts
-        pick={picked}
+        pick={chosen}
+        isKnown={!chosen || isKnown(chosen)}
         {outcome}
         name={texts.page.final}
         slug={election.slug}

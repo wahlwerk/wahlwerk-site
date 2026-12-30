@@ -169,6 +169,9 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   from the start, and the one that is chosen stays chosen from step to step.
 - **A step is chosen** by a click, with the arrow keys in the list, or with Back and Next. The
   address follows (`#step-8`), so a step can be sent to someone.
+- **The rounds of a loop are folded.** Each round is one line with its number and the size it
+  shares out, and only the round of the chosen step lists its steps. A click on a round goes to
+  its last step.
 - **What the chosen step has set is marked** in the list and in the table with the same
   ground, and is bold in the list. It can be read without seeing the colour, because the text
   on the right says it as well.
@@ -180,8 +183,12 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 - **A value that is not known yet is a dash**, never a 0.
 - **The chamber fills with the steps.** A seat is filled in the colour of its party once it is won
   or given from a list. A ring in that colour is owed to the party by its votes and not filled
-  yet, a grey ring is still open. Overhang that is not levelled yet stands beyond the size of the
-  chamber. A seat won in a Wahlkreis can be chosen from the step on in which it is won.
+  yet, a grey ring is still open. A seat that a larger chamber adds is open from the step that
+  adds it until it is shared out, under every law; the page reads this from the size and the
+  seats owed, not from the kind of step. Overhang that is not levelled yet stands beyond the size
+  of the chamber. Every seat can be chosen at every step. Of a seat won in a Wahlkreis all is
+  shown from the step on in which it is won; of any other seat the page says, until the end, that
+  only its party is known, or that it is given to no party yet.
 - **Only seats move.** When the same seats get another place (another majority, seating plan or
   law), they go there in one movement of 0.42 s, by the clock. A pointer that is pressed ends it,
   and so does a page that draws fewer than 24 pictures in a second. With `prefers-reduced-motion`
@@ -214,6 +221,9 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
   relative win, by close wins (a lead under 5 points) and by overhang. The groups are filled, hollow
   and pale in the colours of the parties, or have three colours of their own (`seat-first`,
   `seat-second`, `seat-third`). The key names each group, and its seats are counted.
+- **By majority, the parties keep their colours.** The seats of the minority are smaller (0.7) and
+  greyer, and those of the majority stand on one ground with a shadow, a little off the paper in
+  both themes. Size and ground say it without the colour.
 - **A majority is half, 3/5, 2/3 or a number that is typed in.** The parties put together sit on the
   left in every plan, and a line crosses the chamber behind the last seat that is needed. It runs through the gaps and is thinner
   than they are, so of every seat it is plain on which side it is. With no

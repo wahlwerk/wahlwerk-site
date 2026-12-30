@@ -24,7 +24,8 @@
     group?: (pick: Pick, all: number) => Group;
     /** Whether the groups have colours of their own in place of those of the parties. */
     isTwoTone?: boolean;
-    /** Whether the second group only steps back. */
+    /** Whether the second group only steps back: its seats are smaller and greyer, and the first
+     *  group stands on a ground of its own. */
     isFaint?: boolean;
     picked?: Pick | null;
     /** Whether something is known of a seat, so that it can be chosen. */
@@ -34,6 +35,30 @@
   } = $props();
 
   let box = $state<HTMLElement>();
+
+  /** How far the ground of a group reaches around a seat, in radii of the seat. Two seats stand
+   *  2.5 radii apart, so the grounds of neighbours meet and make one shape. */
+  const REACH = 1.6;
+
+  /** One shape under some seats of the drawing. It replaces the one before. */
+  function layGround(seats: SVGCircleElement[]): void {
+    box?.querySelector('path.ground')?.remove();
+    const first = box?.querySelector('g[id^="party-"]');
+    if (!seats.length || !first) return;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('class', 'ground');
+    path.setAttribute(
+      'd',
+      seats
+        .map((seat) => {
+          const [x, y] = [seat.cx.baseVal.value, seat.cy.baseVal.value];
+          const reach = seat.r.baseVal.value * REACH;
+          return `M${x - reach},${y}a${reach},${reach} 0 1,0 ${2 * reach},0a${reach},${reach} 0 1,0 ${-2 * reach},0`;
+        })
+        .join('')
+    );
+    first.before(path);
+  }
 
   /** Every seat of the drawing in its order, with its party and its number in it. */
   function getSeats(): { circle: SVGCircleElement; party: string | null; number: number; all: number }[] {
@@ -67,10 +92,14 @@
     // the gap between two seats is half as wide as a seat's radius, and the line lies in it
     const radius = box?.querySelector('circle')?.r.baseVal.value;
     if (radius) box?.style.setProperty('--line-width', `${Math.min(3, Math.max(1.2, 0.2 * radius))}px`);
-    for (const { circle, party, number, all } of getSeats()) {
+    const front: SVGCircleElement[] = [];
+    const seats = getSeats();
+    for (const { circle, party, number, all } of seats) {
       const its = group({ party, number }, all);
+      if (its === 'first') front.push(circle);
       circle.classList.toggle('hollow', !isTwoTone && its === 'second' && !isFaint);
-      circle.classList.toggle('pale', !isTwoTone && (its === 'third' || (its === 'second' && isFaint)));
+      circle.classList.toggle('pale', !isTwoTone && its === 'third');
+      circle.classList.toggle('back', its === 'second' && isFaint);
       circle.classList.toggle('toned', isTwoTone);
       circle.classList.toggle('open', can({ party, number }));
       circle.style.setProperty(
@@ -81,6 +110,8 @@
       circle.classList.toggle('picked', isPicked);
       if (isPicked) circle.parentElement?.append(circle); // over its neighbours
     }
+    // a ground only tells apart where some seats stand on it and others do not
+    layGround(isFaint && front.length < seats.length ? front : []);
   });
 
   /** The seat under the mouse, or the next one where a finger is wider than a seat. Beside the
@@ -191,6 +222,20 @@
   }
   .chamber :global(circle.pale) {
     opacity: 0.2;
+  }
+  /* a seat that steps back keeps the colour of its party, greyer, and is smaller */
+  .chamber :global(circle.back) {
+    fill: color-mix(in srgb, var(--own) 45%, var(--control)) !important;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.7);
+  }
+  /* what the others stand on: one shape, lifted off the page by its shadow */
+  .chamber :global(path.ground) {
+    /* a little off the paper in both themes: darker on light, lighter on dark */
+    fill: color-mix(in srgb, var(--surface) 90%, var(--ink));
+    filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--ink) 40%, transparent));
+    pointer-events: none;
   }
   .chamber :global(circle.picked) {
     opacity: 1;

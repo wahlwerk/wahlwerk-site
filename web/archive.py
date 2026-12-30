@@ -65,7 +65,8 @@ def take_stock(
     laws : Iterable of Law
         The laws of the engine.
     names_short : Mapping of str to str
-        The short name of each law an election is held under, by its id.
+        The short name of each law the site offers to try, by its id. A law that is on record
+        only goes by its title.
     slugs : Mapping of (str, date) to str
         The address of each election the site works out, by body and day.
 
@@ -81,6 +82,7 @@ def take_stock(
         works out, or a term, has no votes in the archive.
     """
     laws = [law for law in laws if law.matter == ELECTION and law.based_on is None]
+    names = {law.id: names_short[law.id] if law.id in names_short else law.title for law in laws}
     elections: dict[tuple[str, date], dict[str, Any]] = {}
     for folder, record in read_records(archive, "elections", "election.toml"):
         body, day = record["body"], record["date"]
@@ -91,7 +93,7 @@ def take_stock(
             "day": day.isoformat(),
             # its page, where the site works out its seats and they equal the published ones
             "slug": slug,
-            "law": law and {"id": law.id, "short": names_short[law.id]},
+            "law": law and {"id": law.id, "short": names[law.id]},
             "source": {key: record["source"][key] for key in ("publisher", "url")},
             "published": slug is not None or (folder / "official").is_dir(),
             "members": False,
@@ -125,7 +127,7 @@ def take_stock(
         "laws": [
             {
                 "id": law.id,
-                "short": names_short[law.id],
+                "short": names[law.id],
                 "body": law.body,
                 "from": law.in_force_from and law.in_force_from.isoformat(),
                 "until": law.in_force_until and law.in_force_until.isoformat(),
