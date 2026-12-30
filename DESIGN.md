@@ -14,7 +14,13 @@ chamber is a drawing, and behind it a table fills with numbers as the steps go b
 is quiet: paper, ink, thin lines.
 
 - The chamber is seen first. Its parties are the only strong colours on a page.
-- Ochre means the law, and nothing else: a provision, and what the chosen step has just set.
+- Gold means the law, and nothing else: a provision, and what the chosen step has just set.
+- **No brown.** A dark yellow turns brown when it leans to orange, and a brown beside a law reads
+  as the brown of the uniforms of the SA. The dark tone of the law is therefore a gold on the
+  yellow side (hue 48), and no colour of the site is an orange brown.
+- **A mark is a lighter fill in a darker outline of the same colour**, such as the squares of the
+  rules of a law: gold inside, dark gold around. The outline carries the contrast, the fill the
+  colour.
 - Everything else is ink on paper, stronger or fainter.
 
 ### What stays and what goes
@@ -26,7 +32,7 @@ is quiet: paper, ink, thin lines.
 | One gold accent `#b8860b` | Darker, `#7d5806` on light paper | As text the old one had a contrast of 3.0 to 1 on the paper. 4.5 is needed. |
 | Faint labels `#a7a49b` | Darker, `#6e6b64` | They had 2.3 to 1 on the paper. The engine draws with the new ink already. |
 | Laws and lists at 11 to 14 px | Steps of a law at 16 px, provisions at 15, nothing under 14 | The laws are what the site explains. They were too small to read. |
-| Gold for eyebrows, badges, focus and links as well | Ochre for the law only | A colour that means five things means nothing. |
+| Gold for eyebrows, badges, focus and links as well | Gold for the law only | A colour that means five things means nothing. |
 | Headings in Literata, text in Plex Sans, labels in Plex Mono | Source Sans 3 for every word (decided by the maintainer on 2026-12-30) | One face. What is more important is larger or heavier, never in another family. |
 | A centred opening with statistics, then a row of cards with an icon | A real election on the first screen | The cards could stand on any site. The election could not. |
 | Cards that lift with a shadow under the pointer | No card, no shadow | Nothing moves that was not asked to. |
@@ -40,7 +46,7 @@ They live in one file, `web/src/lib/tokens.ts`. No component writes a colour, a 
 
 ### Colours
 
-Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre ground.
+Contrast is calculated after WCAG 2, on the paper, on a surface and on the gold ground.
 
 | Token | Light | Dark | For | Contrast light | Contrast dark |
 | --- | --- | --- | --- | --- | --- |
@@ -49,7 +55,8 @@ Contrast is calculated after WCAG 2, on the paper, on a surface and on the ochre
 | `ink` | `#1d1f24` | `#e9e7e1` | Text, headings, numbers, the focus ring | 15.1, 16.5, 13.4 | 14.6, 13.3, 10.2 |
 | `muted` | `#5d606a` | `#a3a5ad` | Second level: captions, column heads, navigation | 5.8, 6.3, 5.1 | 7.4, 6.7, 5.1 |
 | `faint` | `#6e6b64` | `#90929a` | A value that does not count or is not known yet | 4.9, 5.3, never | 5.8, 5.3, never |
-| `law` | `#7d5806` | `#e0b54a` | A provision | 5.9, 6.4, 5.2 | 9.4, 8.5, 6.6 |
+| `law` | `#735c00` | `#e0b54a` | A provision, and the outline of a mark of the law | 5.9, 6.4, 5.2 | 9.4, 8.5, 6.6 |
+| `law-fill` | `#f0cf66` | `#6b571c` | The fill of a mark of the law, always inside an outline in `law` (4.2 and 3.6 against it) | | |
 | `law-soft` | `#f3e7c4` | `#3a3222` | The ground of the chosen step and of what it has set | | |
 | `stop` | `#a3261c` | `#f08a7c` | A step or a law that cannot be run, a number that does not fit; always with words | 6.8, 7.4, 6.0 | 7.4, 6.8, 5.2 |
 | `gain` | `#0b6b5e` | `#5ccbb6` | A number that is more than in the published result; always with its sign | 5.9, 6.4, never | 9.2, 8.4, never |
@@ -152,7 +159,7 @@ chosen is left, the picture is in the middle, and right is only what the chosen 
 - The main page uses the same picture. The page of a law is a table, one column per version.
 - **The page of the archive** has its switches on top, then a timeline, then the same elections as a
   table. A row of the timeline is a parliament: a filled dot is an election whose seats are worked out,
-  a ring one with its votes only, the ochre bar under the line the law in force, a short line above a
+  a ring one with its votes only, the gold bar under the line the law in force, a short line above a
   vote in the chamber. In the table a dot says on record and a dash not on record. An election that is
   pointed at in one of the two is marked in the other.
 - A concept page has the same frame: its settings left, its drawing in the middle.

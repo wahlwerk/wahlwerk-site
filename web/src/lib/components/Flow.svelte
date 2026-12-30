@@ -283,8 +283,9 @@
   .marks i {
     width: 9px;
     height: 9px;
+    /* a mark is a lighter fill in a darker outline of the same colour */
     border: 1.5px solid var(--law);
-    background: var(--law);
+    background: var(--law-fill);
     border-radius: 2px;
   }
   .marks .off {

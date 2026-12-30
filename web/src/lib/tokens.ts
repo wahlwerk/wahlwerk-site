@@ -10,7 +10,10 @@ export const COLORS = {
   ink: ['#1d1f24', '#e9e7e1'],
   muted: ['#5d606a', '#a3a5ad'],
   faint: ['#6e6b64', '#90929a'],
-  law: ['#7d5806', '#e0b54a'],
+  // a dark gold on the yellow side; never an orange brown
+  law: ['#735c00', '#e0b54a'],
+  // what a mark of the law is filled with, inside an outline in `law`
+  'law-fill': ['#f0cf66', '#6b571c'],
   'law-soft': ['#f3e7c4', '#3a3222'],
   stop: ['#a3261c', '#f08a7c'],
   // more and less than before; told apart by those who do not see red and green as well
