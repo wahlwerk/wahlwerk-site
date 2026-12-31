@@ -98,6 +98,18 @@
       "rest": "from a list, or votes not published",
       "winners": "the winners of the Wahlkreise"
     },
+    "wahlkreis.stimme": {
+      "votes": "votes",
+      "won": "Wahlkreise won",
+      "share": "Share of the votes / %",
+      "of_units": "of these won in Wahlkreise",
+      "district": "Everyone in this Wahlkreis",
+      "failed": "The votes of this Wahlkreis could not be loaded.",
+      "origin": "Wahlkreis or list",
+      "origin_first": "won in a Wahlkreis",
+      "rest": "from a list, or votes not published",
+      "winners": "the winners of the Wahlkreise"
+    },
     "constituency": {
       "votes": "votes",
       "won": "constituencies won",
@@ -122,7 +134,8 @@
     "sachsen-anhalt": "Sachsen-Anhalt",
     "mecklenburg-vorpommern": "Mecklenburg-Vorpommern",
     "berlin": "Berlin",
-    "united-kingdom": "United Kingdom"
+    "united-kingdom": "United Kingdom",
+    "deutschland": "Germany"
   },
   "countries": {
     "de": "Germany",
@@ -249,7 +262,7 @@
         "number": "Parties that stood"
       }
     },
-    "ApplyThresholdPerPart": {
+    "ApplyThresholdPerPart.stadthaelfte": {
       "title": "Apply the threshold",
       "text": "To take part, a party needs a share of the <i lang=\"de\">Zweitstimmen</i> in one half of Berlin, or <i lang=\"de\">Wahlkreise</i> won.",
       "numbers": {
@@ -273,7 +286,7 @@
         "method": "Method"
       }
     },
-    "ApportionToLists": {
+    "ApportionToLists.bezirk": {
       "title": "Share out among the lists",
       "text": "A party with one list per <i lang=\"de\">Bezirk</i> divides its seats by its votes in each.",
       "numbers": {
@@ -405,6 +418,125 @@
     "ElectNobodyPerUnit": {
       "title": "Elect nobody directly",
       "text": "The seats of the units are switched off, so every seat comes from a list."
+    },
+    "SetChamberSizePerUnit": {
+      "title": "Set the size",
+      "text": "The law gives each <i lang=\"de\">Land</i> a number of seats.",
+      "numbers": {
+        "size": "Seats",
+        "parts": "Länder"
+      }
+    },
+    "ApportionSeatsToUnits": {
+      "title": "Seats for each Land",
+      "text": "The seats are shared out among the <i lang=\"de\">Länder</i> by the number of Germans who live in each.",
+      "numbers": {
+        "method": "Method",
+        "parts": "Länder"
+      }
+    },
+    "ApportionSeatsPerUnit": {
+      "title": "Share out the seats in each Land",
+      "text": "In each <i lang=\"de\">Land</i> the parties get the seats their votes there are worth.",
+      "numbers": {
+        "method": "Method"
+      }
+    },
+    "ApplyThresholdPerUnit": {
+      "title": "Apply the threshold",
+      "text": "To take part in a <i lang=\"de\">Land</i>, a party needs a share of the valid votes there, or <i lang=\"de\">Wahlkreise</i> won there.",
+      "numbers": {
+        "share": "Share needed / %",
+        "number_unit_seats": "Or Wahlkreise won in the Land, at least"
+      }
+    },
+    "SetLeastSeatsPerList": {
+      "title": "What each party is sure of",
+      "text": "A list is sure of the seats it got in its <i lang=\"de\">Land</i>, or of the <i lang=\"de\">Wahlkreise</i> won there where these are more. Together they are what the party gets at least.",
+      "numbers": {
+        "least": "Seats the parties are sure of"
+      }
+    },
+    "SetLeastSeatsPerList.mean": {
+      "title": "What each party is sure of",
+      "text": "A list is sure of the <i lang=\"de\">Wahlkreise</i> won in its <i lang=\"de\">Land</i>, or of the mean of these and its seats there, rounded up, where that is more. Together they are what the party gets at least.",
+      "numbers": {
+        "least": "Seats the parties are sure of"
+      }
+    },
+    "RaiseUntilLeastSeats": {
+      "title": "Raise the chamber",
+      "text": "The chamber grows seat by seat, until the division by the votes of the whole country gives every party what it is sure of.",
+      "numbers": {
+        "size": "Seats now",
+        "method": "Method"
+      }
+    },
+    "RaiseUntilLeastSeats.ignored": {
+      "title": "Raise the chamber",
+      "text": "The chamber grows seat by seat, until the division by the votes of the whole country gives every party what it is sure of. A few <i lang=\"de\">Wahlkreise</i> won beyond that are left out of the count.",
+      "numbers": {
+        "size": "Seats now",
+        "number_ignored": "Wahlkreise left out, at most",
+        "method": "Method"
+      }
+    },
+    "CoverUnitSeatsPerList": {
+      "title": "Seat the winners that are covered",
+      "text": "The winner of a <i lang=\"de\">Wahlkreis</i> gets a seat only if the list of the party in that <i lang=\"de\">Land</i> has a seat for it. The winners with the smallest share of the votes go without.",
+      "numbers": {
+        "units": "Winners with a seat",
+        "unseated": "Winners without a seat"
+      }
+    },
+    "SumVotes.party.wahlgebiet": {
+      "title": "Count the second votes",
+      "text": "The <i lang=\"de\">Zweitstimmen</i> are added up in the western and in the eastern part of the country.",
+      "numbers": {
+        "parts": "Parts"
+      }
+    },
+    "SumVotes.party.land.each": {
+      "title": "Count the second votes",
+      "text": "The <i lang=\"de\">Zweitstimmen</i> are added up in each <i lang=\"de\">Land</i>.",
+      "numbers": {
+        "parts": "Länder"
+      }
+    },
+    "SumVotes.option.wahlkreis.stimme": {
+      "title": "Count the votes",
+      "text": "Every voter has one vote. It is added up for the candidates in each <i lang=\"de\">Wahlkreis</i>.",
+      "numbers": {
+        "units": "Wahlkreise"
+      }
+    },
+    "SumVotes.party.land.stimme": {
+      "title": "Count the votes for the parties",
+      "text": "The same votes are added up for the parties in the whole <i lang=\"de\">Land</i>."
+    },
+    "SumVotes.party.land.stimme.each": {
+      "title": "Count the votes for the parties",
+      "text": "The same votes are added up for the parties in each <i lang=\"de\">Land</i>.",
+      "numbers": {
+        "parts": "Länder"
+      }
+    },
+    "ApplyThresholdPerPart.wahlgebiet": {
+      "title": "Apply the threshold",
+      "text": "To take part, a party needs a share of the <i lang=\"de\">Zweitstimmen</i> in the western or in the eastern part of the country, or <i lang=\"de\">Wahlkreise</i> won.",
+      "numbers": {
+        "share": "Share needed / %",
+        "number_unit_seats": "Or Wahlkreise won, at least",
+        "passed": "Parties that take part",
+        "number": "Parties that stood"
+      }
+    },
+    "ApportionToLists.land": {
+      "title": "Share out among the lists",
+      "text": "A party with one list per <i lang=\"de\">Land</i> divides its seats by its votes in each.",
+      "numbers": {
+        "method": "Method"
+      }
     }
   },
   "rules": {
@@ -414,10 +546,10 @@
     "SumCastVotesPerUnit": "Counts all second votes that were cast in each half of Berlin, invalid ones included.",
     "ElectOnePerUnit": "In each of the units the law names, gives the seat to the candidate with the most votes. Switched off, nobody is elected there, and all seats come from the lists.",
     "ApplyThreshold": "Decides which parties take part. Switched off, every party with a vote takes part.",
-    "ApplyThresholdPerPart": "Decides which parties take part. The share is enough in one half of Berlin. Switched off, every party with a vote takes part.",
+    "ApplyThresholdPerPart": "Decides which parties take part. The share is enough in one part of the area. Switched off, every party with a vote takes part.",
     "SetSeatsToApportion": "Takes off the seats won by those who take no part in the division. The rest is shared out.",
     "ApportionSeats": "Turns the votes of each party into whole seats.",
-    "ApportionToLists": "Divides the seats of a party among its lists in the Bezirke.",
+    "ApportionToLists": "Divides the seats of a party among its lists.",
     "DeductUnitSeats": "Takes the Wahlkreise won off the seats a party is owed. What it won beyond them is its overhang.",
     "DeductUnitSeatsPerList": "Takes the Wahlkreise won off the seats of each list. What was won beyond them is overhang.",
     "SetCaucusSizeFromAllVotes": "Works out how many members a Fraktion needs. The law uses it to say how much overhang may stay.",
@@ -428,7 +560,14 @@
     "RaiseListsByVotesLeft": "Gives the seats a party gains to its lists, by the votes left after its Wahlkreise.",
     "RaiseListsFromUnitSeats": "Divides the seats of a party among its lists again, with their Wahlkreise as the least number.",
     "FormChamber": "Puts the winners of the units together and, where the law has lists, the seats from the lists.",
-    "SetChamberSizeByUnits": "Gives the chamber one seat for each unit the law names."
+    "SetChamberSizeByUnits": "Gives the chamber one seat for each unit the law names.",
+    "SetChamberSizePerUnit": "The seats the law gives each part of the country before overhang is looked at.",
+    "ApportionSeatsToUnits": "Shares out the seats of the chamber among the parts of the country, by a count the vote brings with it.",
+    "ApportionSeatsPerUnit": "Turns the votes of each party into whole seats, in each part of the country by itself.",
+    "ApplyThresholdPerUnit": "Decides which parties take part, in each part of the country by itself.",
+    "SetLeastSeatsPerList": "Says what each list and each party is sure of after a first division.",
+    "RaiseUntilLeastSeats": "Raises the chamber until every party has what it is sure of.",
+    "CoverUnitSeatsPerList": "Gives a winner a seat only where the list of the party has one for it. Such a law knows no overhang."
   },
   "settings": {
     "seats": "Seats",
@@ -440,7 +579,9 @@
     "number_rounds_full": "Full rounds",
     "factor": "Seats added per seat of overhang",
     "limit": "Levelling seats allowed per seat of overhang",
-    "has_odd_size": "The number of seats is made odd"
+    "has_odd_size": "The number of seats is made odd",
+    "number_ignored": "Wahlkreise beyond the seats by votes that are left out",
+    "takes_mean": "A list is sure of the mean only"
   },
   "methods": {
     "largest_remainder": "Hare/Niemeyer",
@@ -482,7 +623,14 @@
     "seats_list": "the seats from the lists",
     "overhang": "the overhang",
     "size_caucus": "the size of a Fraktion",
-    "chamber": "the chamber"
+    "chamber": "the chamber",
+    "seats_least": "the seats each party is sure of",
+    "size_per_unit": "the seats of each part of the country",
+    "stimme per land and eligible party": "the parties that take part, with their votes per Land",
+    "stimme per land and party": "the votes per Land",
+    "stimme per wahlkreis and option": "the votes per Wahlkreis",
+    "winners_without_seat": "the winners without a seat",
+    "zweitstimme per wahlgebiet and party": "the second votes per part of the country"
   },
   "change": {
     "off": "Switch off",
@@ -695,7 +843,8 @@
       "berlin": "Electoral law of Berlin",
       "sachsen-anhalt": "Electoral law of Sachsen-Anhalt",
       "mecklenburg-vorpommern": "Electoral law of Mecklenburg-Vorpommern",
-      "united-kingdom": "Electoral law of the United Kingdom"
+      "united-kingdom": "Electoral law of the United Kingdom",
+      "deutschland": "Federal electoral law"
     }
   },
   "look": {
@@ -748,6 +897,7 @@
     "vote": "The {used} counts as the {asked}.",
     "unit": "A {used} counts as a {asked}.",
     "whole": "The whole area counts as one {asked}, so every party has one list for it.",
+    "lists": "The area is one {asked}, so the one list of a party is its list for it.",
     "size": "The law gives the chamber {asked} seats. Parties below the threshold and independents won {used}, so it begins with these.",
     "invalid": "Invalid votes are not on record, so none are counted.",
     "names": {
@@ -758,7 +908,9 @@
       "constituency": "constituency",
       "bezirk": "Bezirk",
       "stadthaelfte": "half of the city",
-      "land": "Land"
+      "land": "Land",
+      "stimme": "only vote",
+      "wahlgebiet": "part of the country"
     }
   },
   "archive": {

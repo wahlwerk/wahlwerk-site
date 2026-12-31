@@ -1710,7 +1710,7 @@
    "lists": null
   },
   {
-   "text": "ApportionToLists",
+   "text": "ApportionToLists.bezirk",
    "kind": "ApportionToLists",
    "phase": "allocate",
    "provision": "Sec. 17 (3)",

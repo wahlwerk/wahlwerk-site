@@ -163,10 +163,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "2025-02-23",
-   "slug": null,
+   "slug": "deutschland-2025",
    "law": {
     "id": "de.bund.bwahlg.2024",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 2024"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -185,8 +185,11 @@
   {
    "body": "de.bund.bundestag",
    "day": "2024-02-11",
-   "slug": null,
-   "law": null,
+   "slug": "deutschland-2024",
+   "law": {
+    "id": "de.bund.bwahlg.2020",
+    "short": "BWahlG 2020"
+   },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
     "url": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
@@ -198,10 +201,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "2021-09-26",
-   "slug": null,
+   "slug": "deutschland-2021",
    "law": {
     "id": "de.bund.bwahlg.2020",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 2020"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -220,10 +223,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "2017-09-24",
-   "slug": null,
+   "slug": "deutschland-2017",
    "law": {
     "id": "de.bund.bwahlg.2013",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 2013"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -242,10 +245,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "2013-09-22",
-   "slug": null,
+   "slug": "deutschland-2013",
    "law": {
     "id": "de.bund.bwahlg.2013",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 2013"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -264,10 +267,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "2009-09-27",
-   "slug": null,
+   "slug": "deutschland-2009",
    "law": {
     "id": "de.bund.bwahlg.2008",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 2008"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -286,10 +289,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "2005-09-18",
-   "slug": null,
+   "slug": "deutschland-2005",
    "law": {
     "id": "de.bund.bwahlg.1998",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1998"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -308,10 +311,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "2002-09-22",
-   "slug": null,
+   "slug": "deutschland-2002",
    "law": {
     "id": "de.bund.bwahlg.1998",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1998"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -330,10 +333,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1998-09-27",
-   "slug": null,
+   "slug": "deutschland-1998",
    "law": {
     "id": "de.bund.bwahlg.1993",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1993"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -352,10 +355,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1994-10-16",
-   "slug": null,
+   "slug": "deutschland-1994",
    "law": {
     "id": "de.bund.bwahlg.1993",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1993"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -374,10 +377,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1990-12-02",
-   "slug": null,
+   "slug": "deutschland-1990",
    "law": {
     "id": "de.bund.bwahlg.1990",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1990"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -396,10 +399,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1987-01-25",
-   "slug": null,
+   "slug": "deutschland-1987",
    "law": {
     "id": "de.bund.bwahlg.1985",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1985"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -418,10 +421,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1983-03-06",
-   "slug": null,
+   "slug": "deutschland-1983",
    "law": {
     "id": "de.bund.bwahlg.1964",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1964"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -440,10 +443,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1980-10-05",
-   "slug": null,
+   "slug": "deutschland-1980",
    "law": {
     "id": "de.bund.bwahlg.1964",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1964"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -467,10 +470,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1976-10-03",
-   "slug": null,
+   "slug": "deutschland-1976",
    "law": {
     "id": "de.bund.bwahlg.1964",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1964"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -489,10 +492,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1972-11-19",
-   "slug": null,
+   "slug": "deutschland-1972",
    "law": {
     "id": "de.bund.bwahlg.1964",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1964"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -516,10 +519,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1969-09-28",
-   "slug": null,
+   "slug": "deutschland-1969",
    "law": {
     "id": "de.bund.bwahlg.1964",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1964"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -543,10 +546,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1965-09-19",
-   "slug": null,
+   "slug": "deutschland-1965",
    "law": {
     "id": "de.bund.bwahlg.1964",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1964"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -570,10 +573,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1961-09-17",
-   "slug": null,
+   "slug": "deutschland-1961",
    "law": {
     "id": "de.bund.bwahlg.1956",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1956"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -597,10 +600,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1957-09-15",
-   "slug": null,
+   "slug": "deutschland-1957",
    "law": {
     "id": "de.bund.bwahlg.1956",
-    "short": "Bundeswahlgesetz"
+    "short": "BWahlG 1956"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -619,10 +622,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1953-09-06",
-   "slug": null,
+   "slug": "deutschland-1953",
    "law": {
     "id": "de.bund.wahlg.1953",
-    "short": "Wahlgesetz zum zweiten Bundestag und zur Bundesversammlung"
+    "short": "WahlG 1953"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -641,10 +644,10 @@
   {
    "body": "de.bund.bundestag",
    "day": "1949-08-14",
-   "slug": null,
+   "slug": "deutschland-1949",
    "law": {
     "id": "de.bund.wahlg.1949",
-    "short": "Wahlgesetz zum ersten Bundestag und zur ersten Bundesversammlung der Bundesrepublik Deutschland"
+    "short": "WahlG 1949"
    },
    "source": {
     "publisher": "Die Bundeswahlleiterin",
@@ -962,84 +965,84 @@
   },
   {
    "id": "de.bund.wahlg.1949",
-   "short": "Wahlgesetz zum ersten Bundestag und zur ersten Bundesversammlung der Bundesrepublik Deutschland",
+   "short": "WahlG 1949",
    "body": "de.bund.bundestag",
    "from": "1949-08-05",
    "until": "1953-07-10"
   },
   {
    "id": "de.bund.wahlg.1953",
-   "short": "Wahlgesetz zum zweiten Bundestag und zur Bundesversammlung",
+   "short": "WahlG 1953",
    "body": "de.bund.bundestag",
    "from": "1953-07-11",
    "until": "1956-05-22"
   },
   {
    "id": "de.bund.bwahlg.1956",
-   "short": "Bundeswahlgesetz",
+   "short": "BWahlG 1956",
    "body": "de.bund.bundestag",
    "from": "1957-01-01",
    "until": "1964-02-21"
   },
   {
    "id": "de.bund.bwahlg.1964",
-   "short": "Bundeswahlgesetz",
+   "short": "BWahlG 1964",
    "body": "de.bund.bundestag",
    "from": "1964-02-22",
    "until": "1985-03-15"
   },
   {
    "id": "de.bund.bwahlg.1985",
-   "short": "Bundeswahlgesetz",
+   "short": "BWahlG 1985",
    "body": "de.bund.bundestag",
    "from": "1985-03-16",
    "until": "1990-09-01"
   },
   {
    "id": "de.bund.bwahlg.1990",
-   "short": "Bundeswahlgesetz",
+   "short": "BWahlG 1990",
    "body": "de.bund.bundestag",
    "from": "1990-10-11",
    "until": "1993-07-27"
   },
   {
    "id": "de.bund.bwahlg.1993",
-   "short": "Bundeswahlgesetz",
+   "short": "BWahlG 1993",
    "body": "de.bund.bundestag",
    "from": "1993-07-28",
    "until": "1998-10-25"
   },
   {
    "id": "de.bund.bwahlg.1998",
-   "short": "Bundeswahlgesetz",
+   "short": "BWahlG 1998",
    "body": "de.bund.bundestag",
    "from": "1998-10-26",
    "until": "2008-03-20"
   },
   {
    "id": "de.bund.bwahlg.2008",
-   "short": "Bundeswahlgesetz",
+   "short": "BWahlG 2008",
    "body": "de.bund.bundestag",
    "from": "2008-03-21",
    "until": "2011-12-02"
   },
   {
    "id": "de.bund.bwahlg.2013",
-   "short": "Bundeswahlgesetz",
+   "short": "BWahlG 2013",
    "body": "de.bund.bundestag",
    "from": "2013-05-09",
    "until": "2020-11-18"
   },
   {
    "id": "de.bund.bwahlg.2020",
-   "short": "Bundeswahlgesetz",
+   "short": "BWahlG 2020",
    "body": "de.bund.bundestag",
    "from": "2020-11-19",
    "until": "2023-06-13"
   },
   {
    "id": "de.bund.bwahlg.2024",
-   "short": "Bundeswahlgesetz",
+   "short": "BWahlG 2024",
    "body": "de.bund.bundestag",
    "from": "2024-07-30",
    "until": null

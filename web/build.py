@@ -20,12 +20,11 @@ from pathlib import Path
 from typing import Any, cast
 
 import wahlwerk
-from wahlwerk import LawRegistry
+from wahlwerk import Law, LawRegistry
 from wahlwerk.facts import Fact
 from wahlwerk.io import get_folder, read_bundle, read_winners
 from wahlwerk.io.files import read_toml
 from wahlwerk.rules import (
-    ELECTION,
     MANDATES_UNIT,
     get_ballot,
     get_election_inputs,
@@ -38,6 +37,7 @@ sys.path[:0] = [str(WEB), str(WEB / "python")]
 
 import workbench  # noqa: E402 -- it lies beside the site, not in a package
 
+import archive  # noqa: E402
 from archive import take_stock  # noqa: E402
 from official import get_official  # noqa: E402
 from outlines import get_map  # noqa: E402
@@ -69,7 +69,34 @@ SAXONY_ANHALT, MECKLENBURG, BERLIN = (
     ("berlin", "de.be.abgeordnetenhaus"),
 )
 UNITED_KINGDOM = ("united-kingdom", "uk.union.commons")
+GERMANY = ("deutschland", "de.bund.bundestag")
+# every election to the Bundestag, the latest first; 2024 is that of 2021 after its repeat
+DAYS_GERMANY = (
+    date(2025, 2, 23),
+    date(2024, 2, 11),
+    date(2021, 9, 26),
+    date(2017, 9, 24),
+    date(2013, 9, 22),
+    date(2009, 9, 27),
+    date(2005, 9, 18),
+    date(2002, 9, 22),
+    date(1998, 9, 27),
+    date(1994, 10, 16),
+    date(1990, 12, 2),
+    date(1987, 1, 25),
+    date(1983, 3, 6),
+    date(1980, 10, 5),
+    date(1976, 10, 3),
+    date(1972, 11, 19),
+    date(1969, 9, 28),
+    date(1965, 9, 19),
+    date(1961, 9, 17),
+    date(1957, 9, 15),
+    date(1953, 9, 6),
+    date(1949, 8, 14),
+)
 SHOWN = (
+    *(Shown(*GERMANY, day) for day in DAYS_GERMANY),
     Shown(*SAXONY_ANHALT, date(2026, 9, 6)),
     Shown(*SAXONY_ANHALT, date(2021, 6, 6)),
     Shown(*MECKLENBURG, date(2026, 9, 20)),
@@ -329,17 +356,28 @@ def write_chambers(election: dict[str, Any]) -> None:
         (folder / f"{name}.svg").write_text(drawing, encoding="utf-8", newline="\n")
 
 
+def get_law(shown: Shown) -> Law:
+    """The law an election was held under."""
+    law = archive.get_law(REGISTRY, shown.body, shown.day)
+    if law is None:
+        raise ValueError(f"{shown.slug}: no law is on record for its day")
+    return law
+
+
 def build_election(
     shown: Shown, names: dict[str, str]
 ) -> tuple[dict[str, Any], dict[Fact, object]]:
     """Run one election and gather what its page shows, and the inputs it was run with."""
-    law = REGISTRY.get_in_force(shown.body, shown.day, matter=ELECTION)
+    law = get_law(shown)
     folder = ARCHIVE / "elections" / get_folder(shown.body) / shown.day.isoformat()
     bundle = read_bundle(folder)
     # every law is offered every input, so that a law of another body can be tried
     inputs: dict[Fact, object] = get_election_inputs(bundle, workbench.INPUTS)
     protocol = law.protocol
-    level = get_ballot(law.protocol).level_unit
+    ballot = get_ballot(law.protocol)
+    level = ballot.level_unit
+    # a paper with one vote has no second votes to speak of
+    kind = f"{level}.{ballot.section_unit}" if ballot.section_unit == workbench.ONE_VOTE else level
     if shown.has_winners:
         inputs[MANDATES_UNIT] = read_winners(folder, bundle.hierarchies["electoral"], level=level)
         protocol = leave_out_section(protocol, FIRST_VOTES)
@@ -361,7 +399,7 @@ def build_election(
         "source": {key: bundle.source[key] for key in ("publisher", "url", "licence")},
         "winners": "given" if shown.has_winners else "counted",
         # the kind of unit in which one person each is elected; the texts speak of it
-        "unit": level,
+        "unit": kind,
         "places": get_places(shown.body, shown.day) if has_lists else {},
         # as published, beside our own calculation
         "official": official,
@@ -408,6 +446,7 @@ def get_offered(
 # Laws
 # ------------------------------------------------------------------
 FAMILIES = {
+    "deutschland": tuple(name for name in workbench.LAWS if name.startswith("de.bund.")),
     "berlin": tuple(name for name in workbench.LAWS if name.startswith("de.be.")),
     "sachsen-anhalt": ("de.st.lwg.2021",),
     "mecklenburg-vorpommern": ("de.mv.lkwg.2011",),
@@ -550,7 +589,7 @@ def main() -> None:
         write_json(WEB / "src" / "data" / "elections" / f"{shown.slug}.json", election)
         write_chambers(election)
         if not shown.has_winners:
-            law = REGISTRY.get_in_force(shown.body, shown.day, matter=ELECTION)
+            law = get_law(shown)
             write_json(
                 WEB / "static" / "districts" / f"{shown.slug}.json",
                 workbench.get_districts(

@@ -98,6 +98,18 @@
       "rest": "von einer Liste, oder Stimmen nicht veröffentlicht",
       "winners": "die Gewinner der Wahlkreise"
     },
+    "wahlkreis.stimme": {
+      "votes": "Stimmen",
+      "won": "Wahlkreise gewonnen",
+      "share": "Anteil der Stimmen / %",
+      "of_units": "davon in Wahlkreisen gewonnen",
+      "district": "Alle in diesem Wahlkreis",
+      "failed": "Die Stimmen dieses Wahlkreises konnten nicht geladen werden.",
+      "origin": "Wahlkreis oder Liste",
+      "origin_first": "im Wahlkreis gewonnen",
+      "rest": "von einer Liste, oder Stimmen nicht veröffentlicht",
+      "winners": "die Gewinner der Wahlkreise"
+    },
     "constituency": {
       "votes": "Stimmen",
       "won": "Constituencies gewonnen",
@@ -122,7 +134,8 @@
     "sachsen-anhalt": "Sachsen-Anhalt",
     "mecklenburg-vorpommern": "Mecklenburg-Vorpommern",
     "berlin": "Berlin",
-    "united-kingdom": "Vereinigtes Königreich"
+    "united-kingdom": "Vereinigtes Königreich",
+    "deutschland": "Deutschland"
   },
   "countries": {
     "de": "Deutschland",
@@ -249,7 +262,7 @@
         "number": "Parteien auf dem Stimmzettel"
       }
     },
-    "ApplyThresholdPerPart": {
+    "ApplyThresholdPerPart.stadthaelfte": {
       "title": "Sperrklausel anwenden",
       "text": "Um teilzunehmen, braucht eine Partei einen Anteil der Zweitstimmen in einer Hälfte Berlins oder gewonnene Wahlkreise.",
       "numbers": {
@@ -273,7 +286,7 @@
         "method": "Verfahren"
       }
     },
-    "ApportionToLists": {
+    "ApportionToLists.bezirk": {
       "title": "Auf die Listen verteilen",
       "text": "Eine Partei mit Bezirkslisten teilt ihre Sitze nach ihren Stimmen in jedem Bezirk auf.",
       "numbers": {
@@ -405,6 +418,125 @@
     "ElectNobodyPerUnit": {
       "title": "Niemanden direkt wählen",
       "text": "Die Sitze der Gebiete sind ausgeschaltet, also kommt jeder Sitz aus einer Liste."
+    },
+    "SetChamberSizePerUnit": {
+      "title": "Größe festlegen",
+      "text": "Das Gesetz gibt jedem Land eine Zahl von Sitzen.",
+      "numbers": {
+        "size": "Sitze",
+        "parts": "Länder"
+      }
+    },
+    "ApportionSeatsToUnits": {
+      "title": "Sitze je Land",
+      "text": "Die Sitze werden nach der deutschen Bevölkerung auf die Länder verteilt.",
+      "numbers": {
+        "method": "Verfahren",
+        "parts": "Länder"
+      }
+    },
+    "ApportionSeatsPerUnit": {
+      "title": "Sitze in jedem Land verteilen",
+      "text": "In jedem Land erhalten die Parteien die Sitze, die ihren Stimmen dort entsprechen.",
+      "numbers": {
+        "method": "Verfahren"
+      }
+    },
+    "ApplyThresholdPerUnit": {
+      "title": "Sperrklausel anwenden",
+      "text": "Um in einem Land teilzunehmen, braucht eine Partei einen Anteil der gültigen Stimmen dort oder dort gewonnene Wahlkreise.",
+      "numbers": {
+        "share": "Nötiger Anteil / %",
+        "number_unit_seats": "Oder im Land gewonnene Wahlkreise, mindestens"
+      }
+    },
+    "SetLeastSeatsPerList": {
+      "title": "Was jeder Partei sicher ist",
+      "text": "Einer Liste sind die Sitze sicher, die sie in ihrem Land erhalten hat, oder die dort gewonnenen Wahlkreise, wenn das mehr sind. Zusammen ist das die Mindestzahl der Partei.",
+      "numbers": {
+        "least": "Sichere Sitze aller Parteien"
+      }
+    },
+    "SetLeastSeatsPerList.mean": {
+      "title": "Was jeder Partei sicher ist",
+      "text": "Einer Liste sind die in ihrem Land gewonnenen Wahlkreise sicher, oder der aufgerundete Mittelwert aus diesen und ihren Sitzen dort, wenn das mehr ist. Zusammen ist das die Mindestzahl der Partei.",
+      "numbers": {
+        "least": "Sichere Sitze aller Parteien"
+      }
+    },
+    "RaiseUntilLeastSeats": {
+      "title": "Parlament vergrößern",
+      "text": "Das Parlament wächst Sitz um Sitz, bis die Verteilung nach den Stimmen im ganzen Land jeder Partei gibt, was ihr sicher ist.",
+      "numbers": {
+        "size": "Sitze jetzt",
+        "method": "Verfahren"
+      }
+    },
+    "RaiseUntilLeastSeats.ignored": {
+      "title": "Parlament vergrößern",
+      "text": "Das Parlament wächst Sitz um Sitz, bis die Verteilung nach den Stimmen im ganzen Land jeder Partei gibt, was ihr sicher ist. Einige darüber hinaus gewonnene Wahlkreise bleiben dabei außer Betracht.",
+      "numbers": {
+        "size": "Sitze jetzt",
+        "number_ignored": "Wahlkreise außer Betracht, höchstens",
+        "method": "Verfahren"
+      }
+    },
+    "CoverUnitSeatsPerList": {
+      "title": "Gedeckte Wahlkreise vergeben",
+      "text": "Wer einen Wahlkreis gewinnt, erhält nur dann einen Sitz, wenn die Liste der Partei in diesem Land einen Sitz dafür hat. Leer gehen die mit dem kleinsten Stimmenanteil aus.",
+      "numbers": {
+        "units": "Gewinner mit Sitz",
+        "unseated": "Gewinner ohne Sitz"
+      }
+    },
+    "SumVotes.party.wahlgebiet": {
+      "title": "Zweitstimmen zählen",
+      "text": "Die Zweitstimmen werden im westlichen und im östlichen Teil des Landes zusammengezählt.",
+      "numbers": {
+        "parts": "Teile"
+      }
+    },
+    "SumVotes.party.land.each": {
+      "title": "Zweitstimmen zählen",
+      "text": "Die Zweitstimmen werden in jedem Land zusammengezählt.",
+      "numbers": {
+        "parts": "Länder"
+      }
+    },
+    "SumVotes.option.wahlkreis.stimme": {
+      "title": "Stimmen zählen",
+      "text": "Jede Person hat eine Stimme. Sie wird für die Kandidierenden in jedem Wahlkreis zusammengezählt.",
+      "numbers": {
+        "units": "Wahlkreise"
+      }
+    },
+    "SumVotes.party.land.stimme": {
+      "title": "Stimmen für die Parteien zählen",
+      "text": "Dieselben Stimmen werden für die Parteien im ganzen Land zusammengezählt."
+    },
+    "SumVotes.party.land.stimme.each": {
+      "title": "Stimmen für die Parteien zählen",
+      "text": "Dieselben Stimmen werden für die Parteien in jedem Land zusammengezählt.",
+      "numbers": {
+        "parts": "Länder"
+      }
+    },
+    "ApplyThresholdPerPart.wahlgebiet": {
+      "title": "Sperrklausel anwenden",
+      "text": "Um teilzunehmen, braucht eine Partei einen Anteil der Zweitstimmen im westlichen oder im östlichen Teil des Landes oder gewonnene Wahlkreise.",
+      "numbers": {
+        "share": "Nötiger Anteil / %",
+        "number_unit_seats": "Oder gewonnene Wahlkreise, mindestens",
+        "passed": "Parteien, die teilnehmen",
+        "number": "Parteien auf dem Stimmzettel"
+      }
+    },
+    "ApportionToLists.land": {
+      "title": "Auf die Listen verteilen",
+      "text": "Eine Partei mit Landeslisten teilt ihre Sitze nach ihren Stimmen in jedem Land auf.",
+      "numbers": {
+        "method": "Verfahren"
+      }
     }
   },
   "rules": {
@@ -414,10 +546,10 @@
     "SumCastVotesPerUnit": "Zählt alle abgegebenen Zweitstimmen je Stadthälfte, auch die ungültigen.",
     "ElectOnePerUnit": "Gibt in jedem Gebiet, das das Gesetz nennt, den Sitz an die Person mit den meisten Stimmen. Ausgeschaltet wird dort niemand gewählt, und alle Sitze kommen aus den Listen.",
     "ApplyThreshold": "Entscheidet, welche Parteien teilnehmen. Ausgeschaltet nimmt jede Partei mit einer Stimme teil.",
-    "ApplyThresholdPerPart": "Entscheidet, welche Parteien teilnehmen. Der Anteil genügt in einer Hälfte Berlins. Ausgeschaltet nimmt jede Partei mit einer Stimme teil.",
+    "ApplyThresholdPerPart": "Entscheidet, welche Parteien teilnehmen. Der Anteil genügt in einem Teil des Gebiets. Ausgeschaltet nimmt jede Partei mit einer Stimme teil.",
     "SetSeatsToApportion": "Zieht die Sitze ab, die jemand außerhalb der Verteilung gewonnen hat. Der Rest wird verteilt.",
     "ApportionSeats": "Macht aus den Stimmen jeder Partei ganze Sitze.",
-    "ApportionToLists": "Teilt die Sitze einer Partei auf ihre Listen in den Bezirken auf.",
+    "ApportionToLists": "Teilt die Sitze einer Partei auf ihre Listen auf.",
     "DeductUnitSeats": "Zieht die gewonnenen Wahlkreise von den Sitzen ab, die einer Partei zustehen. Was sie darüber hinaus gewonnen hat, ist ihr Überhang.",
     "DeductUnitSeatsPerList": "Zieht die gewonnenen Wahlkreise von den Sitzen jeder Liste ab. Was darüber hinaus gewonnen wurde, ist Überhang.",
     "SetCaucusSizeFromAllVotes": "Berechnet, wie viele Mitglieder eine Fraktion braucht. Das Gesetz misst daran, wie viel Überhang bleiben darf.",
@@ -428,7 +560,14 @@
     "RaiseListsByVotesLeft": "Gibt die Sitze, die eine Partei gewinnt, an ihre Listen, nach den Stimmen, die nach ihren Wahlkreisen übrig sind.",
     "RaiseListsFromUnitSeats": "Verteilt die Sitze einer Partei neu auf ihre Listen, mit deren Wahlkreisen als Mindestzahl.",
     "FormChamber": "Fügt die Gewinner der Gebiete zusammen und, wo das Gesetz Listen hat, die Sitze von den Listen.",
-    "SetChamberSizeByUnits": "Gibt dem Parlament einen Sitz für jedes Gebiet, das das Gesetz nennt."
+    "SetChamberSizeByUnits": "Gibt dem Parlament einen Sitz für jedes Gebiet, das das Gesetz nennt.",
+    "SetChamberSizePerUnit": "Die Sitze, die das Gesetz jedem Landesteil gibt, bevor es um Überhang geht.",
+    "ApportionSeatsToUnits": "Verteilt die Sitze des Parlaments auf die Landesteile, nach einer Zahl, die zur Wahl gehört.",
+    "ApportionSeatsPerUnit": "Macht aus den Stimmen jeder Partei ganze Sitze, in jedem Landesteil für sich.",
+    "ApplyThresholdPerUnit": "Entscheidet, welche Parteien teilnehmen, in jedem Landesteil für sich.",
+    "SetLeastSeatsPerList": "Legt fest, was jeder Liste und jeder Partei nach einer ersten Verteilung sicher ist.",
+    "RaiseUntilLeastSeats": "Vergrößert das Parlament, bis jede Partei hat, was ihr sicher ist.",
+    "CoverUnitSeatsPerList": "Gibt Gewinnern nur dort einen Sitz, wo die Liste der Partei einen dafür hat. Ein solches Gesetz kennt keinen Überhang."
   },
   "settings": {
     "seats": "Sitze",
@@ -440,7 +579,9 @@
     "number_rounds_full": "Volle Runden",
     "factor": "Neue Sitze je Sitz Überhang",
     "limit": "Erlaubte Ausgleichssitze je Sitz Überhang",
-    "has_odd_size": "Die Zahl der Sitze wird ungerade gemacht"
+    "has_odd_size": "Die Zahl der Sitze wird ungerade gemacht",
+    "number_ignored": "Wahlkreise über die Sitze nach Stimmen hinaus, die außer Betracht bleiben",
+    "takes_mean": "Einer Liste ist nur der Mittelwert sicher"
   },
   "methods": {
     "largest_remainder": "Hare/Niemeyer",
@@ -482,7 +623,14 @@
     "seats_list": "die Sitze von den Listen",
     "overhang": "der Überhang",
     "size_caucus": "die Fraktionsstärke",
-    "chamber": "das Parlament"
+    "chamber": "das Parlament",
+    "seats_least": "die sicheren Sitze jeder Partei",
+    "size_per_unit": "die Sitze jedes Landesteils",
+    "stimme per land and eligible party": "die teilnehmenden Parteien mit ihren Stimmen je Land",
+    "stimme per land and party": "die Stimmen je Land",
+    "stimme per wahlkreis and option": "die Stimmen je Wahlkreis",
+    "winners_without_seat": "die Gewinner ohne Sitz",
+    "zweitstimme per wahlgebiet and party": "die Zweitstimmen je Wahlgebiet"
   },
   "change": {
     "off": "Ausschalten",
@@ -695,7 +843,8 @@
       "berlin": "Wahlgesetz von Berlin",
       "sachsen-anhalt": "Wahlgesetz von Sachsen-Anhalt",
       "mecklenburg-vorpommern": "Wahlgesetz von Mecklenburg-Vorpommern",
-      "united-kingdom": "Wahlgesetz des Vereinigten Königreichs"
+      "united-kingdom": "Wahlgesetz des Vereinigten Königreichs",
+      "deutschland": "Bundeswahlgesetz"
     }
   },
   "look": {
@@ -748,6 +897,7 @@
     "vote": "Die {used} zählt als {asked}.",
     "unit": "{used} und {asked} gelten als dasselbe.",
     "whole": "Das ganze Gebiet zählt als {asked}, also hat jede Partei dort eine Liste.",
+    "lists": "Das Gebiet ist {asked}, also ist die eine Liste einer Partei ihre Liste dort.",
     "size": "Das Gesetz gibt dem Parlament {asked} Sitze. Parteien unter der Sperrklausel und Einzelbewerber haben {used} gewonnen, also beginnt es mit diesen.",
     "invalid": "Ungültige Stimmen sind nicht überliefert, also werden keine gezählt.",
     "names": {
@@ -758,7 +908,9 @@
       "constituency": "Constituency",
       "bezirk": "ein Bezirk",
       "stadthaelfte": "eine Stadthälfte",
-      "land": "ein Land"
+      "land": "ein Land",
+      "stimme": "einzige Stimme",
+      "wahlgebiet": "ein Wahlgebiet"
     }
   },
   "archive": {

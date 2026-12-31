@@ -46,15 +46,28 @@ from wahlwerk.rules import (
 from wahlwerk.rules.election import (
     AdmitEveryParty,
     ApplyThreshold,
+    ApplyThresholdPerPart,
     ApportionToLists,
     Ballot,
     ElectOnePerUnit,
+    RaiseUntilLeastSeats,
+    SetLeastSeatsPerList,
     SumVotes,
     fit_inputs,
     fit_protocol,
 )
 from wahlwerk.systems import de, uk
 from wahlwerk.systems.de import (
+    BWAHLG_1956,
+    BWAHLG_1964,
+    BWAHLG_1985,
+    BWAHLG_1990,
+    BWAHLG_1993,
+    BWAHLG_1998,
+    BWAHLG_2008,
+    BWAHLG_2013,
+    BWAHLG_2020,
+    BWAHLG_2024,
     LKWG_2011,
     LWAHLG_1990,
     LWAHLG_1995,
@@ -62,6 +75,8 @@ from wahlwerk.systems.de import (
     LWAHLG_2006,
     LWAHLG_2025,
     LWG_2021,
+    WAHLG_1949,
+    WAHLG_1953,
 )
 from wahlwerk.systems.uk import RPA_2010
 from wahlwerk.trace import Entry, Trace
@@ -97,6 +112,18 @@ LAWS: dict[str, tuple[Law, str]] = {
         (LWAHLG_2006, "LWahlG Berlin 2006"),
         (LWAHLG_2025, "LWahlG Berlin 2025"),
         (RPA_2010, "RPA 1983"),
+        (WAHLG_1949, "WahlG 1949"),
+        (WAHLG_1953, "WahlG 1953"),
+        (BWAHLG_1956, "BWahlG 1956"),
+        (BWAHLG_1964, "BWahlG 1964"),
+        (BWAHLG_1985, "BWahlG 1985"),
+        (BWAHLG_1990, "BWahlG 1990"),
+        (BWAHLG_1993, "BWahlG 1993"),
+        (BWAHLG_1998, "BWahlG 1998"),
+        (BWAHLG_2008, "BWahlG 2008"),
+        (BWAHLG_2013, "BWahlG 2013"),
+        (BWAHLG_2020, "BWahlG 2020"),
+        (BWAHLG_2024, "BWahlG 2024"),
     )
 }
 """The electoral laws a page can start from, with the short name they are cited by."""
@@ -130,8 +157,13 @@ SETTINGS: dict[str, str] = {
     "factor": "whole",
     "limit": "whole",
     "has_odd_size": "yes",
+    "number_ignored": "whole",
+    "takes_mean": "yes",
 }
 """The settings a page offers. The others say which votes and units a step works on."""
+
+ONE_VOTE = "stimme"
+"""The section of a paper with one vote, which counts for the person and for the party."""
 
 LARGEST_CHAMBER = 5000
 """A chamber with more seats is not drawn; the run stops and says so."""
@@ -216,9 +248,10 @@ def describe_node(name: str) -> dict[str, Any]:
     law_id = name.split("/")[0]
     settings = []
     for field in fields(step):
-        if field.name not in SETTINGS:
-            continue
         value = getattr(step, field.name)
+        # seats that are named unit by unit are no one number a page can set
+        if field.name not in SETTINGS or isinstance(value, tuple):
+            continue
         settings.append(
             {
                 "name": field.name,
@@ -417,14 +450,22 @@ def _get_text(step: Step) -> str:
     parts = [step.name]
     if isinstance(step, SumVotes):
         parts += [step.by, step.level]
+        if step.section == ONE_VOTE:
+            parts.append(ONE_VOTE)
     elif isinstance(step, ElectOnePerUnit):
         parts.append(step.level)
     elif isinstance(step, ApplyThreshold):
         parts.append("cast" if step.counts_invalid else "valid")
         if step.number_unit_seats is not None:
             parts.append("units")
-    elif isinstance(step, ApportionToLists) and step.keeps_held:
-        parts.append("held")
+    elif isinstance(step, ApplyThresholdPerPart):
+        parts.append(step.part)
+    elif isinstance(step, ApportionToLists):
+        parts.append("held" if step.keeps_held else step.level)
+    elif isinstance(step, SetLeastSeatsPerList) and step.takes_mean:
+        parts.append("mean")
+    elif isinstance(step, RaiseUntilLeastSeats) and step.number_ignored:
+        parts.append("ignored")
     return ".".join(parts)
 
 
@@ -841,7 +882,11 @@ class _Filling:
             [party, self.seats[party], self.given[party]] for party in self.parties
         ]
         # of the size, the seats that are owed to a party; before that, those that are held
-        taken = sum((self.seats if self._owed is None else self._owed).values())
+        if self._owed is None:
+            taken = sum(self.seats.values())
+        else:
+            # a party that is owed nothing keeps what it won: it took no part in the division
+            taken = sum(owed or self._won[party] for party, owed in self._owed.items())
         others = max(self.independent, (size or 0) - taken)
         return [*rows, [None, others, self.independent]]
 
@@ -893,7 +938,7 @@ def _get_steps(
             text += ".skipped"
         if isinstance(step, Loop) and not is_own:
             raise AssertionError(f"{step.name} stands inside another loop")
-        for name in ("share", "number_unit_seats", "factor", "limit"):
+        for name in ("share", "number_unit_seats", "factor", "limit", "number_ignored"):
             if getattr(step, name, None) is not None:
                 values[name] = _show_setting(name, getattr(step, name))
         if hasattr(step, "method"):
@@ -944,12 +989,22 @@ def _get_steps(
                 )
             elif fact == "size_chamber":
                 size = cast(int, value)
+            elif fact == "size_per_unit":
+                values["parts"] = len(cast("dict[str, int]", value))
+            elif fact == "seats_least":
+                values["least"] = sum(cast("dict[str, int]", value).values())
+            elif fact == "winners_without_seat":
+                values["unseated"] = len(cast("tuple[UnitResult, ...]", value))
             elif fact == "seats_to_apportion":
                 values["seats"] = cast(int, value)
             elif fact == "size_caucus":
                 values["caucus"] = cast(int, value)
             elif isinstance(value, int):
                 values["cast"] = value
+        # votes for parties that are added up in several units are said to be
+        if isinstance(step, SumVotes) and step.by == "party" and step.level == "land":
+            if cast(int, values["parts"]) > 1:
+                text += ".each"
         if "overhang" in changed:
             over = {
                 party: row.get("overhang", 0) for party, row in table.items() if party != "other"
@@ -964,7 +1019,7 @@ def _get_steps(
                     "won": int(table[most]["won"]),
                     "overhang": int(over[most]),
                 }
-            else:
+            elif entry.step != "CoverUnitSeatsPerList":  # which never leaves any
                 text += ".none"
         if entry.step == "FormChamber":
             values["members"] = len(cast(Chamber, entry.writes["chamber"]).mandates)
@@ -1033,8 +1088,11 @@ def _count_won(winners: object) -> Counter[str]:
 # ------------------------------------------------------------------
 # The votes of an election as a small file
 # ------------------------------------------------------------------
-OTHER_WAYS = ("stadthaelfte",)
-"""The other hierarchies a law asks for, beside the electoral one."""
+OTHER_WAYS = {"stadthaelfte": "stadthaelfte", "wahlgebiet": "wahlgebiet", "laender_1949": "land"}
+"""The other hierarchies a law asks for, beside the electoral one, and the level it reads there."""
+
+COUNTS = ("population",)
+"""The counts that are no votes and by which a law divides seats."""
 
 
 def pack_votes(
@@ -1049,18 +1107,20 @@ def pack_votes(
     """
     level = ballot.level_unit
     ways = cast("dict[str, Hierarchy]", inputs[HIERARCHIES])
-    kept = {name: ways[name] for name in ("electoral", *OTHER_WAYS) if name in ways}
+    asked = {"electoral": level, **OTHER_WAYS}
+    kept = {name: ways[name] for name in asked if name in ways}
     if inputs[LOTS]:
         raise ValueError("an election with a lot needs it in the file of the votes")
     units: dict[str, dict[str, str]] = {}
     votes: dict[str, Counter[str]] = {}
+    counts = []
     for row in cast(Tally, inputs[TALLY]).rows:
+        if row.kind in COUNTS:
+            counts.append([row.unit, row.kind, row.count])
+            continue
         if row.option is None and row.kind != INVALID:
             continue  # who was entitled and who voted decides no seat
-        parents = {
-            name: way.get_ancestor(row.unit, level if name == "electoral" else name)
-            for name, way in kept.items()
-        }
+        parents = {name: way.get_ancestor(row.unit, asked[name]) for name, way in kept.items()}
         unit = "/".join(("votes", *parents.values()))
         units[unit] = parents
         column = f"{row.section}:{row.option or ''}"
@@ -1073,10 +1133,11 @@ def pack_votes(
         "ballot": asdict(ballot),
         "units": units,
         "ways": {
-            name: [item for item in way.get_items() if _is_kept(way, item[0], {level, name})]
+            name: [item for item in way.get_items() if _is_kept(way, item[0], {level, asked[name]})]
             for name, way in kept.items()
         },
         "columns": columns,
+        "counts": counts,
         "votes": {
             unit: [
                 number
@@ -1126,6 +1187,8 @@ def unpack_votes(packed: Mapping[str, Any]) -> dict[Fact, object]:
             section, option = packed["columns"][place].split(":", 1)
             kind = "votes" if option else INVALID
             rows.append(TallyRow(unit, kind, section, None, option or None, count))
+    counts = packed["counts"]
+    rows += [TallyRow(unit, kind, None, None, None, count) for unit, kind, count in counts]
     inputs: dict[Fact, object] = {
         TALLY: Tally(rows),
         OPTIONS: dict(packed["options"]),

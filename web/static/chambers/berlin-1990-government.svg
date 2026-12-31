@@ -275,7 +275,7 @@
     </g>
   </g>
   <g id="layer-dimension" inkscape:groupmode="layer" inkscape:label="dimension">
-    <polyline class="dimension" points="227.6,139.85 228.64,105.82 220,101.22 220,89.78 227.92,85.71 228.56,74.24 220,69.7 220,58.26 212.02,54.14 211.28,27.04 220,22.31 220,10.35" />
+    <path class="dimension" d="M227.44 144.89 L228.57 108.34 Q228.64 105.82 226.42 104.64 L222.23 102.41 Q220 101.22 220 98.7 L220 92.3 Q220 89.78 222.24 88.63 L225.68 86.86 Q227.92 85.71 228.06 83.19 L228.42 76.76 Q228.56 74.24 226.33 73.06 L222.23 70.88 Q220 69.7 220 67.18 L220 60.78 Q220 58.26 217.76 57.1 L214.26 55.3 Q212.02 54.14 211.95 51.62 L211.35 29.56 Q211.28 27.04 213.5 25.84 L217.78 23.52 Q220 22.31 220 19.79 L220 5.3" />
   </g>
   <g id="layer-labels" inkscape:groupmode="layer" inkscape:label="labels">
     <text class="label strong name total" x="220" y="211.35" text-anchor="middle" style="font-size:51.92px">241</text>

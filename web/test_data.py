@@ -24,7 +24,7 @@ from wahlwerk.model import Mandate  # noqa: E402
 from wahlwerk.systems import de  # noqa: E402
 
 from archive import take_stock  # noqa: E402
-from official import BERLIN, COMMONS, LANDTAG, get_official  # noqa: E402
+from official import BERLIN, BUNDESTAG, COMMONS, LANDTAG, get_official  # noqa: E402
 from outlines import get_map  # noqa: E402
 
 FILES = sorted((WEB / "src" / "data" / "elections").glob("*.json"))
@@ -56,6 +56,7 @@ def test_every_golden_election_is_shown() -> None:
         {(BERLIN.BODY, day) for day in BERLIN.PUBLISHED}
         | set(LANDTAG.ELECTIONS)
         | {(COMMONS.BODY, day) for day in COMMONS.ELECTIONS}
+        | {(BUNDESTAG.BODY, day) for day in BUNDESTAG.LAW_BY_DAY}
     )
 
 
@@ -92,14 +93,33 @@ def test_members_without_a_party_equal_the_published_number(day: date) -> None:
     assert election["threshold"] is None and election["lists"] == []
 
 
+REASONS = (
+    # the seats are divided among the parts of the country by a count the votes do not have
+    "holds no count of kind 'population'",
+    # the law names the parts of the country that get seats, and these are others
+    "the law gives seats to",
+    # more seats are won than the party has, and no rule says which of its lists falls short
+    "and its lists hold",
+)
+"""Why a law does not run on the votes of an election, as the engine says it."""
+
+
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_every_law_runs_on_every_election_or_the_votes_do_not_allow_it(path: Path) -> None:
     election = read(path)
     given = election["winners"] == "given"
     for law in set(LAWS["laws"]) - set(LAWS["offered"][election["slug"]]):
         reply = ask(election["slug"], workbench.get_draft(law, has_winners=given))
+        if reply["error"] is None:
+            # the winners are given, and the law ranks them by their votes, which are not on record
+            lacks = [lack for its in reply["problems"] for lack in its["missing"]]
+            assert given and any(lack["why"] == "off" for lack in lacks), law
+            continue
         # the reason the page gives
-        assert given and "adds up no votes" in reply["error"]["message"]
+        message = reply["error"]["message"]
+        assert (given and "adds up no votes" in message) or any(
+            reason in message for reason in REASONS
+        ), f"{law}: {message}"
 
 
 @pytest.mark.parametrize(("year", "won"), [(2015, "79"), (2019, "72")])
@@ -177,15 +197,27 @@ def test_a_step_that_is_off_blocks_those_that_need_it() -> None:
     assert first["missing"][0]["by"] == seats["key"]
 
 
+THRESHOLDS = {
+    "de.be.lwahlg.1990": ("ApplyThresholdPerPart", "berlin-2023"),
+    "de.bund.bwahlg.1990": ("ApplyThresholdPerPart", "berlin-2023"),
+    # these laws run only on votes that have what they divide the seats by
+    "de.bund.wahlg.1949": ("ApplyThresholdPerUnit", "deutschland-1949"),
+    "de.bund.wahlg.1953": ("ApplyThreshold", "deutschland-1953"),
+    "de.bund.bwahlg.2013": ("ApplyThreshold", "deutschland-2013"),
+    "de.bund.bwahlg.2020": ("ApplyThreshold", "deutschland-2021"),
+}
+"""The kind of threshold of a law and an election it runs on, where they are not the usual ones."""
+
+
 @pytest.mark.parametrize("law", [law for law in LAWS["laws"] if law.startswith("de.")])
 def test_a_threshold_that_is_off_lets_every_party_in(law: str) -> None:
+    kind, slug = THRESHOLDS[law] if law in THRESHOLDS else ("ApplyThreshold", "berlin-2023")
     draft = workbench.get_draft(law)
-    kind = "ApplyThresholdPerPart" if law.endswith("1990") else "ApplyThreshold"
     get_step(draft, kind)["off"] = True
-    result = ask("berlin-2023", draft)["result"]
+    result = ask(slug, draft)["result"]
     assert "AdmitEveryParty" in {step["kind"] for step in result["steps"]}
     assert result["threshold"] is None
-    before = ask("berlin-2023", workbench.get_draft(law))["result"]
+    before = ask(slug, workbench.get_draft(law))["result"]
     assert len(result["parties"]) > len(before["parties"])
 
 

@@ -34,14 +34,22 @@ def read_records(archive: Path, part: str, file: str) -> list[tuple[Path, dict[s
     ]
 
 
+LAW_OF_DAY = {("de.bund.bundestag", date(2024, 2, 11)): date(2021, 9, 26)}
+"""The day whose law decides an election that repeats an earlier one in part."""
+
+
 def get_law(laws: Iterable[Law], body: str, day: date) -> Law | None:
     """The law a body was elected under on a day, or nothing where none is on record.
+
+    An election that repeats an earlier one in part is decided under the law of that one.
 
     Raises
     ------
     ValueError
         If several laws on record were in force that day.
     """
+    if (body, day) in LAW_OF_DAY:
+        day = LAW_OF_DAY[body, day]
     found = [
         law for law in laws if law.body == body and law.matter == ELECTION and law.is_in_force(day)
     ]

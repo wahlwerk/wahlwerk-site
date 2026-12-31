@@ -1059,6 +1059,1285 @@
      ]
     }
    ]
+  },
+  "de.bund.wahlg.1949": {
+   "short": "WahlG 1949",
+   "title": "Wahlgesetz zum ersten Bundestag und zur ersten Bundesversammlung der Bundesrepublik Deutschland",
+   "version": "Wahlgesetz zum ersten Bundestag und zur ersten Bundesversammlung der Bundesrepublik Deutschland vom 15. Juni 1949 (BGBl. S. 21), geändert durch das Gesetz vom 5. August 1949 (BGBl. S. 25)",
+   "source": "https://media.offenegesetze.de/bgbl1/1949/bgbl1_1949_2.pdf",
+   "from": "1949-08-05",
+   "until": "1953-07-10",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/wahlg.1949.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.wahlg.1949/frame.0",
+       "key": "de.bund.wahlg.1949/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.wahlg.1949/count.0",
+       "key": "de.bund.wahlg.1949/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.wahlg.1949/count.1",
+       "key": "de.bund.wahlg.1949/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.wahlg.1949/qualify.0",
+       "key": "de.bund.wahlg.1949/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.wahlg.1949/qualify.1",
+       "key": "de.bund.wahlg.1949/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.wahlg.1949/allocate.0",
+       "key": "de.bund.wahlg.1949/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.wahlg.1949/allocate.1",
+       "key": "de.bund.wahlg.1949/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.wahlg.1949/form.0",
+       "key": "de.bund.wahlg.1949/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.bund.wahlg.1953": {
+   "short": "WahlG 1953",
+   "title": "Wahlgesetz zum zweiten Bundestag und zur Bundesversammlung",
+   "version": "Wahlgesetz zum zweiten Bundestag und zur Bundesversammlung vom 8. Juli 1953 (BGBl. I S. 470)",
+   "source": "https://media.offenegesetze.de/bgbl1/1953/bgbl1_1953_32.pdf",
+   "from": "1953-07-11",
+   "until": "1956-05-22",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/wahlg.1953.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.wahlg.1953/frame.0",
+       "key": "de.bund.wahlg.1953/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.wahlg.1953/count.0",
+       "key": "de.bund.wahlg.1953/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.wahlg.1953/count.1",
+       "key": "de.bund.wahlg.1953/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.wahlg.1953/qualify.0",
+       "key": "de.bund.wahlg.1953/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.wahlg.1953/qualify.1",
+       "key": "de.bund.wahlg.1953/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.wahlg.1953/allocate.0",
+       "key": "de.bund.wahlg.1953/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.wahlg.1953/allocate.1",
+       "key": "de.bund.wahlg.1953/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.wahlg.1953/form.0",
+       "key": "de.bund.wahlg.1953/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.bund.bwahlg.1956": {
+   "short": "BWahlG 1956",
+   "title": "Bundeswahlgesetz",
+   "version": "Bundeswahlgesetz vom 7. Mai 1956 (BGBl. I S. 383), geändert durch § 14 des Gesetzes über die Eingliederung des Saarlandes vom 23. Dezember 1956 (BGBl. I S. 1011)",
+   "source": "https://media.offenegesetze.de/bgbl1/1956/bgbl1_1956_21.pdf",
+   "from": "1957-01-01",
+   "until": "1964-02-21",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/bwahlg.1956.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1956/frame.0",
+       "key": "de.bund.bwahlg.1956/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1956/count.0",
+       "key": "de.bund.bwahlg.1956/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1956/count.1",
+       "key": "de.bund.bwahlg.1956/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1956/qualify.0",
+       "key": "de.bund.bwahlg.1956/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1956/qualify.1",
+       "key": "de.bund.bwahlg.1956/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1956/allocate.0",
+       "key": "de.bund.bwahlg.1956/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1956/allocate.1",
+       "key": "de.bund.bwahlg.1956/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1956/allocate.2",
+       "key": "de.bund.bwahlg.1956/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1956/allocate.3",
+       "key": "de.bund.bwahlg.1956/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1956/form.0",
+       "key": "de.bund.bwahlg.1956/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.bund.bwahlg.1964": {
+   "short": "BWahlG 1964",
+   "title": "Bundeswahlgesetz",
+   "version": "Bundeswahlgesetz vom 7. Mai 1956 (BGBl. I S. 383), geändert durch das Gesetz vom 14. Februar 1964 (BGBl. I S. 61); seit dem 3. Juli 1975 in der Fassung der Bekanntmachung vom 1. September 1975 (BGBl. I S. 2325)",
+   "source": "https://media.offenegesetze.de/bgbl1/1964/bgbl1_1964_7.pdf",
+   "from": "1964-02-22",
+   "until": "1985-03-15",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/bwahlg.1964.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1964/frame.0",
+       "key": "de.bund.bwahlg.1964/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1964/count.0",
+       "key": "de.bund.bwahlg.1964/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1964/count.1",
+       "key": "de.bund.bwahlg.1964/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1964/qualify.0",
+       "key": "de.bund.bwahlg.1964/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1964/qualify.1",
+       "key": "de.bund.bwahlg.1964/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1964/allocate.0",
+       "key": "de.bund.bwahlg.1964/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1964/allocate.1",
+       "key": "de.bund.bwahlg.1964/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1964/allocate.2",
+       "key": "de.bund.bwahlg.1964/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1964/allocate.3",
+       "key": "de.bund.bwahlg.1964/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1964/form.0",
+       "key": "de.bund.bwahlg.1964/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.bund.bwahlg.1985": {
+   "short": "BWahlG 1985",
+   "title": "Bundeswahlgesetz",
+   "version": "Bundeswahlgesetz in der Fassung der Bekanntmachung vom 1. September 1975 (BGBl. I S. 2325), geändert durch das Siebte Gesetz zur Änderung des Bundeswahlgesetzes vom 8. März 1985 (BGBl. I S. 521)",
+   "source": "https://media.offenegesetze.de/bgbl1/1985/bgbl1_1985_15.pdf",
+   "from": "1985-03-16",
+   "until": "1990-09-01",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/bwahlg.1985.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1985/frame.0",
+       "key": "de.bund.bwahlg.1985/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1985/count.0",
+       "key": "de.bund.bwahlg.1985/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1985/count.1",
+       "key": "de.bund.bwahlg.1985/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1985/qualify.0",
+       "key": "de.bund.bwahlg.1985/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1985/qualify.1",
+       "key": "de.bund.bwahlg.1985/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1985/allocate.0",
+       "key": "de.bund.bwahlg.1985/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1985/allocate.1",
+       "key": "de.bund.bwahlg.1985/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1985/allocate.2",
+       "key": "de.bund.bwahlg.1985/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1985/allocate.3",
+       "key": "de.bund.bwahlg.1985/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1985/form.0",
+       "key": "de.bund.bwahlg.1985/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.bund.bwahlg.1990": {
+   "short": "BWahlG 1990",
+   "title": "Bundeswahlgesetz",
+   "version": "Bundeswahlgesetz in der für die Wahl zum 12. Deutschen Bundestag geltenden Fassung der Bekanntmachung vom 21. September 1990 (BGBl. I S. 2059), geändert durch das Zehnte Gesetz zur Änderung des Bundeswahlgesetzes vom 8. Oktober 1990 (BGBl. I S. 2141)",
+   "source": "https://media.offenegesetze.de/bgbl1/1990/bgbl1_1990_56.pdf",
+   "from": "1990-10-11",
+   "until": "1993-07-27",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/bwahlg.1990.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1990/frame.0",
+       "key": "de.bund.bwahlg.1990/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1990/count.0",
+       "key": "de.bund.bwahlg.1990/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1990/count.1",
+       "key": "de.bund.bwahlg.1990/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1990/count.2",
+       "key": "de.bund.bwahlg.1990/count.2",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1990/qualify.0",
+       "key": "de.bund.bwahlg.1990/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1990/qualify.1",
+       "key": "de.bund.bwahlg.1990/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1990/allocate.0",
+       "key": "de.bund.bwahlg.1990/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1990/allocate.1",
+       "key": "de.bund.bwahlg.1990/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1990/allocate.2",
+       "key": "de.bund.bwahlg.1990/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1990/allocate.3",
+       "key": "de.bund.bwahlg.1990/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1990/form.0",
+       "key": "de.bund.bwahlg.1990/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.bund.bwahlg.1993": {
+   "short": "BWahlG 1993",
+   "title": "Bundeswahlgesetz",
+   "version": "Bundeswahlgesetz in der Fassung der Bekanntmachung vom 23. Juli 1993 (BGBl. I S. 1288, 1594)",
+   "source": "https://media.offenegesetze.de/bgbl1/1993/bgbl1_1993_39.pdf",
+   "from": "1993-07-28",
+   "until": "1998-10-25",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/bwahlg.1993.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1993/frame.0",
+       "key": "de.bund.bwahlg.1993/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1993/count.0",
+       "key": "de.bund.bwahlg.1993/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1993/count.1",
+       "key": "de.bund.bwahlg.1993/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1993/qualify.0",
+       "key": "de.bund.bwahlg.1993/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1993/qualify.1",
+       "key": "de.bund.bwahlg.1993/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1993/allocate.0",
+       "key": "de.bund.bwahlg.1993/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1993/allocate.1",
+       "key": "de.bund.bwahlg.1993/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1993/allocate.2",
+       "key": "de.bund.bwahlg.1993/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1993/allocate.3",
+       "key": "de.bund.bwahlg.1993/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1993/form.0",
+       "key": "de.bund.bwahlg.1993/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.bund.bwahlg.1998": {
+   "short": "BWahlG 1998",
+   "title": "Bundeswahlgesetz",
+   "version": "Bundeswahlgesetz in der Fassung der Bekanntmachung vom 23. Juli 1993 (BGBl. I S. 1288, 1594), geändert durch Artikel 1 Nr. 1 des Dreizehnten Gesetzes zur Änderung des Bundeswahlgesetzes vom 15. November 1996 (BGBl. I S. 1712), in Kraft seit dem 26. Oktober 1998 (BGBl. I S. 3431)",
+   "source": "https://media.offenegesetze.de/bgbl1/1996/bgbl1_1996_58.pdf",
+   "from": "1998-10-26",
+   "until": "2008-03-20",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/bwahlg.1998.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1998/frame.0",
+       "key": "de.bund.bwahlg.1998/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1998/count.0",
+       "key": "de.bund.bwahlg.1998/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1998/count.1",
+       "key": "de.bund.bwahlg.1998/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1998/qualify.0",
+       "key": "de.bund.bwahlg.1998/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1998/qualify.1",
+       "key": "de.bund.bwahlg.1998/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1998/allocate.0",
+       "key": "de.bund.bwahlg.1998/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1998/allocate.1",
+       "key": "de.bund.bwahlg.1998/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1998/allocate.2",
+       "key": "de.bund.bwahlg.1998/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.1998/allocate.3",
+       "key": "de.bund.bwahlg.1998/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.1998/form.0",
+       "key": "de.bund.bwahlg.1998/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.bund.bwahlg.2008": {
+   "short": "BWahlG 2008",
+   "title": "Bundeswahlgesetz",
+   "version": "Bundeswahlgesetz in der Fassung der Bekanntmachung vom 23. Juli 1993 (BGBl. I S. 1288, 1594), geändert durch Artikel 1 des Gesetzes zur Änderung des Wahl- und Abgeordnetenrechts vom 17. März 2008 (BGBl. I S. 394)",
+   "source": "https://media.offenegesetze.de/bgbl1/2008/bgbl1_2008_10.pdf",
+   "from": "2008-03-21",
+   "until": "2011-12-02",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/bwahlg.2008.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2008/frame.0",
+       "key": "de.bund.bwahlg.2008/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2008/count.0",
+       "key": "de.bund.bwahlg.2008/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2008/count.1",
+       "key": "de.bund.bwahlg.2008/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2008/qualify.0",
+       "key": "de.bund.bwahlg.2008/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2008/qualify.1",
+       "key": "de.bund.bwahlg.2008/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2008/allocate.0",
+       "key": "de.bund.bwahlg.2008/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2008/allocate.1",
+       "key": "de.bund.bwahlg.2008/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2008/allocate.2",
+       "key": "de.bund.bwahlg.2008/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2008/allocate.3",
+       "key": "de.bund.bwahlg.2008/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2008/form.0",
+       "key": "de.bund.bwahlg.2008/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.bund.bwahlg.2013": {
+   "short": "BWahlG 2013",
+   "title": "Bundeswahlgesetz",
+   "version": "Bundeswahlgesetz in der Fassung der Bekanntmachung vom 23. Juli 1993 (BGBl. I S. 1288, 1594), geändert durch das Zweiundzwanzigste Gesetz zur Änderung des Bundeswahlgesetzes vom 3. Mai 2013 (BGBl. I S. 1082)",
+   "source": "https://media.offenegesetze.de/bgbl1/2013/bgbl1_2013_22.pdf",
+   "from": "2013-05-09",
+   "until": "2020-11-18",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/bwahlg.2013.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2013/frame.0",
+       "key": "de.bund.bwahlg.2013/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2013/count.0",
+       "key": "de.bund.bwahlg.2013/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2013/count.1",
+       "key": "de.bund.bwahlg.2013/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2013/qualify.0",
+       "key": "de.bund.bwahlg.2013/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2013/qualify.1",
+       "key": "de.bund.bwahlg.2013/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2013/allocate.0",
+       "key": "de.bund.bwahlg.2013/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2013/allocate.1",
+       "key": "de.bund.bwahlg.2013/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2013/allocate.2",
+       "key": "de.bund.bwahlg.2013/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2013/allocate.3",
+       "key": "de.bund.bwahlg.2013/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2013/allocate.4",
+       "key": "de.bund.bwahlg.2013/allocate.4",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2013/allocate.5",
+       "key": "de.bund.bwahlg.2013/allocate.5",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2013/form.0",
+       "key": "de.bund.bwahlg.2013/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.bund.bwahlg.2020": {
+   "short": "BWahlG 2020",
+   "title": "Bundeswahlgesetz",
+   "version": "Bundeswahlgesetz in der Fassung der Bekanntmachung vom 23. Juli 1993 (BGBl. I S. 1288, 1594), geändert durch das Fünfundzwanzigste Gesetz zur Änderung des Bundeswahlgesetzes vom 14. November 2020 (BGBl. I S. 2395)",
+   "source": "https://media.offenegesetze.de/bgbl1/2020/bgbl1_2020_52.pdf",
+   "from": "2020-11-19",
+   "until": "2023-06-13",
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/bwahlg.2020.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2020/frame.0",
+       "key": "de.bund.bwahlg.2020/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2020/count.0",
+       "key": "de.bund.bwahlg.2020/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2020/count.1",
+       "key": "de.bund.bwahlg.2020/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2020/qualify.0",
+       "key": "de.bund.bwahlg.2020/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2020/qualify.1",
+       "key": "de.bund.bwahlg.2020/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2020/allocate.0",
+       "key": "de.bund.bwahlg.2020/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2020/allocate.1",
+       "key": "de.bund.bwahlg.2020/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2020/allocate.2",
+       "key": "de.bund.bwahlg.2020/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2020/allocate.3",
+       "key": "de.bund.bwahlg.2020/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2020/allocate.4",
+       "key": "de.bund.bwahlg.2020/allocate.4",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2020/allocate.5",
+       "key": "de.bund.bwahlg.2020/allocate.5",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2020/form.0",
+       "key": "de.bund.bwahlg.2020/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
+  },
+  "de.bund.bwahlg.2024": {
+   "short": "BWahlG 2024",
+   "title": "Bundeswahlgesetz",
+   "version": "Bundeswahlgesetz in der Fassung der Bekanntmachung vom 23. Juli 1993 (BGBl. I S. 1288, 1594), zuletzt geändert durch Artikel 1 des Gesetzes vom 7. März 2024 (BGBl. 2024 I Nr. 91); § 4 Absatz 2 Satz 2 Nummer 2 mit der Maßgabe des Urteils des Bundesverfassungsgerichts vom 30. Juli 2024 (2 BvF 1/23 u. a.)",
+   "source": "https://www.recht.bund.de/bgbl/1/2023/147/VO.html",
+   "from": "2024-07-30",
+   "until": null,
+   "docs": "https://github.com/wahlwerk/wahlwerk/blob/main/docs/laws/de/bund/bwahlg.2024.md",
+   "draft": [
+    {
+     "phase": "frame",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2024/frame.0",
+       "key": "de.bund.bwahlg.2024/frame.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "count",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2024/count.0",
+       "key": "de.bund.bwahlg.2024/count.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2024/count.1",
+       "key": "de.bund.bwahlg.2024/count.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "qualify",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2024/qualify.0",
+       "key": "de.bund.bwahlg.2024/qualify.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2024/qualify.1",
+       "key": "de.bund.bwahlg.2024/qualify.1",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "allocate",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2024/allocate.0",
+       "key": "de.bund.bwahlg.2024/allocate.0",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2024/allocate.1",
+       "key": "de.bund.bwahlg.2024/allocate.1",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2024/allocate.2",
+       "key": "de.bund.bwahlg.2024/allocate.2",
+       "off": false,
+       "set": {},
+       "block": null
+      },
+      {
+       "id": "de.bund.bwahlg.2024/allocate.3",
+       "key": "de.bund.bwahlg.2024/allocate.3",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    },
+    {
+     "phase": "form",
+     "steps": [
+      {
+       "id": "de.bund.bwahlg.2024/form.0",
+       "key": "de.bund.bwahlg.2024/form.0",
+       "off": false,
+       "set": {},
+       "block": null
+      }
+     ]
+    }
+   ]
   }
  },
  "nodes": {
@@ -1862,7 +3141,7 @@
   "de.be.lwahlg.1990/qualify.1": {
    "id": "de.be.lwahlg.1990/qualify.1",
    "kind": "ApplyThresholdPerPart",
-   "text": "ApplyThresholdPerPart",
+   "text": "ApplyThresholdPerPart.stadthaelfte",
    "provision": "Sec. 32a (3)",
    "law": "LWahlG Berlin 1990",
    "is_for_persons": false,
@@ -1953,7 +3232,7 @@
   "de.be.lwahlg.1990/allocate.2": {
    "id": "de.be.lwahlg.1990/allocate.2",
    "kind": "ApportionToLists",
-   "text": "ApportionToLists",
+   "text": "ApportionToLists.bezirk",
    "provision": "Sec. 17 (3)",
    "law": "LWahlG Berlin 1990",
    "is_for_persons": false,
@@ -2361,7 +3640,7 @@
   "de.be.lwahlg.1995/allocate.2": {
    "id": "de.be.lwahlg.1995/allocate.2",
    "kind": "ApportionToLists",
-   "text": "ApportionToLists",
+   "text": "ApportionToLists.bezirk",
    "provision": "Sec. 17 (3)",
    "law": "LWahlG Berlin 1995",
    "is_for_persons": false,
@@ -2769,7 +4048,7 @@
   "de.be.lwahlg.1999/allocate.2": {
    "id": "de.be.lwahlg.1999/allocate.2",
    "kind": "ApportionToLists",
-   "text": "ApportionToLists",
+   "text": "ApportionToLists.bezirk",
    "provision": "Sec. 17 (3)",
    "law": "LWahlG Berlin 1999",
    "is_for_persons": false,
@@ -3177,7 +4456,7 @@
   "de.be.lwahlg.2006/allocate.2": {
    "id": "de.be.lwahlg.2006/allocate.2",
    "kind": "ApportionToLists",
-   "text": "ApportionToLists",
+   "text": "ApportionToLists.bezirk",
    "provision": "Sec. 17 (3)",
    "law": "LWahlG Berlin 2006",
    "is_for_persons": false,
@@ -3578,7 +4857,7 @@
   "de.be.lwahlg.2025/allocate.2": {
    "id": "de.be.lwahlg.2025/allocate.2",
    "kind": "ApportionToLists",
-   "text": "ApportionToLists",
+   "text": "ApportionToLists.bezirk",
    "provision": "Sec. 17 (3)",
    "law": "LWahlG Berlin 2025",
    "is_for_persons": false,
@@ -3880,6 +5159,3134 @@
    "writes": [
     "chamber"
    ]
+  },
+  "de.bund.wahlg.1949/frame.0": {
+   "id": "de.bund.wahlg.1949/frame.0",
+   "kind": "SetChamberSizePerUnit",
+   "text": "SetChamberSizePerUnit",
+   "provision": "Sec. 8 (1)",
+   "law": "WahlG 1949",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1949/frame.0",
+   "reads": [],
+   "writes": [
+    "size_per_unit",
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.wahlg.1949/count.0": {
+   "id": "de.bund.wahlg.1949/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis.stimme",
+   "provision": "Sec. 9",
+   "law": "WahlG 1949",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1949/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "stimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.wahlg.1949/count.1": {
+   "id": "de.bund.wahlg.1949/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land.stimme",
+   "provision": "Sec. 10 (1)",
+   "law": "WahlG 1949",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1949/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "stimme per land and party"
+   ]
+  },
+  "de.bund.wahlg.1949/qualify.0": {
+   "id": "de.bund.wahlg.1949/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 9",
+   "law": "WahlG 1949",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1949/qualify.0",
+   "reads": [
+    "stimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.wahlg.1949/qualify.1": {
+   "id": "de.bund.wahlg.1949/qualify.1",
+   "kind": "ApplyThresholdPerUnit",
+   "text": "ApplyThresholdPerUnit",
+   "provision": "Sec. 10 (4), (5)",
+   "law": "WahlG 1949",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 1,
+     "optional": true
+    }
+   ],
+   "same": "de.bund.wahlg.1949/qualify.1",
+   "reads": [
+    "stimme per land and party",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "stimme per land and eligible party"
+   ]
+  },
+  "de.bund.wahlg.1949/allocate.0": {
+   "id": "de.bund.wahlg.1949/allocate.0",
+   "kind": "ApportionSeatsPerUnit",
+   "text": "ApportionSeatsPerUnit",
+   "provision": "Sec. 10 (1)",
+   "law": "WahlG 1949",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "d_hondt",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.wahlg.1949/allocate.0",
+   "reads": [
+    "stimme per land and eligible party",
+    "size_per_unit",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "entitlement",
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.wahlg.1949/allocate.1": {
+   "id": "de.bund.wahlg.1949/allocate.1",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 10 (2), (3)",
+   "law": "WahlG 1949",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1949/allocate.1",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.wahlg.1949/form.0": {
+   "id": "de.bund.wahlg.1949/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 9, 10",
+   "law": "WahlG 1949",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1949/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.bund.wahlg.1953/frame.0": {
+   "id": "de.bund.wahlg.1953/frame.0",
+   "kind": "SetChamberSizePerUnit",
+   "text": "SetChamberSizePerUnit",
+   "provision": "Sec. 6 (1), (2)",
+   "law": "WahlG 1953",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1953/frame.0",
+   "reads": [],
+   "writes": [
+    "size_per_unit",
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.wahlg.1953/count.0": {
+   "id": "de.bund.wahlg.1953/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis",
+   "provision": "Sec. 8",
+   "law": "WahlG 1953",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1953/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.wahlg.1953/count.1": {
+   "id": "de.bund.wahlg.1953/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 9 (1) S. 1",
+   "law": "WahlG 1953",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1953/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.bund.wahlg.1953/qualify.0": {
+   "id": "de.bund.wahlg.1953/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 8",
+   "law": "WahlG 1953",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1953/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.wahlg.1953/qualify.1": {
+   "id": "de.bund.wahlg.1953/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid.units",
+   "provision": "Sec. 9 (4), (5)",
+   "law": "WahlG 1953",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 1,
+     "optional": true
+    }
+   ],
+   "same": "de.bund.wahlg.1953/qualify.1",
+   "reads": [
+    "zweitstimme per land and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.bund.wahlg.1953/allocate.0": {
+   "id": "de.bund.wahlg.1953/allocate.0",
+   "kind": "ApportionSeatsPerUnit",
+   "text": "ApportionSeatsPerUnit",
+   "provision": "Sec. 9 (1) S. 3, 4",
+   "law": "WahlG 1953",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "d_hondt",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.wahlg.1953/allocate.0",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "size_per_unit",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "entitlement",
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.wahlg.1953/allocate.1": {
+   "id": "de.bund.wahlg.1953/allocate.1",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 9 (2), (3)",
+   "law": "WahlG 1953",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1953/allocate.1",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.wahlg.1953/form.0": {
+   "id": "de.bund.wahlg.1953/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 8, 9",
+   "law": "WahlG 1953",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.wahlg.1953/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.bund.bwahlg.1956/frame.0": {
+   "id": "de.bund.bwahlg.1956/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 1 (1), Sec. 54 Nr. 1",
+   "law": "BWahlG 1956",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 494,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1956/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.bwahlg.1956/count.0": {
+   "id": "de.bund.bwahlg.1956/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1956",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1956/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.bwahlg.1956/count.1": {
+   "id": "de.bund.bwahlg.1956/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 6 (1) S. 1",
+   "law": "BWahlG 1956",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1956/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.bund.bwahlg.1956/qualify.0": {
+   "id": "de.bund.bwahlg.1956/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1956",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1956/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.bwahlg.1956/qualify.1": {
+   "id": "de.bund.bwahlg.1956/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid.units",
+   "provision": "Sec. 6 (4)",
+   "law": "BWahlG 1956",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 3,
+     "optional": true
+    }
+   ],
+   "same": "de.bund.bwahlg.1956/qualify.1",
+   "reads": [
+    "zweitstimme per land and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.bund.bwahlg.1956/allocate.0": {
+   "id": "de.bund.bwahlg.1956/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 6 (1) S. 3",
+   "law": "BWahlG 1956",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1956/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.bund.bwahlg.1956/allocate.1": {
+   "id": "de.bund.bwahlg.1956/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 6 (1) S. 4; Sec. 7 (2)",
+   "law": "BWahlG 1956",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "d_hondt",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1956/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.bund.bwahlg.1956/allocate.2": {
+   "id": "de.bund.bwahlg.1956/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.land",
+   "provision": "Sec. 7 (3) S. 1",
+   "law": "BWahlG 1956",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "d_hondt",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1956/allocate.2",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.1956/allocate.3": {
+   "id": "de.bund.bwahlg.1956/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 6 (2), (3); Sec. 7 (3) S. 2",
+   "law": "BWahlG 1956",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1956/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.bwahlg.1956/form.0": {
+   "id": "de.bund.bwahlg.1956/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 5 to 7",
+   "law": "BWahlG 1956",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1956/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.bund.bwahlg.1964/frame.0": {
+   "id": "de.bund.bwahlg.1964/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 1 (1), Sec. 54 Nr. 1",
+   "law": "BWahlG 1964",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 496,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1964/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.bwahlg.1964/count.0": {
+   "id": "de.bund.bwahlg.1964/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1964",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1964/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.bwahlg.1964/count.1": {
+   "id": "de.bund.bwahlg.1964/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 6 (1) S. 1",
+   "law": "BWahlG 1964",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1964/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.bund.bwahlg.1964/qualify.0": {
+   "id": "de.bund.bwahlg.1964/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1964",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1964/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.bwahlg.1964/qualify.1": {
+   "id": "de.bund.bwahlg.1964/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid.units",
+   "provision": "Sec. 6 (4)",
+   "law": "BWahlG 1964",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 3,
+     "optional": true
+    }
+   ],
+   "same": "de.bund.bwahlg.1964/qualify.1",
+   "reads": [
+    "zweitstimme per land and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.bund.bwahlg.1964/allocate.0": {
+   "id": "de.bund.bwahlg.1964/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 6 (1) S. 3",
+   "law": "BWahlG 1964",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1964/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.bund.bwahlg.1964/allocate.1": {
+   "id": "de.bund.bwahlg.1964/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 6 (1) S. 4; Sec. 7 (2)",
+   "law": "BWahlG 1964",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "d_hondt",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1964/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.bund.bwahlg.1964/allocate.2": {
+   "id": "de.bund.bwahlg.1964/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.land",
+   "provision": "Sec. 7 (3) S. 1",
+   "law": "BWahlG 1964",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "d_hondt",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1964/allocate.2",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.1964/allocate.3": {
+   "id": "de.bund.bwahlg.1964/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 6 (2), (3); Sec. 7 (3) S. 2",
+   "law": "BWahlG 1964",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1964/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.bwahlg.1964/form.0": {
+   "id": "de.bund.bwahlg.1964/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 5 to 7",
+   "law": "BWahlG 1964",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1964/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.bund.bwahlg.1985/frame.0": {
+   "id": "de.bund.bwahlg.1985/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 1 (1), Sec. 53 Nr. 1",
+   "law": "BWahlG 1985",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 496,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1985/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.bwahlg.1985/count.0": {
+   "id": "de.bund.bwahlg.1985/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1985",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1985/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.bwahlg.1985/count.1": {
+   "id": "de.bund.bwahlg.1985/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 6 (1) S. 1",
+   "law": "BWahlG 1985",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1985/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.bund.bwahlg.1985/qualify.0": {
+   "id": "de.bund.bwahlg.1985/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1985",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1985/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.bwahlg.1985/qualify.1": {
+   "id": "de.bund.bwahlg.1985/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid.units",
+   "provision": "Sec. 6 (6)",
+   "law": "BWahlG 1985",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 3,
+     "optional": true
+    }
+   ],
+   "same": "de.bund.bwahlg.1985/qualify.1",
+   "reads": [
+    "zweitstimme per land and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.bund.bwahlg.1985/allocate.0": {
+   "id": "de.bund.bwahlg.1985/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 6 (1) S. 3",
+   "law": "BWahlG 1985",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1985/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.bund.bwahlg.1985/allocate.1": {
+   "id": "de.bund.bwahlg.1985/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 6 (2); Sec. 7 (2)",
+   "law": "BWahlG 1985",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1985/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.bund.bwahlg.1985/allocate.2": {
+   "id": "de.bund.bwahlg.1985/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.land",
+   "provision": "Sec. 7 (3) S. 1",
+   "law": "BWahlG 1985",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1985/allocate.2",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.1985/allocate.3": {
+   "id": "de.bund.bwahlg.1985/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 6 (4), (5); Sec. 7 (3) S. 2",
+   "law": "BWahlG 1985",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1985/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.bwahlg.1985/form.0": {
+   "id": "de.bund.bwahlg.1985/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 5 to 7",
+   "law": "BWahlG 1985",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1985/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.bund.bwahlg.1990/frame.0": {
+   "id": "de.bund.bwahlg.1990/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 1 (1)",
+   "law": "BWahlG 1990",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 656,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1990/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.bwahlg.1990/count.0": {
+   "id": "de.bund.bwahlg.1990/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1990",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1990/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.bwahlg.1990/count.1": {
+   "id": "de.bund.bwahlg.1990/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 6 (1) S. 1",
+   "law": "BWahlG 1990",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1990/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.bund.bwahlg.1990/count.2": {
+   "id": "de.bund.bwahlg.1990/count.2",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.wahlgebiet",
+   "provision": "Sec. 53 (1)",
+   "law": "BWahlG 1990",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1990/count.2",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per wahlgebiet and party"
+   ]
+  },
+  "de.bund.bwahlg.1990/qualify.0": {
+   "id": "de.bund.bwahlg.1990/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1990",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1990/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.bwahlg.1990/qualify.1": {
+   "id": "de.bund.bwahlg.1990/qualify.1",
+   "kind": "ApplyThresholdPerPart",
+   "text": "ApplyThresholdPerPart.wahlgebiet",
+   "provision": "Sec. 6 (6), Sec. 53 (1)",
+   "law": "BWahlG 1990",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 3,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1990/qualify.1",
+   "reads": [
+    "zweitstimme per land and party",
+    "zweitstimme per wahlgebiet and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.bund.bwahlg.1990/allocate.0": {
+   "id": "de.bund.bwahlg.1990/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 6 (1) S. 3",
+   "law": "BWahlG 1990",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1990/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.bund.bwahlg.1990/allocate.1": {
+   "id": "de.bund.bwahlg.1990/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 6 (2); Sec. 7 (2)",
+   "law": "BWahlG 1990",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1990/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.bund.bwahlg.1990/allocate.2": {
+   "id": "de.bund.bwahlg.1990/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.land",
+   "provision": "Sec. 7 (3) S. 1",
+   "law": "BWahlG 1990",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1990/allocate.2",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.1990/allocate.3": {
+   "id": "de.bund.bwahlg.1990/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 6 (4), (5); Sec. 7 (3) S. 2",
+   "law": "BWahlG 1990",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1990/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.bwahlg.1990/form.0": {
+   "id": "de.bund.bwahlg.1990/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 5 to 7",
+   "law": "BWahlG 1990",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1990/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.bund.bwahlg.1993/frame.0": {
+   "id": "de.bund.bwahlg.1993/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 1 (1)",
+   "law": "BWahlG 1993",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 656,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1993/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.bwahlg.1993/count.0": {
+   "id": "de.bund.bwahlg.1993/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1993",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1993/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.bwahlg.1993/count.1": {
+   "id": "de.bund.bwahlg.1993/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 6 (1) S. 1",
+   "law": "BWahlG 1993",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1993/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.bund.bwahlg.1993/qualify.0": {
+   "id": "de.bund.bwahlg.1993/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1993",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1993/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.bwahlg.1993/qualify.1": {
+   "id": "de.bund.bwahlg.1993/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid.units",
+   "provision": "Sec. 6 (6)",
+   "law": "BWahlG 1993",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 3,
+     "optional": true
+    }
+   ],
+   "same": "de.bund.bwahlg.1993/qualify.1",
+   "reads": [
+    "zweitstimme per land and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.bund.bwahlg.1993/allocate.0": {
+   "id": "de.bund.bwahlg.1993/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 6 (1) S. 3",
+   "law": "BWahlG 1993",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1993/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.bund.bwahlg.1993/allocate.1": {
+   "id": "de.bund.bwahlg.1993/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 6 (2); Sec. 7 (2)",
+   "law": "BWahlG 1993",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1993/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.bund.bwahlg.1993/allocate.2": {
+   "id": "de.bund.bwahlg.1993/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.land",
+   "provision": "Sec. 7 (3) S. 1",
+   "law": "BWahlG 1993",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1993/allocate.2",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.1993/allocate.3": {
+   "id": "de.bund.bwahlg.1993/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 6 (4), (5); Sec. 7 (3) S. 2",
+   "law": "BWahlG 1993",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1993/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.bwahlg.1993/form.0": {
+   "id": "de.bund.bwahlg.1993/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 5 to 7",
+   "law": "BWahlG 1993",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1993/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.bund.bwahlg.1998/frame.0": {
+   "id": "de.bund.bwahlg.1998/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 1 (1)",
+   "law": "BWahlG 1998",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 598,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1998/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.bwahlg.1998/count.0": {
+   "id": "de.bund.bwahlg.1998/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1998",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1998/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.bwahlg.1998/count.1": {
+   "id": "de.bund.bwahlg.1998/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 6 (1) S. 1",
+   "law": "BWahlG 1998",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1998/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.bund.bwahlg.1998/qualify.0": {
+   "id": "de.bund.bwahlg.1998/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 1998",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1998/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.bwahlg.1998/qualify.1": {
+   "id": "de.bund.bwahlg.1998/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid.units",
+   "provision": "Sec. 6 (6)",
+   "law": "BWahlG 1998",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 3,
+     "optional": true
+    }
+   ],
+   "same": "de.bund.bwahlg.1998/qualify.1",
+   "reads": [
+    "zweitstimme per land and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.bund.bwahlg.1998/allocate.0": {
+   "id": "de.bund.bwahlg.1998/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 6 (1) S. 3",
+   "law": "BWahlG 1998",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1998/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.bund.bwahlg.1998/allocate.1": {
+   "id": "de.bund.bwahlg.1998/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 6 (2); Sec. 7 (2)",
+   "law": "BWahlG 1998",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1998/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.bund.bwahlg.1998/allocate.2": {
+   "id": "de.bund.bwahlg.1998/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.land",
+   "provision": "Sec. 7 (3) S. 1",
+   "law": "BWahlG 1998",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "largest_remainder",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.1998/allocate.2",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.1998/allocate.3": {
+   "id": "de.bund.bwahlg.1998/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 6 (4), (5); Sec. 7 (3) S. 2",
+   "law": "BWahlG 1998",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1998/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.bwahlg.1998/form.0": {
+   "id": "de.bund.bwahlg.1998/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 5 to 7",
+   "law": "BWahlG 1998",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.1998/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.bund.bwahlg.2008/frame.0": {
+   "id": "de.bund.bwahlg.2008/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 1 (1)",
+   "law": "BWahlG 2008",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 598,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2008/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.bwahlg.2008/count.0": {
+   "id": "de.bund.bwahlg.2008/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 2008",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2008/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.bwahlg.2008/count.1": {
+   "id": "de.bund.bwahlg.2008/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 6 (1) S. 1",
+   "law": "BWahlG 2008",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2008/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.bund.bwahlg.2008/qualify.0": {
+   "id": "de.bund.bwahlg.2008/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 2008",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2008/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.bwahlg.2008/qualify.1": {
+   "id": "de.bund.bwahlg.2008/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid.units",
+   "provision": "Sec. 6 (6)",
+   "law": "BWahlG 2008",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 3,
+     "optional": true
+    }
+   ],
+   "same": "de.bund.bwahlg.2008/qualify.1",
+   "reads": [
+    "zweitstimme per land and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.bund.bwahlg.2008/allocate.0": {
+   "id": "de.bund.bwahlg.2008/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 6 (1) S. 3",
+   "law": "BWahlG 2008",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2008/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.bund.bwahlg.2008/allocate.1": {
+   "id": "de.bund.bwahlg.2008/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 6 (2) S. 2 to 7; Sec. 7 (2)",
+   "law": "BWahlG 2008",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2008/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.bund.bwahlg.2008/allocate.2": {
+   "id": "de.bund.bwahlg.2008/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.land",
+   "provision": "Sec. 7 (3) S. 1",
+   "law": "BWahlG 2008",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2008/allocate.2",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.2008/allocate.3": {
+   "id": "de.bund.bwahlg.2008/allocate.3",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 6 (4), (5); Sec. 7 (3) S. 2",
+   "law": "BWahlG 2008",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2008/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.bwahlg.2008/form.0": {
+   "id": "de.bund.bwahlg.2008/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 5 to 7",
+   "law": "BWahlG 2008",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2008/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.bund.bwahlg.2013/frame.0": {
+   "id": "de.bund.bwahlg.2013/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 1 (1)",
+   "law": "BWahlG 2013",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 598,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2013/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.bwahlg.2013/count.0": {
+   "id": "de.bund.bwahlg.2013/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 2013",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2013/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.bwahlg.2013/count.1": {
+   "id": "de.bund.bwahlg.2013/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 6 (1) S. 1",
+   "law": "BWahlG 2013",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2013/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.bund.bwahlg.2013/qualify.0": {
+   "id": "de.bund.bwahlg.2013/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 2013",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2013/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.bwahlg.2013/qualify.1": {
+   "id": "de.bund.bwahlg.2013/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid.units",
+   "provision": "Sec. 6 (3)",
+   "law": "BWahlG 2013",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 3,
+     "optional": true
+    }
+   ],
+   "same": "de.bund.bwahlg.2013/qualify.1",
+   "reads": [
+    "zweitstimme per land and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.bund.bwahlg.2013/allocate.0": {
+   "id": "de.bund.bwahlg.2013/allocate.0",
+   "kind": "ApportionSeatsToUnits",
+   "text": "ApportionSeatsToUnits",
+   "provision": "Sec. 6 (2) S. 1",
+   "law": "BWahlG 2013",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2013/allocate.0",
+   "reads": [
+    "tally",
+    "hierarchies",
+    "size_chamber"
+   ],
+   "writes": [
+    "size_per_unit"
+   ]
+  },
+  "de.bund.bwahlg.2013/allocate.1": {
+   "id": "de.bund.bwahlg.2013/allocate.1",
+   "kind": "ApportionSeatsPerUnit",
+   "text": "ApportionSeatsPerUnit",
+   "provision": "Sec. 6 (1) S. 3, (2)",
+   "law": "BWahlG 2013",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2013/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "size_per_unit",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "entitlement",
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.2013/allocate.2": {
+   "id": "de.bund.bwahlg.2013/allocate.2",
+   "kind": "SetLeastSeatsPerList",
+   "text": "SetLeastSeatsPerList",
+   "provision": "Sec. 6 (4), (5) S. 1",
+   "law": "BWahlG 2013",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "takes_mean",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2013/allocate.2",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "held_per_list",
+    "seats_least"
+   ]
+  },
+  "de.bund.bwahlg.2013/allocate.3": {
+   "id": "de.bund.bwahlg.2013/allocate.3",
+   "kind": "RaiseUntilLeastSeats",
+   "text": "RaiseUntilLeastSeats",
+   "provision": "Sec. 6 (5), (6) S. 1",
+   "law": "BWahlG 2013",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    },
+    {
+     "name": "number_ignored",
+     "kind": "whole",
+     "value": 0,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2013/allocate.3",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "size_chamber",
+    "entitlement",
+    "seats_least"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "size_chamber",
+    "entitlement"
+   ]
+  },
+  "de.bund.bwahlg.2013/allocate.4": {
+   "id": "de.bund.bwahlg.2013/allocate.4",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.held",
+   "provision": "Sec. 6 (6) S. 2",
+   "law": "BWahlG 2013",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": true,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2013/allocate.4",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "entitlement",
+    "lists",
+    "held_per_list"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.2013/allocate.5": {
+   "id": "de.bund.bwahlg.2013/allocate.5",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 6 (6) S. 3 to 5",
+   "law": "BWahlG 2013",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2013/allocate.5",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.bwahlg.2013/form.0": {
+   "id": "de.bund.bwahlg.2013/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 5 to 7",
+   "law": "BWahlG 2013",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2013/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.bund.bwahlg.2020/frame.0": {
+   "id": "de.bund.bwahlg.2020/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 1 (1)",
+   "law": "BWahlG 2020",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 598,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2020/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.bwahlg.2020/count.0": {
+   "id": "de.bund.bwahlg.2020/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 2020",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2020/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.bwahlg.2020/count.1": {
+   "id": "de.bund.bwahlg.2020/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 6 (1) S. 1",
+   "law": "BWahlG 2020",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2020/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.bund.bwahlg.2020/qualify.0": {
+   "id": "de.bund.bwahlg.2020/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 5",
+   "law": "BWahlG 2020",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2020/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.bwahlg.2020/qualify.1": {
+   "id": "de.bund.bwahlg.2020/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid.units",
+   "provision": "Sec. 6 (3)",
+   "law": "BWahlG 2020",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 3,
+     "optional": true
+    }
+   ],
+   "same": "de.bund.bwahlg.2020/qualify.1",
+   "reads": [
+    "zweitstimme per land and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.bund.bwahlg.2020/allocate.0": {
+   "id": "de.bund.bwahlg.2020/allocate.0",
+   "kind": "ApportionSeatsToUnits",
+   "text": "ApportionSeatsToUnits",
+   "provision": "Sec. 6 (2) S. 1",
+   "law": "BWahlG 2020",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2020/allocate.0",
+   "reads": [
+    "tally",
+    "hierarchies",
+    "size_chamber"
+   ],
+   "writes": [
+    "size_per_unit"
+   ]
+  },
+  "de.bund.bwahlg.2020/allocate.1": {
+   "id": "de.bund.bwahlg.2020/allocate.1",
+   "kind": "ApportionSeatsPerUnit",
+   "text": "ApportionSeatsPerUnit",
+   "provision": "Sec. 6 (1) S. 3, (2)",
+   "law": "BWahlG 2020",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2020/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "size_per_unit",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "entitlement",
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.2020/allocate.2": {
+   "id": "de.bund.bwahlg.2020/allocate.2",
+   "kind": "SetLeastSeatsPerList",
+   "text": "SetLeastSeatsPerList.mean",
+   "provision": "Sec. 6 (5) S. 2, 3",
+   "law": "BWahlG 2020",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "takes_mean",
+     "kind": "yes",
+     "value": true,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2020/allocate.2",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "held_per_list",
+    "seats_least"
+   ]
+  },
+  "de.bund.bwahlg.2020/allocate.3": {
+   "id": "de.bund.bwahlg.2020/allocate.3",
+   "kind": "RaiseUntilLeastSeats",
+   "text": "RaiseUntilLeastSeats.ignored",
+   "provision": "Sec. 6 (5), (6) S. 1",
+   "law": "BWahlG 2020",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    },
+    {
+     "name": "number_ignored",
+     "kind": "whole",
+     "value": 3,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2020/allocate.3",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "size_chamber",
+    "entitlement",
+    "seats_least"
+   ],
+   "writes": [
+    "seats_to_apportion",
+    "size_chamber",
+    "entitlement"
+   ]
+  },
+  "de.bund.bwahlg.2020/allocate.4": {
+   "id": "de.bund.bwahlg.2020/allocate.4",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.held",
+   "provision": "Sec. 6 (6) S. 2",
+   "law": "BWahlG 2020",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": true,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2020/allocate.4",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "entitlement",
+    "lists",
+    "held_per_list"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.2020/allocate.5": {
+   "id": "de.bund.bwahlg.2020/allocate.5",
+   "kind": "DeductUnitSeatsPerList",
+   "text": "DeductUnitSeatsPerList",
+   "provision": "Sec. 6 (6) S. 3 to 5",
+   "law": "BWahlG 2020",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2020/allocate.5",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies"
+   ],
+   "writes": [
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.bwahlg.2020/form.0": {
+   "id": "de.bund.bwahlg.2020/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 5 to 7",
+   "law": "BWahlG 2020",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2020/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
+  },
+  "de.bund.bwahlg.2024/frame.0": {
+   "id": "de.bund.bwahlg.2024/frame.0",
+   "kind": "SetChamberSize",
+   "text": "SetChamberSize",
+   "provision": "Sec. 1 (1)",
+   "law": "BWahlG 2024",
+   "is_for_persons": false,
+   "phases": [
+    "frame"
+   ],
+   "settings": [
+    {
+     "name": "seats",
+     "kind": "whole",
+     "value": 630,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2024/frame.0",
+   "reads": [],
+   "writes": [
+    "size_chamber",
+    "size_minimum"
+   ]
+  },
+  "de.bund.bwahlg.2024/count.0": {
+   "id": "de.bund.bwahlg.2024/count.0",
+   "kind": "SumVotes",
+   "text": "SumVotes.option.wahlkreis",
+   "provision": "Sec. 6 (1) S. 1, (2)",
+   "law": "BWahlG 2024",
+   "is_for_persons": true,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2024/count.0",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "erststimme per wahlkreis and option"
+   ]
+  },
+  "de.bund.bwahlg.2024/count.1": {
+   "id": "de.bund.bwahlg.2024/count.1",
+   "kind": "SumVotes",
+   "text": "SumVotes.party.land",
+   "provision": "Sec. 4 (2) S. 1",
+   "law": "BWahlG 2024",
+   "is_for_persons": false,
+   "phases": [
+    "count"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2024/count.1",
+   "reads": [
+    "tally",
+    "options",
+    "hierarchies"
+   ],
+   "writes": [
+    "zweitstimme per land and party"
+   ]
+  },
+  "de.bund.bwahlg.2024/qualify.0": {
+   "id": "de.bund.bwahlg.2024/qualify.0",
+   "kind": "ElectOnePerUnit",
+   "text": "ElectOnePerUnit.wahlkreis",
+   "provision": "Sec. 6 (1) S. 1, (2)",
+   "law": "BWahlG 2024",
+   "is_for_persons": true,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2024/qualify.0",
+   "reads": [
+    "erststimme per wahlkreis and option",
+    "options",
+    "lots"
+   ],
+   "writes": [
+    "mandates_unit"
+   ]
+  },
+  "de.bund.bwahlg.2024/qualify.1": {
+   "id": "de.bund.bwahlg.2024/qualify.1",
+   "kind": "ApplyThreshold",
+   "text": "ApplyThreshold.valid.units",
+   "provision": "Sec. 4 (2) S. 2 Nr. 2, S. 3",
+   "law": "BWahlG 2024",
+   "is_for_persons": false,
+   "phases": [
+    "qualify"
+   ],
+   "settings": [
+    {
+     "name": "share",
+     "kind": "share",
+     "value": 5.0,
+     "optional": false
+    },
+    {
+     "name": "counts_invalid",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    },
+    {
+     "name": "number_unit_seats",
+     "kind": "whole",
+     "value": 3,
+     "optional": true
+    }
+   ],
+   "same": "de.bund.bwahlg.2024/qualify.1",
+   "reads": [
+    "zweitstimme per land and party",
+    "mandates_unit"
+   ],
+   "writes": [
+    "zweitstimme per land and eligible party"
+   ]
+  },
+  "de.bund.bwahlg.2024/allocate.0": {
+   "id": "de.bund.bwahlg.2024/allocate.0",
+   "kind": "SetSeatsToApportion",
+   "text": "SetSeatsToApportion",
+   "provision": "Sec. 4 (1) S. 2",
+   "law": "BWahlG 2024",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2024/allocate.0",
+   "reads": [
+    "size_chamber",
+    "mandates_unit",
+    "zweitstimme per land and eligible party"
+   ],
+   "writes": [
+    "seats_to_apportion"
+   ]
+  },
+  "de.bund.bwahlg.2024/allocate.1": {
+   "id": "de.bund.bwahlg.2024/allocate.1",
+   "kind": "ApportionSeats",
+   "text": "ApportionSeats",
+   "provision": "Sec. 4 (2) S. 1, Sec. 5",
+   "law": "BWahlG 2024",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2024/allocate.1",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "seats_to_apportion",
+    "lots"
+   ],
+   "writes": [
+    "entitlement",
+    "lot_entitlement"
+   ]
+  },
+  "de.bund.bwahlg.2024/allocate.2": {
+   "id": "de.bund.bwahlg.2024/allocate.2",
+   "kind": "ApportionToLists",
+   "text": "ApportionToLists.land",
+   "provision": "Sec. 4 (3), Sec. 5",
+   "law": "BWahlG 2024",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [
+    {
+     "name": "method",
+     "kind": "method",
+     "value": "sainte_lague",
+     "optional": false
+    },
+    {
+     "name": "keeps_held",
+     "kind": "yes",
+     "value": false,
+     "optional": false
+    }
+   ],
+   "same": "de.bund.bwahlg.2024/allocate.2",
+   "reads": [
+    "zweitstimme per land and eligible party",
+    "entitlement",
+    "lists"
+   ],
+   "writes": [
+    "entitlement_per_list"
+   ]
+  },
+  "de.bund.bwahlg.2024/allocate.3": {
+   "id": "de.bund.bwahlg.2024/allocate.3",
+   "kind": "CoverUnitSeatsPerList",
+   "text": "CoverUnitSeatsPerList",
+   "provision": "Sec. 6 (1) S. 2 to 4, (4)",
+   "law": "BWahlG 2024",
+   "is_for_persons": false,
+   "phases": [
+    "allocate"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2024/allocate.3",
+   "reads": [
+    "entitlement_per_list",
+    "mandates_unit",
+    "hierarchies",
+    "erststimme per wahlkreis and option"
+   ],
+   "writes": [
+    "mandates_unit",
+    "winners_without_seat",
+    "seats_per_list",
+    "held_per_list",
+    "seats_list",
+    "overhang"
+   ]
+  },
+  "de.bund.bwahlg.2024/form.0": {
+   "id": "de.bund.bwahlg.2024/form.0",
+   "kind": "FormChamber",
+   "text": "FormChamber",
+   "provision": "Sec. 4 to 6",
+   "law": "BWahlG 2024",
+   "is_for_persons": false,
+   "phases": [
+    "form"
+   ],
+   "settings": [],
+   "same": "de.bund.bwahlg.2024/form.0",
+   "reads": [
+    "mandates_unit",
+    "seats_list",
+    "size_minimum"
+   ],
+   "writes": [
+    "chamber"
+   ]
   }
  },
  "methods": [
@@ -3896,6 +8303,412 @@
   "macau"
  ],
  "offered": {
+  "deutschland-2025": [
+   "de.bund.bwahlg.2024",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008"
+  ],
+  "deutschland-2024": [
+   "de.bund.bwahlg.2020",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2013",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-2021": [
+   "de.bund.bwahlg.2020",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2013",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-2017": [
+   "de.bund.bwahlg.2013",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-2013": [
+   "de.bund.bwahlg.2013",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2020",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-2009": [
+   "de.bund.bwahlg.2008",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-2005": [
+   "de.bund.bwahlg.1998",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-2002": [
+   "de.bund.bwahlg.1998",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1998": [
+   "de.bund.bwahlg.1993",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1994": [
+   "de.bund.bwahlg.1993",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1990": [
+   "de.bund.bwahlg.1990",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1987": [
+   "de.bund.bwahlg.1985",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1983": [
+   "de.bund.bwahlg.1964",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1980": [
+   "de.bund.bwahlg.1964",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1976": [
+   "de.bund.bwahlg.1964",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1972": [
+   "de.bund.bwahlg.1964",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1969": [
+   "de.bund.bwahlg.1964",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1965": [
+   "de.bund.bwahlg.1964",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1961": [
+   "de.bund.bwahlg.1956",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1957": [
+   "de.bund.bwahlg.1956",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1953": [
+   "de.bund.wahlg.1953",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
+  "deutschland-1949": [
+   "de.bund.wahlg.1949",
+   "de.st.lwg.2021",
+   "de.mv.lkwg.2011",
+   "de.be.lwahlg.1990",
+   "de.be.lwahlg.1995",
+   "de.be.lwahlg.1999",
+   "de.be.lwahlg.2006",
+   "de.be.lwahlg.2025",
+   "uk.union.rpa.2010",
+   "de.bund.wahlg.1953",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
+  ],
   "sachsen-anhalt-2026": [
    "de.st.lwg.2021",
    "de.mv.lkwg.2011",
@@ -3904,7 +8717,15 @@
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "sachsen-anhalt-2021": [
    "de.st.lwg.2021",
@@ -3914,7 +8735,15 @@
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "mecklenburg-vorpommern-2026": [
    "de.mv.lkwg.2011",
@@ -3924,7 +8753,15 @@
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "mecklenburg-vorpommern-2021": [
    "de.mv.lkwg.2011",
@@ -3934,7 +8771,15 @@
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "mecklenburg-vorpommern-2016": [
    "de.mv.lkwg.2011",
@@ -3944,7 +8789,15 @@
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "mecklenburg-vorpommern-2011": [
    "de.mv.lkwg.2011",
@@ -3954,7 +8807,15 @@
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "berlin-2026": [
    "de.be.lwahlg.2025",
@@ -3964,7 +8825,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "berlin-2023": [
    "de.be.lwahlg.2006",
@@ -3974,7 +8843,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "berlin-2021": [
    "de.be.lwahlg.2006",
@@ -3984,7 +8861,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "berlin-2016": [
    "de.be.lwahlg.2006",
@@ -3994,7 +8879,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "berlin-2011": [
    "de.be.lwahlg.2006",
@@ -4004,7 +8897,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "berlin-2006": [
    "de.be.lwahlg.2006",
@@ -4014,7 +8915,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "berlin-2001": [
    "de.be.lwahlg.1999",
@@ -4024,7 +8933,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.2006",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "berlin-1999": [
    "de.be.lwahlg.1999",
@@ -4034,7 +8951,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.2006",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "berlin-1995": [
    "de.be.lwahlg.1995",
@@ -4044,7 +8969,15 @@
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
    "de.be.lwahlg.2025",
-   "uk.union.rpa.2010"
+   "uk.union.rpa.2010",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "berlin-1990": [
    "de.be.lwahlg.1990",
@@ -4053,7 +8986,14 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008"
   ],
   "united-kingdom-2024": [
    "uk.union.rpa.2010",
@@ -4063,7 +9003,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "united-kingdom-2019": [
    "uk.union.rpa.2010",
@@ -4073,7 +9021,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "united-kingdom-2017": [
    "uk.union.rpa.2010",
@@ -4083,7 +9039,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "united-kingdom-2015": [
    "uk.union.rpa.2010",
@@ -4093,7 +9057,15 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ],
   "united-kingdom-2010": [
    "uk.union.rpa.2010",
@@ -4103,10 +9075,283 @@
    "de.be.lwahlg.1995",
    "de.be.lwahlg.1999",
    "de.be.lwahlg.2006",
-   "de.be.lwahlg.2025"
+   "de.be.lwahlg.2025",
+   "de.bund.bwahlg.1956",
+   "de.bund.bwahlg.1964",
+   "de.bund.bwahlg.1985",
+   "de.bund.bwahlg.1990",
+   "de.bund.bwahlg.1993",
+   "de.bund.bwahlg.1998",
+   "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2024"
   ]
  },
  "families": {
+  "deutschland": {
+   "versions": [
+    "de.bund.wahlg.1949",
+    "de.bund.wahlg.1953",
+    "de.bund.bwahlg.1956",
+    "de.bund.bwahlg.1964",
+    "de.bund.bwahlg.1985",
+    "de.bund.bwahlg.1990",
+    "de.bund.bwahlg.1993",
+    "de.bund.bwahlg.1998",
+    "de.bund.bwahlg.2008",
+    "de.bund.bwahlg.2013",
+    "de.bund.bwahlg.2020",
+    "de.bund.bwahlg.2024"
+   ],
+   "rows": [
+    {
+     "phase": "frame",
+     "inside": false,
+     "steps": [
+      "de.bund.wahlg.1949/frame.0",
+      "de.bund.wahlg.1953/frame.0",
+      "de.bund.bwahlg.1956/frame.0",
+      "de.bund.bwahlg.1964/frame.0",
+      "de.bund.bwahlg.1985/frame.0",
+      "de.bund.bwahlg.1990/frame.0",
+      "de.bund.bwahlg.1993/frame.0",
+      "de.bund.bwahlg.1998/frame.0",
+      "de.bund.bwahlg.2008/frame.0",
+      "de.bund.bwahlg.2013/frame.0",
+      "de.bund.bwahlg.2020/frame.0",
+      "de.bund.bwahlg.2024/frame.0"
+     ],
+     "differs": true
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      "de.bund.wahlg.1949/count.0",
+      "de.bund.wahlg.1953/count.0",
+      "de.bund.bwahlg.1956/count.0",
+      "de.bund.bwahlg.1964/count.0",
+      "de.bund.bwahlg.1985/count.0",
+      "de.bund.bwahlg.1990/count.0",
+      "de.bund.bwahlg.1993/count.0",
+      "de.bund.bwahlg.1998/count.0",
+      "de.bund.bwahlg.2008/count.0",
+      "de.bund.bwahlg.2013/count.0",
+      "de.bund.bwahlg.2020/count.0",
+      "de.bund.bwahlg.2024/count.0"
+     ],
+     "differs": true
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      "de.bund.wahlg.1949/count.1",
+      "de.bund.wahlg.1953/count.1",
+      "de.bund.bwahlg.1956/count.1",
+      "de.bund.bwahlg.1964/count.1",
+      "de.bund.bwahlg.1985/count.1",
+      "de.bund.bwahlg.1990/count.1",
+      "de.bund.bwahlg.1993/count.1",
+      "de.bund.bwahlg.1998/count.1",
+      "de.bund.bwahlg.2008/count.1",
+      "de.bund.bwahlg.2013/count.1",
+      "de.bund.bwahlg.2020/count.1",
+      "de.bund.bwahlg.2024/count.1"
+     ],
+     "differs": true
+    },
+    {
+     "phase": "count",
+     "inside": false,
+     "steps": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      "de.bund.bwahlg.1990/count.2",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "differs": true
+    },
+    {
+     "phase": "qualify",
+     "inside": false,
+     "steps": [
+      "de.bund.wahlg.1949/qualify.0",
+      "de.bund.wahlg.1953/qualify.0",
+      "de.bund.bwahlg.1956/qualify.0",
+      "de.bund.bwahlg.1964/qualify.0",
+      "de.bund.bwahlg.1985/qualify.0",
+      "de.bund.bwahlg.1990/qualify.0",
+      "de.bund.bwahlg.1993/qualify.0",
+      "de.bund.bwahlg.1998/qualify.0",
+      "de.bund.bwahlg.2008/qualify.0",
+      "de.bund.bwahlg.2013/qualify.0",
+      "de.bund.bwahlg.2020/qualify.0",
+      "de.bund.bwahlg.2024/qualify.0"
+     ],
+     "differs": false
+    },
+    {
+     "phase": "qualify",
+     "inside": false,
+     "steps": [
+      "de.bund.wahlg.1949/qualify.1",
+      "de.bund.wahlg.1953/qualify.1",
+      "de.bund.bwahlg.1956/qualify.1",
+      "de.bund.bwahlg.1964/qualify.1",
+      "de.bund.bwahlg.1985/qualify.1",
+      "de.bund.bwahlg.1990/qualify.1",
+      "de.bund.bwahlg.1993/qualify.1",
+      "de.bund.bwahlg.1998/qualify.1",
+      "de.bund.bwahlg.2008/qualify.1",
+      "de.bund.bwahlg.2013/qualify.1",
+      "de.bund.bwahlg.2020/qualify.1",
+      "de.bund.bwahlg.2024/qualify.1"
+     ],
+     "differs": true
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.bund.wahlg.1949/allocate.0",
+      "de.bund.wahlg.1953/allocate.0",
+      "de.bund.bwahlg.1956/allocate.0",
+      "de.bund.bwahlg.1964/allocate.0",
+      "de.bund.bwahlg.1985/allocate.0",
+      "de.bund.bwahlg.1990/allocate.0",
+      "de.bund.bwahlg.1993/allocate.0",
+      "de.bund.bwahlg.1998/allocate.0",
+      "de.bund.bwahlg.2008/allocate.0",
+      "de.bund.bwahlg.2013/allocate.0",
+      "de.bund.bwahlg.2020/allocate.0",
+      "de.bund.bwahlg.2024/allocate.0"
+     ],
+     "differs": true
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      null,
+      null,
+      "de.bund.bwahlg.1956/allocate.1",
+      "de.bund.bwahlg.1964/allocate.1",
+      "de.bund.bwahlg.1985/allocate.1",
+      "de.bund.bwahlg.1990/allocate.1",
+      "de.bund.bwahlg.1993/allocate.1",
+      "de.bund.bwahlg.1998/allocate.1",
+      "de.bund.bwahlg.2008/allocate.1",
+      "de.bund.bwahlg.2013/allocate.1",
+      "de.bund.bwahlg.2020/allocate.1",
+      "de.bund.bwahlg.2024/allocate.1"
+     ],
+     "differs": true
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      null,
+      null,
+      "de.bund.bwahlg.1956/allocate.2",
+      "de.bund.bwahlg.1964/allocate.2",
+      "de.bund.bwahlg.1985/allocate.2",
+      "de.bund.bwahlg.1990/allocate.2",
+      "de.bund.bwahlg.1993/allocate.2",
+      "de.bund.bwahlg.1998/allocate.2",
+      "de.bund.bwahlg.2008/allocate.2",
+      "de.bund.bwahlg.2013/allocate.2",
+      "de.bund.bwahlg.2020/allocate.2",
+      "de.bund.bwahlg.2024/allocate.2"
+     ],
+     "differs": true
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "de.bund.bwahlg.2013/allocate.3",
+      "de.bund.bwahlg.2020/allocate.3",
+      "de.bund.bwahlg.2024/allocate.3"
+     ],
+     "differs": true
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "de.bund.bwahlg.2013/allocate.4",
+      "de.bund.bwahlg.2020/allocate.4",
+      null
+     ],
+     "differs": true
+    },
+    {
+     "phase": "allocate",
+     "inside": false,
+     "steps": [
+      "de.bund.wahlg.1949/allocate.1",
+      "de.bund.wahlg.1953/allocate.1",
+      "de.bund.bwahlg.1956/allocate.3",
+      "de.bund.bwahlg.1964/allocate.3",
+      "de.bund.bwahlg.1985/allocate.3",
+      "de.bund.bwahlg.1990/allocate.3",
+      "de.bund.bwahlg.1993/allocate.3",
+      "de.bund.bwahlg.1998/allocate.3",
+      "de.bund.bwahlg.2008/allocate.3",
+      "de.bund.bwahlg.2013/allocate.5",
+      "de.bund.bwahlg.2020/allocate.5",
+      null
+     ],
+     "differs": true
+    },
+    {
+     "phase": "form",
+     "inside": false,
+     "steps": [
+      "de.bund.wahlg.1949/form.0",
+      "de.bund.wahlg.1953/form.0",
+      "de.bund.bwahlg.1956/form.0",
+      "de.bund.bwahlg.1964/form.0",
+      "de.bund.bwahlg.1985/form.0",
+      "de.bund.bwahlg.1990/form.0",
+      "de.bund.bwahlg.1993/form.0",
+      "de.bund.bwahlg.1998/form.0",
+      "de.bund.bwahlg.2008/form.0",
+      "de.bund.bwahlg.2013/form.0",
+      "de.bund.bwahlg.2020/form.0",
+      "de.bund.bwahlg.2024/form.0"
+     ],
+     "differs": false
+    }
+   ]
+  },
   "berlin": {
    "versions": [
     "de.be.lwahlg.1990",
