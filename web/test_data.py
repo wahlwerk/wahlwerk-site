@@ -98,8 +98,6 @@ REASONS = (
     "holds no count of kind 'population'",
     # the law names the parts of the country that get seats, and these are others
     "the law gives seats to",
-    # more seats are won than the party has, and no rule says which of its lists falls short
-    "and its lists hold",
 )
 """Why a law does not run on the votes of an election, as the engine says it."""
 

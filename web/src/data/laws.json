@@ -7978,7 +7978,8 @@
     "zweitstimme per land and eligible party",
     "entitlement",
     "lists",
-    "held_per_list"
+    "held_per_list",
+    "entitlement_per_list"
    ],
    "writes": [
     "entitlement_per_list"
@@ -8378,6 +8379,7 @@
    "de.bund.bwahlg.1993",
    "de.bund.bwahlg.1998",
    "de.bund.bwahlg.2008",
+   "de.bund.bwahlg.2020",
    "de.bund.bwahlg.2024"
   ],
   "deutschland-2013": [

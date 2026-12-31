@@ -103,3 +103,115 @@ publisher = "Wikipedia"
 parties = ["labour"]
 url = "https://en.wikipedia.org/wiki/Starmer_ministry"
 publisher = "Wikipedia"
+
+# The Bundestag, read on 2026-12-31. From 1990: Datenhandbuch des Deutschen Bundestages, Kapitel 6.6
+# (Stand 25.3.2025), the column Regierungskoalition, read in the text of the file. Before 1990 that
+# chapter refers to the printed Datenhandbuch 1949 to 1999, which is not online; these rows are the
+# first row of each Wahlperiode in the table "Die Bundesregierungen seit 1949" of the
+# Konrad-Adenauer-Stiftung. CDU/CSU stands as two parties, as in the votes.
+# deutschland-2024: the election of 2021 repeated in parts of Berlin; no government was formed after it.
+
+[deutschland-2025]
+parties = ["cdu", "csu", "spd"]
+url = "https://www.bundestag.de/resource/blob/196254/Kapitel_06_06_Koalitionen_und_Opposition_im_Bundestag.pdf"
+publisher = "Deutscher Bundestag"
+
+[deutschland-2021]
+parties = ["spd", "gruene", "fdp"]
+url = "https://www.bundestag.de/resource/blob/196254/Kapitel_06_06_Koalitionen_und_Opposition_im_Bundestag.pdf"
+publisher = "Deutscher Bundestag"
+
+[deutschland-2017]
+parties = ["cdu", "csu", "spd"]
+url = "https://www.bundestag.de/resource/blob/196254/Kapitel_06_06_Koalitionen_und_Opposition_im_Bundestag.pdf"
+publisher = "Deutscher Bundestag"
+
+[deutschland-2013]
+parties = ["cdu", "csu", "spd"]
+url = "https://www.bundestag.de/resource/blob/196254/Kapitel_06_06_Koalitionen_und_Opposition_im_Bundestag.pdf"
+publisher = "Deutscher Bundestag"
+
+[deutschland-2009]
+parties = ["cdu", "csu", "fdp"]
+url = "https://www.bundestag.de/resource/blob/196254/Kapitel_06_06_Koalitionen_und_Opposition_im_Bundestag.pdf"
+publisher = "Deutscher Bundestag"
+
+[deutschland-2005]
+parties = ["cdu", "csu", "spd"]
+url = "https://www.bundestag.de/resource/blob/196254/Kapitel_06_06_Koalitionen_und_Opposition_im_Bundestag.pdf"
+publisher = "Deutscher Bundestag"
+
+[deutschland-2002]
+parties = ["spd", "gruene"]
+url = "https://www.bundestag.de/resource/blob/196254/Kapitel_06_06_Koalitionen_und_Opposition_im_Bundestag.pdf"
+publisher = "Deutscher Bundestag"
+
+[deutschland-1998]
+parties = ["spd", "gruene"]
+url = "https://www.bundestag.de/resource/blob/196254/Kapitel_06_06_Koalitionen_und_Opposition_im_Bundestag.pdf"
+publisher = "Deutscher Bundestag"
+
+[deutschland-1994]
+parties = ["cdu", "csu", "fdp"]
+url = "https://www.bundestag.de/resource/blob/196254/Kapitel_06_06_Koalitionen_und_Opposition_im_Bundestag.pdf"
+publisher = "Deutscher Bundestag"
+
+[deutschland-1990]
+parties = ["cdu", "csu", "fdp"]
+url = "https://www.bundestag.de/resource/blob/196254/Kapitel_06_06_Koalitionen_und_Opposition_im_Bundestag.pdf"
+publisher = "Deutscher Bundestag"
+
+[deutschland-1987]
+parties = ["cdu", "csu", "fdp"]
+url = "https://www.kas.de/de/web/geschichte-der-cdu/wahlen-zum-deutschen-bundestag-seit-1949"
+publisher = "Konrad-Adenauer-Stiftung"
+
+[deutschland-1983]
+parties = ["cdu", "csu", "fdp"]
+url = "https://www.kas.de/de/web/geschichte-der-cdu/wahlen-zum-deutschen-bundestag-seit-1949"
+publisher = "Konrad-Adenauer-Stiftung"
+
+[deutschland-1980]
+parties = ["spd", "fdp"]
+url = "https://www.kas.de/de/web/geschichte-der-cdu/wahlen-zum-deutschen-bundestag-seit-1949"
+publisher = "Konrad-Adenauer-Stiftung"
+
+[deutschland-1976]
+parties = ["spd", "fdp"]
+url = "https://www.kas.de/de/web/geschichte-der-cdu/wahlen-zum-deutschen-bundestag-seit-1949"
+publisher = "Konrad-Adenauer-Stiftung"
+
+[deutschland-1972]
+parties = ["spd", "fdp"]
+url = "https://www.kas.de/de/web/geschichte-der-cdu/wahlen-zum-deutschen-bundestag-seit-1949"
+publisher = "Konrad-Adenauer-Stiftung"
+
+[deutschland-1969]
+parties = ["spd", "fdp"]
+url = "https://www.kas.de/de/web/geschichte-der-cdu/wahlen-zum-deutschen-bundestag-seit-1949"
+publisher = "Konrad-Adenauer-Stiftung"
+
+[deutschland-1965]
+parties = ["cdu", "csu", "fdp"]
+url = "https://www.kas.de/de/web/geschichte-der-cdu/wahlen-zum-deutschen-bundestag-seit-1949"
+publisher = "Konrad-Adenauer-Stiftung"
+
+[deutschland-1961]
+parties = ["cdu", "csu", "fdp"]
+url = "https://www.kas.de/de/web/geschichte-der-cdu/wahlen-zum-deutschen-bundestag-seit-1949"
+publisher = "Konrad-Adenauer-Stiftung"
+
+[deutschland-1957]
+parties = ["cdu", "csu", "dp"]
+url = "https://www.kas.de/de/web/geschichte-der-cdu/wahlen-zum-deutschen-bundestag-seit-1949"
+publisher = "Konrad-Adenauer-Stiftung"
+
+[deutschland-1953]
+parties = ["cdu", "csu", "fdp", "dp", "gb-bhe"]
+url = "https://www.kas.de/de/web/geschichte-der-cdu/wahlen-zum-deutschen-bundestag-seit-1949"
+publisher = "Konrad-Adenauer-Stiftung"
+
+[deutschland-1949]
+parties = ["cdu", "csu", "fdp", "dp"]
+url = "https://www.kas.de/de/web/geschichte-der-cdu/wahlen-zum-deutschen-bundestag-seit-1949"
+publisher = "Konrad-Adenauer-Stiftung"
